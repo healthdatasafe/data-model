@@ -291,8 +291,8 @@
       "status": "draft"
     },
     "[id=\"fertility\"]/description": {
-      "en": "Your menstrual cycles, fertile days and ovulation, your sexual activity and any protection used, whether you are trying to conceive or to avoid a pregnancy, ovulation and pregnancy tests, and your pregnancies and births, including miscarriages and abortions.",
-      "text": "Ihre Menstruationszyklen, fruchtbaren Tage und Ihr Eisprung, Ihre sexuelle Aktivität und ein eventuell verwendeter Schutz, ob Sie versuchen, schwanger zu werden oder eine Schwangerschaft zu vermeiden, Ovulations- und Schwangerschaftstests sowie Ihre Schwangerschaften und Geburten, einschliesslich Fehlgeburten und Schwangerschaftsabbrüchen.",
+      "en": "Your menstrual cycles, fertile days and ovulation, your sexual activity and any protection used, whether you are trying to conceive or to avoid a pregnancy, fertility monitor readings, ovulation and pregnancy tests, and your pregnancies and births, including miscarriages and abortions.",
+      "text": "Ihre Menstruationszyklen, fruchtbaren Tage und Ihr Eisprung, Ihre sexuelle Aktivität und ein eventuell verwendeter Schutz, ob Sie versuchen, schwanger zu werden oder eine Schwangerschaft zu vermeiden, die Messwerte eines Fruchtbarkeitsmonitors, Ovulations- und Schwangerschaftstests sowie Ihre Schwangerschaften und Geburten, einschliesslich Fehlgeburten und Schwangerschaftsabbrüchen.",
       "status": "draft"
     },
     "[id=\"fertility\"]/children[id=\"fertility-cycles\"]/label": {
@@ -308,6 +308,11 @@
     "[id=\"fertility\"]/children[id=\"fertility-trainings\"]/label": {
       "en": "Trainings",
       "text": "Schulungen",
+      "status": "draft"
+    },
+    "[id=\"fertility\"]/children[id=\"fertility-monitor\"]/label": {
+      "en": "Fertility monitor",
+      "text": "Fruchtbarkeitsmonitor",
       "status": "draft"
     },
     "[id=\"fertility\"]/children[id=\"fertility-pregnancies\"]/children[id=\"fertility-miscarriages\"]/label": {
@@ -4885,6 +4890,31 @@
     "fertility-hormone-pdg/description": {
       "en": "Deprecated: use body-urine-hormones-pdg. This item was typed IU/L in error; PdG is reported in μg/mL.",
       "text": "Veraltet: verwenden Sie body-urine-hormones-pdg. Dieses Element war irrtümlich in IU/L typisiert; PdG wird in μg/mL angegeben.",
+      "status": "draft"
+    },
+    "fertility-monitor-reading/label": {
+      "en": "Fertility monitor reading",
+      "text": "Messwert des Fruchtbarkeitsmonitors",
+      "status": "draft"
+    },
+    "fertility-monitor-reading/description": {
+      "en": "Low, High or Peak, as your fertility monitor shows it.",
+      "text": "Niedrig, Hoch oder Höchst, wie Ihr Fruchtbarkeitsmonitor es anzeigt.",
+      "status": "draft"
+    },
+    "fertility-monitor-reading/options[value=\"low\"]/label": {
+      "en": "Low",
+      "text": "Niedrig",
+      "status": "draft"
+    },
+    "fertility-monitor-reading/options[value=\"high\"]/label": {
+      "en": "High",
+      "text": "Hoch",
+      "status": "draft"
+    },
+    "fertility-monitor-reading/options[value=\"peak\"]/label": {
+      "en": "Peak",
+      "text": "Höchst",
       "status": "draft"
     },
     "fertility-test-opk/label": {
@@ -16454,6 +16484,1933 @@
     "methods[8]/components[0]/options[value=\"8\"]/label": {
       "en": "8 — Wet, slippery, variable amount",
       "text": "8 — Nass, glitschig, unterschiedliche Menge",
+      "status": "draft"
+    },
+    "methods[9]/name": {
+      "en": "Mira",
+      "text": "Mira",
+      "status": "draft"
+    },
+    "methods[9]/description": {
+      "en": "Eight-level cervical mucus scale from the Mira fertility tracker, including two pathological indicators (clumpy white, gray).",
+      "text": "Achtstufige Zervixschleimskala des Mira-Fruchtbarkeitstrackers, einschliesslich zweier pathologischer Indikatoren (klumpig weiss, grau).",
+      "status": "draft"
+    },
+    "methods[9]/components[0]/label": {
+      "en": "Observation",
+      "text": "Beobachtung",
+      "status": "draft"
+    },
+    "methods[9]/components[0]/options[value=\"No discharge\"]/label": {
+      "en": "No discharge",
+      "text": "Kein Ausfluss",
+      "status": "draft"
+    },
+    "methods[9]/components[0]/options[value=\"Dry\"]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "methods[9]/components[0]/options[value=\"Sticky\"]/label": {
+      "en": "Sticky",
+      "text": "Klebrig",
+      "status": "draft"
+    },
+    "methods[9]/components[0]/options[value=\"Creamy\"]/label": {
+      "en": "Creamy",
+      "text": "Cremig",
+      "status": "draft"
+    },
+    "methods[9]/components[0]/options[value=\"Watery\"]/label": {
+      "en": "Watery",
+      "text": "Wässrig",
+      "status": "draft"
+    },
+    "methods[9]/components[0]/options[value=\"Raw Egg White\"]/label": {
+      "en": "Raw Egg White",
+      "text": "Rohes Eiweiss",
+      "status": "draft"
+    },
+    "methods[9]/components[0]/options[value=\"Clumpy white\"]/label": {
+      "en": "Clumpy white",
+      "text": "Klumpig weiss",
+      "status": "draft"
+    },
+    "methods[9]/components[0]/options[value=\"Gray\"]/label": {
+      "en": "Gray",
+      "text": "Grau",
+      "status": "draft"
+    },
+    "methods[10]/name": {
+      "en": "Sensiplan",
+      "text": "Sensiplan",
+      "status": "draft"
+    },
+    "methods[10]/description": {
+      "en": "German-developed method using letter codes (t, ø, f, S, S+) from dry to peak quality.",
+      "text": "In Deutschland entwickelte Methode mit Buchstabencodes (t, ø, f, S, S+) von trocken bis zur höchsten Qualität.",
+      "status": "draft"
+    },
+    "methods[10]/components[0]/label": {
+      "en": "Observation",
+      "text": "Beobachtung",
+      "status": "draft"
+    },
+    "methods[10]/components[0]/options[value=\"t\"]/label": {
+      "en": "t — Dry",
+      "text": "t — Trocken",
+      "status": "draft"
+    },
+    "methods[10]/components[0]/options[value=\"ø\"]/label": {
+      "en": "ø — Nothing seen",
+      "text": "ø — Nichts gesehen",
+      "status": "draft"
+    },
+    "methods[10]/components[0]/options[value=\"S\"]/label": {
+      "en": "S — Stretchy",
+      "text": "S — Dehnbar",
+      "status": "draft"
+    },
+    "methods[10]/components[0]/options[value=\"S+\"]/label": {
+      "en": "S+ — Peak",
+      "text": "S+ — Höhepunkt",
+      "status": "draft"
+    },
+    "methods[11]/name": {
+      "en": "STM / TCOYF",
+      "text": "STM / TCOYF",
+      "status": "draft"
+    },
+    "methods[11]/description": {
+      "en": "Sympto-Thermal Method mucus categories as described in Taking Charge of Your Fertility.",
+      "text": "Schleimkategorien der symptothermalen Methode, wie in Taking Charge of Your Fertility beschrieben.",
+      "status": "draft"
+    },
+    "methods[11]/components[0]/label": {
+      "en": "Observation",
+      "text": "Beobachtung",
+      "status": "draft"
+    },
+    "methods[11]/components[0]/options[value=\"dry\"]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "methods[11]/components[0]/options[value=\"sticky\"]/label": {
+      "en": "Sticky",
+      "text": "Klebrig",
+      "status": "draft"
+    },
+    "methods[11]/components[0]/options[value=\"creamy\"]/label": {
+      "en": "Creamy",
+      "text": "Cremig",
+      "status": "draft"
+    },
+    "methods[11]/components[0]/options[value=\"eggWhite\"]/label": {
+      "en": "Egg White",
+      "text": "Eiweissartig",
+      "status": "draft"
+    },
+    "methods[11]/components[0]/options[value=\"watery\"]/label": {
+      "en": "Watery",
+      "text": "Wässrig",
+      "status": "draft"
+    }
+  },
+  "converters/cervical-fluid/pack-v4.json": {
+    "dimensions/threadiness/label": {
+      "en": "Threadiness",
+      "text": "Fadenbildung",
+      "status": "draft"
+    },
+    "dimensions/threadiness/shortLabel": {
+      "en": "Thread",
+      "text": "Faden",
+      "status": "draft"
+    },
+    "dimensions/threadiness/description": {
+      "en": "The tendency of the fluid to form thin filaments or strings when gently separated.",
+      "text": "Die Neigung der Flüssigkeit, beim vorsichtigen Auseinanderziehen dünne Fäden oder Stränge zu bilden.",
+      "status": "draft"
+    },
+    "dimensions/threadiness/stops[value=0]/label": {
+      "en": "None",
+      "text": "Keine",
+      "status": "draft"
+    },
+    "dimensions/threadiness/stops[value=0.15]/label": {
+      "en": "Minimal",
+      "text": "Minimal",
+      "status": "draft"
+    },
+    "dimensions/threadiness/stops[value=0.3]/label": {
+      "en": "Slight",
+      "text": "Leicht",
+      "status": "draft"
+    },
+    "dimensions/threadiness/stops[value=0.5]/label": {
+      "en": "Moderate",
+      "text": "Mittel",
+      "status": "draft"
+    },
+    "dimensions/threadiness/stops[value=0.7]/label": {
+      "en": "Stringy",
+      "text": "Fadenziehend",
+      "status": "draft"
+    },
+    "dimensions/threadiness/stops[value=0.85]/label": {
+      "en": "Very stringy",
+      "text": "Sehr fadenziehend",
+      "status": "draft"
+    },
+    "dimensions/threadiness/stops[value=1]/label": {
+      "en": "Maximum",
+      "text": "Maximal",
+      "status": "draft"
+    },
+    "dimensions/stretchability/label": {
+      "en": "Stretchability",
+      "text": "Dehnbarkeit",
+      "status": "draft"
+    },
+    "dimensions/stretchability/shortLabel": {
+      "en": "Stretch",
+      "text": "Dehn.",
+      "status": "draft"
+    },
+    "dimensions/stretchability/description": {
+      "en": "The maximum distance the fluid can be stretched between fingers before breaking.",
+      "text": "Die maximale Länge, auf die sich die Flüssigkeit zwischen den Fingern dehnen lässt, bevor sie reisst.",
+      "status": "draft"
+    },
+    "dimensions/stretchability/stops[value=0]/label": {
+      "en": "None",
+      "text": "Keine",
+      "status": "draft"
+    },
+    "dimensions/stretchability/stops[value=0.15]/label": {
+      "en": "Minimal",
+      "text": "Minimal",
+      "status": "draft"
+    },
+    "dimensions/stretchability/stops[value=0.3]/label": {
+      "en": "Short",
+      "text": "Kurz",
+      "status": "draft"
+    },
+    "dimensions/stretchability/stops[value=0.5]/label": {
+      "en": "Medium",
+      "text": "Mittel",
+      "status": "draft"
+    },
+    "dimensions/stretchability/stops[value=0.7]/label": {
+      "en": "Long",
+      "text": "Lang",
+      "status": "draft"
+    },
+    "dimensions/stretchability/stops[value=0.85]/label": {
+      "en": "Very long",
+      "text": "Sehr lang",
+      "status": "draft"
+    },
+    "dimensions/stretchability/stops[value=1]/label": {
+      "en": "Maximum (>3 cm)",
+      "text": "Maximal (>3 cm)",
+      "status": "draft"
+    },
+    "dimensions/lubricative/label": {
+      "en": "Lubricative",
+      "text": "Gleitfähigkeit",
+      "status": "draft"
+    },
+    "dimensions/lubricative/shortLabel": {
+      "en": "Lubric",
+      "text": "Gleit.",
+      "status": "draft"
+    },
+    "dimensions/lubricative/description": {
+      "en": "The degree to which the fluid creates a slippery, gliding sensation that reduces friction.",
+      "text": "Wie stark die Flüssigkeit ein glitschiges, gleitendes Gefühl erzeugt, das die Reibung verringert.",
+      "status": "draft"
+    },
+    "dimensions/lubricative/stops[value=0]/label": {
+      "en": "None",
+      "text": "Keine",
+      "status": "draft"
+    },
+    "dimensions/lubricative/stops[value=0.2]/label": {
+      "en": "Slightly",
+      "text": "Leicht",
+      "status": "draft"
+    },
+    "dimensions/lubricative/stops[value=0.4]/label": {
+      "en": "Moderate",
+      "text": "Mittel",
+      "status": "draft"
+    },
+    "dimensions/lubricative/stops[value=0.6]/label": {
+      "en": "Slippery",
+      "text": "Glitschig",
+      "status": "draft"
+    },
+    "dimensions/lubricative/stops[value=0.8]/label": {
+      "en": "Very slippery",
+      "text": "Sehr glitschig",
+      "status": "draft"
+    },
+    "dimensions/lubricative/stops[value=1]/label": {
+      "en": "Extremely slippery",
+      "text": "Extrem glitschig",
+      "status": "draft"
+    },
+    "dimensions/transparency/label": {
+      "en": "Transparency",
+      "text": "Transparenz",
+      "status": "draft"
+    },
+    "dimensions/transparency/shortLabel": {
+      "en": "Transp",
+      "text": "Transp.",
+      "status": "draft"
+    },
+    "dimensions/transparency/description": {
+      "en": "How much light passes through the fluid, from fully opaque to fully transparent.",
+      "text": "Wie viel Licht durch die Flüssigkeit dringt, von völlig undurchsichtig bis völlig transparent.",
+      "status": "draft"
+    },
+    "dimensions/transparency/stops[value=0]/label": {
+      "en": "Opaque",
+      "text": "Undurchsichtig",
+      "status": "draft"
+    },
+    "dimensions/transparency/stops[value=0.25]/label": {
+      "en": "Cloudy",
+      "text": "Trüb",
+      "status": "draft"
+    },
+    "dimensions/transparency/stops[value=0.5]/label": {
+      "en": "Translucent",
+      "text": "Durchscheinend",
+      "status": "draft"
+    },
+    "dimensions/transparency/stops[value=0.75]/label": {
+      "en": "Nearly clear",
+      "text": "Fast klar",
+      "status": "draft"
+    },
+    "dimensions/transparency/stops[value=1]/label": {
+      "en": "Transparent",
+      "text": "Transparent",
+      "status": "draft"
+    },
+    "dimensions/wetness/label": {
+      "en": "Wetness",
+      "text": "Feuchtigkeit",
+      "status": "draft"
+    },
+    "dimensions/wetness/shortLabel": {
+      "en": "Wet",
+      "text": "Feucht.",
+      "status": "draft"
+    },
+    "dimensions/wetness/description": {
+      "en": "The overall moisture content and water-like quality at the vulva.",
+      "text": "Der allgemeine Feuchtigkeitsgehalt und die wässrige Beschaffenheit an der Vulva.",
+      "status": "draft"
+    },
+    "dimensions/wetness/stops[value=0]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "dimensions/wetness/stops[value=0.2]/label": {
+      "en": "Barely moist",
+      "text": "Kaum feucht",
+      "status": "draft"
+    },
+    "dimensions/wetness/stops[value=0.4]/label": {
+      "en": "Moist",
+      "text": "Feucht",
+      "status": "draft"
+    },
+    "dimensions/wetness/stops[value=0.6]/label": {
+      "en": "Wet",
+      "text": "Nass",
+      "status": "draft"
+    },
+    "dimensions/wetness/stops[value=0.8]/label": {
+      "en": "Very wet",
+      "text": "Sehr nass",
+      "status": "draft"
+    },
+    "dimensions/wetness/stops[value=1]/label": {
+      "en": "Dripping",
+      "text": "Triefend",
+      "status": "draft"
+    },
+    "dimensions/densityFluidity/label": {
+      "en": "Density / Fluidity",
+      "text": "Dichte / Fliessfähigkeit",
+      "status": "draft"
+    },
+    "dimensions/densityFluidity/shortLabel": {
+      "en": "Fluid",
+      "text": "Fliess.",
+      "status": "draft"
+    },
+    "dimensions/densityFluidity/description": {
+      "en": "The viscosity spectrum from thick and dense to thin and fluid.",
+      "text": "Das Spektrum der Viskosität, von dick und dicht bis dünn und flüssig.",
+      "status": "draft"
+    },
+    "dimensions/densityFluidity/stops[value=0]/label": {
+      "en": "Thick / Pasty",
+      "text": "Dick / pastös",
+      "status": "draft"
+    },
+    "dimensions/densityFluidity/stops[value=0.2]/label": {
+      "en": "Dense",
+      "text": "Dicht",
+      "status": "draft"
+    },
+    "dimensions/densityFluidity/stops[value=0.4]/label": {
+      "en": "Creamy",
+      "text": "Cremig",
+      "status": "draft"
+    },
+    "dimensions/densityFluidity/stops[value=0.6]/label": {
+      "en": "Fluid",
+      "text": "Flüssig",
+      "status": "draft"
+    },
+    "dimensions/densityFluidity/stops[value=0.8]/label": {
+      "en": "Thin",
+      "text": "Dünnflüssig",
+      "status": "draft"
+    },
+    "dimensions/densityFluidity/stops[value=1]/label": {
+      "en": "Watery",
+      "text": "Wässrig",
+      "status": "draft"
+    },
+    "dimensions/sensation/label": {
+      "en": "Sensation",
+      "text": "Empfindung",
+      "status": "draft"
+    },
+    "dimensions/sensation/shortLabel": {
+      "en": "Sense",
+      "text": "Empf.",
+      "status": "draft"
+    },
+    "dimensions/sensation/description": {
+      "en": "The subjective vulvar perception felt during walking or daily movement.",
+      "text": "Die subjektive Empfindung an der Vulva beim Gehen oder bei alltäglichen Bewegungen.",
+      "status": "draft"
+    },
+    "dimensions/sensation/stops[value=0]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "dimensions/sensation/stops[value=0.25]/label": {
+      "en": "Nothing felt",
+      "text": "Nichts gefühlt",
+      "status": "draft"
+    },
+    "dimensions/sensation/stops[value=0.5]/label": {
+      "en": "Damp",
+      "text": "Leicht feucht",
+      "status": "draft"
+    },
+    "dimensions/sensation/stops[value=0.75]/label": {
+      "en": "Wet",
+      "text": "Nass",
+      "status": "draft"
+    },
+    "dimensions/sensation/stops[value=1]/label": {
+      "en": "Slippery",
+      "text": "Glitschig",
+      "status": "draft"
+    },
+    "dimensions/mucusVolume/label": {
+      "en": "Mucus Volume",
+      "text": "Schleimmenge",
+      "status": "draft"
+    },
+    "dimensions/mucusVolume/shortLabel": {
+      "en": "M.Vol",
+      "text": "Menge",
+      "status": "draft"
+    },
+    "dimensions/mucusVolume/description": {
+      "en": "The quantity of cervical mucus observed, from none to profuse.",
+      "text": "Die beobachtete Menge an Zervixschleim, von keinem bis sehr reichlich.",
+      "status": "draft"
+    },
+    "dimensions/mucusVolume/stops[value=0]/label": {
+      "en": "None",
+      "text": "Keine",
+      "status": "draft"
+    },
+    "dimensions/mucusVolume/stops[value=0.1]/label": {
+      "en": "Scanty",
+      "text": "Spärlich",
+      "status": "draft"
+    },
+    "dimensions/mucusVolume/stops[value=0.25]/label": {
+      "en": "Light",
+      "text": "Leicht",
+      "status": "draft"
+    },
+    "dimensions/mucusVolume/stops[value=0.5]/label": {
+      "en": "Medium",
+      "text": "Mittel",
+      "status": "draft"
+    },
+    "dimensions/mucusVolume/stops[value=0.75]/label": {
+      "en": "Heavy",
+      "text": "Stark",
+      "status": "draft"
+    },
+    "dimensions/mucusVolume/stops[value=1]/label": {
+      "en": "Profuse",
+      "text": "Sehr reichlich",
+      "status": "draft"
+    },
+    "dimensions/color/label": {
+      "en": "Color",
+      "text": "Farbe",
+      "status": "draft"
+    },
+    "dimensions/color/shortLabel": {
+      "en": "Color",
+      "text": "Farbe",
+      "status": "draft"
+    },
+    "dimensions/color/description": {
+      "en": "The color of the fluid on a non-linear spectrum. Not a fertility gradient.",
+      "text": "Die Farbe der Flüssigkeit auf einem nicht linearen Spektrum. Keine Fruchtbarkeitsabstufung.",
+      "status": "draft"
+    },
+    "dimensions/color/stops[value=0]/label": {
+      "en": "White",
+      "text": "Weiss",
+      "status": "draft"
+    },
+    "dimensions/color/stops[value=0.2]/label": {
+      "en": "Off-white",
+      "text": "Gebrochenes Weiss",
+      "status": "draft"
+    },
+    "dimensions/color/stops[value=0.4]/label": {
+      "en": "Yellow",
+      "text": "Gelb",
+      "status": "draft"
+    },
+    "dimensions/color/stops[value=0.5]/label": {
+      "en": "Clear",
+      "text": "Klar",
+      "status": "draft"
+    },
+    "dimensions/color/stops[value=0.6]/label": {
+      "en": "Pink",
+      "text": "Rosa",
+      "status": "draft"
+    },
+    "dimensions/color/stops[value=0.8]/label": {
+      "en": "Red",
+      "text": "Rot",
+      "status": "draft"
+    },
+    "dimensions/color/stops[value=1]/label": {
+      "en": "Brown",
+      "text": "Braun",
+      "status": "draft"
+    },
+    "temperatureRules/sympto-thermal/label": {
+      "en": "STM / TCOYF",
+      "text": "STM / TCOYF",
+      "status": "draft"
+    },
+    "temperatureRules/sensiplan/label": {
+      "en": "Sensiplan (3 over 6)",
+      "text": "Sensiplan (3 über 6)",
+      "status": "draft"
+    },
+    "temperatureRules/manual/label": {
+      "en": "Drawn by the person",
+      "text": "Von der Person eingezeichnet",
+      "status": "draft"
+    },
+    "methods[0]/name": {
+      "en": "Apple Health",
+      "text": "Apple Health",
+      "status": "draft"
+    },
+    "methods[0]/description": {
+      "en": "Five-level cervical mucus quality scale used by Apple HealthKit.",
+      "text": "Fünfstufige Skala der Zervixschleimqualität, die von Apple HealthKit verwendet wird.",
+      "status": "draft"
+    },
+    "methods[0]/components[0]/label": {
+      "en": "Observation",
+      "text": "Beobachtung",
+      "status": "draft"
+    },
+    "methods[0]/components[0]/options[value=\"dry\"]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "methods[0]/components[0]/options[value=\"sticky\"]/label": {
+      "en": "Sticky",
+      "text": "Klebrig",
+      "status": "draft"
+    },
+    "methods[0]/components[0]/options[value=\"creamy\"]/label": {
+      "en": "Creamy",
+      "text": "Cremig",
+      "status": "draft"
+    },
+    "methods[0]/components[0]/options[value=\"watery\"]/label": {
+      "en": "Watery",
+      "text": "Wässrig",
+      "status": "draft"
+    },
+    "methods[0]/components[0]/options[value=\"eggWhite\"]/label": {
+      "en": "Egg White",
+      "text": "Eiweissartig",
+      "status": "draft"
+    },
+    "methods[1]/name": {
+      "en": "Bigelow Mucus Score",
+      "text": "Bigelow-Schleimscore",
+      "status": "draft"
+    },
+    "methods[1]/description": {
+      "en": "Bigelow mucus score (1–4): standardized mucus quality assessment.",
+      "text": "Bigelow-Schleimscore (1–4): standardisierte Beurteilung der Schleimqualität.",
+      "status": "draft"
+    },
+    "methods[1]/components[0]/label": {
+      "en": "Mucus (Bigelow 1–4)",
+      "text": "Schleim (Bigelow 1–4)",
+      "status": "draft"
+    },
+    "methods[1]/components[0]/options[value=1]/label": {
+      "en": "1 — Dry / nothing",
+      "text": "1 — Trocken / nichts",
+      "status": "draft"
+    },
+    "methods[1]/components[0]/options[value=2]/label": {
+      "en": "2 — Damp / nothing seen",
+      "text": "2 — Feucht / nichts gesehen",
+      "status": "draft"
+    },
+    "methods[1]/components[0]/options[value=3]/label": {
+      "en": "3 — Damp / thick-creamy",
+      "text": "3 — Feucht / dick-cremig",
+      "status": "draft"
+    },
+    "methods[1]/components[0]/options[value=4]/label": {
+      "en": "4 — Wet-slippery / eggwhite",
+      "text": "4 — Nass-glitschig / eiweissartig",
+      "status": "draft"
+    },
+    "methods[2]/name": {
+      "en": "Billings",
+      "text": "Billings",
+      "status": "draft"
+    },
+    "methods[2]/description": {
+      "en": "Tracks mucus sensation and appearance from dry through peak, with bleeding recorded per BillingsMentor structured vocabulary.",
+      "text": "Verfolgt Empfindung und Aussehen des Schleims von trocken bis zum Höhepunkt; Blutungen werden gemäss dem strukturierten Vokabular von BillingsMentor erfasst.",
+      "status": "draft"
+    },
+    "methods[2]/components[0]/label": {
+      "en": "Mucus observation",
+      "text": "Schleimbeobachtung",
+      "status": "draft"
+    },
+    "methods[2]/components[0]/options[value=\"dry\"]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "methods[2]/components[0]/options[value=\"unchanged\"]/label": {
+      "en": "Unchanging sticky/thick",
+      "text": "Unverändert klebrig/dick",
+      "status": "draft"
+    },
+    "methods[2]/components[0]/options[value=\"sticky\"]/label": {
+      "en": "Sticky",
+      "text": "Klebrig",
+      "status": "draft"
+    },
+    "methods[2]/components[0]/options[value=\"cloudyWhite\"]/label": {
+      "en": "Cloudy/White",
+      "text": "Trüb/weiss",
+      "status": "draft"
+    },
+    "methods[2]/components[0]/options[value=\"wetSlippery\"]/label": {
+      "en": "Wet/Slippery",
+      "text": "Nass/glitschig",
+      "status": "draft"
+    },
+    "methods[2]/components[0]/options[value=\"peak\"]/label": {
+      "en": "Peak",
+      "text": "Höhepunkt",
+      "status": "draft"
+    },
+    "methods[3]/name": {
+      "en": "ChartNeo",
+      "text": "ChartNeo",
+      "status": "draft"
+    },
+    "methods[3]/description": {
+      "en": "Multi-axis digital charting with separate walking, wiping, inspect, and finger-test scales.",
+      "text": "Mehrachsige digitale Zyklusaufzeichnung mit getrennten Skalen für Gehen, Abwischen, Inspektion und Fingertest.",
+      "status": "draft"
+    },
+    "methods[3]/components[0]/label": {
+      "en": "Walking",
+      "text": "Beim Gehen",
+      "status": "draft"
+    },
+    "methods[3]/components[0]/options[value=null]/label": {
+      "en": "Not observed",
+      "text": "Nicht beobachtet",
+      "status": "draft"
+    },
+    "methods[3]/components[0]/options[value=1]/label": {
+      "en": "1 — Nothing",
+      "text": "1 — Nichts",
+      "status": "draft"
+    },
+    "methods[3]/components[0]/options[value=2]/label": {
+      "en": "2 — Damp",
+      "text": "2 — Feucht",
+      "status": "draft"
+    },
+    "methods[3]/components[0]/options[value=3]/label": {
+      "en": "3 — Wet/Slippery",
+      "text": "3 — Nass/glitschig",
+      "status": "draft"
+    },
+    "methods[3]/components[1]/label": {
+      "en": "Wiping",
+      "text": "Beim Abwischen",
+      "status": "draft"
+    },
+    "methods[3]/components[1]/options[value=null]/label": {
+      "en": "Not observed",
+      "text": "Nicht beobachtet",
+      "status": "draft"
+    },
+    "methods[3]/components[1]/options[value=1]/label": {
+      "en": "1 — Nothing",
+      "text": "1 — Nichts",
+      "status": "draft"
+    },
+    "methods[3]/components[1]/options[value=2]/label": {
+      "en": "2 — Damp",
+      "text": "2 — Feucht",
+      "status": "draft"
+    },
+    "methods[3]/components[1]/options[value=3]/label": {
+      "en": "3 — Wet/Slippery",
+      "text": "3 — Nass/glitschig",
+      "status": "draft"
+    },
+    "methods[3]/components[2]/label": {
+      "en": "Inspect",
+      "text": "Betrachten",
+      "status": "draft"
+    },
+    "methods[3]/components[2]/options[value=null]/label": {
+      "en": "Not observed",
+      "text": "Nicht beobachtet",
+      "status": "draft"
+    },
+    "methods[3]/components[2]/options[value=1]/label": {
+      "en": "1 — Nothing",
+      "text": "1 — Nichts",
+      "status": "draft"
+    },
+    "methods[3]/components[2]/options[value=2]/label": {
+      "en": "2 — Small amount",
+      "text": "2 — Geringe Menge",
+      "status": "draft"
+    },
+    "methods[3]/components[2]/options[value=3]/label": {
+      "en": "3 — Moderate",
+      "text": "3 — Mittel",
+      "status": "draft"
+    },
+    "methods[3]/components[2]/options[value=4]/label": {
+      "en": "4 — Abundant",
+      "text": "4 — Reichlich",
+      "status": "draft"
+    },
+    "methods[3]/components[3]/label": {
+      "en": "Finger Test",
+      "text": "Fingertest",
+      "status": "draft"
+    },
+    "methods[3]/components[3]/options[value=null]/label": {
+      "en": "Not observed",
+      "text": "Nicht beobachtet",
+      "status": "draft"
+    },
+    "methods[3]/components[3]/options[value=1]/label": {
+      "en": "1 — Pasty",
+      "text": "1 — Pastös",
+      "status": "draft"
+    },
+    "methods[3]/components[3]/options[value=2]/label": {
+      "en": "2 — Some stretch",
+      "text": "2 — Etwas dehnbar",
+      "status": "draft"
+    },
+    "methods[3]/components[3]/options[value=3]/label": {
+      "en": "3 — Very stretchy",
+      "text": "3 — Sehr dehnbar",
+      "status": "draft"
+    },
+    "methods[3]/components[3]/options[value=4]/label": {
+      "en": "4 — Peak",
+      "text": "4 — Höhepunkt",
+      "status": "draft"
+    },
+    "methods[3]/components[4]/label": {
+      "en": "Clear / Transparent",
+      "text": "Klar / durchsichtig",
+      "status": "draft"
+    },
+    "methods[3]/components[4]/options[value=0]/label": {
+      "en": "No",
+      "text": "Nein",
+      "status": "draft"
+    },
+    "methods[3]/components[4]/options[value=1]/label": {
+      "en": "Yes",
+      "text": "Ja",
+      "status": "draft"
+    },
+    "methods[4]/name": {
+      "en": "Creighton",
+      "text": "Creighton",
+      "status": "draft"
+    },
+    "methods[4]/description": {
+      "en": "Creighton notation (book ch. 6): a stretch number (6, 8, 10) with a colour (C, C/K, K, KY, Y, B brown, R red), a consistency if any (G, P) and lubrication (L); PC, PY for a pasty discharge without stretch; 0, 2, 2W, 4 for dry days; 10DL, 10SL, 10WL for lubrication without stretch.",
+      "text": "Creighton-Notation (Buch, Kap. 6): eine Dehnungszahl (6, 8, 10) mit einer Farbe (C, C/K, K, KY, Y, B braun, R rot), gegebenenfalls einer Konsistenz (G, P) und der Gleitfähigkeit (L); PC, PY für einen pastösen Ausfluss ohne Dehnbarkeit; 0, 2, 2W, 4 für trockene Tage; 10DL, 10SL, 10WL für Gleitfähigkeit ohne Dehnbarkeit.",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/label": {
+      "en": "Mucus code",
+      "text": "Schleimcode",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"0\"]/label": {
+      "en": "0 — Dry",
+      "text": "0 — Trocken",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"2\"]/label": {
+      "en": "2 — Damp without lubrication",
+      "text": "2 — Feucht ohne Gleitfähigkeit",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"4\"]/label": {
+      "en": "4 — Shiny without lubrication",
+      "text": "4 — Glänzend ohne Gleitfähigkeit",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"2W\"]/label": {
+      "en": "2W — Wet without lubrication",
+      "text": "2W — Nass ohne Gleitfähigkeit",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"PC\"]/label": {
+      "en": "PC — Pasty, cloudy",
+      "text": "PC — Pastös, trüb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"PY\"]/label": {
+      "en": "PY — Pasty, yellow",
+      "text": "PY — Pastös, gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6\"]/label": {
+      "en": "6 — Sticky",
+      "text": "6 — Klebrig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6B\"]/label": {
+      "en": "6B — Sticky, brown",
+      "text": "6B — Klebrig, braun",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6BL\"]/label": {
+      "en": "6BL — Sticky, brown, lubricative",
+      "text": "6BL — Klebrig, braun, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6C\"]/label": {
+      "en": "6C — Sticky, cloudy",
+      "text": "6C — Klebrig, trüb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6CK\"]/label": {
+      "en": "6CK — Sticky, cloudy/clear",
+      "text": "6CK — Klebrig, trüb/klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6CKL\"]/label": {
+      "en": "6CKL — Sticky, cloudy/clear, lubricative",
+      "text": "6CKL — Klebrig, trüb/klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6CL\"]/label": {
+      "en": "6CL — Sticky, cloudy, lubricative",
+      "text": "6CL — Klebrig, trüb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6G\"]/label": {
+      "en": "6G — Gummy",
+      "text": "6G — Gummiartig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GB\"]/label": {
+      "en": "6GB — Sticky, gummy, brown",
+      "text": "6GB — Klebrig, gummiartig, braun",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GBL\"]/label": {
+      "en": "6GBL — Sticky, gummy, brown, lubricative",
+      "text": "6GBL — Klebrig, gummiartig, braun, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GC\"]/label": {
+      "en": "6GC — Sticky, gummy, cloudy",
+      "text": "6GC — Klebrig, gummiartig, trüb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GCK\"]/label": {
+      "en": "6GCK — Sticky, gummy, cloudy/clear",
+      "text": "6GCK — Klebrig, gummiartig, trüb/klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GCKL\"]/label": {
+      "en": "6GCKL — Sticky, gummy, cloudy/clear, lubricative",
+      "text": "6GCKL — Klebrig, gummiartig, trüb/klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GCL\"]/label": {
+      "en": "6GCL — Sticky, gummy, cloudy, lubricative",
+      "text": "6GCL — Klebrig, gummiartig, trüb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GK\"]/label": {
+      "en": "6GK — Sticky, gummy, clear",
+      "text": "6GK — Klebrig, gummiartig, klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GKL\"]/label": {
+      "en": "6GKL — Sticky, gummy, clear, lubricative",
+      "text": "6GKL — Klebrig, gummiartig, klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GKY\"]/label": {
+      "en": "6GKY — Sticky, gummy, clear and yellow",
+      "text": "6GKY — Klebrig, gummiartig, klar und gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GKYL\"]/label": {
+      "en": "6GKYL — Sticky, gummy, clear and yellow, lubricative",
+      "text": "6GKYL — Klebrig, gummiartig, klar und gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GL\"]/label": {
+      "en": "6GL — Gummy, lubricative",
+      "text": "6GL — Gummiartig, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GR\"]/label": {
+      "en": "6GR — Sticky, gummy, red",
+      "text": "6GR — Klebrig, gummiartig, rot",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GRL\"]/label": {
+      "en": "6GRL — Sticky, gummy, red, lubricative",
+      "text": "6GRL — Klebrig, gummiartig, rot, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GY\"]/label": {
+      "en": "6GY — Sticky, gummy, yellow",
+      "text": "6GY — Klebrig, gummiartig, gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6GYL\"]/label": {
+      "en": "6GYL — Sticky, gummy, yellow, lubricative",
+      "text": "6GYL — Klebrig, gummiartig, gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6K\"]/label": {
+      "en": "6K — Sticky, clear",
+      "text": "6K — Klebrig, klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6KL\"]/label": {
+      "en": "6KL — Sticky, clear, lubricative",
+      "text": "6KL — Klebrig, klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6KY\"]/label": {
+      "en": "6KY — Sticky, clear and yellow",
+      "text": "6KY — Klebrig, klar und gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6KYL\"]/label": {
+      "en": "6KYL — Sticky, clear and yellow, lubricative",
+      "text": "6KYL — Klebrig, klar und gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6L\"]/label": {
+      "en": "6L — Sticky, lubricative",
+      "text": "6L — Klebrig, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6P\"]/label": {
+      "en": "6P — Sticky, pasty",
+      "text": "6P — Klebrig, pastös",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6PC\"]/label": {
+      "en": "6PC — Sticky, pasty, cloudy",
+      "text": "6PC — Klebrig, pastös, trüb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6PY\"]/label": {
+      "en": "6PY — Sticky, pasty, yellow",
+      "text": "6PY — Klebrig, pastös, gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6R\"]/label": {
+      "en": "6R — Sticky, red",
+      "text": "6R — Klebrig, rot",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6RL\"]/label": {
+      "en": "6RL — Sticky, red, lubricative",
+      "text": "6RL — Klebrig, rot, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6Y\"]/label": {
+      "en": "6Y — Sticky, yellow",
+      "text": "6Y — Klebrig, gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"6YL\"]/label": {
+      "en": "6YL — Sticky, yellow, lubricative",
+      "text": "6YL — Klebrig, gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8\"]/label": {
+      "en": "8 — Tacky",
+      "text": "8 — Zäh",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8B\"]/label": {
+      "en": "8B — Tacky, brown",
+      "text": "8B — Zäh, braun",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8BL\"]/label": {
+      "en": "8BL — Tacky, brown, lubricative",
+      "text": "8BL — Zäh, braun, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8C\"]/label": {
+      "en": "8C — Tacky, cloudy",
+      "text": "8C — Zäh, trüb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8CK\"]/label": {
+      "en": "8CK — Tacky, cloudy/clear",
+      "text": "8CK — Zäh, trüb/klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8CKL\"]/label": {
+      "en": "8CKL — Tacky, cloudy/clear, lubricative",
+      "text": "8CKL — Zäh, trüb/klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8CL\"]/label": {
+      "en": "8CL — Tacky, cloudy, lubricative",
+      "text": "8CL — Zäh, trüb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GB\"]/label": {
+      "en": "8GB — Tacky, gummy, brown",
+      "text": "8GB — Zäh, gummiartig, braun",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GBL\"]/label": {
+      "en": "8GBL — Tacky, gummy, brown, lubricative",
+      "text": "8GBL — Zäh, gummiartig, braun, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GC\"]/label": {
+      "en": "8GC — Tacky, gummy, cloudy",
+      "text": "8GC — Zäh, gummiartig, trüb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GCK\"]/label": {
+      "en": "8GCK — Tacky, gummy, cloudy/clear",
+      "text": "8GCK — Zäh, gummiartig, trüb/klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GCKL\"]/label": {
+      "en": "8GCKL — Tacky, gummy, cloudy/clear, lubricative",
+      "text": "8GCKL — Zäh, gummiartig, trüb/klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GCL\"]/label": {
+      "en": "8GCL — Tacky, gummy, cloudy, lubricative",
+      "text": "8GCL — Zäh, gummiartig, trüb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GK\"]/label": {
+      "en": "8GK — Tacky, gummy, clear",
+      "text": "8GK — Zäh, gummiartig, klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GKL\"]/label": {
+      "en": "8GKL — Tacky, gummy, clear, lubricative",
+      "text": "8GKL — Zäh, gummiartig, klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GKY\"]/label": {
+      "en": "8GKY — Tacky, gummy, clear and yellow",
+      "text": "8GKY — Zäh, gummiartig, klar und gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GKYL\"]/label": {
+      "en": "8GKYL — Tacky, gummy, clear and yellow, lubricative",
+      "text": "8GKYL — Zäh, gummiartig, klar und gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GR\"]/label": {
+      "en": "8GR — Tacky, gummy, red",
+      "text": "8GR — Zäh, gummiartig, rot",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GRL\"]/label": {
+      "en": "8GRL — Tacky, gummy, red, lubricative",
+      "text": "8GRL — Zäh, gummiartig, rot, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GY\"]/label": {
+      "en": "8GY — Tacky, gummy, yellow",
+      "text": "8GY — Zäh, gummiartig, gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8GYL\"]/label": {
+      "en": "8GYL — Tacky, gummy, yellow, lubricative",
+      "text": "8GYL — Zäh, gummiartig, gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8K\"]/label": {
+      "en": "8K — Tacky, clear",
+      "text": "8K — Zäh, klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8KL\"]/label": {
+      "en": "8KL — Tacky, clear, lubricative",
+      "text": "8KL — Zäh, klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8KY\"]/label": {
+      "en": "8KY — Tacky, clear and yellow",
+      "text": "8KY — Zäh, klar und gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8KYL\"]/label": {
+      "en": "8KYL — Tacky, clear and yellow, lubricative",
+      "text": "8KYL — Zäh, klar und gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8L\"]/label": {
+      "en": "8L — Tacky, lubricative",
+      "text": "8L — Zäh, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8P\"]/label": {
+      "en": "8P — Tacky, pasty",
+      "text": "8P — Zäh, pastös",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8R\"]/label": {
+      "en": "8R — Tacky, red",
+      "text": "8R — Zäh, rot",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8RL\"]/label": {
+      "en": "8RL — Tacky, red, lubricative",
+      "text": "8RL — Zäh, rot, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8Y\"]/label": {
+      "en": "8Y — Tacky, yellow",
+      "text": "8Y — Zäh, gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"8YL\"]/label": {
+      "en": "8YL — Tacky, yellow, lubricative",
+      "text": "8YL — Zäh, gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10\"]/label": {
+      "en": "10 — Stretchy",
+      "text": "10 — Dehnbar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10B\"]/label": {
+      "en": "10B — Stretchy, brown",
+      "text": "10B — Dehnbar, braun",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10BL\"]/label": {
+      "en": "10BL — Stretchy, brown, lubricative",
+      "text": "10BL — Dehnbar, braun, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10C\"]/label": {
+      "en": "10C — Stretchy, cloudy",
+      "text": "10C — Dehnbar, trüb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10CK\"]/label": {
+      "en": "10CK — Stretchy, cloudy/clear",
+      "text": "10CK — Dehnbar, trüb/klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10CKL\"]/label": {
+      "en": "10CKL — Stretchy, cloudy/clear, lubricative",
+      "text": "10CKL — Dehnbar, trüb/klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10CL\"]/label": {
+      "en": "10CL — Stretchy, cloudy, lubricative",
+      "text": "10CL — Dehnbar, trüb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GB\"]/label": {
+      "en": "10GB — Stretchy, gummy, brown",
+      "text": "10GB — Dehnbar, gummiartig, braun",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GBL\"]/label": {
+      "en": "10GBL — Stretchy, gummy, brown, lubricative",
+      "text": "10GBL — Dehnbar, gummiartig, braun, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GC\"]/label": {
+      "en": "10GC — Stretchy, gummy, cloudy",
+      "text": "10GC — Dehnbar, gummiartig, trüb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GCK\"]/label": {
+      "en": "10GCK — Stretchy, gummy, cloudy/clear",
+      "text": "10GCK — Dehnbar, gummiartig, trüb/klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GCKL\"]/label": {
+      "en": "10GCKL — Stretchy, gummy, cloudy/clear, lubricative",
+      "text": "10GCKL — Dehnbar, gummiartig, trüb/klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GCL\"]/label": {
+      "en": "10GCL — Stretchy, gummy, cloudy, lubricative",
+      "text": "10GCL — Dehnbar, gummiartig, trüb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GK\"]/label": {
+      "en": "10GK — Stretchy, gummy, clear",
+      "text": "10GK — Dehnbar, gummiartig, klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GKL\"]/label": {
+      "en": "10GKL — Stretchy, gummy, clear, lubricative",
+      "text": "10GKL — Dehnbar, gummiartig, klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GKY\"]/label": {
+      "en": "10GKY — Stretchy, gummy, clear and yellow",
+      "text": "10GKY — Dehnbar, gummiartig, klar und gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GKYL\"]/label": {
+      "en": "10GKYL — Stretchy, gummy, clear and yellow, lubricative",
+      "text": "10GKYL — Dehnbar, gummiartig, klar und gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GR\"]/label": {
+      "en": "10GR — Stretchy, gummy, red",
+      "text": "10GR — Dehnbar, gummiartig, rot",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GRL\"]/label": {
+      "en": "10GRL — Stretchy, gummy, red, lubricative",
+      "text": "10GRL — Dehnbar, gummiartig, rot, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GY\"]/label": {
+      "en": "10GY — Stretchy, gummy, yellow",
+      "text": "10GY — Dehnbar, gummiartig, gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10GYL\"]/label": {
+      "en": "10GYL — Stretchy, gummy, yellow, lubricative",
+      "text": "10GYL — Dehnbar, gummiartig, gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10K\"]/label": {
+      "en": "10K — Stretchy, clear",
+      "text": "10K — Dehnbar, klar",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10KL\"]/label": {
+      "en": "10KL — Stretchy, clear, lubricative",
+      "text": "10KL — Dehnbar, klar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10KY\"]/label": {
+      "en": "10KY — Stretchy, clear and yellow",
+      "text": "10KY — Dehnbar, klar und gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10KYL\"]/label": {
+      "en": "10KYL — Stretchy, clear and yellow, lubricative",
+      "text": "10KYL — Dehnbar, klar und gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10L\"]/label": {
+      "en": "10L — Stretchy, lubricative",
+      "text": "10L — Dehnbar, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10P\"]/label": {
+      "en": "10P — Stretchy, pasty",
+      "text": "10P — Dehnbar, pastös",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10R\"]/label": {
+      "en": "10R — Stretchy, red",
+      "text": "10R — Dehnbar, rot",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10RL\"]/label": {
+      "en": "10RL — Stretchy, red, lubricative",
+      "text": "10RL — Dehnbar, rot, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10Y\"]/label": {
+      "en": "10Y — Stretchy, yellow",
+      "text": "10Y — Dehnbar, gelb",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10YL\"]/label": {
+      "en": "10YL — Stretchy, yellow, lubricative",
+      "text": "10YL — Dehnbar, gelb, gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10DL\"]/label": {
+      "en": "10DL — Damp with lubrication",
+      "text": "10DL — Feucht mit Gleitfähigkeit",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10SL\"]/label": {
+      "en": "10SL — Shiny with lubrication",
+      "text": "10SL — Glänzend mit Gleitfähigkeit",
+      "status": "draft"
+    },
+    "methods[4]/components[0]/options[value=\"10WL\"]/label": {
+      "en": "10WL — Wet with lubrication",
+      "text": "10WL — Nass mit Gleitfähigkeit",
+      "status": "draft"
+    },
+    "methods[4]/notation/rows[id=\"number\"]/label": {
+      "en": "Number",
+      "text": "Zahl",
+      "status": "draft"
+    },
+    "methods[4]/notation/rows[id=\"letters\"]/label": {
+      "en": "Letters",
+      "text": "Buchstaben",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/base[value=\"0\"]/label": {
+      "en": "dry",
+      "text": "trocken",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/base[value=\"2\"]/label": {
+      "en": "damp",
+      "text": "feucht",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/base[value=\"2W\"]/label": {
+      "en": "wet",
+      "text": "nass",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/base[value=\"4\"]/label": {
+      "en": "shiny",
+      "text": "glänzend",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/base[value=\"6\"]/label": {
+      "en": "sticky",
+      "text": "klebrig",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/base[value=\"8\"]/label": {
+      "en": "tacky",
+      "text": "zäh",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/base[value=\"10\"]/label": {
+      "en": "stretchy",
+      "text": "dehnbar",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/consistency[value=\"G\"]/label": {
+      "en": "gummy",
+      "text": "gummiartig",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/consistency[value=\"P\"]/label": {
+      "en": "pasty",
+      "text": "pastös",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/colour[value=\"C\"]/label": {
+      "en": "cloudy",
+      "text": "trüb",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/colour[value=\"CK\"]/label": {
+      "en": "cloudy/clear",
+      "text": "trüb/klar",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/colour[value=\"K\"]/label": {
+      "en": "clear",
+      "text": "klar",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/colour[value=\"KY\"]/label": {
+      "en": "clear and yellow",
+      "text": "klar und gelb",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/colour[value=\"Y\"]/label": {
+      "en": "yellow",
+      "text": "gelb",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/colour[value=\"B\"]/label": {
+      "en": "brown",
+      "text": "braun",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/colour[value=\"R\"]/label": {
+      "en": "red",
+      "text": "rot",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/sensation[value=\"D\"]/label": {
+      "en": "damp",
+      "text": "feucht",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/sensation[value=\"S\"]/label": {
+      "en": "shiny",
+      "text": "glänzend",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/sensation[value=\"W\"]/label": {
+      "en": "wet",
+      "text": "nass",
+      "status": "draft"
+    },
+    "methods[4]/notation/values/lubricative[value=true]/label": {
+      "en": "lubricative",
+      "text": "gleitfähig",
+      "status": "draft"
+    },
+    "methods[4]/notation/annotations[id=\"frequency\"]/label": {
+      "en": "Frequency",
+      "text": "Häufigkeit",
+      "status": "draft"
+    },
+    "methods[4]/notation/annotations[id=\"frequency\"]/values[value=\"X1\"]/label": {
+      "en": "seen once",
+      "text": "einmal gesehen",
+      "status": "draft"
+    },
+    "methods[4]/notation/annotations[id=\"frequency\"]/values[value=\"X2\"]/label": {
+      "en": "seen twice",
+      "text": "zweimal gesehen",
+      "status": "draft"
+    },
+    "methods[4]/notation/annotations[id=\"frequency\"]/values[value=\"X3\"]/label": {
+      "en": "seen three times",
+      "text": "dreimal gesehen",
+      "status": "draft"
+    },
+    "methods[4]/notation/annotations[id=\"frequency\"]/values[value=\"AD\"]/label": {
+      "en": "all day (4 times or more)",
+      "text": "den ganzen Tag (4-mal oder öfter)",
+      "status": "draft"
+    },
+    "methods[5]/name": {
+      "en": "Descriptive (English)",
+      "text": "Beschreibend (Englisch)",
+      "status": "draft"
+    },
+    "methods[5]/description": {
+      "en": "Free-form vocabulary across 5 descriptors: consistency, stretch, sensation, appearance, and color.",
+      "text": "Freies Vokabular mit 5 Merkmalen: Konsistenz, Dehnbarkeit, Empfindung, Aussehen und Farbe.",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/label": {
+      "en": "Consistency",
+      "text": "Konsistenz",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"dry\"]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"flaky\"]/label": {
+      "en": "Flaky",
+      "text": "Flockig",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"crumbly\"]/label": {
+      "en": "Crumbly",
+      "text": "Krümelig",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"pasty\"]/label": {
+      "en": "Pasty",
+      "text": "Pastös",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"sticky\"]/label": {
+      "en": "Sticky",
+      "text": "Klebrig",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"rubbery\"]/label": {
+      "en": "Rubbery",
+      "text": "Kautschukartig",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"gluey\"]/label": {
+      "en": "Gluey",
+      "text": "Leimartig",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"lotiony\"]/label": {
+      "en": "Lotiony",
+      "text": "Lotionartig",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"smooth\"]/label": {
+      "en": "Smooth",
+      "text": "Glatt",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"creamy\"]/label": {
+      "en": "Creamy",
+      "text": "Cremig",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"gummy\"]/label": {
+      "en": "Gummy",
+      "text": "Gummiartig",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"slimy\"]/label": {
+      "en": "Slimy",
+      "text": "Schleimig",
+      "status": "draft"
+    },
+    "methods[5]/components[0]/options[value=\"watery\"]/label": {
+      "en": "Watery",
+      "text": "Wässrig",
+      "status": "draft"
+    },
+    "methods[5]/components[1]/label": {
+      "en": "Stretch",
+      "text": "Dehnbarkeit",
+      "status": "draft"
+    },
+    "methods[5]/components[1]/options[value=\"none\"]/label": {
+      "en": "None",
+      "text": "Keine",
+      "status": "draft"
+    },
+    "methods[5]/components[1]/options[value=\"brittle\"]/label": {
+      "en": "Brittle",
+      "text": "Brüchig",
+      "status": "draft"
+    },
+    "methods[5]/components[1]/options[value=\"short\"]/label": {
+      "en": "Short",
+      "text": "Kurz",
+      "status": "draft"
+    },
+    "methods[5]/components[1]/options[value=\"stringy\"]/label": {
+      "en": "Stringy",
+      "text": "Fadenziehend",
+      "status": "draft"
+    },
+    "methods[5]/components[1]/options[value=\"ropy\"]/label": {
+      "en": "Ropy",
+      "text": "Strangartig",
+      "status": "draft"
+    },
+    "methods[5]/components[1]/options[value=\"long\"]/label": {
+      "en": "Long",
+      "text": "Lang",
+      "status": "draft"
+    },
+    "methods[5]/components[1]/options[value=\"elastic\"]/label": {
+      "en": "Elastic",
+      "text": "Elastisch",
+      "status": "draft"
+    },
+    "methods[5]/components[1]/options[value=\"stretchy\"]/label": {
+      "en": "Stretchy",
+      "text": "Dehnbar",
+      "status": "draft"
+    },
+    "methods[5]/components[1]/options[value=\"spinnbar\"]/label": {
+      "en": "Spinnbar",
+      "text": "Spinnbar",
+      "status": "draft"
+    },
+    "methods[5]/components[2]/label": {
+      "en": "Sensation",
+      "text": "Empfindung",
+      "status": "draft"
+    },
+    "methods[5]/components[2]/options[value=\"dry\"]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "methods[5]/components[2]/options[value=\"damp\"]/label": {
+      "en": "Damp",
+      "text": "Leicht feucht",
+      "status": "draft"
+    },
+    "methods[5]/components[2]/options[value=\"moist\"]/label": {
+      "en": "Moist",
+      "text": "Feucht",
+      "status": "draft"
+    },
+    "methods[5]/components[2]/options[value=\"wet\"]/label": {
+      "en": "Wet",
+      "text": "Nass",
+      "status": "draft"
+    },
+    "methods[5]/components[2]/options[value=\"slippery\"]/label": {
+      "en": "Slippery",
+      "text": "Glitschig",
+      "status": "draft"
+    },
+    "methods[5]/components[2]/options[value=\"lubricative\"]/label": {
+      "en": "Lubricative",
+      "text": "Gleitfähig",
+      "status": "draft"
+    },
+    "methods[5]/components[3]/label": {
+      "en": "Appearance",
+      "text": "Aussehen",
+      "status": "draft"
+    },
+    "methods[5]/components[3]/options[value=\"opaque\"]/label": {
+      "en": "Opaque",
+      "text": "Undurchsichtig",
+      "status": "draft"
+    },
+    "methods[5]/components[3]/options[value=\"milky\"]/label": {
+      "en": "Milky",
+      "text": "Milchig",
+      "status": "draft"
+    },
+    "methods[5]/components[3]/options[value=\"cloudy\"]/label": {
+      "en": "Cloudy",
+      "text": "Trüb",
+      "status": "draft"
+    },
+    "methods[5]/components[3]/options[value=\"hazy\"]/label": {
+      "en": "Hazy",
+      "text": "Leicht trüb",
+      "status": "draft"
+    },
+    "methods[5]/components[3]/options[value=\"translucent\"]/label": {
+      "en": "Translucent",
+      "text": "Durchscheinend",
+      "status": "draft"
+    },
+    "methods[5]/components[3]/options[value=\"clear\"]/label": {
+      "en": "Clear",
+      "text": "Klar",
+      "status": "draft"
+    },
+    "methods[5]/components[3]/options[value=\"transparent\"]/label": {
+      "en": "Transparent",
+      "text": "Transparent",
+      "status": "draft"
+    },
+    "methods[5]/components[4]/label": {
+      "en": "Color",
+      "text": "Farbe",
+      "status": "draft"
+    },
+    "methods[5]/components[4]/options[value=\"white\"]/label": {
+      "en": "White",
+      "text": "Weiss",
+      "status": "draft"
+    },
+    "methods[5]/components[4]/options[value=\"off-white\"]/label": {
+      "en": "Off-white",
+      "text": "Gebrochenes Weiss",
+      "status": "draft"
+    },
+    "methods[5]/components[4]/options[value=\"cream\"]/label": {
+      "en": "Cream",
+      "text": "Cremefarben",
+      "status": "draft"
+    },
+    "methods[5]/components[4]/options[value=\"yellow\"]/label": {
+      "en": "Yellow",
+      "text": "Gelb",
+      "status": "draft"
+    },
+    "methods[5]/components[4]/options[value=\"colorless\"]/label": {
+      "en": "Colorless",
+      "text": "Farblos",
+      "status": "draft"
+    },
+    "methods[5]/components[4]/options[value=\"pink\"]/label": {
+      "en": "Pink",
+      "text": "Rosa",
+      "status": "draft"
+    },
+    "methods[5]/components[4]/options[value=\"red\"]/label": {
+      "en": "Red",
+      "text": "Rot",
+      "status": "draft"
+    },
+    "methods[5]/components[4]/options[value=\"brown\"]/label": {
+      "en": "Brown",
+      "text": "Braun",
+      "status": "draft"
+    },
+    "methods[5]/components[5]/label": {
+      "en": "Volume",
+      "text": "Menge",
+      "status": "draft"
+    },
+    "methods[5]/components[5]/options[value=\"none\"]/label": {
+      "en": "None",
+      "text": "Keine",
+      "status": "draft"
+    },
+    "methods[5]/components[5]/options[value=\"scanty\"]/label": {
+      "en": "Scanty",
+      "text": "Spärlich",
+      "status": "draft"
+    },
+    "methods[5]/components[5]/options[value=\"light\"]/label": {
+      "en": "Light",
+      "text": "Leicht",
+      "status": "draft"
+    },
+    "methods[5]/components[5]/options[value=\"medium\"]/label": {
+      "en": "Medium",
+      "text": "Mittel",
+      "status": "draft"
+    },
+    "methods[5]/components[5]/options[value=\"heavy\"]/label": {
+      "en": "Heavy",
+      "text": "Stark",
+      "status": "draft"
+    },
+    "methods[5]/components[5]/options[value=\"profuse\"]/label": {
+      "en": "Profuse",
+      "text": "Sehr reichlich",
+      "status": "draft"
+    },
+    "methods[6]/name": {
+      "en": "FEMM",
+      "text": "FEMM",
+      "status": "draft"
+    },
+    "methods[6]/description": {
+      "en": "Two-axis composite: bleeding intensity and cervical mucus quality from the FEMM app.",
+      "text": "Kombination aus zwei Achsen: Blutungsstärke und Zervixschleimqualität aus der FEMM-App.",
+      "status": "draft"
+    },
+    "methods[6]/components[0]/label": {
+      "en": "Cervical Mucus",
+      "text": "Zervixschleim",
+      "status": "draft"
+    },
+    "methods[6]/components[0]/options[value=1]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "methods[6]/components[0]/options[value=2]/label": {
+      "en": "Pasty",
+      "text": "Pastös",
+      "status": "draft"
+    },
+    "methods[6]/components[0]/options[value=3]/label": {
+      "en": "Moist",
+      "text": "Feucht",
+      "status": "draft"
+    },
+    "methods[6]/components[0]/options[value=4]/label": {
+      "en": "Slippery",
+      "text": "Glitschig",
+      "status": "draft"
+    },
+    "methods[7]/name": {
+      "en": "Justisse",
+      "text": "Justisse",
+      "status": "draft"
+    },
+    "methods[7]/description": {
+      "en": "Six categories from dry to eggwhite and watery, emphasizing tactile quality.",
+      "text": "Sechs Kategorien von trocken bis eiweissartig und wässrig, mit Schwerpunkt auf der Tastqualität.",
+      "status": "draft"
+    },
+    "methods[7]/components[0]/label": {
+      "en": "Observation",
+      "text": "Beobachtung",
+      "status": "draft"
+    },
+    "methods[7]/components[0]/options[value=\"dry\"]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "methods[7]/components[0]/options[value=\"sticky\"]/label": {
+      "en": "Sticky",
+      "text": "Klebrig",
+      "status": "draft"
+    },
+    "methods[7]/components[0]/options[value=\"tacky\"]/label": {
+      "en": "Tacky",
+      "text": "Zäh",
+      "status": "draft"
+    },
+    "methods[7]/components[0]/options[value=\"creamy\"]/label": {
+      "en": "Creamy",
+      "text": "Cremig",
+      "status": "draft"
+    },
+    "methods[7]/components[0]/options[value=\"eggWhite\"]/label": {
+      "en": "Egg White",
+      "text": "Eiweissartig",
+      "status": "draft"
+    },
+    "methods[7]/components[0]/options[value=\"watery\"]/label": {
+      "en": "Watery",
+      "text": "Wässrig",
+      "status": "draft"
+    },
+    "methods[8]/name": {
+      "en": "Marquette",
+      "text": "Marquette",
+      "status": "draft"
+    },
+    "methods[8]/description": {
+      "en": "Mucus rating used alongside a fertility monitor: an eight-point scale (1–8), or its three levels Low, High, Peak.",
+      "text": "Schleimbewertung, die zusammen mit einem Fruchtbarkeitsmonitor verwendet wird: eine achtstufige Skala (1–8) oder ihre drei Stufen Niedrig, Hoch, Höchst.",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/label": {
+      "en": "Rating",
+      "text": "Bewertung",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"1\"]/label": {
+      "en": "1 — Dry sensation, no mucus present",
+      "text": "1 — Trockenheitsgefühl, kein Schleim vorhanden",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"2\"]/label": {
+      "en": "2 — Not dry, not slippery, no mucus seen",
+      "text": "2 — Nicht trocken, nicht glitschig, kein Schleim sichtbar",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"3\"]/label": {
+      "en": "3 — Moist, yellow or white, minimal",
+      "text": "3 — Feucht, gelb oder weiss, minimal",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"4\"]/label": {
+      "en": "4 — Moist, yellow or white, moderate, sticky",
+      "text": "4 — Feucht, gelb oder weiss, mässig, klebrig",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"5\"]/label": {
+      "en": "5 — Moist, cloudy, becoming clearer",
+      "text": "5 — Feucht, trüb, zunehmend klarer",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"6\"]/label": {
+      "en": "6 — Wet, clearer, less cloudy, more stretch",
+      "text": "6 — Nass, klarer, weniger trüb, dehnbarer",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"7\"]/label": {
+      "en": "7 — Slippery, clear and stretchy",
+      "text": "7 — Glitschig, klar und dehnbar",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"8\"]/label": {
+      "en": "8 — Wet, slippery, variable amount",
+      "text": "8 — Nass, glitschig, unterschiedliche Menge",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"L\"]/label": {
+      "en": "L — Low: dry or damp, no mucus seen (1–2)",
+      "text": "L — Niedrig: trocken oder leicht feucht, kein Schleim sichtbar (1–2)",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"H\"]/label": {
+      "en": "H — High: moist or wet, mucus not yet clear and slippery (3–6)",
+      "text": "H — Hoch: feucht oder nass, Schleim noch nicht klar und glitschig (3–6)",
+      "status": "draft"
+    },
+    "methods[8]/components[0]/options[value=\"P\"]/label": {
+      "en": "P — Peak: slippery, clear, stretchy (7–8)",
+      "text": "P — Höchst: glitschig, klar, dehnbar (7–8)",
       "status": "draft"
     },
     "methods[9]/name": {
