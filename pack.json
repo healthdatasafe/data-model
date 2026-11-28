@@ -1,6 +1,6 @@
 {
-  "version": "4.57.0",
-  "publicationDate": "2026-11-28T12:15:50.949Z",
+  "version": "4.58.0",
+  "publicationDate": "2026-11-28T13:51:07.171Z",
   "streams": [
     {
       "id": "activity",
@@ -906,9 +906,9 @@
             },
             {
               "id": "body-vulva-mucus",
-              "name": "Vulva Mucus",
+              "name": "Cervical fluid",
               "label": {
-                "en": "Vulva Mucus",
+                "en": "Cervical fluid",
                 "fr": "Glaire cervicale",
                 "de": "Zervixschleim",
                 "es": "Moco cervical",
@@ -918,15 +918,16 @@
               "children": [
                 {
                   "id": "body-vulva-mucus-inspect",
-                  "name": "Vulva Mucus Inspect",
+                  "name": "Cervical fluid observations",
                   "label": {
-                    "en": "Vulva Mucus Inspect",
-                    "fr": "Observation de la glaire cervicale",
-                    "de": "Beobachtung des Zervixschleims",
-                    "es": "Observación del moco cervical",
-                    "it": "Osservazione del muco cervicale",
-                    "pt-BR": "Observação do muco cervical"
+                    "en": "Cervical fluid observations",
+                    "fr": "Observations de la glaire cervicale",
+                    "de": "Beobachtungen des Zervixschleims",
+                    "es": "Observaciones del moco cervical",
+                    "it": "Osservazioni del muco cervicale",
+                    "pt-BR": "Observações do muco cervical"
                   },
+                  "consentOptIn": true,
                   "parentId": "body-vulva-mucus"
                 },
                 {
@@ -948,6 +949,7 @@
             {
               "id": "body-vulva-cervix-position",
               "name": "Cervical Position",
+              "consentOptIn": true,
               "parentId": "body-vulva"
             },
             {
@@ -1600,26 +1602,31 @@
             {
               "id": "fertility-cycles-average-length",
               "name": "Average Cycle Length",
+              "consentOptIn": true,
               "parentId": "fertility-cycles"
             },
             {
               "id": "fertility-cycles-average-period",
               "name": "Average Period Length",
+              "consentOptIn": true,
               "parentId": "fertility-cycles"
             },
             {
               "id": "fertility-cycles-average-peak-day",
               "name": "Average Peak Day",
+              "consentOptIn": true,
               "parentId": "fertility-cycles"
             },
             {
               "id": "fertility-cycles-average-luteal-phase",
               "name": "Average Luteal Phase Length",
+              "consentOptIn": true,
               "parentId": "fertility-cycles"
             },
             {
               "id": "fertility-cycles-regularity",
               "name": "Cycle regularity",
+              "consentOptIn": true,
               "parentId": "fertility-cycles"
             }
           ],
@@ -1646,6 +1653,7 @@
         {
           "id": "fertility-ttc-duration",
           "name": "Time trying to conceive",
+          "consentOptIn": true,
           "parentId": "fertility"
         },
         {
@@ -5348,7 +5356,72 @@
         "models": "cervical-fluid"
       },
       "repeatable": "unlimited",
-      "devNotes": "Stored as a 9-dimensional vector and convertible across charting methods (Apple Health, Creighton, Billings, Mira, …) through the cervical-fluid converter."
+      "devNotes": "Stored as a 9-dimensional vector and convertible across charting methods (Apple Health, Creighton, Billings, Mira, …) through the cervical-fluid converter.",
+      "references": {
+        "snomed": [
+          "364286003"
+        ]
+      },
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "fertility",
+        "code": {
+          "system": "http://snomed.info/sct",
+          "code": "364286003",
+          "display": "Cervical mucus feature"
+        },
+        "value": {
+          "kind": "vector",
+          "components": {
+            "threadiness": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "cf-threadiness",
+              "display": "Cervical fluid threadiness"
+            },
+            "stretchability": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "cf-stretchability",
+              "display": "Cervical fluid stretchability"
+            },
+            "lubricative": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "cf-lubricative",
+              "display": "Cervical fluid lubrication"
+            },
+            "transparency": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "cf-transparency",
+              "display": "Cervical fluid transparency"
+            },
+            "wetness": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "cf-wetness",
+              "display": "Cervical fluid wetness"
+            },
+            "densityFluidity": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "cf-density-fluidity",
+              "display": "Cervical fluid density or fluidity"
+            },
+            "sensation": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "cf-sensation",
+              "display": "Vulvar sensation"
+            },
+            "mucusVolume": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "cf-mucus-volume",
+              "display": "Cervical fluid volume"
+            },
+            "color": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "cf-color",
+              "display": "Cervical fluid color"
+            }
+          }
+        },
+        "profiles": {}
+      }
     },
     "body-vulva-mucus-inspect-count": {
       "version": "v1",
@@ -5372,7 +5445,23 @@
       "eventType": "count/generic",
       "type": "number",
       "repeatable": "once",
-      "devNotes": "The Creighton FertilityCare protocol records the most-fertile observation of the day plus the number of times observations were made, typically at each bathroom visit."
+      "devNotes": "The Creighton FertilityCare protocol records the most-fertile observation of the day plus the number of times observations were made, typically at each bathroom visit.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "fertility",
+        "code": {
+          "system": "https://hds.ngo/fhir/CodeSystem/item",
+          "code": "body-vulva-mucus-inspect-count",
+          "display": "Cervical Fluid observation count"
+        },
+        "value": {
+          "kind": "quantity",
+          "units": {
+            "count/generic": "{#}"
+          }
+        },
+        "profiles": {}
+      }
     },
     "body-vulva-mucus-stretch": {
       "version": "v1",
@@ -5587,10 +5676,22 @@
             "it": "Molto abbondante",
             "pt-BR": "Muito intenso"
           }
+        },
+        {
+          "value": 0.5,
+          "label": {
+            "en": "Bleeding (amount not stated)",
+            "fr": "Saignement (intensité non précisée)",
+            "de": "Blutung (Stärke nicht angegeben)",
+            "es": "Sangrado (intensidad no indicada)",
+            "it": "Sanguinamento (intensità non indicata)",
+            "pt-BR": "Sangramento (intensidade não informada)"
+          },
+          "unspecified": true
         }
       ],
       "repeatable": "unlimited",
-      "devNotes": "Subjective intensity, stored on `ratio/proportion` as 0..1.",
+      "devNotes": "Subjective intensity, stored on `ratio/proportion` as 0..1. Option 0.5 (B-2026-11-27-55) is bleeding whose amount the source did not state (HealthKit flow \"unspecified\", a \"bleeding\" mark with no grade): it is no point of the scale (`unspecified: true`), so a reader matching a stored number to its nearest option leaves it out, and it is listed last. It is period-level, as every value above 0.14 (MENSTRUAL-CYCLE.md). Importer-only for now: a form hides a marked option of a numeric select (a form on an hds-forms-js older than the marker lists it last).",
       "fhir": {
         "resourceType": "Observation",
         "category": "fertility",
@@ -5636,6 +5737,11 @@
               "system": "https://hds.ngo/fhir/CodeSystem/fertility",
               "code": "bleeding-very-heavy",
               "display": "Very heavy bleeding"
+            },
+            "0.5": {
+              "system": "http://snomed.info/sct",
+              "code": "289530006",
+              "display": "Bleeding from vagina"
             }
           },
           "alsoMatch": {
@@ -6109,7 +6215,123 @@
           ]
         }
       },
-      "repeatable": "P1D"
+      "repeatable": "P1D",
+      "references": {
+        "snomed": [
+          "364279006"
+        ]
+      },
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "fertility",
+        "code": {
+          "system": "http://snomed.info/sct",
+          "code": "364279006",
+          "display": "Uterine cervix feature"
+        },
+        "value": {
+          "kind": "coded-components",
+          "components": {
+            "height": {
+              "code": {
+                "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+                "code": "cervix-height",
+                "display": "Cervix height (self-checked)"
+              },
+              "options": {
+                "0": {
+                  "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+                  "code": "cervix-height-low",
+                  "display": "Cervix low"
+                },
+                "1": {
+                  "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+                  "code": "cervix-height-high",
+                  "display": "Cervix high"
+                },
+                "0.5": {
+                  "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+                  "code": "cervix-height-medium",
+                  "display": "Cervix medium height"
+                }
+              }
+            },
+            "firmness": {
+              "code": {
+                "system": "http://snomed.info/sct",
+                "code": "364282001",
+                "display": "Consistency of uterine cervix"
+              },
+              "options": {
+                "0": {
+                  "system": "http://snomed.info/sct",
+                  "code": "289774005",
+                  "display": "Cervix firm"
+                },
+                "1": {
+                  "system": "http://snomed.info/sct",
+                  "code": "289773004",
+                  "display": "Cervix soft"
+                },
+                "0.5": {
+                  "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+                  "code": "cervix-firmness-medium",
+                  "display": "Cervix medium firmness"
+                }
+              }
+            },
+            "openness": {
+              "code": {
+                "system": "http://snomed.info/sct",
+                "code": "248924005",
+                "display": "Patency of cervical os uteri"
+              },
+              "options": {
+                "0": {
+                  "system": "http://snomed.info/sct",
+                  "code": "281128000",
+                  "display": "Cervical os closed"
+                },
+                "1": {
+                  "system": "http://snomed.info/sct",
+                  "code": "281127005",
+                  "display": "Cervical os open"
+                },
+                "0.5": {
+                  "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+                  "code": "cervix-os-medium",
+                  "display": "Cervical os partly open"
+                }
+              }
+            },
+            "tilt": {
+              "code": {
+                "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+                "code": "cervix-tilt",
+                "display": "Cervix tilt (self-checked)"
+              },
+              "options": {
+                "0": {
+                  "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+                  "code": "cervix-tilt-straight",
+                  "display": "Cervix straight"
+                },
+                "1": {
+                  "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+                  "code": "cervix-tilt-tilted",
+                  "display": "Cervix tilted"
+                },
+                "0.5": {
+                  "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+                  "code": "cervix-tilt-medium",
+                  "display": "Cervix slightly tilted"
+                }
+              }
+            }
+          }
+        },
+        "profiles": {}
+      }
     },
     "body-weight": {
       "version": "v1",
@@ -18410,7 +18632,28 @@
       "streamId": "fertility-cycles-average-length",
       "eventType": "time/d",
       "type": "number",
-      "repeatable": "once"
+      "repeatable": "once",
+      "references": {
+        "snomed": [
+          "161716008"
+        ]
+      },
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "fertility",
+        "code": {
+          "system": "http://snomed.info/sct",
+          "code": "161716008",
+          "display": "Usual length of menstrual cycle"
+        },
+        "value": {
+          "kind": "quantity",
+          "units": {
+            "time/d": "d"
+          }
+        },
+        "profiles": {}
+      }
     },
     "fertility-cycles-average-period": {
       "version": "v1",
@@ -18433,7 +18676,28 @@
       "streamId": "fertility-cycles-average-period",
       "eventType": "time/d",
       "type": "number",
-      "repeatable": "once"
+      "repeatable": "once",
+      "references": {
+        "snomed": [
+          "161715007"
+        ]
+      },
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "fertility",
+        "code": {
+          "system": "http://snomed.info/sct",
+          "code": "161715007",
+          "display": "Usual duration of menstrual flow"
+        },
+        "value": {
+          "kind": "quantity",
+          "units": {
+            "time/d": "d"
+          }
+        },
+        "profiles": {}
+      }
     },
     "fertility-cycles-average-peak-day": {
       "version": "v2",
@@ -18457,7 +18721,23 @@
       "eventType": "time/d",
       "type": "number",
       "repeatable": "once",
-      "devNotes": "The recalled average cycle day of the mucus Peak Day, the same Peak Day as `fertility-cycles-peak-day`\n(meaning fixed in 3.24.0, B-2026-10-26-19): never an LH peak, a fertility monitor's Peak reading or\novulation. The value is a cycle day number (day 1 = the `fertility-cycles-start` day), stored on\n`time/d`. A recalled summary: one event, `time` at the date the answer is given\n(MENSTRUAL-CYCLE.md § Recalled summaries). Chart notation as the person recalls it, not a statement\nof fertility. v2 since 4.11.0 (B-2026-10-28-7): v1 said \"typical cycle day of peak fertility\", so an\nanswer given before 4.11.0 may be an LH or monitor peak. No LH twin: a recalled average LH peak day\nis never written here; it gets its own item if an intake ever asks for it."
+      "devNotes": "The recalled average cycle day of the mucus Peak Day, the same Peak Day as `fertility-cycles-peak-day`\n(meaning fixed in 3.24.0, B-2026-10-26-19): never an LH peak, a fertility monitor's Peak reading or\novulation. The value is a cycle day number (day 1 = the `fertility-cycles-start` day), stored on\n`time/d`. A recalled summary: one event, `time` at the date the answer is given\n(MENSTRUAL-CYCLE.md § Recalled summaries). Chart notation as the person recalls it, not a statement\nof fertility. v2 since 4.11.0 (B-2026-10-28-7): v1 said \"typical cycle day of peak fertility\", so an\nanswer given before 4.11.0 may be an LH or monitor peak. No LH twin: a recalled average LH peak day\nis never written here; it gets its own item if an intake ever asks for it.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "fertility",
+        "code": {
+          "system": "https://hds.ngo/fhir/CodeSystem/item",
+          "code": "fertility-cycles-average-peak-day",
+          "display": "Average mucus peak day"
+        },
+        "value": {
+          "kind": "quantity",
+          "units": {
+            "time/d": "{cycle-day}"
+          }
+        },
+        "profiles": {}
+      }
     },
     "fertility-cycles-average-luteal-phase": {
       "version": "v1",
@@ -18480,7 +18760,23 @@
       "streamId": "fertility-cycles-average-luteal-phase",
       "eventType": "time/d",
       "type": "number",
-      "repeatable": "once"
+      "repeatable": "once",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "fertility",
+        "code": {
+          "system": "https://hds.ngo/fhir/CodeSystem/item",
+          "code": "fertility-cycles-average-luteal-phase",
+          "display": "Average Luteal Phase Length"
+        },
+        "value": {
+          "kind": "quantity",
+          "units": {
+            "time/d": "d"
+          }
+        },
+        "profiles": {}
+      }
     },
     "fertility-cycles-regularity": {
       "version": "v1",
@@ -18544,7 +18840,37 @@
           "364307006"
         ]
       },
-      "devNotes": "A recalled summary of the cycles in the person's own words, beside the fertility-cycles-average-* family (site-agents#39): one event per answer, `time` at the date it is given (MENSTRUAL-CYCLE.md § Cycle regularity). For a person who charts, regularity can be derived from fertility-cycles-start; this item is for the answer given without a chart, and a reader prefers the derived value when both exist. \"Not sure\" is no answer and is not recorded. `no-periods` is what the person reports, never a diagnosis: do not derive amenorrhoea (a condition-coded entry) or a profile-reproductive-stage from it. SNOMED 364307006 is the observable \"Regularity of menstrual cycle\"; the option findings, for export, are 302757007 Regular periods and 80182007 Irregular periods; `no-periods` has no code short of 14302001 Amenorrhea, a clinical judgement the person has not stated, so it stays uncoded. That is why the item has no fhir block: a coded block must map every option. Never add one by coding `no-periods` as 14302001."
+      "devNotes": "A recalled summary of the cycles in the person's own words, beside the fertility-cycles-average-* family (site-agents#39): one event per answer, `time` at the date it is given (MENSTRUAL-CYCLE.md § Cycle regularity). For a person who charts, regularity can be derived from fertility-cycles-start; this item is for the answer given without a chart, and a reader prefers the derived value when both exist. \"Not sure\" is no answer and is not recorded. `no-periods` is what the person reports, never a diagnosis: do not derive amenorrhoea (a condition-coded entry) or a profile-reproductive-stage from it. SNOMED 364307006 is the observable \"Regularity of menstrual cycle\"; the option findings, for export, are 302757007 Regular periods and 80182007 Irregular periods; `no-periods` has no code short of 14302001 Amenorrhea, a clinical judgement the person has not stated, so it is the HDS code `no-current-periods` \"No current periods (as reported)\" (plan 133, phase 2). Never code `no-periods` as 14302001, and never import 14302001 here.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "fertility",
+        "code": {
+          "system": "http://snomed.info/sct",
+          "code": "364307006",
+          "display": "Regularity of menstrual cycle"
+        },
+        "value": {
+          "kind": "coded",
+          "options": {
+            "regular": {
+              "system": "http://snomed.info/sct",
+              "code": "302757007",
+              "display": "Regular periods"
+            },
+            "irregular": {
+              "system": "http://snomed.info/sct",
+              "code": "80182007",
+              "display": "Irregular periods"
+            },
+            "no-periods": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "no-current-periods",
+              "display": "No current periods (as reported)"
+            }
+          }
+        },
+        "profiles": {}
+      }
     },
     "fertility-cycles-ovulation": {
       "version": "v1",
@@ -19077,7 +19403,47 @@
           "169449001"
         ]
       },
-      "devNotes": "A recalled summary (site-agents#38), like fertility-cycles-regularity: one event per answer, `time` at the date it is given (MENSTRUAL-CYCLE.md § Recalled summaries), never back-dated to a start of trying, which a band does not give. Bands, not months: the edges are the guideline anchors (6, 12, 24 months), and a number would invent precision. `on-break` is a reported status that states no duration. The intention stays on fertility-ttc-tta, a sibling stream so a grant on one never covers the other: an intake writes the current intention there for the four bands, and nothing there for `on-break`. SNOMED 169449001 Trying to conceive (finding). LOINC 64632-3 (PhenX, TRIAL) asks the same question as a number of months, so it is not this item's code; no fhir block (a band needs a range value, which the fhir checker has no kind for)."
+      "devNotes": "A recalled summary (site-agents#38), like fertility-cycles-regularity: one event per answer, `time` at the date it is given (MENSTRUAL-CYCLE.md § Recalled summaries), never back-dated to a start of trying, which a band does not give. Bands, not months: the edges are the guideline anchors (6, 12, 24 months), and a number would invent precision. `on-break` is a reported status that states no duration. The intention stays on fertility-ttc-tta, a sibling stream so a grant on one never covers the other: an intake writes the current intention there for the four bands, and nothing there for `on-break`. SNOMED 169449001 Trying to conceive (finding) states trying, and `on-break` is a pause, so it is not this item's code. LOINC 64632-3 (PhenX, TRIAL) asks the same question as a number of months, so it is not this item's code either. FHIR (plan 133, phase 2): the HDS item coding with one HDS fertility code per band, named after the option value (`ttc-6-12-months`): bands are codes, not ranges.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "fertility",
+        "code": {
+          "system": "https://hds.ngo/fhir/CodeSystem/item",
+          "code": "fertility-ttc-duration",
+          "display": "Time trying to conceive"
+        },
+        "value": {
+          "kind": "coded",
+          "options": {
+            "less-than-6-months": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "ttc-less-than-6-months",
+              "display": "Trying to conceive for less than 6 months"
+            },
+            "6-12-months": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "ttc-6-12-months",
+              "display": "Trying to conceive for 6 to 12 months"
+            },
+            "1-2-years": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "ttc-1-2-years",
+              "display": "Trying to conceive for 1 to 2 years"
+            },
+            "more-than-2-years": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "ttc-more-than-2-years",
+              "display": "Trying to conceive for more than 2 years"
+            },
+            "on-break": {
+              "system": "https://hds.ngo/fhir/CodeSystem/fertility",
+              "code": "ttc-on-break",
+              "display": "Taking a break from trying to conceive"
+            }
+          }
+        },
+        "profiles": {}
+      }
     },
     "fertility-sexual-activity": {
       "version": "v1",
@@ -19167,8 +19533,21 @@
             "it": "Rapporto protetto (metodo non specificato)",
             "pt-BR": "Relação sexual protegida (método não especificado)"
           }
+        },
+        {
+          "value": "unspecified",
+          "label": {
+            "en": "Intercourse, protection not stated",
+            "fr": "Rapport sexuel, protection non précisée",
+            "de": "Geschlechtsverkehr, Verhütung nicht angegeben",
+            "es": "Relación sexual, protección no indicada",
+            "it": "Rapporto sessuale, protezione non indicata",
+            "pt-BR": "Relação sexual, proteção não informada"
+          },
+          "unspecified": true
         }
       ],
+      "devNotes": "`unspecified` (B-2026-11-27-55) is intercourse whose source did not say whether protection was used (HealthKit `protectionUsed` absent, a plain intercourse mark): distinct from `protected`, which states protection with no method. Marked `unspecified: true`; offered in entry forms.",
       "references": {
         "snomed": [
           "364316005"
@@ -19214,6 +19593,11 @@
               "system": "https://hds.ngo/fhir/CodeSystem/fertility",
               "code": "intercourse-cervical-barrier",
               "display": "Intercourse with a cervical barrier"
+            },
+            "unspecified": {
+              "system": "http://snomed.info/sct",
+              "code": "70256003",
+              "display": "Finding of sexual intercourse"
             }
           }
         },
@@ -39183,15 +39567,23 @@
     ],
     "Observation|fertility": [
       "body-vulva-bleeding",
+      "body-vulva-cervix-position",
       "body-vulva-menstrual-cup",
+      "body-vulva-mucus-inspect",
+      "fertility-cycles-average-length",
+      "fertility-cycles-average-luteal-phase",
+      "fertility-cycles-average-peak-day",
+      "fertility-cycles-average-period",
       "fertility-cycles-fertile-window",
       "fertility-cycles-lh-peak-day",
       "fertility-cycles-ovulation",
       "fertility-cycles-peak-day",
       "fertility-cycles-period",
+      "fertility-cycles-regularity",
       "fertility-cycles-start",
       "fertility-genital-contact",
-      "fertility-sexual-activity"
+      "fertility-sexual-activity",
+      "fertility-ttc-duration"
     ],
     "Observation|laboratory": [
       "body-blood-cbc-basophils",
@@ -43488,7 +43880,8 @@
           "withdrawal",
           "condom",
           "cervical-barrier",
-          "protected"
+          "protected",
+          "unspecified"
         ]
       },
       "ratio/proportion": {

@@ -30,15 +30,23 @@
   ],
   "Observation|fertility": [
     "body-vulva-bleeding",
+    "body-vulva-cervix-position",
     "body-vulva-menstrual-cup",
+    "body-vulva-mucus-inspect",
+    "fertility-cycles-average-length",
+    "fertility-cycles-average-luteal-phase",
+    "fertility-cycles-average-peak-day",
+    "fertility-cycles-average-period",
     "fertility-cycles-fertile-window",
     "fertility-cycles-lh-peak-day",
     "fertility-cycles-ovulation",
     "fertility-cycles-peak-day",
     "fertility-cycles-period",
+    "fertility-cycles-regularity",
     "fertility-cycles-start",
     "fertility-genital-contact",
-    "fertility-sexual-activity"
+    "fertility-sexual-activity",
+    "fertility-ttc-duration"
   ],
   "Observation|laboratory": [
     "body-blood-cbc-basophils",

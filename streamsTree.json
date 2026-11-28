@@ -903,9 +903,9 @@
           },
           {
             "id": "body-vulva-mucus",
-            "name": "Vulva Mucus",
+            "name": "Cervical fluid",
             "label": {
-              "en": "Vulva Mucus",
+              "en": "Cervical fluid",
               "fr": "Glaire cervicale",
               "de": "Zervixschleim",
               "es": "Moco cervical",
@@ -915,15 +915,16 @@
             "children": [
               {
                 "id": "body-vulva-mucus-inspect",
-                "name": "Vulva Mucus Inspect",
+                "name": "Cervical fluid observations",
                 "label": {
-                  "en": "Vulva Mucus Inspect",
-                  "fr": "Observation de la glaire cervicale",
-                  "de": "Beobachtung des Zervixschleims",
-                  "es": "Observación del moco cervical",
-                  "it": "Osservazione del muco cervicale",
-                  "pt-BR": "Observação do muco cervical"
+                  "en": "Cervical fluid observations",
+                  "fr": "Observations de la glaire cervicale",
+                  "de": "Beobachtungen des Zervixschleims",
+                  "es": "Observaciones del moco cervical",
+                  "it": "Osservazioni del muco cervicale",
+                  "pt-BR": "Observações do muco cervical"
                 },
+                "consentOptIn": true,
                 "parentId": "body-vulva-mucus"
               },
               {
@@ -945,6 +946,7 @@
           {
             "id": "body-vulva-cervix-position",
             "name": "Cervical Position",
+            "consentOptIn": true,
             "parentId": "body-vulva"
           },
           {
@@ -1597,26 +1599,31 @@
           {
             "id": "fertility-cycles-average-length",
             "name": "Average Cycle Length",
+            "consentOptIn": true,
             "parentId": "fertility-cycles"
           },
           {
             "id": "fertility-cycles-average-period",
             "name": "Average Period Length",
+            "consentOptIn": true,
             "parentId": "fertility-cycles"
           },
           {
             "id": "fertility-cycles-average-peak-day",
             "name": "Average Peak Day",
+            "consentOptIn": true,
             "parentId": "fertility-cycles"
           },
           {
             "id": "fertility-cycles-average-luteal-phase",
             "name": "Average Luteal Phase Length",
+            "consentOptIn": true,
             "parentId": "fertility-cycles"
           },
           {
             "id": "fertility-cycles-regularity",
             "name": "Cycle regularity",
+            "consentOptIn": true,
             "parentId": "fertility-cycles"
           }
         ],
@@ -1643,6 +1650,7 @@
       {
         "id": "fertility-ttc-duration",
         "name": "Time trying to conceive",
+        "consentOptIn": true,
         "parentId": "fertility"
       },
       {

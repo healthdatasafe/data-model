@@ -339,7 +339,9 @@
             "components",
             "lab-result",
             "fixed-coded",
-            "event-date"
+            "event-date",
+            "vector",
+            "coded-components"
           ]
         }
       },
@@ -347,6 +349,76 @@
         "kind"
       ],
       "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "vector"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {},
+              "components": {
+                "type": "object",
+                "minProperties": 1,
+                "propertyNames": {
+                  "pattern": "^[a-z][a-zA-Z0-9]*$"
+                },
+                "additionalProperties": {
+                  "$ref": "defs.json#/definitions/fhirCoding"
+                }
+              }
+            },
+            "required": [
+              "components"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "coded-components"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "kind": {},
+              "components": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "$ref": "defs.json#/definitions/fhirCoding"
+                    },
+                    "options": {
+                      "type": "object",
+                      "minProperties": 1,
+                      "additionalProperties": {
+                        "$ref": "defs.json#/definitions/fhirCoding"
+                      }
+                    }
+                  },
+                  "required": [
+                    "code",
+                    "options"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "components"
+            ],
+            "additionalProperties": false
+          }
+        },
         {
           "if": {
             "properties": {
