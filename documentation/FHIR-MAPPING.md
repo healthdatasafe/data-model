@@ -831,6 +831,7 @@ profile-sex:
       options:
         male: { system: http://hl7.org/fhir/administrative-gender, code: male, display: Male }
         female: { system: http://hl7.org/fhir/administrative-gender, code: female, display: Female }
+        other: { system: http://hl7.org/fhir/administrative-gender, code: other, display: Other }
 profile-date-of-birth:
   # …
   fhir: { resourceType: Patient, element: birthDate }
@@ -858,8 +859,9 @@ patient did not share, the renderer states it as absent and never invents it (hd
 - `profile-name` (first name) and `profile-surname` are `name.given` and `name.family` of one name, with no `use`
   (HDS does not know whether it is the official one).
 - `profile-sex` records biological sex; `Patient.gender` is administrative gender. It is the one core Patient
-  element for sex (US Core requires it), and for the two options the item has, the codes coincide. The eventType also
-  admits `notSet` and `other`, which are not options of the item: an event carrying them is refused by the renderer.
+  element for sex (US Core requires it), and for the three options the item has (`male`, `female`, `other` since
+  4.57.0), the codes coincide; an imported `Patient.gender` `other` lands on `other`. The eventType also admits
+  `notSet`, which is not an option of the item: an event carrying it is refused by the renderer.
 - `profile-date-of-birth` stores the date **in its content** (`"1990-04-12"`), not in `time` (which is when it was
   recorded), so `clientData.hdsTimePrecision` does not apply to it: the content carries its own precision, and a FHIR
   `date` takes `YYYY`, `YYYY-MM` or `YYYY-MM-DD` as written. A full dateTime in the content keeps its date as

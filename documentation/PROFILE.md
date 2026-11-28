@@ -87,6 +87,12 @@ root.
 Until (b) is done, an existing `*` access would read the root, so neither this page nor the root's description says
 otherwise; the description gains its consent-screen promise after the sweep, as `genetics` did (3.43.1).
 
+## `profile-sex` values
+
+`male`, `female` and `other` (4.57.0, B-2026-11-27-60), the values HealthKit `biologicalSex` has; FHIR renders them as
+`Patient.gender` with the same administrative-gender codes. The eventType `attributes/biological-sex` also admits
+`notSet`: it is never an option and no HDS writer sends it, since having no event already means the sex is not set.
+
 ## `profile-addresscountry` vs `profile-birthcountry`
 
 Both use `contact/country`, and they are different facts: where the person lives now, and where they were

@@ -467,7 +467,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       for (const k of ['profile-birthcountry', 'profile-ethnicity', 'profile-avatar', 'profile-display-name', 'profile-reproductive-stage']) {
         assert.strictEqual(itemsById[k].fhir, undefined, `${k} is mapped`);
       }
-      assert.deepStrictEqual(Object.fromEntries(Object.entries(itemsById['profile-sex'].fhir.value.options).map(([k, c]) => [k, c.code])), { male: 'male', female: 'female' });
+      assert.deepStrictEqual(Object.fromEntries(Object.entries(itemsById['profile-sex'].fhir.value.options).map(([k, c]) => [k, c.code])), { male: 'male', female: 'female', other: 'other' });
     });
 
     it('[FHIR-ITEM-5] import-only codings: 55284-4 on blood pressure, the finer US Core smoking answers on `current`, survey and encounter-diagnosis categories', () => {
