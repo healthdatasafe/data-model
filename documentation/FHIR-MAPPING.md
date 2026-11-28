@@ -196,15 +196,47 @@ and that reading's disturbance flag, so the three items are mapped together and 
 - **Scope:** the 10 grant roots of `Observation|fertility` (the six cycle streams, bleeding, cup, sexual activity,
   genital contact), each **`consentOptIn`**, with the two tests and the five quantitative urine hormones of
   `Observation|laboratory` (`body-urine-hormones-lh`, `-e3g`, `-pdg`, `-fsh` chart the cycle; `-hcg` says what a
-  pregnancy test says): 17 rows offered unticked. The four cycle hormones were offered ticked before this release; the
+  pregnancy test says): 17 rows offered unticked (25 with phase 2). The four cycle hormones were offered ticked before this release; the
   marker changes only the consent offer, so a grant already given keeps reading them. The bleeding row also grants clots, brown, postpartum and
   miscarriage bleeding, so its stream description says so in every language of the pack, a build check
   ([SMART scopes](#smart-scopes-packfhirscopes)). A predicted ovulation or fertile window (`hdsBasis: 'predicted'`) is
   never rendered.
-- **Phase 2** (not built; decided now because an export is permanent): the cervical fluid observation is exported as
-  charted (the stored vector and the method's own reading), never a converted code, so a converter release never
-  changes an exported resource; cervix position and the recalled summaries get their own designs.
+- **Phase 2** follows below.
 - **Release order: renderer first**, in one train with symptoms.
+
+**Fertility charting, phase 2 (plan 133):** 9 more blocks, all `Observation|fertility`, 8 more grant roots, each
+**`consentOptIn`** (18 fertility rows offered unticked):
+- **Cervical fluid** (`body-vulva-mucus-inspect`) is SNOMED CT `364286003` "Cervical mucus feature" with the new value
+  kind `vector`: the event **as stored**, never a conversion, so a converter or model release changes no exported
+  resource. One component per dimension present, `cf-<dimension>` codes of the HDS fertility system in `valueQuantity`
+  (unit `1`), no `value[x]`; the method's reading in the extension
+  `https://hds.ngo/fhir/StructureDefinition/vector-source`. Its **count** (`-count`, same stream, so the same consent
+  row) is a quantity in `{#}`, the HDS item coding.
+- **Cervix position** is SNOMED CT `364279006` "Uterine cervix feature" with the new value kind `coded-components`: one
+  coded component per field stated. Firmness `364282001` (firm `289774005`, soft `289773004`) and openness
+  `248924005` (closed `281128000`, open `281127005`) are SNOMED CT; height, tilt and the three "medium" answers are
+  HDS fertility codes. The SNOMED CT findings are defined for a clinician's examination; the self-check states the same
+  feature and the performer is the patient.
+- **The recalled summaries**, dated when reported: average cycle length SNOMED CT `161716008` "Usual length of
+  menstrual cycle" and average period `161715007` "Usual duration of menstrual flow", in `d`; average luteal phase the
+  HDS item coding in `d`; **average peak day** the HDS item coding in `{cycle-day}` (a cycle day number, day 1 the start
+  day: in `d` it would read as a duration, one day off). An average peak day answered before 4.11.0 (v1) may hold an
+  LH or monitor peak (the item's devNotes). **Regularity** `364307006` with `302757007` Regular and `80182007` Irregular
+  periods, and `no-periods` the HDS `no-current-periods` "No current periods (as reported)", never `14302001`
+  Amenorrhea. **Time trying to conceive** is the HDS item coding with five HDS codes named after the option values
+  (`ttc-less-than-6-months`, `ttc-6-12-months`, `ttc-1-2-years`, `ttc-more-than-2-years`, `ttc-on-break`); `169449001`
+  "Trying to conceive" states trying, and `on-break` is a pause, so it is no code here.
+- **Two "unspecified" options** (B-2026-11-27-55): vaginal bleeding `0.5` "Bleeding (amount not stated)" is SNOMED CT
+  `289530006` "Bleeding from vagina" (bleeding present, nothing else; the grades stay HDS codes, so no grade is a
+  descendant a reader could confuse with it); sexual activity `unspecified` "Intercourse, protection not stated" is
+  SNOMED CT `70256003` "Finding of sexual intercourse", the common parent of the two codes the item already emits
+  (`2314005`, `63537005`). The Observation code `364316005` carries the statement, and import matches the exact answer
+  code, never a descendant. Both options carry `unspecified: true` (no point of the scale: a reader matching a number
+  to its nearest option leaves it out; MENSTRUAL-CYCLE.md).
+- **With an older renderer** (hds-fhir-js 0.22.0 and earlier) and this pack: the four averages, regularity, time
+  trying and the count render as mapped (kinds `quantity` and `coded`, which it knows); the fluid and the cervix, whose
+  kinds it does not know, are served as the generic Observation. Nothing is wrong, only less coded
+  ([Forward compatibility](#forward-compatibility)).
 
 **Documents (4.2.0):** the `document` item carries a `DocumentReference|clinical-note` block, the first block on a
 resourceType other than Observation and Condition, and the first whose code comes from the content
@@ -501,14 +533,30 @@ SNOMED CT concept, as a `fixed-coded` value: `hot-flashes` "Hot flashes" (674430
 concepts are inactive; only qualified disorders remain, imported as value `alsoMatch`). Same rules as the activity
 system. *Permanent.*
 
-**The HDS fertility code system** (plan 133): `https://hds.ngo/fhir/CodeSystem/fertility`, answer codes only, never an
-item (the item system stays the item's own code). Phase 1: `bleeding-none`, `bleeding-spotting`, `bleeding-very-light`,
-`bleeding-light`, `bleeding-moderate`, `bleeding-heavy`, `bleeding-very-heavy` (the vaginal bleeding grades: no
-terminology has the graded scale), `cup-fill-light`, `cup-fill-moderate`, `cup-fill-heavy` (the menstrual cup),
-`intercourse-without-ejaculation`, `intercourse-withdrawal`, `intercourse-condom`, `intercourse-cervical-barrier` (the
-SNOMED CT concepts that once named them are inactive), `ovulation-test-high` "High (approaching peak)" (the OPK's 0.5).
-Phase 2 will add the cervical fluid dimensions, the cervix components and `no-current-periods`. *Permanent:* a code
-once shipped is a wire value.
+**The HDS fertility code system** (plan 133): `https://hds.ngo/fhir/CodeSystem/fertility`, answer and component codes
+only, never an item (the item system stays the item's own code). Phase 1: `bleeding-none`, `bleeding-spotting`,
+`bleeding-very-light`, `bleeding-light`, `bleeding-moderate`, `bleeding-heavy`, `bleeding-very-heavy` (the vaginal
+bleeding grades: no terminology has the graded scale), `cup-fill-light`, `cup-fill-moderate`, `cup-fill-heavy` (the
+menstrual cup), `intercourse-without-ejaculation`, `intercourse-withdrawal`, `intercourse-condom`,
+`intercourse-cervical-barrier` (the SNOMED CT concepts that once named them are inactive), `ovulation-test-high` "High
+(approaching peak)" (the OPK's 0.5). Phase 2, component codes: `cf-threadiness`, `cf-stretchability`,
+`cf-lubricative`, `cf-transparency`, `cf-wetness`, `cf-density-fluidity`, `cf-sensation`, `cf-mucus-volume`,
+`cf-color` (the cervical fluid dimensions, the eventType's names in kebab case; HDS model scales from 0 to 1, which no
+terminology states), `cervix-height`, `cervix-tilt` (the self-checked cervix); answer codes: `cervix-height-low`,
+`cervix-height-medium`, `cervix-height-high`, `cervix-firmness-medium`, `cervix-os-medium`, `cervix-tilt-straight`,
+`cervix-tilt-medium`, `cervix-tilt-tilted`, `no-current-periods` "No current periods (as reported)", and the five
+`ttc-*` bands. *Permanent:* a code once shipped is a wire value.
+
+**The extension `https://hds.ngo/fhir/StructureDefinition/vector-source`** (plan 133 fertility, phase 2), fixed by the
+`vector` kind for every `vector` block, published with the first rendering in hds-fhir-js and permanent from then on
+(no StructureDefinition is served, the URL does not resolve). A complex extension, not a modifier (a reader that does
+not know it reads the vector), present when the event has a `source`, with the sub-extensions `method` (valueString,
+`source.key`, a non-empty string, required), `reading` (valueString, `JSON.stringify(sourceData)` always, a string
+reading quoted, so the JSON type round-trips; absent when `sourceData` is absent, `"null"` for `null`), `annotations`
+(valueString, the JSON object, `{}` included, whenever the key is present), `modelVersion` and `engineVersion`
+(valueString, when present, never empty). On import `reading` and `annotations` are parsed back (invalid JSON, or an
+`annotations` that is not an object of strings, refused); without the extension the content is `{ vectors }` only, a
+direct vector input.
 
 ### Value kinds
 
@@ -520,6 +568,8 @@ once shipped is a wire value.
 | `coded` | `select` | `options`: every option value → coding, each coding once; optional `alsoMatch`: option value → extra codings accepted for that option on import only | `valueCodeableConcept` (the option coding, never an `alsoMatch` one) |
 | `components` | `composite` | `components`: numeric composite field → `{ code, unit }` | `component[]`, one per field present |
 | `fixed-coded` | `select` with a component; an item whose one eventType holds no content (`activity/plain`) without one | `codings`: the one concept the item stands for, every coding a translation of it; optional `alsoMatch`: value codings accepted on import only; optional `component`: `{ absent, code, options, alsoMatch?, negation? }`, every option value → coding, `absent` the item a resource without the component imports into, `alsoMatch` option value → extra answer codings accepted on import only, `negation` `{ option, code }` | `valueCodeableConcept` (the `codings`, never an `alsoMatch` one); with a component, `component[0]` = `code` with the option's coding; for the `negation.option`, `code` = `negation.code` and no component |
+| `vector` | one eventType, an object holding exactly `{ vectors, source }`, `source` exactly `key`, `sourceData`, `engineVersion`, `modelVersion`, `annotations`, every dimension a number from 0 to 1 (`vulva-mucus-inspect/9d-vector`), with a static code | `components`: every dimension of `vectors` → coding | `component[]`, one per dimension present, in the block's order: the dimension's coding, `valueQuantity` the stored number exactly, unit `1` (UCUM); no `value[x]`; `source` as the `vector-source` extension (below). Refused: an empty vector, a dimension outside the block, a value that is not a finite number from 0 to 1, a content field other than `vectors` and `source`, a `source` field other than the five, a `source` without a non-empty `key`, an empty `modelVersion` or `engineVersion`. On import every component a dimension code, each once, unit `1`, value from 0 to 1; a `value[x]` refused |
+| `coded-components` | `composite` whose components are `select` fields, with a static code | `components`: select field → `{ code, options }`, every option value of the field → coding, each coding once per component | `component[]`, one per field stated (null and absent alike), `valueCodeableConcept` the option's coding; a value that is not an option refused, nothing stated refused. On import components are matched by code and the answer by coding; an unknown component, a component twice, an unmapped answer or no component refused; a missing component leaves its key out (a stored `null` comes back absent), and a missing non-nullable field is refused |
 | `event-date` | an item whose one eventType holds no content (`activity/plain`), with a static code | none | `valueDateTime`: the event's own date at day precision (`YYYY-MM-DD` of the offset-local rendering), the same day as `effectiveDateTime`; an `unknown` date is refused. On import, `valueDateTime` gives `time` (day precision; a month or a year is refused), and the resource's `effective[x]` (when the source recorded it) is not kept |
 | `lab-result` | `imported`, eventType `lab-result/coded-v1`, with a `concept` code | none | from the content (BLOOD-CHEMISTRY.md § The three items, Cross-system): `valueQuantity` (`value`, `comparator`, `unit` as the UCUM `code`, `unitText` else the code itself as `unit`), else `valueCodeableConcept` (`valueCodes`, `valueText` as text), else `valueString` (`valueText`); the printed text of a semi-quantitative result in the `https://hds.ngo/fhir/StructureDefinition/printed-result` extension, with a readable copy in `note`; `notes` as a `note`; the range and interpretation from `clientData` (the range text only when there is no `value`; `clientData.hdsComparator` is not read); the item's key as `meta.tag` in `https://hds.ngo/fhir/CodeSystem/item`; the lab profiles only when the analyte has a LOINC coding |
 
@@ -709,6 +759,59 @@ two can never disagree. On import the value is what counts: an EHR's last menstr
 value: the date) becomes the cycle start it states, a recalled date, at the value's day; a `valueDateTime` below day
 precision (`2026-03`) is refused rather than create a month-precision cycle start. It is a kind of its own: a
 renderer that does not know it skips the block rather than emit a resource without its value.
+
+**`vector`** (plan 133 fertility, phase 2) exports a vector event as stored: the cervical fluid's nine dimensions,
+each a component, and the method's own reading (`source`) in the `vector-source` extension. The block names the
+dimension codes, so they are in the pack, in the lock review and in a diff; a later vector item (`wellbeing-mood`,
+`mood/5d-vectors`) can reuse the kind with its own codes. The vector and the reading are not cross-checked: the vector
+is the observation, the reading its provenance. The narrative (`text`) is built without hds-lib: the method key, then
+`sourceData` (a string as is, an object its values joined by a space, anything else as JSON), then the annotation
+values in parentheses; without `source`, the dimensions and their values. Every event as a writer stores it today
+round-trips exactly; an event with a field the kind does not know is refused, never truncated (the **field-list
+guard**: the build holds the eventType's fields equal to the kind's, so a new field fails the build first).
+
+```yaml
+body-vulva-mucus-inspect:
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: http://snomed.info/sct, code: "364286003", display: Cervical mucus feature }
+    value:
+      kind: vector
+      components:                     # every dimension of the eventType's vectors, no other
+        threadiness: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cf-threadiness, display: Cervical fluid threadiness }
+        # stretchability, lubricative, transparency, wetness, densityFluidity, sensation, mucusVolume, color
+    profiles: {}
+```
+
+**`coded-components`** (plan 133 fertility, phase 2) is for a composite of selects: each field stated is one
+component, its code the field's, its value the option's coding, as `coded` renders one select as the value. It is a
+kind of its own, not a field of `components`: an older renderer would read a `components` block as numbers and state a
+select's `0.5` as a quantity, where it skips an unknown kind. No per-option `alsoMatch` (none needed yet).
+
+```yaml
+body-vulva-cervix-position:
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: http://snomed.info/sct, code: "364279006", display: Uterine cervix feature }
+    value:
+      kind: coded-components
+      components:
+        firmness:
+          code: { system: http://snomed.info/sct, code: "364282001", display: Consistency of uterine cervix }
+          options:
+            "0": { system: http://snomed.info/sct, code: "289774005", display: Cervix firm }
+            "0.5": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-firmness-medium, display: Cervix medium firmness }
+            "1": { system: http://snomed.info/sct, code: "289773004", display: Cervix soft }
+        # height, openness, tilt
+    profiles: {}
+```
+
+**An option marked `unspecified: true`** (B-2026-11-27-55) states the observation without its grade or detail
+(bleeding "amount not stated", intercourse "protection not stated"). It is an option like any other for the block
+(mapped, rendered, imported); the marker is for readers: one that matches a stored number to its nearest option leaves
+it out, and a form may hide it.
 
 ### Composite items: `components`, `split`, `ignore`
 
@@ -921,7 +1024,7 @@ in production.
 **A grant root marked `consentOptIn: true` is offered unticked too (plan 133), and that is all the marker does.** It is
 a stream property, published in `pack.streams` like `explicitGrantOnly`. `body-temperature` carries it (a grant on it
 also reads the basal fertility readings and their disturbance flags; see "Body temperature" at the top of this
-document), and since plan 133 the 10 grant roots of `Observation|fertility`, the two home tests and the five
+document), and since plan 133 the grant roots of `Observation|fertility` (10 in phase 1, 18 with phase 2), the two home tests and the five
 quantitative urine hormones, `body-urine-hormones-lh`, `-e3g`, `-pdg`, `-fsh` and `-hcg` (see "Fertility charting"). hds-fhir-js adds the marked stream's subtree to the same option list as the `explicitGrantOnly` streams, so its
 consent row is unticked under a scope that names its key (`patient/Observation.rs?category=vital-signs`), under
 `patient/*.rs`, and under a native token on the stream itself or below it (`hds/stream/body-temperature.read`). Unlike
@@ -1990,6 +2093,12 @@ Observations as soon as they read this pack, without waiting for step 1. The
 one change for such a consumer: a test event whose value is not one of the item's options was a generic Observation
 before the release and is refused on render after it.
 
+**Fertility charting phase 2 (plan 133) is renderer first** with the kinds `vector` and `coded-components` (hds-fhir-js
+0.23.0). It adds 8 streams to `Observation|fertility`, so the core extension options are regenerated after the pack.
+hds-fhir-js 0.22.0 and earlier with this pack render the four averages, regularity, time trying and the count as mapped
+(`quantity` and `coded`), and serve the cervical fluid and the cervix as the generic Observation: less coded, nothing
+wrong. The two "unspecified" options need no renderer change (`coded` renders a new option).
+
 ---
 
 ## Import
@@ -2051,7 +2160,12 @@ day is the event's `time`, at day precision; no `valueDateTime`, or one below da
 resource's `effective[x]` is not kept. A value-less marker imports from its code with no value, content `null`; a
 resource with a value where the block has none, or the reverse, is refused. A last menstrual period stated at several
 visits gives several events on one day: the importing bridge keeps one per (item, day). The bleeding qualifiers import
-alone (the link to the bleeding event is by day, as in HDS).
+alone (the link to the bleeding event is by day, as in HDS). Phase 2: `364286003` imports by its `cf-*` components
+(any other component, a component twice or a `value[x]` refused, so a clinician's coded mucus finding does not land
+there), with the `vector-source` extension as `source`, without it `{ vectors }` only; `364279006` by its components
+(a clinician's `248920001` position component is refused); the averages by code and unit (a quantity in another unit,
+a peak day in `d`, refused; LOINC `64700-8` is TRIAL and no key); regularity by its answers (`14302001` Amenorrhea
+refused); `289530006` lands on bleeding `0.5`, `70256003` on sexual activity `unspecified`.
 
 **Concept-coded lab items are never matched** (`body-blood-coded`, `body-urine-coded`, `body-csf-coded`; plan 133).
 They claim no import key. A laboratory Observation whose codes match no item is reported with the three as
@@ -2315,6 +2429,15 @@ Cross-system: `sourceKey` corresponds to FHIR `Resource.identifier` (system nami
   90000).
 - **event-date (`[FHIR-MAP-32]`):** on an Observation with a static code, an item whose one eventType holds no content;
   no `alsoEmit`, `split` or `effective`.
+- **vector (`[FHIR-MAP-34]`):** on an Observation with a static code, no `alsoEmit`, `split` or `effective`; one
+  eventType, an object whose properties are exactly `vectors` and `source` and whose `source` properties are exactly
+  `key`, `sourceData`, `engineVersion`, `modelVersion`, `annotations` (the field-list guard, twin of hds-fhir-js
+  `check:pack`), every dimension a number from 0 to 1; the block's components are exactly the dimensions; component
+  codes unique in the block, none the block's code, none the HDS item coding.
+- **coded-components (`[FHIR-MAP-35]`):** on an Observation with a static code, no `alsoEmit`, `split` or
+  `effective`; a composite item whose components are `select` fields, every option of each mapped, each answer coding
+  once per component; component codes unique in the block, none the block's code; no HDS item coding; every composite
+  field a component or ignored.
 - **An Observation without a value (`[FHIR-MAP-33]`):** only on an item whose eventTypes hold no content (the renderer
   would drop it).
 - **Categories (`[FHIR-PACK-1]`):** `https://hds.ngo/fhir/CodeSystem/observation-category|hds-item`, the generic

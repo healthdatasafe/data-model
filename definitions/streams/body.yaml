@@ -352,17 +352,21 @@ children:
             label:
               en: "Vulva Wetness Feeling"
               fr: "Sensation d'humidité vulvaire"
+      # Relabelled in plan 133 phase 2 (it was "Vulva Mucus" and "Vulva Mucus Inspect"): the observation and its count
+      # share one consent row, which reads "Cervical fluid › Cervical fluid observations". `consentOptIn` as every
+      # fertility row.
       - id: body-vulva-mucus
-        name: Vulva Mucus
+        name: Cervical fluid
         label:
-          en: "Vulva Mucus"
+          en: "Cervical fluid"
           fr: "Glaire cervicale"
         children:
           - id: body-vulva-mucus-inspect
-            name: Vulva Mucus Inspect
+            name: Cervical fluid observations
             label:
-              en: "Vulva Mucus Inspect"
-              fr: "Observation de la glaire cervicale"
+              en: "Cervical fluid observations"
+              fr: "Observations de la glaire cervicale"
+            consentOptIn: true
           - id: body-vulva-mucus-stretch
             name: Vulva Mucus Stretch
             label:
@@ -370,6 +374,7 @@ children:
               fr: "Filance de la glaire cervicale"
       - id: body-vulva-cervix-position
         name: Cervical Position
+        consentOptIn: true
       # `consentOptIn` (plan 133, FHIR-MAPPING.md § SMART scopes): the grant root of Observation|fertility for the
       # bleeding and its four qualifiers, offered unticked. Its row is labelled "Vaginal bleeding intensity"; the
       # description, shown under the row in every language of the pack, says what else ticking it discloses.

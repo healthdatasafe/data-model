@@ -116,13 +116,13 @@
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-vulva\"]/children[id=\"body-vulva-mucus\"]/label": {
-      "en": "Vulva Mucus",
+      "en": "Cervical fluid",
       "text": "Muco cervical",
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-vulva\"]/children[id=\"body-vulva-mucus\"]/children[id=\"body-vulva-mucus-inspect\"]/label": {
-      "en": "Vulva Mucus Inspect",
-      "text": "Observação do muco cervical",
+      "en": "Cervical fluid observations",
+      "text": "Observações do muco cervical",
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-vulva\"]/children[id=\"body-vulva-mucus\"]/children[id=\"body-vulva-mucus-stretch\"]/label": {
@@ -1285,6 +1285,11 @@
     "body-vulva-bleeding/options[value=0.95]/label": {
       "en": "Very heavy",
       "text": "Muito intenso",
+      "status": "draft"
+    },
+    "body-vulva-bleeding/options[value=0.5]/label": {
+      "en": "Bleeding (amount not stated)",
+      "text": "Sangramento (intensidade não informada)",
       "status": "draft"
     },
     "body-vulva-bleeding-browndark/label": {
@@ -4455,6 +4460,11 @@
     "fertility-sexual-activity/options[value=\"protected\"]/label": {
       "en": "Protected intercourse (unspecified method)",
       "text": "Relação sexual protegida (método não especificado)",
+      "status": "draft"
+    },
+    "fertility-sexual-activity/options[value=\"unspecified\"]/label": {
+      "en": "Intercourse, protection not stated",
+      "text": "Relação sexual, proteção não informada",
       "status": "draft"
     },
     "fertility-genital-contact/label": {

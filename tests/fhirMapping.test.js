@@ -15,7 +15,9 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
   const coding = (code, system = 'http://loinc.org') => ({ system, code, display: `display ${code}` });
   // plan 133 fertility: the 10 grant roots of Observation|fertility, all offered unticked, with the two home tests and the
   // five quantitative urine hormones of Observation|laboratory (hCG; LH, E3G, PdG, FSH: perki 2026-11-27, F5)
-  const FERTILITY_ROOTS = ['body-vulva-bleeding', 'body-vulva-menstrual-cup', 'fertility-cycles-fertile-window', 'fertility-cycles-lh-peak-day', 'fertility-cycles-ovulation', 'fertility-cycles-peak-day', 'fertility-cycles-period', 'fertility-cycles-start', 'fertility-genital-contact', 'fertility-sexual-activity'];
+  // Phase 2 adds 8: the cervical fluid (its observation and count), the cervix, the four averages, regularity, time trying.
+  const FERTILITY_ROOTS_P2 = ['body-vulva-cervix-position', 'body-vulva-mucus-inspect', 'fertility-cycles-average-length', 'fertility-cycles-average-luteal-phase', 'fertility-cycles-average-peak-day', 'fertility-cycles-average-period', 'fertility-cycles-regularity', 'fertility-ttc-duration'];
+  const FERTILITY_ROOTS = ['body-vulva-bleeding', 'body-vulva-menstrual-cup', 'fertility-cycles-fertile-window', 'fertility-cycles-lh-peak-day', 'fertility-cycles-ovulation', 'fertility-cycles-peak-day', 'fertility-cycles-period', 'fertility-cycles-start', 'fertility-genital-contact', 'fertility-sexual-activity', ...FERTILITY_ROOTS_P2].sort();
   const URINE_HORMONES = ['body-urine-hormones-lh', 'body-urine-hormones-e3g', 'body-urine-hormones-pdg', 'body-urine-hormones-fsh', 'body-urine-hormones-hcg'];
   const FERTILITY_OPT_IN = [...FERTILITY_ROOTS, 'fertility-test-opk', 'fertility-test-pregnancy', ...URINE_HORMONES];
 
@@ -388,12 +390,13 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       const codes = (options) => Object.fromEntries(Object.entries(options).map(([k, c]) => [k, `${c.system === FERT ? 'FERT' : c.system === SCT ? 'SCT' : c.system} ${c.code}`]));
       const bleeding = block('body-vulva-bleeding');
       assert.deepStrictEqual(bleeding.code, hds('body-vulva-bleeding'));
-      assert.deepStrictEqual(codes(bleeding.value.options), { 0: 'FERT bleeding-none', 0.08: 'FERT bleeding-spotting', 0.2: 'FERT bleeding-very-light', 0.35: 'FERT bleeding-light', 0.55: 'FERT bleeding-moderate', 0.75: 'FERT bleeding-heavy', 0.95: 'FERT bleeding-very-heavy' });
+      // 0.5, the amount not stated (B-2026-11-27-55, FHIR-ITEM-22), is the one SNOMED CT answer
+      assert.deepStrictEqual(codes(bleeding.value.options), { 0: 'FERT bleeding-none', 0.08: 'FERT bleeding-spotting', 0.2: 'FERT bleeding-very-light', 0.35: 'FERT bleeding-light', 0.55: 'FERT bleeding-moderate', 0.75: 'FERT bleeding-heavy', 0.95: 'FERT bleeding-very-heavy', 0.5: 'SCT 289530006' });
       assert.deepStrictEqual(Object.fromEntries(Object.entries(bleeding.value.alsoMatch).map(([k, l]) => [k, l.map((c) => c.code)])), { 0.08: ['9126005'], 0.55: ['289539007'] });
       assert.deepStrictEqual(codes(block('body-vulva-menstrual-cup').value.options), { 0.35: 'FERT cup-fill-light', 0.55: 'FERT cup-fill-moderate', 0.75: 'FERT cup-fill-heavy' });
       const sex = block('fertility-sexual-activity');
       assert.deepStrictEqual(sex.code, { system: SCT, code: '364316005', display: 'Sexual intercourse observable' });
-      assert.deepStrictEqual(codes(sex.value.options), { fertile: 'SCT 2314005', protected: 'SCT 63537005', incomplete: 'FERT intercourse-without-ejaculation', withdrawal: 'FERT intercourse-withdrawal', condom: 'FERT intercourse-condom', 'cervical-barrier': 'FERT intercourse-cervical-barrier' });
+      assert.deepStrictEqual(codes(sex.value.options), { fertile: 'SCT 2314005', protected: 'SCT 63537005', incomplete: 'FERT intercourse-without-ejaculation', withdrawal: 'FERT intercourse-withdrawal', condom: 'FERT intercourse-condom', 'cervical-barrier': 'FERT intercourse-cervical-barrier', unspecified: 'SCT 70256003' });
       const lab = { us: 'http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab', ips: 'http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips' };
       const preg = block('fertility-test-pregnancy');
       assert.deepStrictEqual([preg.category, preg.code.code, preg.alsoMatch.map((c) => c.code), preg.profiles], ['laboratory', '2106-3', ['80384-1'], lab]);
@@ -402,9 +405,10 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       assert.deepStrictEqual([opk.category, opk.code, opk.profiles], ['laboratory', hds('fertility-test-opk'), lab]);
       assert.deepStrictEqual(codes(opk.value.options), { '-1': 'SCT 260385009', 0: 'SCT 82334004', 0.5: 'FERT ovulation-test-high', 1: 'SCT 10828004' });
       assert.deepStrictEqual(itemsById['fertility-test-opk'].options.find((o) => o.value === 0.5).label, { en: 'High (approaching peak)', fr: 'Élevé (approche du pic)' });
-      // 16 blocks; 10 grant roots of Observation|fertility; the two tests join the laboratory key
+      // 16 blocks; 10 grant roots of Observation|fertility; the two tests join the laboratory key. Phase 2 adds 9
+      // fertility blocks and 8 roots (FHIR-ITEM-22).
       const fertility = Object.entries(itemsById).filter(([, i]) => i.fhir?.category === 'fertility').map(([k]) => k);
-      assert.strictEqual(fertility.length, 14);
+      assert.strictEqual(fertility.length, 14 + 9);
       assert.deepStrictEqual(fhirScopes['Observation|fertility'], FERTILITY_ROOTS);
       for (const k of ['fertility-test-opk', 'fertility-test-pregnancy']) assert.ok(fhirScopes['Observation|laboratory'].includes(k), k);
       // every new row is offered unticked; the bleeding row says what else it grants
@@ -435,7 +439,98 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       for (const [lang, text] of Object.entries(b.description)) assert.ok(text.length > 0, lang);
       assert.deepStrictEqual(Object.keys(pack.items['fertility-test-opk'].options.find((o) => o.value === 0.5).label).sort(), ['de', 'en', 'es', 'fr', 'it', 'pt-BR']);
       assert.strictEqual(pack.fhirScopes['Observation|symptom'].length, 51);
-      assert.strictEqual(pack.fhirScopes['Observation|fertility'].length, 10);
+      assert.strictEqual(pack.fhirScopes['Observation|fertility'].length, 18);
+    });
+
+    it('[FHIR-ITEM-22] fertility charting (plan 133, phase 2): the cervical fluid as a vector, its count, the cervix as coded components, the four averages, regularity and time trying; 8 opt-in roots; the two "unspecified" options (B-2026-11-27-55)', () => {
+      const SCT = 'http://snomed.info/sct';
+      const FERT = 'https://hds.ngo/fhir/CodeSystem/fertility';
+      const ITEM = 'https://hds.ngo/fhir/CodeSystem/item';
+      const block = (k) => itemsById[k].fhir;
+      const fert = (code, display) => ({ system: FERT, code, display });
+      // the cervical fluid: 364286003, one component per dimension of the eventType, cf-<dimension in kebab case>
+      const mucus = block('body-vulva-mucus-inspect');
+      assert.deepStrictEqual([mucus.resourceType, mucus.category, mucus.code, mucus.profiles], ['Observation', 'fertility', { system: SCT, code: '364286003', display: 'Cervical mucus feature' }, {}]);
+      assert.strictEqual(mucus.value.kind, 'vector');
+      const kebab = (k) => k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+      const { eventTypesById } = require('../src/eventTypes');
+      const dims = Object.keys(eventTypesById('vulva-mucus-inspect/9d-vector').properties.vectors.properties);
+      assert.deepStrictEqual(Object.keys(mucus.value.components), dims);
+      for (const d of dims) assert.deepStrictEqual([mucus.value.components[d].system, mucus.value.components[d].code], [FERT, `cf-${kebab(d)}`], d);
+      assert.strictEqual(mucus.value.components.sensation.display, 'Vulvar sensation');
+      assert.deepStrictEqual(itemsById['body-vulva-mucus-inspect'].references.snomed, ['364286003']);
+      // its count: a quantity in {#}, the HDS item coding, on the same stream (one consent row)
+      assert.deepStrictEqual(block('body-vulva-mucus-inspect-count'), { resourceType: 'Observation', category: 'fertility', code: { system: ITEM, code: 'body-vulva-mucus-inspect-count', display: 'Cervical Fluid observation count' }, value: { kind: 'quantity', units: { 'count/generic': '{#}' } }, profiles: {} });
+      // the cervix: 364279006, SNOMED CT firm / soft and closed / open, HDS codes for height, tilt and the medium answers
+      const cervix = block('body-vulva-cervix-position');
+      assert.deepStrictEqual([cervix.code, cervix.value.kind], [{ system: SCT, code: '364279006', display: 'Uterine cervix feature' }, 'coded-components']);
+      const short = (c) => `${c.system === FERT ? 'FERT' : c.system === SCT ? 'SCT' : c.system} ${c.code}`;
+      const table = Object.fromEntries(Object.entries(cervix.value.components).map(([k, c]) => [k, { code: short(c.code), options: Object.fromEntries(Object.entries(c.options).map(([v, o]) => [v, short(o)])) }]));
+      assert.deepStrictEqual(table, {
+        height: { code: 'FERT cervix-height', options: { 0: 'FERT cervix-height-low', 0.5: 'FERT cervix-height-medium', 1: 'FERT cervix-height-high' } },
+        firmness: { code: 'SCT 364282001', options: { 0: 'SCT 289774005', 0.5: 'FERT cervix-firmness-medium', 1: 'SCT 289773004' } },
+        openness: { code: 'SCT 248924005', options: { 0: 'SCT 281128000', 0.5: 'FERT cervix-os-medium', 1: 'SCT 281127005' } },
+        tilt: { code: 'FERT cervix-tilt', options: { 0: 'FERT cervix-tilt-straight', 0.5: 'FERT cervix-tilt-medium', 1: 'FERT cervix-tilt-tilted' } }
+      });
+      // the averages: dated when reported, quantities; the peak day a cycle day number, never a duration
+      const quantity = (unit) => ({ kind: 'quantity', units: { 'time/d': unit } });
+      assert.deepStrictEqual([block('fertility-cycles-average-length').code, block('fertility-cycles-average-length').value], [{ system: SCT, code: '161716008', display: 'Usual length of menstrual cycle' }, quantity('d')]);
+      assert.deepStrictEqual([block('fertility-cycles-average-period').code, block('fertility-cycles-average-period').value], [{ system: SCT, code: '161715007', display: 'Usual duration of menstrual flow' }, quantity('d')]);
+      assert.deepStrictEqual([block('fertility-cycles-average-luteal-phase').code.system, block('fertility-cycles-average-luteal-phase').value], [ITEM, quantity('d')]);
+      assert.deepStrictEqual([block('fertility-cycles-average-peak-day').code.system, block('fertility-cycles-average-peak-day').value], [ITEM, quantity('{cycle-day}')]);
+      for (const k of ['fertility-cycles-average-length', 'fertility-cycles-average-period', 'fertility-cycles-average-luteal-phase', 'fertility-cycles-average-peak-day']) assert.strictEqual(block(k).effective, undefined, k);
+      // regularity: the SNOMED CT observable and findings, no-periods an HDS code and never 14302001 Amenorrhea
+      const reg = block('fertility-cycles-regularity');
+      assert.deepStrictEqual(reg.code, { system: SCT, code: '364307006', display: 'Regularity of menstrual cycle' });
+      assert.deepStrictEqual(reg.value.options, { regular: { system: SCT, code: '302757007', display: 'Regular periods' }, irregular: { system: SCT, code: '80182007', display: 'Irregular periods' }, 'no-periods': fert('no-current-periods', 'No current periods (as reported)') });
+      assert.ok(!JSON.stringify(reg).includes('14302001'));
+      // time trying: the HDS item coding (169449001 is a reference, not the code), one ttc-<option value> code per band
+      const ttc = block('fertility-ttc-duration');
+      assert.deepStrictEqual(ttc.code, { system: ITEM, code: 'fertility-ttc-duration', display: 'Time trying to conceive' });
+      assert.deepStrictEqual(Object.entries(ttc.value.options).map(([k, c]) => [k, c.system, c.code]), itemsById['fertility-ttc-duration'].options.map((o) => [o.value, FERT, `ttc-${o.value}`]));
+      assert.deepStrictEqual(itemsById['fertility-ttc-duration'].references.snomed, ['169449001']);
+      // 8 new roots, each its own row, offered unticked
+      const { streamsById } = require('../src/streams');
+      for (const s of FERTILITY_ROOTS_P2) {
+        assert.ok(fhirScopes['Observation|fertility'].includes(s), s);
+        assert.strictEqual(streamsById[s].consentOptIn, true, s);
+      }
+      // the cervical fluid row reads "Cervical fluid › Cervical fluid observations"
+      assert.deepStrictEqual(streamsById['body-vulva-mucus'].label, { en: 'Cervical fluid', fr: 'Glaire cervicale' });
+      assert.deepStrictEqual(streamsById['body-vulva-mucus-inspect'].label, { en: 'Cervical fluid observations', fr: 'Observations de la glaire cervicale' });
+      // B-2026-11-27-55: the two options are marked unspecified, the bleeding one listed last; the eventType admits the new value
+      const bleeding = itemsById['body-vulva-bleeding'];
+      assert.deepStrictEqual(bleeding.options.at(-1), { value: 0.5, label: { en: 'Bleeding (amount not stated)', fr: 'Saignement (intensité non précisée)' }, unspecified: true });
+      assert.deepStrictEqual(bleeding.options.filter((o) => o.unspecified).map((o) => o.value), [0.5]);
+      const sex = itemsById['fertility-sexual-activity'];
+      assert.deepStrictEqual(sex.options.find((o) => o.value === 'unspecified'), { value: 'unspecified', label: { en: 'Intercourse, protection not stated', fr: 'Rapport sexuel, protection non précisée' }, unspecified: true });
+      assert.deepStrictEqual(sex.options.filter((o) => o.unspecified).map((o) => o.value), ['unspecified']);
+      assert.ok(eventTypesById('reproductive-sexuality/detailed').enum.includes('unspecified'));
+      // no other item carries the marker
+      const marked = Object.entries(itemsById).filter(([, i]) => (i.options ?? []).some((o) => o.unspecified)).map(([k]) => k).sort();
+      assert.deepStrictEqual(marked, ['body-vulva-bleeding', 'fertility-sexual-activity']);
+    });
+
+    it('[FHIR-ITEM-23] the built pack: the two "unspecified" options and the relabelled cervical fluid streams have a text in every locale of the pack (plan 133, phase 2)', function () {
+      const packPath = path.join(__dirname, '../dist/pack.json');
+      if (!fs.existsSync(packPath)) return this.skip(); // npm run build has not run yet
+      const pack = JSON.parse(fs.readFileSync(packPath, 'utf-8'));
+      const option = pack.items['fertility-sexual-activity'].options.find((o) => o.value === 'unspecified');
+      if (option == null) return this.skip(); // dist/pack.json predates this release
+      const locales = ['de', 'en', 'es', 'fr', 'it', 'pt-BR'];
+      assert.deepStrictEqual(Object.keys(option.label).sort(), locales);
+      assert.strictEqual(option.unspecified, true);
+      const bleed = pack.items['body-vulva-bleeding'].options.find((o) => o.value === 0.5);
+      assert.deepStrictEqual([Object.keys(bleed.label).sort(), bleed.unspecified], [locales, true]);
+      const find = (list, id) => {
+        for (const s of list) {
+          if (s.id === id) return s;
+          const r = find(s.children ?? [], id);
+          if (r) return r;
+        }
+      };
+      for (const id of ['body-vulva-mucus', 'body-vulva-mucus-inspect']) assert.deepStrictEqual(Object.keys(find(pack.streams, id).label).sort(), locales, id);
+      assert.strictEqual(find(pack.streams, 'body-vulva-mucus-inspect').label.de, 'Beobachtungen des Zervixschleims');
     });
 
     it('[FHIR-ITEM-2] wellbeing-general-health: 5 levels, higher is better, LOINC answers on every option', () => {
@@ -724,6 +819,45 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       checkItem(g, 'g');
       g.fhir.value.units = { 'activity/plain': 'd' };
       assert.throws(() => checkItem(g, 'g'), /additional properties/);
+    });
+
+    it('[FHIR-SCH-11] vector: components (dimension → coding), nothing else; coded-components: components (field → { code, options }), nothing else; the option marker unspecified is true only (plan 133 fertility, phase 2)', () => {
+      const v = () => item('body-vulva-mucus-inspect');
+      checkItem(v(), 'v');
+      const a = v();
+      a.fhir.value.components = {};
+      assert.throws(() => checkItem(a, 'v'), /fewer than 1 properties/);
+      const b = v();
+      b.fhir.value.components.wetness = { code: coding('X') };
+      assert.throws(() => checkItem(b, 'v'), /must have required property 'system'/);
+      const c = v();
+      c.fhir.value.unit = '1';
+      assert.throws(() => checkItem(c, 'v'), /additional properties/);
+      const d = v();
+      d.fhir.value.components['Bad-key'] = coding('X');
+      assert.throws(() => checkItem(d, 'v'), /property name must be valid/);
+      const cc = () => item('body-vulva-cervix-position');
+      checkItem(cc(), 'c');
+      const e = cc();
+      delete e.fhir.value.components.tilt.options;
+      assert.throws(() => checkItem(e, 'c'), /must have required property 'options'/);
+      const f = cc();
+      f.fhir.value.components.tilt.options = {};
+      assert.throws(() => checkItem(f, 'c'), /fewer than 1 properties/);
+      const g = cc();
+      g.fhir.value.components.tilt.unit = '1';
+      assert.throws(() => checkItem(g, 'c'), /additional properties/);
+      // no per-option alsoMatch (v2 item 7, F12)
+      const h = cc();
+      h.fhir.value.components.tilt.alsoMatch = { 0: [coding('X')] };
+      assert.throws(() => checkItem(h, 'c'), /additional properties/);
+      // the option marker: true or absent
+      const i = item('body-vulva-bleeding');
+      i.options.at(-1).unspecified = false;
+      assert.throws(() => checkItem(i, 'b'), /must be equal to constant/);
+      const j = item('wellbeing-general-health');
+      j.options[0].unspecified = true;
+      checkItem(j, 'gh');
     });
 
     it('[FHIR-SCH-4] a code source is `{ from: datasource, field }`, `{ from: eventType, codings }`, `{ from: content, field, translate, unknown }` or `{ from: text, field }` and nothing else', () => {
@@ -1501,6 +1635,113 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       const e = s();
       e.fhir.code = coding('fertility-cycles-start', 'https://hds.ngo/fhir/CodeSystem/item');
       assert.throws(() => check(e, 'fertility-cycles-start'), /the item asserts LOINC/);
+    });
+
+    it('[FHIR-MAP-34] vector (plan 133 fertility, phase 2): an Observation with a static code, no alsoEmit, split or effective; the components name every dimension of the eventType; the content is exactly { vectors, source }, source exactly the five fields (the field-list guard)', () => {
+      const s = () => item('body-vulva-mucus-inspect');
+      const run = (it_) => check(it_, 'body-vulva-mucus-inspect');
+      run(s());
+      const a = s();
+      Object.assign(a.fhir, { resourceType: 'Condition', category: 'problem-list-item' });
+      assert.throws(() => run(a), /a Condition has no value\[x\]/);
+      const b = s();
+      b.fhir.alsoEmit = [coding('X')];
+      assert.throws(() => run(b), /value.kind "vector" takes no "alsoEmit"/);
+      const c = s();
+      c.fhir.effective = { from: 'span' };
+      assert.throws(() => run(c), /value.kind "vector" takes no "effective"/);
+      // every dimension, no other
+      const d = s();
+      delete d.fhir.value.components.color;
+      assert.throws(() => run(d), /value.components keys vs the eventType vectors must match exactly; missing \[color\], unknown \[\]/);
+      const e = s();
+      e.fhir.value.components.viscosity = coding('cf-viscosity', 'https://hds.ngo/fhir/CodeSystem/fertility');
+      assert.throws(() => run(e), /missing \[\], unknown \[viscosity\]/);
+      // codes unique in the block, none the block's own code, none the HDS item coding
+      const f = s();
+      f.fhir.value.components.color = structuredClone(f.fhir.value.components.wetness);
+      assert.throws(() => run(f), /the coding https:\/\/hds.ngo\/fhir\/CodeSystem\/fertility\|cf-wetness appears more than once/);
+      const g = s();
+      g.fhir.value.components.color = structuredClone(g.fhir.code);
+      assert.throws(() => run(g), /the coding http:\/\/snomed.info\/sct\|364286003 appears more than once/);
+      const h = s();
+      h.fhir.value.components.color = coding('body-vulva-mucus-inspect', 'https://hds.ngo/fhir/CodeSystem/item');
+      assert.throws(() => run(h), /is the HDS item coding, which names an item, never a dimension/);
+      // an item whose eventType is not a { vectors, source } object
+      const i = item('fertility-cycles-average-length');
+      i.fhir.value = s().fhir.value;
+      assert.throws(() => check(i, 'fertility-cycles-average-length'), /value.kind "vector": eventType "time\/d" is not an object/);
+      // the field-list guard: a field added to the content or to source fails the build until the renderers place it
+      const { eventTypesById } = require('../src/eventTypes');
+      const et = eventTypesById('vulva-mucus-inspect/9d-vector');
+      const saved = structuredClone(et);
+      const mutate = (fn, re) => {
+        try {
+          fn(et);
+          assert.throws(() => run(s()), re);
+        } finally {
+          for (const k of Object.keys(et)) delete et[k];
+          Object.assign(et, structuredClone(saved));
+        }
+      };
+      mutate((t) => { t.properties.notes = { type: 'string' }; }, /the content properties of eventType "vulva-mucus-inspect\/9d-vector" vs the fields the kind reads must match exactly; missing \[\], unknown \[notes\]/);
+      mutate((t) => { t.properties.source.properties.confidence = { type: 'number' }; }, /the source properties of eventType "vulva-mucus-inspect\/9d-vector" vs the fields the vector-source extension carries must match exactly; missing \[\], unknown \[confidence\]/);
+      mutate((t) => { delete t.properties.source.properties.annotations; }, /missing \[annotations\], unknown \[\]/);
+      mutate((t) => { t.properties.vectors.properties.color.maximum = 2; }, /dimension "color" of eventType "vulva-mucus-inspect\/9d-vector" is not a number from 0 to 1/);
+      run(s());
+      const { VECTOR_CONTENT_FIELDS, VECTOR_SOURCE_FIELDS } = require('../src/fhir');
+      assert.deepStrictEqual([VECTOR_CONTENT_FIELDS, VECTOR_SOURCE_FIELDS], [['vectors', 'source'], ['key', 'sourceData', 'engineVersion', 'modelVersion', 'annotations']]);
+    });
+
+    it('[FHIR-MAP-35] coded-components (plan 133 fertility, phase 2): an Observation with a static code on a composite of selects, every option of each field mapped, answer codings unique per component, component codes unique and not the block code; no alsoEmit, split or effective', () => {
+      const s = () => item('body-vulva-cervix-position');
+      const run = (it_) => check(it_, 'body-vulva-cervix-position');
+      run(s());
+      const a = s();
+      a.fhir.alsoEmit = [coding('X')];
+      assert.throws(() => run(a), /value.kind "coded-components" takes no "alsoEmit"/);
+      const b = s();
+      b.fhir.effective = { from: 'span' };
+      assert.throws(() => run(b), /value.kind "coded-components" takes no "effective"/);
+      const c = s();
+      c.fhir.split = { tilt: { code: coding('X'), unit: '1', profiles: {} } };
+      assert.throws(() => run(c), /value.kind "coded-components" takes no "split"/);
+      // a field left out is neither mapped nor ignored; an unknown component is no field
+      const d = s();
+      delete d.fhir.value.components.tilt;
+      assert.throws(() => run(d), /composite field "tilt" is neither mapped nor listed in "ignore"/);
+      const e = s();
+      e.fhir.value.components.position = structuredClone(e.fhir.value.components.tilt);
+      assert.throws(() => run(e), /component "position" is not a composite field/);
+      // every option mapped, no other
+      const f = s();
+      delete f.fhir.value.components.height.options['0.5'];
+      assert.throws(() => run(f), /value.components.height.options keys vs the field options must match exactly; missing \[0.5\]/);
+      const g = s();
+      g.fhir.value.components.height.options['0.25'] = coding('X');
+      assert.throws(() => run(g), /unknown \[0.25\]/);
+      // one answer coding per option within a component
+      const h = s();
+      h.fhir.value.components.height.options['1'] = structuredClone(h.fhir.value.components.height.options['0']);
+      assert.throws(() => run(h), /value.components.height.options: the coding https:\/\/hds.ngo\/fhir\/CodeSystem\/fertility\|cervix-height-low appears more than once/);
+      // component codes unique in the block and never the block's own code
+      const i = s();
+      i.fhir.value.components.tilt.code = structuredClone(i.fhir.value.components.height.code);
+      assert.throws(() => run(i), /the coding https:\/\/hds.ngo\/fhir\/CodeSystem\/fertility\|cervix-height appears more than once/);
+      const j = s();
+      j.fhir.value.components.tilt.code = structuredClone(j.fhir.code);
+      assert.throws(() => run(j), /the coding http:\/\/snomed.info\/sct\|364279006 appears more than once/);
+      const k = s();
+      k.fhir.value.components.tilt.options['1'] = coding('body-vulva-cervix-position', 'https://hds.ngo/fhir/CodeSystem/item');
+      assert.throws(() => run(k), /is the HDS item coding/);
+      // a select field only, on a composite item only
+      const l = item('fertility-delivery');
+      l.fhir = structuredClone(s().fhir);
+      l.fhir.value.components = { birthWeight: structuredClone(s().fhir.value.components.tilt) };
+      assert.throws(() => check(l, 'fertility-delivery'), /component "birthWeight" must be a "select" composite field, it is "number"/);
+      const m = item('body-vulva-bleeding');
+      m.fhir.value = s().fhir.value;
+      assert.throws(() => check(m, 'body-vulva-bleeding'), /value.kind "coded-components" needs a composite item/);
     });
 
     it('[FHIR-MAP-33] an Observation block without a value sits on an item whose eventType holds no content (plan 133 fertility, F1): the renderer would drop the content', () => {
@@ -2283,6 +2524,12 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       assert.deepStrictEqual(readLock().streams['fertility-cycles-period'], { pair: 'Observation|fertility', parent: 'fertility-cycles', items: ['fertility-cycles-period-end'] });
       assert.deepStrictEqual(readLock().streams['fertility-test-opk'], { pair: 'Observation|laboratory', parent: 'fertility', items: ['fertility-test-opk'] });
       for (const s of ['fertility', 'fertility-cycles', 'body-vulva']) assert.strictEqual(readLock().streams[s], undefined, s);
+      // phase 2: the cervical fluid stream with its two items, its parent never locked; the cervix and the summaries
+      assert.deepStrictEqual(readLock().streams['body-vulva-mucus-inspect'], { pair: 'Observation|fertility', parent: 'body-vulva-mucus', items: ['body-vulva-mucus-inspect', 'body-vulva-mucus-inspect-count'] });
+      assert.deepStrictEqual(readLock().streams['body-vulva-cervix-position'], { pair: 'Observation|fertility', parent: 'body-vulva', items: ['body-vulva-cervix-position'] });
+      assert.deepStrictEqual(readLock().streams['fertility-ttc-duration'], { pair: 'Observation|fertility', parent: 'fertility', items: ['fertility-ttc-duration'] });
+      for (const s of FERTILITY_ROOTS_P2) assert.strictEqual(readLock().streams[s].pair, 'Observation|fertility', s);
+      assert.strictEqual(readLock().streams['body-vulva-mucus'], undefined);
       assert.deepStrictEqual(mergeLock(readLock(), lockEntries(itemsById, fhirScopes)), readLock(), 'definitions/fhir/scopes.lock.json is not up to date');
       assert.ok(!JSON.stringify(fhirScopes).includes(UNMAPPED));
     });

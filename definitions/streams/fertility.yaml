@@ -43,16 +43,22 @@ children:
         label:
           en: "Cycles charted estimation"
           fr: "Nombre estimé de cycles observés"
+      # The recalled summaries (plan 133, phase 2): opt-in as every fertility row.
       - id: fertility-cycles-average-length
         name: Average Cycle Length
+        consentOptIn: true
       - id: fertility-cycles-average-period
         name: Average Period Length
+        consentOptIn: true
       - id: fertility-cycles-average-peak-day
         name: Average Peak Day
+        consentOptIn: true
       - id: fertility-cycles-average-luteal-phase
         name: Average Luteal Phase Length
+        consentOptIn: true
       - id: fertility-cycles-regularity
         name: Cycle regularity
+        consentOptIn: true
   - id: fertility-trainings
     name: Trainings
     label:
@@ -62,6 +68,7 @@ children:
     name: Trying to conceive / Avoiding pregnancy
   - id: fertility-ttc-duration
     name: Time trying to conceive
+    consentOptIn: true
   - id: fertility-sexual-activity
     name: Sexual Activity
     consentOptIn: true

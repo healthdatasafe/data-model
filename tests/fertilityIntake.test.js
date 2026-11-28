@@ -29,9 +29,11 @@ describe('[FIN] Fertility-intake items (3.44.0, 3.45.0)', () => {
       assert.ok(!values.some((v) => /sure|unknown/.test(v)));
     });
 
-    it('[FIN-REG-3] one dated event per answer, and no fhir block (no-periods stays uncoded)', () => {
+    it('[FIN-REG-3] one dated event per answer; the fhir block (plan 133, phase 2) codes no-periods as the HDS no-current-periods, never 14302001 Amenorrhea', () => {
       assert.strictEqual(item.repeatable, 'any');
-      assert.strictEqual(item.fhir, undefined);
+      assert.strictEqual(item.fhir.code.code, '364307006');
+      assert.deepStrictEqual(item.fhir.value.options['no-periods'], { system: 'https://hds.ngo/fhir/CodeSystem/fertility', code: 'no-current-periods', display: 'No current periods (as reported)' });
+      assert.ok(!JSON.stringify(item.fhir).includes('14302001'));
     });
   });
 
@@ -97,10 +99,13 @@ describe('[FIN] Fertility-intake items (3.44.0, 3.45.0)', () => {
       assert.ok(item.label.fr && item.description.fr && item.options.every((o) => o.label.fr));
     });
 
-    it('[FIN-TTC-3] one dated event per answer, no fhir block, the intention item unchanged', () => {
+    it('[FIN-TTC-3] one dated event per answer; the fhir block (plan 133, phase 2) codes each band, 169449001 is not the code; the intention item unchanged and unmapped', () => {
       assert.strictEqual(item.repeatable, 'any');
-      assert.strictEqual(item.fhir, undefined);
+      assert.strictEqual(item.fhir.code.system, 'https://hds.ngo/fhir/CodeSystem/item');
+      assert.strictEqual(item.fhir.value.options['on-break'].code, 'ttc-on-break');
+      assert.ok(!JSON.stringify(item.fhir).includes('169449001'));
       assert.strictEqual(itemsById['fertility-ttc-tta'].eventType, 'ratio/generic');
+      assert.strictEqual(itemsById['fertility-ttc-tta'].fhir, undefined);
     });
   });
 

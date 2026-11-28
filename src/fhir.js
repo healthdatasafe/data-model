@@ -82,6 +82,16 @@ const HDS_OBSERVATION_CATEGORY_SYSTEM = 'https://hds.ngo/fhir/CodeSystem/observa
 const GENERIC_CATEGORY_CODE = 'hds-item';
 
 /**
+ * The `vector` value kind (plan 133 fertility, phase 2) reads an object eventType by name: the content holds exactly
+ * `vectors` (the dimensions, each a component) and `source` (the method's reading, the extension
+ * https://hds.ngo/fhir/StructureDefinition/vector-source), and `source` exactly these fields. A field added to the
+ * eventType fails the build until the renderers place it (hds-fhir-js `check:pack` holds the same lists), so a new
+ * field never locks events out of an export.
+ */
+const VECTOR_CONTENT_FIELDS = ['vectors', 'source'];
+const VECTOR_SOURCE_FIELDS = ['key', 'sourceData', 'engineVersion', 'modelVersion', 'annotations'];
+
+/**
  * The resourceType whose block maps the questionnaire answer item (QUESTIONNAIRE.md § FHIR): no code, no category, no
  * value. The renderer reads the content by name (`requestEventId`, `answers`), so the block holds `resourceType` and
  * `profiles` only.
@@ -157,6 +167,8 @@ module.exports = {
   ALLERGY_FIELDS,
   ALLERGY_REACTION_SEVERITIES,
   ALLERGY_NONE_KNOWN_FIELDS,
+  VECTOR_CONTENT_FIELDS,
+  VECTOR_SOURCE_FIELDS,
   PATIENT_ELEMENTS,
   QUESTION_KEY_PATTERN,
   QUESTIONNAIRE_SUB_FIELD_TYPES,
@@ -529,6 +541,17 @@ function checkFhirMapping (key, item, itemEventTypes) {
       case 'event-date':
         checkEventDate(item, f, itemEventTypes, fail);
         break;
+      case 'vector':
+        checkVector(item, f, itemEventTypes, fail, sameSet);
+        // The dimension codes join the block's codings: unique, none the block's own code.
+        ownCodings.push(...Object.values(v.components));
+        break;
+      case 'coded-components':
+        checkCodedComponents(item, f, fail, sameSet, unique);
+        for (const k of Object.keys(v.components)) mappedFields.add(k);
+        // The component codes join the block's codings; the answer codings are unique per component.
+        ownCodings.push(...Object.values(v.components).map((c) => c.code));
+        break;
       case 'components':
         if (composite == null) fail('value.kind "components" needs a composite item');
         for (const k of Object.keys(v.components)) {
@@ -647,6 +670,69 @@ function checkEventDate (item, f, itemEventTypes, fail) {
   if (f.split != null) fail('value.kind "event-date" takes no "split"');
   if (f.effective != null) fail('value.kind "event-date" takes no "effective": the value is the event\'s date, never a span');
   if (itemEventTypes.length !== 1 || eventTypesById(itemEventTypes[0])?.type !== 'null') fail(`value.kind "event-date" needs an item whose one eventType holds no content (${PRESENCE_EVENT_TYPE}): the event is the date`);
+}
+
+/**
+ * What the two component kinds of plan 133 fertility phase 2 share: an Observation under a static code (the feature
+ * observed), no `alsoEmit`, no `split`, no `effective` (hds-fhir-js `isSupported` refuses them beside these kinds).
+ */
+function checkComponentObservation (kind, f, fail) {
+  if (f.resourceType !== 'Observation') fail(`value.kind "${kind}" applies to an Observation only`);
+  if (f.code.from != null) fail(`value.kind "${kind}" needs a static code: the feature its components describe`);
+  if (f.alsoEmit != null) fail(`value.kind "${kind}" takes no "alsoEmit"`);
+  if (f.split != null) fail(`value.kind "${kind}" takes no "split"`);
+  if (f.effective != null) fail(`value.kind "${kind}" takes no "effective"`);
+}
+
+/**
+ * A `vector` value (FHIR-MAPPING.md § Value kinds, plan 133 fertility phase 2): the stored vector as one component per
+ * dimension (valueQuantity, unit 1), the method's reading (`source`) in the vector-source extension. The block names
+ * every dimension of the eventType (`components`: dimension → coding), so the codes are in the pack and the lock review.
+ * The item's one eventType holds exactly `{ vectors, source }`, `source` exactly the five fields the extension carries
+ * (the field-list guard: a new field fails here, not on every event it would lock out), and every dimension is a
+ * number from 0 to 1 (the kind refuses any other). No component coding is the HDS item coding.
+ */
+function checkVector (item, f, itemEventTypes, fail, sameSet) {
+  checkComponentObservation('vector', f, fail);
+  if (itemEventTypes.length !== 1) fail('value.kind "vector" needs an item with exactly one eventType');
+  const t = itemEventTypes[0];
+  const et = eventTypesById(t);
+  if (et?.type !== 'object' || et.properties == null) fail(`value.kind "vector": eventType "${t}" is not an object { ${VECTOR_CONTENT_FIELDS.join(', ')} }`);
+  sameSet(`value.kind "vector": the content properties of eventType "${t}" vs the fields the kind reads`, Object.keys(et.properties), VECTOR_CONTENT_FIELDS);
+  const vectors = et.properties.vectors;
+  if (vectors?.type !== 'object' || vectors.properties == null) fail(`value.kind "vector": eventType "${t}" "vectors" is not an object of dimensions`);
+  sameSet('value.components keys vs the eventType vectors', Object.keys(f.value.components), Object.keys(vectors.properties));
+  for (const [k, d] of Object.entries(vectors.properties)) {
+    if (d.type !== 'number' || d.minimum !== 0 || d.maximum !== 1) fail(`value.kind "vector": dimension "${k}" of eventType "${t}" is not a number from 0 to 1`);
+  }
+  const source = et.properties.source;
+  if (source?.type !== 'object') fail(`value.kind "vector": eventType "${t}" "source" is not an object`);
+  sameSet(`value.kind "vector": the source properties of eventType "${t}" vs the fields the vector-source extension carries`, Object.keys(source.properties ?? {}), VECTOR_SOURCE_FIELDS);
+  for (const c of Object.values(f.value.components)) {
+    if (c.system === ITEM_SYSTEM) fail(`value.kind "vector": ${c.system}|${c.code} is the HDS item coding, which names an item, never a dimension`);
+  }
+}
+
+/**
+ * A `coded-components` value (FHIR-MAPPING.md § Value kinds, plan 133 fertility phase 2): a composite of selects as one
+ * component per field (valueCodeableConcept, the option's coding), the cervix position. Every component is a `select`
+ * composite field, every option of it mapped, each answer coding once in its component; the composite accounting of
+ * checkFhirMapping holds that every field is a component or ignored, and the component codes join the block's codings
+ * (unique, none the block's own code). No coding is the HDS item coding.
+ */
+function checkCodedComponents (item, f, fail, sameSet, unique) {
+  checkComponentObservation('coded-components', f, fail);
+  if (item.type !== 'composite' || item.composite == null) fail('value.kind "coded-components" needs a composite item');
+  for (const [k, c] of Object.entries(f.value.components)) {
+    const field = item.composite[k];
+    if (field == null) fail(`component "${k}" is not a composite field`);
+    if (field.type !== 'select') fail(`value.kind "coded-components": component "${k}" must be a "select" composite field, it is "${field.type}"`);
+    sameSet(`value.components.${k}.options keys vs the field options`, Object.keys(c.options), field.options.map((o) => String(o.value)));
+    unique(`value.components.${k}.options`, Object.values(c.options));
+    for (const coding of [c.code, ...Object.values(c.options)]) {
+      if (coding.system === ITEM_SYSTEM) fail(`value.kind "coded-components": ${coding.system}|${coding.code} is the HDS item coding, which names an item, never a component or an answer`);
+    }
+  }
 }
 
 /**
