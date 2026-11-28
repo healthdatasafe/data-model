@@ -1,6 +1,6 @@
 {
-  "version": "4.56.3",
-  "publicationDate": "2026-11-28T09:49:11.450Z",
+  "version": "4.57.0",
+  "publicationDate": "2026-11-28T12:15:50.949Z",
   "streams": [
     {
       "id": "activity",
@@ -23310,10 +23310,21 @@
             "it": "Femminile",
             "pt-BR": "Feminino"
           }
+        },
+        {
+          "value": "other",
+          "label": {
+            "en": "Other",
+            "fr": "Autre",
+            "de": "Anderes",
+            "es": "Otro",
+            "it": "Altro",
+            "pt-BR": "Outro"
+          }
         }
       ],
       "repeatable": "once",
-      "devNotes": "FHIR: rendered as Patient.gender, which is administrative gender, not biological sex. It is the one core Patient element for sex (US Core requires it), and for the two options here the codes coincide. Extensions such as US Core birth sex are not rendered from this item. The eventType also admits `notSet` and `other`, which are not options of this item and are not mapped.",
+      "devNotes": "FHIR: rendered as Patient.gender, which is administrative gender, not biological sex. It is the one core Patient element for sex (US Core requires it), and for the two options here (male, female, other) the codes coincide. Extensions such as US Core birth sex are not rendered from this item. `other` (4.57.0, as HealthKit biologicalSex) renders as administrative-gender `other`, and an imported Patient.gender `other` lands on it. The eventType also admits `notSet`, which is never an option: no event already means not set.",
       "fhir": {
         "resourceType": "Patient",
         "element": "gender",
@@ -23329,6 +23340,11 @@
               "system": "http://hl7.org/fhir/administrative-gender",
               "code": "female",
               "display": "Female"
+            },
+            "other": {
+              "system": "http://hl7.org/fhir/administrative-gender",
+              "code": "other",
+              "display": "Other"
             }
           }
         }
