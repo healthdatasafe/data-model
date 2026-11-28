@@ -80,7 +80,7 @@ Fixed for `version: 1`, whatever the implementation. No field can be added to it
 - **Bounds are inclusive.** `withinDays` in a rule is N times 24 hours before the test; in a date answer, N calendar days.
 - **`exists`**: at least one event. **`count`**: at least `min` events, imported duplicates included.
 - **`range`**, **`in`**: the latest event only. `in` is for a `select` item: `values` are some of its options, not all; a
-  stored value that is no option (`notSet`, `other` on `profile-sex`) is `no-data`; on a numeric scale, use `range`. **`age`**: whole years from the declared date.
+  stored value that is no option (`notSet` on `profile-sex`) is `no-data`; on a numeric scale, use `range`. **`age`**: whole years from the declared date.
 
 ## Score
 

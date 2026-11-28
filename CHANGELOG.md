@@ -1,5 +1,19 @@
 # Changelog
 
+## [4.57.0] - 2026-11-28
+
+Minor, additive: one option value (B-2026-11-27-60, perki's decision of 2026-11-28).
+
+### Added
+
+- **`profile-sex` option `other`** { en "Other", fr "Autre"; de, es, it, pt-BR drafts }, the third value HealthKit
+  `biologicalSex` has. FHIR renders it as `Patient.gender` `other` (administrative-gender). `notSet`, which the
+  eventType also admits, stays out: having no event already means not set. Writers that check options (hds-mcp-js
+  since 0.29.1) accept `other` once they load this pack; the account app and hds-webapp offer it at their next re-pin.
+- **Eligibility** (hds-lib `researchEligibility`): a stored `other` under an `in` rule on `profile-sex` is now `not-met`
+  (it was `no-data`, which asked the fallback question), and a rule may name `other` in its `values`.
+- ELIGIBILITY.md, FHIR-MAPPING.md and PROFILE.md say so; an imported `Patient.gender` `other` lands on the option.
+
 ## [4.56.3] - 2026-11-28
 
 Patch, documentation only. No key, type, option value or schema change.

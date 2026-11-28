@@ -5727,6 +5727,11 @@
       "text": "Feminino",
       "status": "draft"
     },
+    "profile-sex/options[value=\"other\"]/label": {
+      "en": "Other",
+      "text": "Outro",
+      "status": "draft"
+    },
     "profile-reproductive-stage/label": {
       "en": "Reproductive stage",
       "text": "Fase reprodutiva",
