@@ -1,9 +1,11 @@
 # Changelog
 
-## [Unreleased]
+## [4.58.0] - 2026-11-28
 
 Minor, additive: fertility charting in FHIR, phase 2 (plan 133), two "unspecified" options (B-2026-11-27-55) and the
-consent label check fix (B-2026-11-28-10). Renderer first: hds-fhir-js 0.23.0 knows the two new value kinds.
+consent label check fix (B-2026-11-28-10). hds-fhir-js 0.23.0 renders the two new value kinds; 0.22.0 and older serve
+the cervical fluid and the cervix generically and the other phase 2 blocks as mapped (checked), so the pack can ship
+first.
 
 ### Added
 
