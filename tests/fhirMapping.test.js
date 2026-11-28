@@ -1706,6 +1706,11 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       const c = s();
       c.fhir.split = { tilt: { code: coding('X'), unit: '1', profiles: {} } };
       assert.throws(() => run(c), /value.kind "coded-components" takes no "split"/);
+      // hds-fhir-js refuses an ignore on the kind (Fable diff review F1): a field is a component, never ignored
+      const ig = s();
+      delete ig.fhir.value.components.tilt;
+      ig.fhir.ignore = ['tilt'];
+      assert.throws(() => run(ig), /value.kind "coded-components" takes no "ignore"/);
       // a field left out is neither mapped nor ignored; an unknown component is no field
       const d = s();
       delete d.fhir.value.components.tilt;

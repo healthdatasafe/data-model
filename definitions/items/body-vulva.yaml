@@ -197,7 +197,8 @@ body-vulva-bleeding:
     whose amount the source did not state (HealthKit flow "unspecified", a "bleeding" mark with no
     grade): it is no point of the scale (`unspecified: true`), so a reader matching a stored number to
     its nearest option leaves it out, and it is listed last. It is period-level, as every value above
-    0.14 (MENSTRUAL-CYCLE.md). Importer-only for now: entry forms hide the marked option.
+    0.14 (MENSTRUAL-CYCLE.md). Importer-only for now: a form hides a marked option of a numeric select
+    (a form on an hds-forms-js older than the marker lists it last).
   # FHIR (plan 133): the HDS item coding (the item records any vaginal bleeding, mid-cycle spotting included, while
   # SNOMED CT 364308001 names menstrual blood loss only), the seven grades as codes of the HDS fertility system (no
   # terminology has the graded scale). An intermediate value is refused on render. The stream is offered unticked in a

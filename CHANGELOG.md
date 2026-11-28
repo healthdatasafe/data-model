@@ -19,7 +19,8 @@ consent label check fix (B-2026-11-28-10). Renderer first: hds-fhir-js 0.23.0 kn
   or `effective`; every component a `select` composite field with every option mapped, answer codings unique per
   component, component codes unique and none the block's code; no HDS item coding.
 - **Option marker `unspecified: true`** on a `select` option: an answer that states the observation without its grade
-  or detail. Readers matching a number to its nearest option leave it out; a form may hide it.
+  or detail. Readers matching a number to its nearest option leave it out; a form hides a marked option of a numeric
+  select (a scale) and offers a marked option of a string select.
 - **Nine `fhir` blocks, all `Observation|fertility`:** `body-vulva-mucus-inspect` (SNOMED CT 364286003, `vector`,
   `cf-*` codes of the HDS fertility system), `body-vulva-mucus-inspect-count` (`{#}`), `body-vulva-cervix-position`
   (SNOMED CT 364279006, `coded-components`: 364282001 firm 289774005 / soft 289773004, 248924005 closed 281128000 /

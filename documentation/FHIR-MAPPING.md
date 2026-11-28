@@ -811,7 +811,13 @@ body-vulva-cervix-position:
 **An option marked `unspecified: true`** (B-2026-11-27-55) states the observation without its grade or detail
 (bleeding "amount not stated", intercourse "protection not stated"). It is an option like any other for the block
 (mapped, rendered, imported); the marker is for readers: one that matches a stored number to its nearest option leaves
-it out, and a form may hide it.
+it out. A form hides a marked option of a numeric select (a scale: the bleeding `0.5`, written by importers only) and
+offers a marked option of a string select (intercourse, protection not stated). A form built on an hds-forms-js that
+predates the marker lists it last.
+
+**Reusing `vector` for another item** (e.g. `wellbeing-mood`, `mood/5d-vectors`): the field-list guard requires the
+eventType's `source` to hold exactly the five fields the extension carries; mood's has no `annotations`, so its reuse
+needs `annotations` on that eventType, or a per-eventType list in both guards (data-model and hds-fhir-js `check:pack`).
 
 ### Composite items: `components`, `split`, `ignore`
 
@@ -2434,10 +2440,10 @@ Cross-system: `sourceKey` corresponds to FHIR `Resource.identifier` (system nami
   `key`, `sourceData`, `engineVersion`, `modelVersion`, `annotations` (the field-list guard, twin of hds-fhir-js
   `check:pack`), every dimension a number from 0 to 1; the block's components are exactly the dimensions; component
   codes unique in the block, none the block's code, none the HDS item coding.
-- **coded-components (`[FHIR-MAP-35]`):** on an Observation with a static code, no `alsoEmit`, `split` or
-  `effective`; a composite item whose components are `select` fields, every option of each mapped, each answer coding
+- **coded-components (`[FHIR-MAP-35]`):** on an Observation with a static code, no `alsoEmit`, `split`, `effective`
+  or `ignore`; a composite item whose components are `select` fields, every option of each mapped, each answer coding
   once per component; component codes unique in the block, none the block's code; no HDS item coding; every composite
-  field a component or ignored.
+  field a component. `vector` takes no `ignore` either.
 - **An Observation without a value (`[FHIR-MAP-33]`):** only on an item whose eventTypes hold no content (the renderer
   would drop it).
 - **Categories (`[FHIR-PACK-1]`):** `https://hds.ngo/fhir/CodeSystem/observation-category|hds-item`, the generic

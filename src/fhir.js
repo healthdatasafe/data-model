@@ -682,6 +682,8 @@ function checkComponentObservation (kind, f, fail) {
   if (f.alsoEmit != null) fail(`value.kind "${kind}" takes no "alsoEmit"`);
   if (f.split != null) fail(`value.kind "${kind}" takes no "split"`);
   if (f.effective != null) fail(`value.kind "${kind}" takes no "effective"`);
+  // hds-fhir-js `isSupported` refuses an `ignore` on both kinds: such a block would build, then serve every event generically
+  if (f.ignore != null) fail(`value.kind "${kind}" takes no "ignore"`);
 }
 
 /**

@@ -739,7 +739,8 @@ const itemSchema = {
                 label: { $ref: 'defs.json#/definitions/localized' },
                 // An answer that states the observation without its grade or detail (plan 133, B-2026-11-27-55:
                 // bleeding "amount not stated", intercourse "protection not stated"): not a point of the scale, so a
-                // reader matching a stored number to its nearest option leaves it out, and a form may hide it.
+                // reader matching a stored number to its nearest option leaves it out. A form hides a marked option of
+                // a numeric select (a scale: the bleeding 0.5) and offers a marked option of a string select.
                 unspecified: { const: true }
               },
               required: ['value', 'label'],
