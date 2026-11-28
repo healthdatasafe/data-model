@@ -194,10 +194,56 @@ const defsSchema = {
     fhirValue: {
       type: 'object',
       properties: {
-        kind: { enum: ['quantity', 'scaled-quantity', 'ratio-quantity', 'coded', 'components', 'lab-result', 'fixed-coded', 'event-date'] }
+        kind: { enum: ['quantity', 'scaled-quantity', 'ratio-quantity', 'coded', 'components', 'lab-result', 'fixed-coded', 'event-date', 'vector', 'coded-components'] }
       },
       required: ['kind'],
       allOf: [
+        { // vector (plan 133 fertility, phase 2): an object eventType `{ vectors, source? }` (the cervical fluid 9D vector);
+          // `components`: vector dimension → coding, every dimension of the eventType. Renders one component per
+          // dimension present (valueQuantity, unit 1), no value[x], and `source` as the extension
+          // https://hds.ngo/fhir/StructureDefinition/vector-source. Its own kind: a renderer that does not know it skips
+          // the block instead of reading the vector as a value.
+          if: { properties: { kind: { const: 'vector' } } },
+          then: {
+            properties: {
+              kind: {},
+              components: {
+                type: 'object',
+                minProperties: 1,
+                propertyNames: { pattern: '^[a-z][a-zA-Z0-9]*$' },
+                additionalProperties: { $ref: 'defs.json#/definitions/fhirCoding' }
+              }
+            },
+            required: ['components'],
+            additionalProperties: false
+          }
+        },
+        { // coded-components (plan 133 fertility, phase 2): a composite of selects (the cervix position); `components`:
+          // composite field → `{ code, options }`, every option value of the field → coding. Renders one component per
+          // non-null field, valueCodeableConcept the option's coding. Its own kind, not a field of `components`: a
+          // renderer that does not know it skips the block instead of rendering an option as a quantity.
+          if: { properties: { kind: { const: 'coded-components' } } },
+          then: {
+            properties: {
+              kind: {},
+              components: {
+                type: 'object',
+                minProperties: 1,
+                additionalProperties: {
+                  type: 'object',
+                  properties: {
+                    code: { $ref: 'defs.json#/definitions/fhirCoding' },
+                    options: { type: 'object', minProperties: 1, additionalProperties: { $ref: 'defs.json#/definitions/fhirCoding' } }
+                  },
+                  required: ['code', 'options'],
+                  additionalProperties: false
+                }
+              }
+            },
+            required: ['components'],
+            additionalProperties: false
+          }
+        },
         { // event-date: no fields; the event's own date (`time`, at day precision) is the value, `valueDateTime`
           // (8665-2 "Last menstrual period start date"). Its own kind: a renderer that does not know it skips the block
           // instead of emitting a resource without its value.
@@ -690,7 +736,12 @@ const itemSchema = {
               nullable: false,
               properties: {
                 value: { type: ['number', 'string'] },
-                label: { $ref: 'defs.json#/definitions/localized' }
+                label: { $ref: 'defs.json#/definitions/localized' },
+                // An answer that states the observation without its grade or detail (plan 133, B-2026-11-27-55:
+                // bleeding "amount not stated", intercourse "protection not stated"): not a point of the scale, so a
+                // reader matching a stored number to its nearest option leaves it out. A form hides a marked option of
+                // a numeric select (a scale: the bleeding 0.5) and offers a marked option of a string select.
+                unspecified: { const: true }
               },
               required: ['value', 'label'],
               additionalProperties: false

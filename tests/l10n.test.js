@@ -102,8 +102,14 @@ describe('[L10N] Translations added at build', () => {
     const nested = [{ id: 'a', name: 'A', label: { en: 'Blood', it: 'Sangue' }, children: [{ id: 'c', name: 'C', label: { en: 'Other', it: 'Altro' } }] },
       { id: 'b', name: 'B', label: { en: 'Urine', it: 'Urina' }, children: [{ id: 'd', name: 'D', label: { en: 'Other', it: 'Altro' } }] }];
     assert.doesNotThrow(() => checkConsentLabels(nested, {}, { it: {} }));
-    const items = { x: { streamId: 'a', label: { en: 'X', it: 'Urina' } } };
-    assert.throws(() => checkConsentLabels(nested, items, { it: {} }), /streams a and b/);
+    const items = { x: { streamId: 'c', label: { en: 'X', it: 'Urina' } } };
+    assert.throws(() => checkConsentLabels(nested, items, { it: {} }), /streams c and b/);
+    // a root with its own label is named by it, not by its one item, as hds-fhir-js does (B-2026-11-28-10)
+    assert.doesNotThrow(() => checkConsentLabels(nested, { x: { streamId: 'a', label: { en: 'X', it: 'Urina' } } }, { it: {} }));
+    // a child's prefix is its parent's own label, before the parent's item: "Sangue › Altro" meets the stream so named
+    const parented = [{ id: 'a', name: 'A', label: { en: 'Blood', it: 'Sangue' }, children: [{ id: 'p', name: 'P', label: { en: 'Docs', it: 'Documenti' }, children: [{ id: 'q', name: 'Q', label: { en: 'Other', it: 'Altro' } }] }] },
+      { id: 'b', name: 'B', label: { en: 'x', it: 'Documenti › Altro' } }];
+    assert.throws(() => checkConsentLabels(parented, { y: { streamId: 'p', label: { en: 'Doc', it: 'Documento' } } }, { it: {} }), /streams q and b/);
   });
 
   it('[L10N9] a child with no text in the locale is read in English as a whole, as hds-fhir-js does', () => {

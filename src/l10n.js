@@ -202,8 +202,9 @@ function checkPublished (published, locales, doNotTranslate) {
 }
 
 /**
- * Two streams a person could not tell apart on a consent screen, in a locale added here: the label shown is the one of
- * the stream's only active item, else the stream's own, prefixed with its parent's in that language, else in English
+ * Two streams a person could not tell apart on a consent screen, in a locale added here: the label shown is a root's own
+ * label when it has one, else the one of the stream's only active item, else the stream's own, prefixed with its
+ * parent's name (the parent's own label first, else its item's) in that language, else in English
  * (hds-fhir-js `consentLabels` and `duplicateStreamLabels`, whose `check:pack` refuses a pack with duplicates). A stream
  * whose label has no text in the locale is read in English as a whole.
  */
@@ -216,12 +217,13 @@ function checkConsentLabels (streams, items, locales) {
   for (const locale of Object.keys(locales)) {
     const seen = new Map();
     const bare = (stream) => itemOf.get(stream.id)?.label ?? stream.label ?? { en: stream.name };
+    const parentName = (stream) => stream.label ?? bare(stream);
     (function visit (list, parent) {
       for (const stream of list) {
-        const texts = bare(stream);
+        const texts = parent == null && stream.label != null ? stream.label : bare(stream);
         const lang = texts[locale] === undefined ? 'en' : locale;
         const own = itemOf.get(stream.id) == null && stream.label != null && parent != null;
-        const up = own ? bare(parent)[lang] ?? bare(parent).en : undefined;
+        const up = own ? parentName(parent)[lang] ?? parentName(parent).en : undefined;
         const label = up === undefined ? texts[lang] : `${up} › ${texts[lang]}`;
         const key = label.trim().toLowerCase();
         if (seen.has(key)) throw new Error(`l10n: ${locale}: streams ${seen.get(key)} and ${stream.id} are both "${label}" on a consent screen`);
@@ -248,7 +250,7 @@ function checkConsentLabelLocales (streams, items, locales, doNotTranslate = [])
   (function visit (list, at) {
     for (const stream of list) {
       const here = `${at}[id=${JSON.stringify(stream.id)}]`;
-      const key = keyOf.get(stream.id);
+      const key = at === '' && stream.label != null ? null : keyOf.get(stream.id);
       const texts = (key != null ? items[key].label : stream.label) ?? { en: stream.name };
       const where = key != null ? `items.json ${escape(key)}/label` : `streamsTree.json ${here}/label`;
       const lacking = Object.keys(locales).filter((l) => typeof texts[l] !== 'string' || texts[l].trim() === '');

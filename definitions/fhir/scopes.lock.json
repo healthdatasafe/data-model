@@ -1107,11 +1107,26 @@
         "body-vulva-bleeding-postpartum"
       ]
     },
+    "body-vulva-cervix-position": {
+      "pair": "Observation|fertility",
+      "parent": "body-vulva",
+      "items": [
+        "body-vulva-cervix-position"
+      ]
+    },
     "body-vulva-menstrual-cup": {
       "pair": "Observation|fertility",
       "parent": "body-vulva",
       "items": [
         "body-vulva-menstrual-cup"
+      ]
+    },
+    "body-vulva-mucus-inspect": {
+      "pair": "Observation|fertility",
+      "parent": "body-vulva-mucus",
+      "items": [
+        "body-vulva-mucus-inspect",
+        "body-vulva-mucus-inspect-count"
       ]
     },
     "body-weight": {
@@ -1150,6 +1165,34 @@
       "parent": "documents",
       "items": []
     },
+    "fertility-cycles-average-length": {
+      "pair": "Observation|fertility",
+      "parent": "fertility-cycles",
+      "items": [
+        "fertility-cycles-average-length"
+      ]
+    },
+    "fertility-cycles-average-luteal-phase": {
+      "pair": "Observation|fertility",
+      "parent": "fertility-cycles",
+      "items": [
+        "fertility-cycles-average-luteal-phase"
+      ]
+    },
+    "fertility-cycles-average-peak-day": {
+      "pair": "Observation|fertility",
+      "parent": "fertility-cycles",
+      "items": [
+        "fertility-cycles-average-peak-day"
+      ]
+    },
+    "fertility-cycles-average-period": {
+      "pair": "Observation|fertility",
+      "parent": "fertility-cycles",
+      "items": [
+        "fertility-cycles-average-period"
+      ]
+    },
     "fertility-cycles-fertile-window": {
       "pair": "Observation|fertility",
       "parent": "fertility-cycles",
@@ -1185,6 +1228,13 @@
         "fertility-cycles-period-end"
       ]
     },
+    "fertility-cycles-regularity": {
+      "pair": "Observation|fertility",
+      "parent": "fertility-cycles",
+      "items": [
+        "fertility-cycles-regularity"
+      ]
+    },
     "fertility-cycles-start": {
       "pair": "Observation|fertility",
       "parent": "fertility-cycles",
@@ -1218,6 +1268,13 @@
       "parent": "fertility",
       "items": [
         "fertility-test-pregnancy"
+      ]
+    },
+    "fertility-ttc-duration": {
+      "pair": "Observation|fertility",
+      "parent": "fertility",
+      "items": [
+        "fertility-ttc-duration"
       ]
     },
     "lifestyle-tobacco-smoking": {

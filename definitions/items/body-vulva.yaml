@@ -19,6 +19,29 @@ body-vulva-mucus-inspect:
   devNotes: >-
     Stored as a 9-dimensional vector and convertible across charting methods (Apple Health,
     Creighton, Billings, Mira, …) through the cervical-fluid converter.
+  # FHIR (plan 133, phase 2): exported as stored, never a conversion (a converter or model release changes no exported
+  # resource). SNOMED CT 364286003 "Cervical mucus feature", one component per dimension present (valueQuantity, unit 1)
+  # in the HDS fertility system, no value[x]; `source` (method, reading, annotations, versions) in the extension
+  # https://hds.ngo/fhir/StructureDefinition/vector-source. Offered unticked in a SMART consent, with the count below.
+  references:
+    snomed: ["364286003"]
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: http://snomed.info/sct, code: "364286003", display: Cervical mucus feature }
+    value:
+      kind: vector
+      components:
+        threadiness: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cf-threadiness, display: Cervical fluid threadiness }
+        stretchability: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cf-stretchability, display: Cervical fluid stretchability }
+        lubricative: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cf-lubricative, display: Cervical fluid lubrication }
+        transparency: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cf-transparency, display: Cervical fluid transparency }
+        wetness: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cf-wetness, display: Cervical fluid wetness }
+        densityFluidity: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cf-density-fluidity, display: Cervical fluid density or fluidity }
+        sensation: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cf-sensation, display: Vulvar sensation }
+        mucusVolume: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cf-mucus-volume, display: Cervical fluid volume }
+        color: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cf-color, display: Cervical fluid color }
+    profiles: {}
 body-vulva-mucus-inspect-count:
   version: v1
   label:
@@ -34,6 +57,17 @@ body-vulva-mucus-inspect-count:
   devNotes: >-
     The Creighton FertilityCare protocol records the most-fertile observation of the day plus
     the number of times observations were made, typically at each bathroom visit.
+  # FHIR (plan 133, phase 2): a quantity Observation of its own in {#}, the HDS item coding (no code states "times the
+  # fluid was checked today"). It shares the stream, so the consent row, with the observation above.
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: body-vulva-mucus-inspect-count, display: Cervical Fluid observation count }
+    value:
+      kind: quantity
+      units:
+        count/generic: "{#}"
+    profiles: {}
 body-vulva-mucus-stretch:
   version: v1
   deprecated: true
@@ -152,13 +186,24 @@ body-vulva-bleeding:
       label:
         en: Very heavy
         fr: Très abondant
+    - value: 0.5
+      label:
+        en: Bleeding (amount not stated)
+        fr: Saignement (intensité non précisée)
+      unspecified: true
   repeatable: unlimited
   devNotes: >-
-    Subjective intensity, stored on `ratio/proportion` as 0..1.
+    Subjective intensity, stored on `ratio/proportion` as 0..1. Option 0.5 (B-2026-11-27-55) is bleeding
+    whose amount the source did not state (HealthKit flow "unspecified", a "bleeding" mark with no
+    grade): it is no point of the scale (`unspecified: true`), so a reader matching a stored number to
+    its nearest option leaves it out, and it is listed last. It is period-level, as every value above
+    0.14 (MENSTRUAL-CYCLE.md). Importer-only for now: a form hides a marked option of a numeric select
+    (a form on an hds-forms-js older than the marker lists it last).
   # FHIR (plan 133): the HDS item coding (the item records any vaginal bleeding, mid-cycle spotting included, while
   # SNOMED CT 364308001 names menstrual blood loss only), the seven grades as codes of the HDS fertility system (no
   # terminology has the graded scale). An intermediate value is refused on render. The stream is offered unticked in a
-  # SMART consent, and its description says what else its row grants (the four qualifiers below).
+  # SMART consent, and its description says what else its row grants (the four qualifiers below). The amount not
+  # stated (0.5) is SNOMED CT 289530006 "Bleeding from vagina": bleeding present and nothing else (B-2026-11-27-55).
   fhir:
     resourceType: Observation
     category: fertility
@@ -173,6 +218,7 @@ body-vulva-bleeding:
         "0.55": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: bleeding-moderate, display: Moderate bleeding }
         "0.75": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: bleeding-heavy, display: Heavy bleeding }
         "0.95": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: bleeding-very-heavy, display: Very heavy bleeding }
+        "0.5": { system: http://snomed.info/sct, code: "289530006", display: Bleeding from vagina }
       alsoMatch:
         "0.08": [{ system: http://snomed.info/sct, code: "9126005", display: Menstrual spotting }]
         "0.55": [{ system: http://snomed.info/sct, code: "289539007", display: Moderate vaginal bleeding }]
@@ -399,3 +445,42 @@ body-vulva-cervix-position:
             en: Tilted
             fr: Incliné
   repeatable: P1D
+  # FHIR (plan 133, phase 2): SNOMED CT 364279006 "Uterine cervix feature", one coded component per non-null field.
+  # Firmness and openness are the SNOMED CT observables with their firm / soft and closed / open findings; height,
+  # tilt and the three "medium" answers are codes of the HDS fertility system (no terminology has them). The SNOMED CT
+  # findings are defined for a clinician's examination; the self-check states the same feature, the performer is the
+  # patient. Tilt is a position-only field, never a fertility signal. Offered unticked in a SMART consent.
+  references:
+    snomed: ["364279006"]
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: http://snomed.info/sct, code: "364279006", display: Uterine cervix feature }
+    value:
+      kind: coded-components
+      components:
+        height:
+          code: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-height, display: Cervix height (self-checked) }
+          options:
+            "0": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-height-low, display: Cervix low }
+            "0.5": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-height-medium, display: Cervix medium height }
+            "1": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-height-high, display: Cervix high }
+        firmness:
+          code: { system: http://snomed.info/sct, code: "364282001", display: Consistency of uterine cervix }
+          options:
+            "0": { system: http://snomed.info/sct, code: "289774005", display: Cervix firm }
+            "0.5": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-firmness-medium, display: Cervix medium firmness }
+            "1": { system: http://snomed.info/sct, code: "289773004", display: Cervix soft }
+        openness:
+          code: { system: http://snomed.info/sct, code: "248924005", display: Patency of cervical os uteri }
+          options:
+            "0": { system: http://snomed.info/sct, code: "281128000", display: Cervical os closed }
+            "0.5": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-os-medium, display: Cervical os partly open }
+            "1": { system: http://snomed.info/sct, code: "281127005", display: Cervical os open }
+        tilt:
+          code: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-tilt, display: Cervix tilt (self-checked) }
+          options:
+            "0": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-tilt-straight, display: Cervix straight }
+            "0.5": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-tilt-medium, display: Cervix slightly tilted }
+            "1": { system: https://hds.ngo/fhir/CodeSystem/fertility, code: cervix-tilt-tilted, display: Cervix tilted }
+    profiles: {}

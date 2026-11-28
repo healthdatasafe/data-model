@@ -15,6 +15,17 @@ How HDS bleeding/flow items map to external systems.
 | 0.55 | Moderate | Modéré | Moderate menstrual flow |
 | 0.75 | Heavy | Abondant | Heavy menstrual flow |
 | 0.95 | Very heavy | Très abondant | Very heavy flow, may indicate menorrhagia |
+| 0.5 | Bleeding (amount not stated) | Saignement (intensité non précisée) | Bleeding whose amount the source did not state (listed last) |
+
+**`0.5`, the amount not stated** (B-2026-11-27-55, plan 133 phase 2): for a source that says bleeding happened and
+nothing about its amount (HealthKit flow `unspecified`, a "bleeding" mark with no grade). It is no point of the scale:
+the option carries `unspecified: true`, so a reader that matches a stored number to its nearest option (a short text,
+a chart band, a notation picker) leaves it out, and once it is an option a stored `0.45` to `0.52` must not read as
+"amount not stated". Entry forms hide it for now (importer-only). **It is period-level:** hds-lib `cyclePhaseAt` and
+doctor-dashboard `cycleModel` count any value above 0.14 as period flow, `0.5` included, which is right for the
+unspecified flow HealthKit and other sources record during a period. A statistic that averages flow reads it as a
+middle value, and a bar chart draws it at mid height: readers that draw it apart need their own change. FHIR: SNOMED
+CT `289530006` Bleeding from vagina (below).
 
 ### `body-vulva-bleeding-browndark` (activity/plain, checkbox)
 
@@ -34,7 +45,7 @@ Presence of blood clots during bleeding. Clinically significant when large (>2.5
 | `HKCategoryValueMenstrualFlow.medium` (3) | `body-vulva-bleeding` = 0.55 |
 | `HKCategoryValueMenstrualFlow.heavy` (4) | `body-vulva-bleeding` = 0.75 |
 | `HKCategoryValueMenstrualFlow.none` (5) | `body-vulva-bleeding` = 0.0 |
-| `HKCategoryValueMenstrualFlow.unspecified` (1) | No direct mapping |
+| `HKCategoryValueMenstrualFlow.unspecified` (1) | `body-vulva-bleeding` = 0.5 (amount not stated; the writer switches from 0.35 after the readers, plan 133) |
 | `intermenstrualBleeding` (separate type) | `body-vulva-bleeding` = 0.08 (Spotting) |
 
 Notes:
@@ -141,7 +152,7 @@ HDS category `fertility` (`https://hds.ngo/fhir/CodeSystem/observation-category`
 | `fertility-cycles-ovulation` | LOINC `11976-8` Ovulation date | `valueDateTime`, the ovulation day |
 | `fertility-cycles-period-end`, `-peak-day`, `-lh-peak-day` | the HDS item coding | none |
 | `fertility-cycles-fertile-window` | the HDS item coding | none; `effectivePeriod` first to last fertile day |
-| `body-vulva-bleeding` | the HDS item coding (the item includes mid-cycle spotting, while SNOMED CT 364308001 names menstrual blood loss only) | the seven grades as HDS fertility codes (`bleeding-none` … `bleeding-very-heavy`); 9126005 spotting and 289539007 moderate import only |
+| `body-vulva-bleeding` | the HDS item coding (the item includes mid-cycle spotting, while SNOMED CT 364308001 names menstrual blood loss only) | the seven grades as HDS fertility codes (`bleeding-none` … `bleeding-very-heavy`); 9126005 spotting and 289539007 moderate import only; `0.5` (amount not stated) SNOMED CT 289530006 Bleeding from vagina |
 | `body-vulva-bleeding-browndark`, `-miscarriage` | the HDS item coding (289537009 Passing altered blood imports as brown or dark) | none |
 | `body-vulva-bleeding-clots`, `-postpartum` | SNOMED CT 289532003 Passing clots vaginally, 289576005 Lochia present | none |
 | `body-vulva-menstrual-cup` | the HDS item coding | `cup-fill-light`, `-moderate`, `-heavy` |
@@ -158,8 +169,27 @@ HDS category `fertility` (`https://hds.ngo/fhir/CodeSystem/observation-category`
   (`hdsBasis: 'predicted'` is never rendered).
 - The bleeding row also grants clots, brown, postpartum and miscarriage bleeding: its stream description says so in
   every language of the pack.
-- A value-less marker is frozen once shipped (valid base R4); a future cervical fluid export (phase 2) carries the
-  observation as charted, never a converted code.
+- A value-less marker is frozen once shipped (valid base R4).
+
+**Phase 2 (plan 133).** Nine more blocks, 8 more opt-in rows:
+
+| Item | `code` | Value |
+|---|---|---|
+| `body-vulva-mucus-inspect` | SNOMED CT `364286003` Cervical mucus feature | kind `vector`: one component per dimension stated (`cf-threadiness` … `cf-color`, HDS fertility codes, unit `1`), the method's reading in the `vector-source` extension; the observation as charted, never a converted code |
+| `body-vulva-mucus-inspect-count` | the HDS item coding | quantity in `{#}` |
+| `body-vulva-cervix-position` | SNOMED CT `364279006` Uterine cervix feature | kind `coded-components` ([CERVICAL-POSITION.md](CERVICAL-POSITION.md)) |
+| `fertility-cycles-average-length` | SNOMED CT `161716008` Usual length of menstrual cycle | quantity in `d` |
+| `fertility-cycles-average-period` | SNOMED CT `161715007` Usual duration of menstrual flow | quantity in `d` |
+| `fertility-cycles-average-luteal-phase` | the HDS item coding | quantity in `d` |
+| `fertility-cycles-average-peak-day` | the HDS item coding | quantity in `{cycle-day}`, a cycle day number |
+| `fertility-cycles-regularity` | SNOMED CT `364307006` Regularity of menstrual cycle | `302757007`, `80182007`, HDS `no-current-periods` |
+| `fertility-ttc-duration` | the HDS item coding | HDS `ttc-<option value>` |
+
+- The cervical fluid row (the observation and its count, one stream) reads "Cervical fluid › Cervical fluid
+  observations"; the streams were "Vulva Mucus" and "Vulva Mucus Inspect" until this release.
+- Sexual activity `unspecified` "Intercourse, protection not stated" (B-2026-11-27-55) is SNOMED CT `70256003` Finding
+  of sexual intercourse, the parent of the two answers the item already emits; it is distinct from `protected`, which
+  states protection with no method.
 
 ## Design Rationale
 
@@ -290,7 +320,11 @@ An intake asks for summaries a person recalls rather than charts: the `fertility
 regularity (3.44.0) and time trying to conceive (3.45.0). **A recalled summary is dated when it is reported** (one
 event per answer, `time` at the date the answer is given), never back-dated to the period it summarises. It never
 carries `hdsTimePrecision: approx` to express the answer's vagueness: when present, `hdsTimePrecision` describes the
-report date, as on any event ([PARTIAL-DATES.md](PARTIAL-DATES.md)).
+report date, as on any event ([PARTIAL-DATES.md](PARTIAL-DATES.md)). In FHIR (plan 133, phase 2) each is an
+Observation of category `fertility` whose `effectiveDateTime` is the answer date, as every Observation renders: the
+average cycle length `161716008` and period `161715007` in `d`, the luteal phase in `d` and the peak day in
+`{cycle-day}` (a cycle day number, day 1 the start day) on the HDS item coding (no observable exists; LOINC `64700-8`
+is TRIAL and no import key).
 
 ### Cycle regularity, as reported (3.44.0)
 
@@ -301,14 +335,14 @@ beside the `fertility-cycles-average-*` items (site-agents#39). `select` on `fer
 |---|---|---|---|
 | `regular` | Regular | Réguliers | `302757007` Regular periods (finding) |
 | `irregular` | Irregular | Irréguliers | `80182007` Irregular periods (finding) |
-| `no-periods` | No current periods | Pas de règles actuellement | none |
+| `no-periods` | No current periods | Pas de règles actuellement | HDS `no-current-periods` "No current periods (as reported)" |
 
-The item references the observable `364307006` Regularity of menstrual cycle. "Not sure" is no answer: nothing is
-written. `no-periods` stays what the person reports: no reader derives amenorrhoea (`14302001`, a clinical judgement),
-a `condition-coded` entry or a `profile-reproductive-stage` from it, which is also why it exports uncoded. A person
-who charts has her regularity in her `fertility-cycles-start` events; a reader that has both prefers the derived one.
-The item has no `fhir` block, because a coded block must map every option and `no-periods` is deliberately uncoded.
-Never add one by coding `no-periods` as `14302001`. (No LOINC question code fits either, searched 2026-11-04.)
+The item references the observable `364307006` Regularity of menstrual cycle, its FHIR code (plan 133, phase 2).
+"Not sure" is no answer: nothing is written. `no-periods` stays what the person reports: no reader derives amenorrhoea
+(`14302001`, a clinical judgement), a `condition-coded` entry or a `profile-reproductive-stage` from it, which is also
+why it exports as an HDS code of the fertility system, not a SNOMED CT finding. Never code `no-periods` as
+`14302001`, and `14302001` never imports here. A person who charts has her regularity in her `fertility-cycles-start`
+events; a reader that has both prefers the derived one. (No LOINC question code fits, searched 2026-11-04.)
 
 ### Time trying to conceive (3.45.0)
 
@@ -334,9 +368,10 @@ writes the current intention there, dated the intake, for the four bands, and no
 written as a back-dated `fertility-ttc-tta` event with `hdsTimePrecision: approx`: "more than 2 years" has no date to
 approximate, and that would rewrite the intention timeline readers already use.
 
-SNOMED `169449001` Trying to conceive (finding). LOINC `64632-3` (PhenX, TRIAL) asks the same question as a number of
-months, so it is not this item's code. No `fhir` block: a band would need `Observation.valueRange`, which the fhir
-checker has no value kind for yet.
+SNOMED `169449001` Trying to conceive (finding), a reference only: it states trying, and `on-break` is a pause. LOINC
+`64632-3` (PhenX, TRIAL) asks the same question as a number of months, so it is not this item's code. FHIR (plan 133,
+phase 2): the HDS item coding with one HDS fertility code per band, named after the option value (`ttc-6-12-months`):
+bands are codes, not ranges.
 
 ## Coverline (3.24.0)
 

@@ -19,6 +19,19 @@ fertility-cycles-average-length:
   eventType: time/d
   type: number
   repeatable: once
+  # FHIR (plan 133, phase 2): SNOMED CT 161716008 "Usual length of menstrual cycle" (observable), a quantity in days,
+  # dated when reported. Offered unticked in a SMART consent.
+  references:
+    snomed: ["161716008"]
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: http://snomed.info/sct, code: "161716008", display: Usual length of menstrual cycle }
+    value:
+      kind: quantity
+      units:
+        time/d: d
+    profiles: {}
 fertility-cycles-average-period:
   version: v1
   label:
@@ -31,6 +44,19 @@ fertility-cycles-average-period:
   eventType: time/d
   type: number
   repeatable: once
+  # FHIR (plan 133, phase 2): SNOMED CT 161715007 "Usual duration of menstrual flow" (observable), a quantity in days,
+  # dated when reported. Offered unticked in a SMART consent.
+  references:
+    snomed: ["161715007"]
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: http://snomed.info/sct, code: "161715007", display: Usual duration of menstrual flow }
+    value:
+      kind: quantity
+      units:
+        time/d: d
+    profiles: {}
 fertility-cycles-average-peak-day:
   version: v2
   label:
@@ -52,6 +78,18 @@ fertility-cycles-average-peak-day:
     of fertility. v2 since 4.11.0 (B-2026-10-28-7): v1 said "typical cycle day of peak fertility", so an
     answer given before 4.11.0 may be an LH or monitor peak. No LH twin: a recalled average LH peak day
     is never written here; it gets its own item if an intake ever asks for it.
+  # FHIR (plan 133, phase 2): the HDS item coding (no observable for a peak day), a quantity in {cycle-day} (UCUM unit
+  # 1 with an annotation): a cycle day number, day 1 the start day, never a duration in d, which would read one day
+  # off. A v1 answer exported here may be an LH or monitor peak. Offered unticked in a SMART consent.
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: fertility-cycles-average-peak-day, display: Average mucus peak day }
+    value:
+      kind: quantity
+      units:
+        time/d: "{cycle-day}"
+    profiles: {}
 fertility-cycles-average-luteal-phase:
   version: v1
   label:
@@ -64,6 +102,17 @@ fertility-cycles-average-luteal-phase:
   eventType: time/d
   type: number
   repeatable: once
+  # FHIR (plan 133, phase 2): the HDS item coding (no observable for a luteal phase length; 1348298002 Luteal phase is
+  # a qualifier), a quantity in days, dated when reported. Offered unticked in a SMART consent.
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: fertility-cycles-average-luteal-phase, display: Average Luteal Phase Length }
+    value:
+      kind: quantity
+      units:
+        time/d: d
+    profiles: {}
 fertility-cycles-regularity:
   version: v1
   label:
@@ -95,9 +144,20 @@ fertility-cycles-regularity:
     condition-coded entry) or a profile-reproductive-stage from it. SNOMED 364307006 is the
     observable "Regularity of menstrual cycle"; the option findings, for export, are 302757007
     Regular periods and 80182007 Irregular periods; `no-periods` has no code short of
-    14302001 Amenorrhea, a clinical judgement the person has not stated, so it stays uncoded. That
-    is why the item has no fhir block: a coded block must map every option. Never add one by coding
-    `no-periods` as 14302001.
+    14302001 Amenorrhea, a clinical judgement the person has not stated, so it is the HDS code
+    `no-current-periods` "No current periods (as reported)" (plan 133, phase 2). Never code
+    `no-periods` as 14302001, and never import 14302001 here.
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: http://snomed.info/sct, code: "364307006", display: Regularity of menstrual cycle }
+    value:
+      kind: coded
+      options:
+        regular: { system: http://snomed.info/sct, code: "302757007", display: Regular periods }
+        irregular: { system: http://snomed.info/sct, code: "80182007", display: Irregular periods }
+        no-periods: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: no-current-periods, display: No current periods (as reported) }
+    profiles: {}
 fertility-cycles-ovulation:
   version: v1
   label:
@@ -432,9 +492,24 @@ fertility-ttc-duration:
     24 months), and a number would invent precision. `on-break` is a reported status that states no
     duration. The intention stays on fertility-ttc-tta, a sibling stream so a grant on one never covers
     the other: an intake writes the current intention there for the four bands, and nothing there for
-    `on-break`. SNOMED 169449001 Trying to conceive (finding). LOINC 64632-3 (PhenX, TRIAL) asks the
-    same question as a number of months, so it is not this item's code; no fhir block (a band needs a
-    range value, which the fhir checker has no kind for).
+    `on-break`. SNOMED 169449001 Trying to conceive (finding) states trying, and `on-break` is a pause, so
+    it is not this item's code. LOINC 64632-3 (PhenX, TRIAL) asks the same question as a number of
+    months, so it is not this item's code either. FHIR (plan 133, phase 2): the HDS item coding with one
+    HDS fertility code per band, named after the option value (`ttc-6-12-months`): bands are codes, not
+    ranges.
+  fhir:
+    resourceType: Observation
+    category: fertility
+    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: fertility-ttc-duration, display: Time trying to conceive }
+    value:
+      kind: coded
+      options:
+        less-than-6-months: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: ttc-less-than-6-months, display: Trying to conceive for less than 6 months }
+        6-12-months: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: ttc-6-12-months, display: Trying to conceive for 6 to 12 months }
+        1-2-years: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: ttc-1-2-years, display: Trying to conceive for 1 to 2 years }
+        more-than-2-years: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: ttc-more-than-2-years, display: Trying to conceive for more than 2 years }
+        on-break: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: ttc-on-break, display: Taking a break from trying to conceive }
+    profiles: {}
 fertility-sexual-activity:
   version: v1
   label:
@@ -472,9 +547,19 @@ fertility-sexual-activity:
       label:
         en: "Protected intercourse (unspecified method)"
         fr: "Rapport protégé (méthode non précisée)"
+    - value: 'unspecified'
+      label:
+        en: "Intercourse, protection not stated"
+        fr: "Rapport sexuel, protection non précisée"
+      unspecified: true
+  devNotes: >-
+    `unspecified` (B-2026-11-27-55) is intercourse whose source did not say whether protection was
+    used (HealthKit `protectionUsed` absent, a plain intercourse mark): distinct from `protected`,
+    which states protection with no method. Marked `unspecified: true`; offered in entry forms.
   # FHIR (plan 133): SNOMED CT 364316005 "Sexual intercourse observable"; one coding per option. The SNOMED CT concepts
   # that once named withdrawal, condom use and incomplete intercourse are inactive, so those answers are codes of the
-  # HDS fertility system (documentation/FHIR-MAPPING.md, Fertility charting).
+  # HDS fertility system (documentation/FHIR-MAPPING.md, Fertility charting). `unspecified` is SNOMED CT 70256003
+  # "Finding of sexual intercourse", the parent of the two SNOMED CT answers.
   references:
     snomed: ["364316005"]
   fhir:
@@ -490,6 +575,7 @@ fertility-sexual-activity:
         withdrawal: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: intercourse-withdrawal, display: Intercourse with withdrawal before ejaculation }
         condom: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: intercourse-condom, display: Intercourse with a condom }
         cervical-barrier: { system: https://hds.ngo/fhir/CodeSystem/fertility, code: intercourse-cervical-barrier, display: Intercourse with a cervical barrier }
+        unspecified: { system: http://snomed.info/sct, code: "70256003", display: Finding of sexual intercourse }
     profiles: {}
 fertility-genital-contact:
   version: v1

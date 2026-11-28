@@ -1,5 +1,63 @@
 # Changelog
 
+## [4.58.0] - 2026-11-28
+
+Minor, additive: fertility charting in FHIR, phase 2 (plan 133), two "unspecified" options (B-2026-11-27-55) and the
+consent label check fix (B-2026-11-28-10). hds-fhir-js 0.23.0 renders the two new value kinds; 0.22.0 and older serve
+the cervical fluid and the cervix generically and the other phase 2 blocks as mapped (checked), so the pack can ship
+first.
+
+### Added
+
+- **Value kind `vector`**: an object eventType `{ vectors, source }` as one component per dimension (valueQuantity,
+  unit `1`), no `value[x]`, and `source` as the extension `https://hds.ngo/fhir/StructureDefinition/vector-source`
+  (sub-extensions `method`, `reading`, `annotations`, `modelVersion`, `engineVersion`). The block names every dimension
+  (`components`: dimension → coding). Build checks: an Observation with a static code, no `alsoEmit`, `split` or
+  `effective`; one eventType holding exactly `vectors` and `source`, `source` exactly the five fields (the field-list
+  guard, twin of hds-fhir-js `check:pack`), every dimension a number from 0 to 1; components exactly the dimensions,
+  codes unique and none the block's code or the HDS item coding.
+- **Value kind `coded-components`**: a composite of selects as one coded component per field stated
+  (`components`: field → `{ code, options }`). Build checks: an Observation with a static code, no `alsoEmit`, `split`
+  or `effective`; every component a `select` composite field with every option mapped, answer codings unique per
+  component, component codes unique and none the block's code; no HDS item coding.
+- **Option marker `unspecified: true`** on a `select` option: an answer that states the observation without its grade
+  or detail. Readers matching a number to its nearest option leave it out; a form hides a marked option of a numeric
+  select (a scale) and offers a marked option of a string select.
+- **Nine `fhir` blocks, all `Observation|fertility`:** `body-vulva-mucus-inspect` (SNOMED CT 364286003, `vector`,
+  `cf-*` codes of the HDS fertility system), `body-vulva-mucus-inspect-count` (`{#}`), `body-vulva-cervix-position`
+  (SNOMED CT 364279006, `coded-components`: 364282001 firm 289774005 / soft 289773004, 248924005 closed 281128000 /
+  open 281127005, HDS codes for height, tilt and the three medium answers), `fertility-cycles-average-length`
+  (161716008, `d`), `-average-period` (161715007, `d`), `-average-luteal-phase` (HDS item coding, `d`),
+  `-average-peak-day` (HDS item coding, `{cycle-day}`), `fertility-cycles-regularity` (364307006: 302757007,
+  80182007, HDS `no-current-periods`) and `fertility-ttc-duration` (HDS item coding, HDS `ttc-<option value>`).
+  `references.snomed` on the mucus, cervix and the two SNOMED CT averages.
+- **`consentOptIn: true`** on the 8 new grant roots (`body-vulva-mucus-inspect`, `body-vulva-cervix-position`, the four
+  `fertility-cycles-average-*`, `fertility-cycles-regularity`, `fertility-ttc-duration`): 18 fertility rows offered
+  unticked. `scopes.lock.json`: the 8 streams under `Observation|fertility`, the mucus stream with its two items.
+- **`body-vulva-bleeding` option `0.5`** "Bleeding (amount not stated)" / "Saignement (intensité non précisée)", listed
+  last, `unspecified: true`, SNOMED CT 289530006 Bleeding from vagina. Period-level for hds-lib `cyclePhaseAt` and
+  doctor-dashboard `cycleModel` (above 0.14). Importer-only for now.
+- **`fertility-sexual-activity` option `unspecified`** "Intercourse, protection not stated" / "Rapport sexuel,
+  protection non précisée", `unspecified: true`, SNOMED CT 70256003 Finding of sexual intercourse; added to the
+  `reproductive-sexuality/detailed` enum. A writer validating against an older pack refuses it until its re-pin.
+- es, it, pt-BR, de drafts for the two option labels.
+
+### Changed
+
+- **Streams relabelled:** `body-vulva-mucus` "Vulva Mucus" → "Cervical fluid" (fr "Glaire cervicale" unchanged),
+  `body-vulva-mucus-inspect` "Vulva Mucus Inspect" → "Cervical fluid observations" (fr "Observations de la glaire
+  cervicale"); `name` follows `label.en`. The consent row reads "Cervical fluid › Cervical fluid observations". The
+  four locale entries carry the new English, as drafts.
+- devNotes of `fertility-cycles-regularity` and `fertility-ttc-duration` name their codes (they said "no fhir block").
+- FHIR-MAPPING.md (value kinds, the HDS fertility system now answer and component codes, the extension, import, build
+  checks, forward compatibility), MENSTRUAL-CYCLE.md (the `0.5` option and its period-level rule, phase 2 table,
+  recalled summaries), CERVICAL-POSITION.md (the SNOMED CT findings and the FHIR table).
+
+### Fixed
+
+- `checkConsentLabels` and `checkConsentLabelLocales` follow the hds-fhir-js rule: a root is named by its own label, a
+  child's parent prefix by the parent's own label first (B-2026-11-28-10).
+
 ## [4.57.0] - 2026-11-28
 
 Minor, additive: one option value (B-2026-11-27-60, perki's decision of 2026-11-28).
