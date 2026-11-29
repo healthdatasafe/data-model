@@ -1,0 +1,153 @@
+{
+  "$id": "https://model.datasafe.dev/json-schemas/hds-curation.json",
+  "title": "HDS clientData.hdsCuration",
+  "description": "On a value event: a third party (a professional, under her consent) curated the current version, which replaces the version in the event history at replacesModified. A role, never an identity; no previous value (it is the history version) and no free text. See documentation/PROVENANCE.md.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "activity",
+    "role",
+    "appliedBy",
+    "recorded",
+    "reason",
+    "changed"
+  ],
+  "properties": {
+    "activity": {
+      "description": "correct: the value was wrong and this version fixes it (FHIR Observation.status corrected). The list grows by addition (amend, verify, confirm, retract reserved).",
+      "type": "string",
+      "enum": [
+        "correct"
+      ]
+    },
+    "role": {
+      "description": "The curator's role, vocabulary professional-role (FHIR Provenance.agent.role). Never a name or an identifier. A reader reads a role it does not know as other.",
+      "type": "string",
+      "enum": [
+        "physician",
+        "midwife",
+        "nurse",
+        "pharmacist",
+        "psychologist",
+        "dietitian",
+        "physiotherapist",
+        "health-educator",
+        "other"
+      ]
+    },
+    "appliedBy": {
+      "description": "curator: the third party wrote this version with its own access; person: her app applied the third party's correction/entry-v1 (basedOn).",
+      "type": "string",
+      "enum": [
+        "curator",
+        "person"
+      ]
+    },
+    "accessId": {
+      "description": "With curator only: the id of the access that wrote this version (the event's modifiedBy then). Her app resolves a name from it; no name is stored.",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    },
+    "recorded": {
+      "description": "When this version was written, Unix seconds (FHIR Provenance.recorded).",
+      "type": "number",
+      "minimum": 0
+    },
+    "reason": {
+      "description": "Why (FHIR Provenance.reason): misread (the program or the reading was wrong), entry-error (she typed or picked it wrong), method-rule (a rule of the method gives another value), date-misplaced (the value belongs on another moment), other.",
+      "type": "string",
+      "enum": [
+        "misread",
+        "entry-error",
+        "method-rule",
+        "date-misplaced",
+        "other"
+      ]
+    },
+    "changed": {
+      "description": "The event fields that differ from the version replaced, at least one. A reader ignores an entry it does not know.",
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "enum": [
+          "type",
+          "content",
+          "time",
+          "duration",
+          "streamIds",
+          "clientData"
+        ]
+      }
+    },
+    "replacesModified": {
+      "description": "The modified (Unix seconds) of the version this one replaces: the key into the event history (FHIR Provenance.entity, role revision). Required with curator.",
+      "type": "number",
+      "minimum": 0
+    },
+    "basedOn": {
+      "description": "With person only: the id of the correction/entry-v1 event applied, also in clientData.related.",
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^[a-zA-Z0-9_-]+$"
+    }
+  },
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "activity": {},
+        "role": {},
+        "appliedBy": {
+          "enum": [
+            "curator"
+          ]
+        },
+        "accessId": {},
+        "recorded": {},
+        "reason": {},
+        "changed": {},
+        "replacesModified": {}
+      },
+      "required": [
+        "activity",
+        "role",
+        "appliedBy",
+        "recorded",
+        "reason",
+        "changed",
+        "accessId",
+        "replacesModified"
+      ]
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "activity": {},
+        "role": {},
+        "appliedBy": {
+          "enum": [
+            "person"
+          ]
+        },
+        "recorded": {},
+        "reason": {},
+        "changed": {},
+        "replacesModified": {},
+        "basedOn": {}
+      },
+      "required": [
+        "activity",
+        "role",
+        "appliedBy",
+        "recorded",
+        "reason",
+        "changed",
+        "basedOn"
+      ]
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
-  "commit": "4a4d70ec99d4228aa6bb7a3293317d8f92222090",
-  "commitShort": "4a4d70e",
+  "commit": "f6c6646980905d9cf8ebd21da6cf429adcbb4e88",
+  "commitShort": "f6c6646",
   "branch": "main",
-  "buildDate": "2026-11-29T17:05:51Z",
-  "publicationDate": "2026-11-29T17:05:38.814Z",
+  "buildDate": "2026-11-29T17:11:16Z",
+  "publicationDate": "2026-11-29T17:11:03.640Z",
   "files": [
     {
       "title": "Pack items & streams",
@@ -52,6 +52,10 @@
     {
       "title": "Json Schema clientData.hdsSourceGrid",
       "file": "json-schemas/hds-source-grid.json"
+    },
+    {
+      "title": "Json Schema clientData.hdsCuration",
+      "file": "json-schemas/hds-curation.json"
     },
     {
       "title": "Json Schema notification/alert-cmc content.hds, conversation kinds",
@@ -186,7 +190,7 @@
       "file": "converters/mood/l10n-pt-BR.json"
     }
   ],
-  "version": "4.58.1",
+  "version": "4.59.0",
   "license": "CC-BY-4.0",
-  "attribution": "HDS Data Model 4.58.1, © Health Data Safe, https://model.datasafe.dev, CC BY 4.0. Third-party code systems excluded: see https://model.datasafe.dev/LICENSE.txt"
+  "attribution": "HDS Data Model 4.59.0, © Health Data Safe, https://model.datasafe.dev, CC BY 4.0. Third-party code systems excluded: see https://model.datasafe.dev/LICENSE.txt"
 }
