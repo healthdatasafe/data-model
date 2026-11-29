@@ -207,7 +207,15 @@ Spotting is bleeding. Apps that separate it do so because spotting can occur bet
 **Why no cycle-day or cycle-phase item?** (decided 2026-10-15, B-2026-10-14-6)
 Both are derived from items the model already holds, and stored derived state goes stale (the same rule as cycle day
 in [`BLOOD-CHEMISTRY.md`](./BLOOD-CHEMISTRY.md)). Cycle day counts calendar days in the patient's time zone from the
-`fertility-cycles-start` event (day 1 = that day), not 86 400-second steps, which drift across DST. Phase follows from
+`fertility-cycles-start` event (day 1 = that day), not 86 400-second steps, which drift across DST. An event known
+only to the day (`clientData.hdsTimePrecision` `day`, `time` at 12:00 UTC: [`PARTIAL-DATES.md`](./PARTIAL-DATES.md))
+is on the calendar date of its `time` **in UTC**, whatever the patient's zone: a boundary, or an observation dated by
+its day (bleeding, mucus, a daily log entry). A span starting on such an event ends on the UTC date of
+`time + duration` (the fertile window's last day). Any other event (`minute`, or no precision) is on its calendar date
+in the patient's zone. The day being numbered ("today") is always the patient's local date. A source that gives a
+date and no time of day (Mira's cycle dates and daily logs; the FEMM, Read Your Body and Cyclefem imports) writes
+`day` for those facts, and keeps an exact time where it has one (a hormone reading, a timed temperature). Read in a
+local zone instead, 12:00 UTC is already the next day from UTC+12 eastward. Phase follows from
 the boundary items: menstrual from `fertility-cycles-start` to `fertility-cycles-period-end`, follicular from
 `-period-end` until ovulation (or the fertile window, when ovulation is absent), the fertile window from its own item,
 luteal after `fertility-cycles-ovulation` until the next start. A derivation must report its basis (confirmed /
