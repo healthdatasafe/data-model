@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.58.1] - 2026-11-29
+
+Patch, documentation only: a clarification of how a cycle day is counted, implemented by hds-lib 2.86.0 and later.
+
+### Changed
+
+- **MENSTRUAL-CYCLE.md, cycle day:** an event known only to the day (`hdsTimePrecision` `day`) is on the UTC date of
+  its `time` (and a span on the UTC date of its end), whatever the patient's zone; any other event on its date in the
+  patient's zone; "today" is always the patient's local date. It restates PARTIAL-DATES.md "Read the calendar fields
+  in UTC" for the cycle helpers, and names the sources that write `day` (Mira, FEMM, Read Your Body, Cyclefem) and
+  the timed facts they keep (B-2026-11-27-56).
+
 ## [4.58.0] - 2026-11-28
 
 Minor, additive: fertility charting in FHIR, phase 2 (plan 133), two "unspecified" options (B-2026-11-27-55) and the
