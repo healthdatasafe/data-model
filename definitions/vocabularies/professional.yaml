@@ -2,7 +2,7 @@
 # identity: the writer declares it. `snomed` is the SCTID of the occupation, verified active on the International
 # 20260201 release (reference/snomed-db); `other` is uncoded and its label neutral, since a reader also shows it for a
 # role it does not know. The eventType enum is the contract (src/vocabularies.js checks that these values equal it, in
-# order). `binds` is a list so that a later eventType (an appointment) can reuse it. Append-only: a new role is a minor
+# order); clientData.hdsCuration.role (4.59.0, src/schemas/clientDataKeys.js) is pinned to them by [CUR-KEY-5]. `binds` is a list so that a later eventType (an appointment) can reuse it. Append-only: a new role is a minor
 # release; a key is never renamed or removed.
 
 professional-role:

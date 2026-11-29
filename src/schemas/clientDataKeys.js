@@ -2,7 +2,7 @@
 // Most keys are conventions defined in prose; these have a closed shape, so it is pinned here, tested
 // (tests/hdsReader.test.js, tests/conversation.test.js) and published as json-schemas/hds-source-anchor.json,
 // hds-extraction.json, hds-document-pending.json, hds-document-values.json and hds-printed-in.json (4.26.0), and
-// hds-source-grid.json (4.51.0).
+// hds-source-grid.json (4.51.0), hds-curation.json (4.59.0).
 // The eventType `message/hds-reader-v1` inlines the same shapes (no `$ref` in event type schemas, AGENTS.md), and a
 // test pins each copy to the schema below.
 // Portable subset: compiles under draft-04 (the cores) and draft-07, so no const, not, if/then/else or $ref. Compile
@@ -22,10 +22,12 @@ const hdsExtraction = extractionSchema();
 const hdsDocumentPending = documentPendingSchema();
 const hdsDocumentValues = documentValuesSchema();
 const hdsPrintedIn = printedInSchema();
+const hdsCuration = curationSchema();
 
 module.exports = {
   hdsSourceAnchor,
   hdsSourceGrid,
+  hdsCuration,
   hdsExtraction,
   hdsDocumentPending,
   hdsDocumentValues,
@@ -192,6 +194,76 @@ function printedInSchema () {
   };
 }
 
+// On a value event, 4.59.0: a third party curated the current version (PROVENANCE.md § clientData.hdsCuration).
+// `role` is the vocabulary professional-role (a test pins the enum to it, in order). The two closed oneOf branches
+// carry the conditional fields in the portable subset: a curator with accessId and replacesModified, never basedOn;
+// the person with basedOn, never accessId.
+function curationSchema () {
+  const id = { type: 'string', maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$' };
+  const properties = {
+    activity: {
+      description: 'correct: the value was wrong and this version fixes it (FHIR Observation.status corrected). The list grows by addition (amend, verify, confirm, retract reserved).',
+      type: 'string',
+      enum: ['correct']
+    },
+    role: {
+      description: 'The curator\'s role, vocabulary professional-role (FHIR Provenance.agent.role). Never a name or an identifier. A reader reads a role it does not know as other.',
+      type: 'string',
+      enum: ['physician', 'midwife', 'nurse', 'pharmacist', 'psychologist', 'dietitian', 'physiotherapist', 'health-educator', 'other']
+    },
+    appliedBy: {
+      description: 'curator: the third party wrote this version with its own access; person: her app applied the third party\'s correction/entry-v1 (basedOn).',
+      type: 'string',
+      enum: ['curator', 'person']
+    },
+    accessId: Object.assign({ description: 'With curator only: the id of the access that wrote this version (the event\'s modifiedBy then). Her app resolves a name from it; no name is stored.' }, id),
+    recorded: {
+      description: 'When this version was written, Unix seconds (FHIR Provenance.recorded).',
+      type: 'number',
+      minimum: 0
+    },
+    reason: {
+      description: 'Why (FHIR Provenance.reason): misread (the program or the reading was wrong), entry-error (she typed or picked it wrong), method-rule (a rule of the method gives another value), date-misplaced (the value belongs on another moment), other.',
+      type: 'string',
+      enum: ['misread', 'entry-error', 'method-rule', 'date-misplaced', 'other']
+    },
+    changed: {
+      description: 'The event fields that differ from the version replaced, at least one. A reader ignores an entry it does not know.',
+      type: 'array',
+      minItems: 1,
+      maxItems: 6,
+      uniqueItems: true,
+      items: { type: 'string', enum: ['type', 'content', 'time', 'duration', 'streamIds', 'clientData'] }
+    },
+    replacesModified: {
+      description: 'The modified (Unix seconds) of the version this one replaces: the key into the event history (FHIR Provenance.entity, role revision). Required with curator.',
+      type: 'number',
+      minimum: 0
+    },
+    basedOn: Object.assign({ description: 'With person only: the id of the correction/entry-v1 event applied, also in clientData.related.' }, id)
+  };
+  const common = ['activity', 'role', 'appliedBy', 'recorded', 'reason', 'changed'];
+  const branch = (appliedBy, extra, absent) => {
+    const props = {};
+    for (const k of Object.keys(properties)) if (k !== absent) props[k] = {};
+    props.appliedBy = { enum: [appliedBy] };
+    return { additionalProperties: false, properties: props, required: [...common, ...extra] };
+  };
+  return {
+    $id: 'https://model.datasafe.dev/json-schemas/hds-curation.json',
+    title: 'HDS clientData.hdsCuration',
+    description: 'On a value event: a third party (a professional, under her consent) curated the current version, which replaces the version in the event history at replacesModified. A role, never an identity; no previous value (it is the history version) and no free text. See documentation/PROVENANCE.md.',
+    type: 'object',
+    additionalProperties: false,
+    required: common,
+    properties,
+    oneOf: [
+      branch('curator', ['accessId', 'replacesModified'], 'basedOn'),
+      branch('person', ['basedOn'], 'accessId')
+    ]
+  };
+}
+
 function toBePublished () {
   return [
     { title: 'Json Schema clientData.hdsSourceAnchor', path: './json-schemas/', filename: 'hds-source-anchor.json', type: 'json', content: hdsSourceAnchor },
@@ -199,6 +271,7 @@ function toBePublished () {
     { title: 'Json Schema clientData.hdsDocumentPending', path: './json-schemas/', filename: 'hds-document-pending.json', type: 'json', content: hdsDocumentPending },
     { title: 'Json Schema clientData.hdsDocumentValues', path: './json-schemas/', filename: 'hds-document-values.json', type: 'json', content: hdsDocumentValues },
     { title: 'Json Schema clientData.hdsPrintedIn', path: './json-schemas/', filename: 'hds-printed-in.json', type: 'json', content: hdsPrintedIn },
-    { title: 'Json Schema clientData.hdsSourceGrid', path: './json-schemas/', filename: 'hds-source-grid.json', type: 'json', content: hdsSourceGrid }
+    { title: 'Json Schema clientData.hdsSourceGrid', path: './json-schemas/', filename: 'hds-source-grid.json', type: 'json', content: hdsSourceGrid },
+    { title: 'Json Schema clientData.hdsCuration', path: './json-schemas/', filename: 'hds-curation.json', type: 'json', content: hdsCuration }
   ];
 }

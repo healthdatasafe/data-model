@@ -2,8 +2,10 @@
 
 A professional who holds a CMC relationship with the person (a fertility-awareness method instructor reviewing her
 chart, a clinician) says that one of her entries should have been different, should exist, or should not exist, and
-why. **The entry is never changed by the professional.** The correction is an event of its own, and HDS apps show
-"corrected by <role>" next to the entry. She applies a correction herself, with her own app, if she agrees.
+why. **A correction never changes the entry, and a contact that only reads her entries never does.** The correction is an event of its own, and HDS apps show
+"corrected by <role>" next to the entry. She applies a correction herself, with her own app, if she agrees. (A
+professional she lets update her stream may curate the entry directly instead, 4.59.0: § A correction and the live
+entry.)
 
 **Normative** (4.43.0). "MUST" and "never" bind writers; readers follow § Where a correction counts.
 
@@ -179,14 +181,26 @@ The state is computed by the reader, never stored:
 
 **Applying is hers.** Her app may offer it: she edits her own entry with her token (or, for `add`, writes it, or for
 `remove`, trashes it), and her app adds `clientData.related.<correction id>: true` to the entry it edits or writes, so
-the trace survives a purge of the correction. Nothing is written on the correction.
+the trace survives a purge of the correction. Nothing is written on the correction. Applying a `change` also writes
+`clientData.hdsCuration` on the entry (4.59.0, [PROVENANCE.md](PROVENANCE.md#clientdatahdscuration--a-third-party-curated-a-value-4590)):
+`appliedBy: person`, `basedOn` = the correction's id, `role` = its `authorRole` when the correction counts (§ Where a
+correction counts), else `other`, `activity: correct`, `changed` = the fields the change touched; so every reader of
+the entry sees "Corrected by {role}" without reading the corrections. The correction's `comment` is never copied to
+the entry. Applying an `add` or a `remove` writes no `hdsCuration`.
+
+**A direct curation is not a correction.** An account delegate (an access she granted that may update her stream) may
+instead write the new version itself, with `hdsCuration` `appliedBy: curator`
+([PROVENANCE.md](PROVENANCE.md#clientdatahdscuration--a-third-party-curated-a-value-4590)); her earlier value stays in
+the event history. That needs a platform that keeps history; an HDS app never requests `contribute` on a clinical
+stream to curate, and a `correction/entry-v1` stays the way for a contact that only reads her entries.
 
 ## Cross-system
 
 - **HL7 FHIR:** no resource says "a third party says this observation should have been X". The closest rendering is a
   `Task` (`focus` the Observation, `requester` a PractitionerRole with the role's SNOMED CT code, `input` the corrected
   value, `note` the comment); once she applies it, the entry is `Observation.status` `corrected` (or
-  `entered-in-error` for `remove`) with a `Provenance`. Not `DetectedIssue`. Not exported today.
+  `entered-in-error` for `remove`) with a `Provenance`, which `clientData.hdsCuration` holds (4.59.0). Not
+  `DetectedIssue`. Not exported today.
 - **Apple HealthKit:** no equivalent; not exported.
 
 ## Open points
