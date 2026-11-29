@@ -34,6 +34,7 @@ conventions below are contracts between HDS apps, documented here so every write
 | `clientData.hdsDocumentPending` (on a document event, 4.26.0) | The fields of a document she has not confirmed yet (`time`, `kind`): a placeholder waiting for its date and kind | [DOCUMENTS.md](DOCUMENTS.md#a-document-waiting-for-its-date-and-kind-4260) |
 | `clientData.hdsEntryCorrections` (stream clientData, 4.43.0) | A corrections child's relationship; visible to every reader of the `entry-corrections` root | [CORRECTIONS.md](CORRECTIONS.md#where-it-lives-the-entry-corrections-root) |
 | `clientData.hdsTextFormat` (4.43.0) | The event's text is markdown (`text/markdown`), else plain | this page, [below](#clientdatahdstextformat--markdown-text) |
+| `clientData.hdsCuration` (4.59.0) | A third party curated the value's current version: activity, role, reason, when; the value replaced is in the event history | this page, [below](#clientdatahdscuration--a-third-party-curated-a-value-4590) |
 
 A reader ignores any `clientData` key it does not know. A new key is `hds`-prefixed and documented here (or in
 its domain document, and indexed here) before an app ships it. `related` and `sourceKey` predate the prefix
@@ -260,6 +261,8 @@ found and removed (site-agents#33).
   is not updated back to life nor written again. An event deleted for good can no longer be found by its key,
   so a re-run writes it again: that is accepted, and an importer that must avoid it keeps its own list of the
   keys it wrote.
+- **A re-run never overwrites a curated value** (4.59.0): an event that carries `clientData.hdsCuration` is left as
+  it is ([below](#clientdatahdscuration--a-third-party-curated-a-value-4590)).
 - **No identifying data in the key.** It is visible to everyone who can read the event: no names,
   insurance or national numbers.
 - **Bare name.** `sourceKey` predates the `hds` prefix (the bridges have always written it) and keeps it.
@@ -404,7 +407,7 @@ closed (schema `json-schemas/hds-source-grid.json`), nothing of what is written 
   for writers.
 - **Kept on a correction**, in both cases: her `correct` answer before the value is written (the grid is still copied,
   with `hdsExtraction.corrected`), and applying a `correction/entry-v1` `change` to the entry (the entry keeps it,
-  [CORRECTIONS.md](CORRECTIONS.md)). **Not retroactive:** a value written before 4.51.0 has none.
+  [CORRECTIONS.md](CORRECTIONS.md)); and on a third party's curation (`hdsCuration`, 4.59.0). **Not retroactive:** a value written before 4.51.0 has none.
 - Not in `hdsSourceAnchor` (a closed shape, one module for any zone of a document) and not in `sourceKey` (an identity).
 
 **Cross-system.** Not rendered.
@@ -436,8 +439,8 @@ closed (schema `json-schemas/hds-source-grid.json`), nothing of what is written 
   the backend, so `kbVersion` is what audits it; `backend` audits the reading of the line. `kbVersion` does not cover
   the person's own private corrections that the program may also apply (its private overlay, on her account).
 - **As created.** The program writes under `create-only` and cannot update the event. When the event's `modifiedBy`
-  differs from its `createdBy`, the key describes the event as it was created: a reader presents it as "originally
-  read by".
+  differs from its `createdBy`, or when the event carries `hdsCuration` (4.59.0), the key describes the event as it
+  was created: a reader presents it as "originally read by".
 - **A role list that grows by addition.** A reader that meets a `confirmedBy` it does not know shows the value as
   confirmed, without naming the role.
 
@@ -521,3 +524,87 @@ Schema: `json-schemas/hds-printed-in.json`. One key per document event id, value
 
 **Cross-system.** FHIR has no reverse link on `DocumentReference`; the values' `Observation.derivedFrom` (from
 `related`) is the forward one. Neither `hdsDocumentValues` nor `hdsPrintedIn` is rendered today.
+
+---
+
+## `clientData.hdsCuration` — a third party curated a value (4.59.0)
+
+On a value event: a professional, under her consent, corrected the value, and the event's current version is the
+result. **The value she had is not here: it is the version the event history keeps** (Pryv `events.getOne` with
+`includeHistory`), at `replacesModified`. The key describes the current version only. The shape follows FHIR:
+`Observation.status` `corrected` and a `Provenance` (activity, agent role, reason, recorded, entity `revision`).
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `activity` | `correct` | yes | The value was wrong and this version fixes it. The list grows by addition (`amend`, `verify`, `confirm`, `retract` reserved). |
+| `role` | a `professional-role` key | yes | The curator's role ([CORRECTIONS.md § The author's role](CORRECTIONS.md#the-authors-role)). Never a name or an identifier. |
+| `appliedBy` | `curator` \| `person` | yes | `curator`: the third party wrote this version with its own access. `person`: her app applied the third party's `correction/entry-v1`. |
+| `accessId` | string, `^[a-zA-Z0-9_-]+$`, ≤ 64 | with `curator`, only | The access that wrote this version (the event's `modifiedBy` then). Her app resolves a name from it; no name is stored. |
+| `recorded` | number ≥ 0 | yes | When this version was written, Unix seconds. |
+| `reason` | `misread` \| `entry-error` \| `method-rule` \| `date-misplaced` \| `other` | yes | `misread`: the program or the reading was wrong; `entry-error`: she typed or picked it wrong; `method-rule`: a rule of the method gives another value; `date-misplaced`: it belongs on another moment. |
+| `changed` | 1 to 6 of `type`, `content`, `time`, `duration`, `streamIds`, `clientData` | yes | The fields that differ from the version replaced (`clientData`: a key a correction may change, such as `hdsComparator` or `hdsTimePrecision`). A reader ignores an entry it does not know. |
+| `replacesModified` | number ≥ 0 | with `curator` | The `modified` of the version replaced: the key into the history. Optional with `person`. |
+| `basedOn` | string, `^[a-zA-Z0-9_-]+$`, ≤ 64 | with `person`, only | The `correction/entry-v1` event applied, also in `clientData.related`. |
+
+Closed (schema `json-schemas/hds-curation.json`), each `appliedBy` with its own fields. **No free text:** what the
+professional has to say is a `correction/entry-v1` `comment`, on her corrections root behind its own consent
+([CORRECTIONS.md](CORRECTIONS.md)), never copied to the entry.
+
+```json
+{
+  "streamIds": ["body-vulva-bleeding"],
+  "type": "ratio/proportion",
+  "content": 0,
+  "time": 1773316800,
+  "clientData": {
+    "related": { "ckq3w8n1x0002": true },
+    "hdsTimePrecision": "day",
+    "sourceKey": "hds-reader:document:ckq3w8n1x0002:c-91be04d7",
+    "hdsSourceAnchor": { "eventId": "ckq3w8n1x0002", "attachmentId": "ckq3w8n1x0002a", "page": 1, "bbox": [40.6, 22.4, 2.5, 12.9] },
+    "hdsSourceGrid": { "row": 2, "column": 14 },
+    "hdsExtraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "bedrock:sonnet", "confirmedBy": "person" },
+    "hdsCuration": { "activity": "correct", "role": "health-educator", "appliedBy": "curator", "accessId": "ckq3w8n1x0900", "recorded": 1773400000, "reason": "misread", "changed": ["content"], "replacesModified": 1773320000.5 }
+  }
+}
+```
+
+**Rules.**
+
+- **Who writes it.** `curator`: an account delegate, an access she granted that may update the value's stream,
+  writing the new version and the key in one `events.update`. **An HDS app never requests `contribute` on a clinical
+  stream to curate**; a contact that only reads her entries writes a `correction/entry-v1`. `person`: her app, with
+  her token, when she applies a correction ([CORRECTIONS.md § A correction and the live
+  entry](CORRECTIONS.md#a-correction-and-the-live-entry)). A reading program never writes or reads it.
+- **Needs the history.** A writer writes `curator` only on a platform that keeps event history; after the update it
+  reads the event's history once and checks that the replaced version is there, and otherwise writes the value back
+  as it was and does not curate. On such a platform every earlier value stays in history, her removed conversation
+  notes too ([CONVERSATION.md § Her note](CONVERSATION.md#her-note-4260)).
+- **No previous value in the key.** Nothing of the replaced version is copied here: the history holds it.
+- **It describes the current version.** `events.update` merges `clientData` by key, so a stale key survives an edit:
+  **any writer that changes `type`, `content`, `time`, `duration` or `streamIds` without curating writes
+  `hdsCuration: null`**; a write of other `clientData` keys (her app's index writes) leaves it. A re-run by
+  `sourceKey` never overwrites an event that carries `hdsCuration` (§ `clientData.sourceKey`).
+- **Restore my value.** Her value is the latest history version that carries no `hdsCuration`: a reader walks
+  `replacesModified` back to it. Her app writes that version back with `hdsCuration: null`; the curated versions stay
+  in the history.
+- **The other keys are untouched.** `hdsExtraction` keeps describing the event as it was created (`confirmedBy`,
+  `corrected` keep their meaning); `hdsSourceAnchor` and `hdsSourceGrid` stay where the value was read. A curation
+  of `time` keeps the box, as a correction does.
+- **A role, never an identity.** The name comes from `accessId` (or the correction's `createdBy`), resolved by her
+  app from the relationship; any other reader shows the role only.
+- **Trusted only when it matches.** The key is declared by its writer. With `curator`, a reader that reads the history
+  shows the role only when the version the key describes has `modifiedBy` = `accessId`; otherwise it shows "Changed
+  by an app" (as CORRECTIONS.md § Where a correction counts names an author).
+- **Never removes a value.** A third party never trashes or deletes; a `remove` correction stays hers to apply.
+- **Readers show it.** "Corrected by {role}", with "see previous value" when they can read the history; "originally
+  read by HDS Reader" when `hdsExtraction` exists.
+- **Readers tolerate; the schema stays closed for writers.** A reader never validates the key on read. An `activity`
+  it does not know shows "Changed by {role}" when `changed` is not empty, else "Checked by {role}"; a `reason` or a
+  `role` it does not know reads as `other`; a field it does not know is ignored.
+- **Visible to every reader of the value**, like the value itself: a role, a reason and an access id (which
+  `modifiedBy` already shows).
+
+**Cross-system.** A FHIR export may render `correct` as `Observation.status` `corrected` and the key as a
+`Provenance` (`target` the Observation, `recorded`, `activity`, `reason`, `agent.role` the role's SNOMED CT
+occupation, `entity` the replaced version, role `revision`, and, with `basedOn`, the correction as a `Task` the
+Provenance names in `basedOn`); not exported today.

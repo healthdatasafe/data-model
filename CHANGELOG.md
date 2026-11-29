@@ -1,5 +1,27 @@
 # Changelog
 
+## [4.59.0] - 2026-11-29
+
+### Added: `clientData.hdsCuration`, a third party curated a value (PROVENANCE.md, plan 128 SUB-F, D66)
+
+Design by Fable (D64, PRO-CURATION); Fable review: ship with edits, all applied (no `note`, `amend` and `verify`
+reserved, `replacesModified` required for a curator, `changed` widened, closed branches, the null and re-run rules).
+Additive: one documented `clientData` key with a published schema; no eventType or item change.
+
+- **`clientData.hdsCuration`** on a value event: `activity` (`correct`; `amend`, `verify`, `confirm`, `retract`
+  reserved), `role` (`professional-role`), `appliedBy` (`curator` with `accessId` and `replacesModified`, `person` with
+  `basedOn`), `recorded`, `reason` (`misread`, `entry-error`, `method-rule`, `date-misplaced`, `other`), `changed` (1 to
+  6 of `type`, `content`, `time`, `duration`, `streamIds`, `clientData`). No free text. Describes the current version;
+  the value replaced is the event history's version, never copied into the key; a writer that changes the value
+  without curating writes `hdsCuration: null`; a `sourceKey` re-run never overwrites a curated value; "Restore my
+  value" walks back to the latest version without the key. A reader trusts a curator's key only when `modifiedBy`
+  matches `accessId`. A reading program never writes or reads it. FHIR: `Observation.status` corrected and a
+  `Provenance`, not exported.
+- Schema `json-schemas/hds-curation.json` (`src/schemas/clientDataKeys.js`), draft-04 and draft-07.
+- CORRECTIONS.md: applying a `change` writes it (`appliedBy: person`, `basedOn`, the comment never copied); a direct
+  curation is not a correction, and no app requests `contribute` on a clinical stream to curate. PROVENANCE.md:
+  `hdsExtraction` "as created" and `hdsSourceGrid` "kept" name the curation.
+- Tests (`tests/curation.test.js`): `[CUR-KEY-1..7]`; `[RDR-KEY-6]` and `[RDR-KEY-7]` count the new example and file.
 ## [4.58.1] - 2026-11-29
 
 Patch, documentation only: a clarification of how a cycle day is counted, implemented by hds-lib 2.86.0 and later.

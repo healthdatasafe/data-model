@@ -180,22 +180,25 @@ describe('[RDR] HDS Reader', () => {
     it('[RDR-KEY-6] the PROVENANCE.md example carries valid keys', () => {
       const ajv = new Ajv({ strict: false });
       const examples = jsonBlocks('PROVENANCE.md').filter((e) => e.clientData?.hdsExtraction);
-      assert.strictEqual(examples.length, 2, 'a value read from a text layer, and one read from a dated grid (4.51.0)');
+      assert.strictEqual(examples.length, 3, 'a value read from a text layer, one read from a dated grid (4.51.0), and that one curated (4.59.0)');
       for (const e of examples) {
         assert.ok(ajv.validate(keys.hdsSourceAnchor, e.clientData.hdsSourceAnchor), JSON.stringify(ajv.errors));
         assert.ok(ajv.validate(keys.hdsExtraction, e.clientData.hdsExtraction), JSON.stringify(ajv.errors));
         assert.strictEqual(e.clientData.hdsSourceAnchor.eventId, Object.keys(e.clientData.related)[0], 'the anchor names the related document');
       }
       const gridded = examples.filter((e) => e.clientData.hdsSourceGrid);
-      assert.strictEqual(gridded.length, 1);
-      assert.ok(ajv.validate(keys.hdsSourceGrid, gridded[0].clientData.hdsSourceGrid), JSON.stringify(ajv.errors));
-      assert.ok(gridded[0].clientData.hdsSourceAnchor, 'never without the anchor');
+      assert.strictEqual(gridded.length, 2);
+      for (const g of gridded) {
+        assert.ok(ajv.validate(keys.hdsSourceGrid, g.clientData.hdsSourceGrid), JSON.stringify(ajv.errors));
+        assert.ok(g.clientData.hdsSourceAnchor, 'never without the anchor');
+      }
     });
 
     it('[RDR-KEY-7] the key schemas are published with the pack, under json-schemas/', () => {
       const files = keys.toBePublished();
-      assert.deepStrictEqual(files.map((f) => f.path + f.filename), ['./json-schemas/hds-source-anchor.json', './json-schemas/hds-extraction.json', './json-schemas/hds-document-pending.json', './json-schemas/hds-document-values.json', './json-schemas/hds-printed-in.json', './json-schemas/hds-source-grid.json']);
+      assert.deepStrictEqual(files.map((f) => f.path + f.filename), ['./json-schemas/hds-source-anchor.json', './json-schemas/hds-extraction.json', './json-schemas/hds-document-pending.json', './json-schemas/hds-document-values.json', './json-schemas/hds-printed-in.json', './json-schemas/hds-source-grid.json', './json-schemas/hds-curation.json']);
       assert.strictEqual(files[5].content, keys.hdsSourceGrid);
+      assert.strictEqual(files[6].content, keys.hdsCuration);
       assert.strictEqual(files[0].content, keys.hdsSourceAnchor);
       assert.strictEqual(files[1].content, keys.hdsExtraction);
       assert.strictEqual(files[2].content, keys.hdsDocumentPending);
