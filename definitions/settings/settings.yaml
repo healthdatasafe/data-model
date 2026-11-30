@@ -8,9 +8,10 @@
 #   type       — value type hint (string, string[], enum, etc.)
 #   options    — allowed values for enum types
 #
-# Not listed here: hds-lib's dynamic settings, one event per key with no default, on two
-# more event types of the same baseStream: settings/preferred-display ('preferred-display-<itemKey>')
-# and settings/preferred-input ('preferred-input-<itemKey>'), content { itemKey, value }
+# Not listed here: hds-lib's dynamic settings, one event per key with no default, on three
+# more event types of the same baseStream: settings/preferred-display ('preferred-display-<itemKey>'),
+# settings/preferred-input ('preferred-input-<itemKey>') and settings/preferred-instrument
+# ('preferred-instrument-<itemKey>'), content { itemKey, value }
 # (definitions/eventTypes/eventTypes-hds.json).
 
 preferredLocales:

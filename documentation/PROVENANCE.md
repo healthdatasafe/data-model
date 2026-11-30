@@ -84,9 +84,26 @@ use, and the app tags each measure with the one it was taken with.
 - Optional fields may be added later (for example the measurement site: oral, vaginal, wrist). A reader
   ignores fields it does not know.
 
+**The default instrument of an item.** The person may keep one instrument as the one an item is measured
+with ("always measure body temperature with the bedside thermometer"): the setting
+`preferred-instrument-<itemKey>` (event type `settings/preferred-instrument`, content `{ itemKey, value }`, the
+value an instrument `id`). It is a setting of the app that wrote it (hds-lib HDSSettings, on that app's
+baseStream); the instrument `id` it names is account-level.
+
+- **"She still has it"** means an instrument with that `id` is in the reader's list of her instruments: today the
+  instruments found on her events and not forgotten on that device; later, the registry below. Then the entry
+  form starts with it; otherwise the setting counts as none and the form starts with the instrument of her latest
+  value of the item, as without it. A remember-it prompt may then be offered again and overwrite it.
+- **A reader never clears it on its own** (a missing `id` may only be outside the events it loaded, or forgotten on
+  another device): only the person's act clears it. A reader ignores a `value` that is not an `id` string, and
+  never fails on it.
+- **Only a named instrument** is kept, never "no instrument". It chooses nothing on an event already written.
+
 **Not a registry.** The tag on each event is the source of truth today. An account-level list of the
 person's instruments (one record per instrument, referenced by `id`) and a list of validated devices are a
-planned follow-up; when they land, `id` is the key the events already carry, so nothing is migrated.
+planned follow-up; when they land, `id` is the key the events already carry, so nothing is migrated. The
+default instrument of an item stays in its `preferred-instrument-<itemKey>` setting: a registry record carries
+no per-item default, so it has one home.
 
 ### Cross-system mapping
 
