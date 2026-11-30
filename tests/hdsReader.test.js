@@ -173,21 +173,21 @@ describe('[RDR] HDS Reader', () => {
       assert.deepStrictEqual(keys.hdsSourceAnchor.required, ['attachmentId', 'page']);
       assert.deepStrictEqual(Object.keys(keys.hdsExtraction.properties), ['engine', 'engineVersion', 'kbVersion', 'backend', 'confirmedBy', 'corrected']);
       assert.deepStrictEqual(keys.hdsExtraction.required, ['engine', 'engineVersion', 'kbVersion', 'backend', 'confirmedBy']);
-      assert.deepStrictEqual(keys.hdsExtraction.properties.confirmedBy.enum, ['person']);
+      assert.deepStrictEqual(keys.hdsExtraction.properties.confirmedBy.enum, ['person', 'delegate']);
       assert.deepStrictEqual(keys.hdsExtraction.properties.corrected.enum, [true]);
     });
 
     it('[RDR-KEY-6] the PROVENANCE.md example carries valid keys', () => {
       const ajv = new Ajv({ strict: false });
       const examples = jsonBlocks('PROVENANCE.md').filter((e) => e.clientData?.hdsExtraction);
-      assert.strictEqual(examples.length, 3, 'a value read from a text layer, one read from a dated grid (4.51.0), and that one curated (4.59.0)');
+      assert.strictEqual(examples.length, 4, 'a value read from a text layer, one read from a dated grid (4.51.0), that one curated (4.59.0), and one a delegate confirmed (4.63.0)');
       for (const e of examples) {
         assert.ok(ajv.validate(keys.hdsSourceAnchor, e.clientData.hdsSourceAnchor), JSON.stringify(ajv.errors));
         assert.ok(ajv.validate(keys.hdsExtraction, e.clientData.hdsExtraction), JSON.stringify(ajv.errors));
         assert.strictEqual(e.clientData.hdsSourceAnchor.eventId, Object.keys(e.clientData.related)[0], 'the anchor names the related document');
       }
       const gridded = examples.filter((e) => e.clientData.hdsSourceGrid);
-      assert.strictEqual(gridded.length, 2);
+      assert.strictEqual(gridded.length, 3);
       for (const g of gridded) {
         assert.ok(ajv.validate(keys.hdsSourceGrid, g.clientData.hdsSourceGrid), JSON.stringify(ajv.errors));
         assert.ok(g.clientData.hdsSourceAnchor, 'never without the anchor');

@@ -505,6 +505,12 @@ shares on the right one, without it would put her own documents where the contac
 cover its revoke, which sets `streamIds = ['documents']` on everything the received child holds: filed documents go back to
 the root and lose the other contacts' share ids. So no HDS app grants `contribute` until the builds in use run 2.65.0.
 
+**A delegate shares too (4.63.0).** Her app in a managed session (an account delegate acting for her account) adds a
+share id and posts the alert as she would, on a child already granted. The grant itself (`consent/scope-update-cmc`,
+a child's first share with a contact) is written in her own session; an HDS app never attempts it from a delegated
+token, which the platform refuses (CONVERSATION.md § A delegate in the conversation). The document event, when the delegate
+adds it, is `createdBy` the delegate's access.
+
 **A shared document** has `streamIds = [<its documents stream>, <one or more share-… ids>]`. Sharing adds a share id,
 taking it back removes it (`events.update` replaces the whole list: write, re-read, check); each touches the ids of its
 own relationship only. Taking back tells the contact nothing, and says so to her, when the contact still reads the document

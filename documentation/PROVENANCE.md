@@ -34,7 +34,7 @@ conventions below are contracts between HDS apps, documented here so every write
 | `clientData.hdsDocumentPending` (on a document event, 4.26.0) | The fields of a document she has not confirmed yet (`time`, `kind`): a placeholder waiting for its date and kind | [DOCUMENTS.md](DOCUMENTS.md#a-document-waiting-for-its-date-and-kind-4260) |
 | `clientData.hdsEntryCorrections` (stream clientData, 4.43.0) | A corrections child's relationship; visible to every reader of the `entry-corrections` root | [CORRECTIONS.md](CORRECTIONS.md#where-it-lives-the-entry-corrections-root) |
 | `clientData.hdsTextFormat` (4.43.0) | The event's text is markdown (`text/markdown`), else plain | this page, [below](#clientdatahdstextformat--markdown-text) |
-| `clientData.hdsCuration` (4.59.0) | A third party curated the value's current version: activity, role, reason, when; the value replaced is in the event history | this page, [below](#clientdatahdscuration--a-third-party-curated-a-value-4590) |
+| `clientData.hdsCuration` (4.59.0) | A third party curated the value's current version: activity, role, reason, when; the value replaced is in the event history. 4.63.0: `confirm`, her account delegate confirmed it before it was written | this page, [below](#clientdatahdscuration--a-third-party-curated-a-value-4590) |
 
 A reader ignores any `clientData` key it does not know. A new key is `hds`-prefixed and documented here (or in
 its domain document, and indexed here) before an app ships it. `related` and `sourceKey` predate the prefix
@@ -437,13 +437,13 @@ closed (schema `json-schemas/hds-source-grid.json`), nothing of what is written 
 | `engineVersion` | semver, optional pre-release, ≤ 64 | yes | The program's version (`0.2.0`, `0.3.0-rc.1`). |
 | `kbVersion` | semver `MAJOR.MINOR.PATCH`, ≤ 32 | yes | The version of the knowledge-base pack the program used to read and map the line. |
 | `backend` | string, `^[A-Za-z0-9][A-Za-z0-9._:/+-]*$`, ≤ 128 | yes | An **opaque** id of the program's backend configuration record that read the printed line, never parsed: for example `<runtime>:<model>` (`ollama:qwen2.5vl:7b`), or `text-layer` when no backend ran (a born-digital PDF's text read deterministically). No spaces; never a URL, a host name, a device name or a user name. |
-| `confirmedBy` | `person` | yes | The **role** of who confirmed the value before it was written: `person`, the account holder, from her own app. |
-| `corrected` | `true` | no | The person changed the value, the item or the unit before it was written. Absent otherwise. |
+| `confirmedBy` | `person` \| `delegate` | yes | The **role** of who confirmed the value before it was written: `person`, the account holder, from her own app; `delegate` (4.63.0), an account delegate acting for her account (an HDS app in a managed session); the event is created with [`hdsCuration`](#confirm-her-delegate-confirmed-a-value-before-it-was-written-4630) `activity: confirm` and the role the delegate declared, and a reader may meet `delegate` without it once she kept the value or anyone edited it. |
+| `corrected` | `true` | no | The person, or her delegate (4.63.0), changed the value, the item or the unit before it was written. Absent otherwise. |
 
 **Rules.**
 
-- **Written only after a confirmation.** The key is written on a value the person confirmed, so it always names a
-  role. A value written with no confirmation carries no `hdsExtraction`.
+- **Written only after a confirmation.** The key is written on a value the person, or her delegate (4.63.0),
+  confirmed, so it always names a role. A value written with no confirmation carries no `hdsExtraction`.
 - **A role, never an identity.** No name, no account id, no username. The writing access is already the event's
   `createdBy`; who answered is on the dialogue, on the person's own account. `confirmedBy` is the program's claim, and
   can be checked against the dialogue's answer events.
@@ -456,10 +456,13 @@ closed (schema `json-schemas/hds-source-grid.json`), nothing of what is written 
   the backend, so `kbVersion` is what audits it; `backend` audits the reading of the line. `kbVersion` does not cover
   the person's own private corrections that the program may also apply (its private overlay, on her account).
 - **As created.** The program writes under `create-only` and cannot update the event. When the event's `modifiedBy`
-  differs from its `createdBy`, or when the event carries `hdsCuration` (4.59.0), the key describes the event as it
-  was created: a reader presents it as "originally read by".
+  differs from its `createdBy`, or when the event carries `hdsCuration` (4.59.0) other than a `confirm` written at
+  create (4.63.0), the key describes the event as it was created: a reader presents it as "originally read by".
 - **A role list that grows by addition.** A reader that meets a `confirmedBy` it does not know shows the value as
   confirmed, without naming the role.
+- **`person` is hers only (4.63.0).** A value confirmed in a managed session is `delegate`, whatever the delegate's
+  role; a parent who manages a child's account is a delegate too. The professional role, when there is one, is in
+  `hdsCuration.role`, not here.
 
 **Cross-system.** A FHIR export may later render it as a `Provenance` (the program as an agent of type `assembler`, the
 role as a `verifier`); not exported today.
@@ -494,8 +497,8 @@ Schema: `json-schemas/hds-document-values.json` (source `src/schemas/clientDataK
 - **An index, not the link.** `related` on the value is authoritative: when the two disagree, the value's `related`
   wins and the entry is stale. A lost entry is rebuilt from the `written` entries of the document's answers, or by
   querying `related.<document event id>`.
-- **Written by her app only**, with her token, never by a contact, and only for events of her account. It writes the
-  whole object (`events.update` merges `clientData` keys, not their contents), re-reading the document just before.
+- **Written by her app only**, with her token or, in a managed session, her account delegate's (4.63.0), never by a
+  contact, and only for events of her account. It writes the whole object (`events.update` merges `clientData` keys, not their contents), re-reading the document just before.
 - **Dangling ids are expected.** A value can be deleted, trashed or moved to another document after it was listed. A
   reader skips an id it cannot read, one that is deleted or trashed, an entry whose event's `related` does not name the
   document, and an entry whose role it does not know; none of these is an error. Her app drops the dangling entries it
@@ -528,7 +531,8 @@ Schema: `json-schemas/hds-printed-in.json`. One key per document event id, value
 
 - **Not its source.** The value keeps its own `related`, `sourceKey`, `hdsSourceAnchor` and `hdsExtraction`;
   `hdsPrintedIn` never names the document it was read from, and a reader never shows it as read from these documents.
-- **Written by her app only**, with her token, on events of her own record; `events.update` merges `clientData`
+- **Written by her app only**, with her token or, in a managed session, her account delegate's (4.63.0), on events of
+  her own record; `events.update` merges `clientData`
   keys, not their contents, so it writes the whole `hdsPrintedIn` object, re-reading the event just before. The event's `modified`
   changes; nothing else of it does.
 - **Finding them.** The document's view queries `events.get` with
@@ -553,14 +557,14 @@ result. **The value she had is not here: it is the version the event history kee
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `activity` | `correct` | yes | The value was wrong and this version fixes it. The list grows by addition (`amend`, `verify`, `confirm`, `retract` reserved). |
+| `activity` | `correct` \| `confirm` | yes | `correct`: the value was wrong and this version fixes it. `confirm` (4.63.0): her account delegate confirmed the value before it was written ([below](#confirm-her-delegate-confirmed-a-value-before-it-was-written-4630)); its fields differ, as the schema's third branch says. The list grows by addition (`amend`, `verify`, `retract` reserved). |
 | `role` | a `professional-role` key | yes | The curator's role ([CORRECTIONS.md § The author's role](CORRECTIONS.md#the-authors-role)). Never a name or an identifier. |
 | `appliedBy` | `curator` \| `person` | yes | `curator`: the third party wrote this version with its own access. `person`: her app applied the third party's `correction/entry-v1`. |
-| `accessId` | string, `^[a-zA-Z0-9_-]+$`, ≤ 64 | with `curator`, only | The access that wrote this version (the event's `modifiedBy` then). Her app resolves a name from it; no name is stored. |
+| `accessId` | string, `^[a-zA-Z0-9_-]+$`, ≤ 64 | with `curator`, only | The access that wrote this version (the event's `modifiedBy` then; with `confirm`, its `createdBy`). Her app resolves a name from it; no name is stored. |
 | `recorded` | number ≥ 0 | yes | When this version was written, Unix seconds. |
-| `reason` | `misread` \| `entry-error` \| `method-rule` \| `date-misplaced` \| `other` | yes | `misread`: the program or the reading was wrong; `entry-error`: she typed or picked it wrong; `method-rule`: a rule of the method gives another value; `date-misplaced`: it belongs on another moment. |
-| `changed` | 1 to 6 of `type`, `content`, `time`, `duration`, `streamIds`, `clientData` | yes | The fields that differ from the version replaced (`clientData`: a key a correction may change, such as `hdsComparator` or `hdsTimePrecision`). A reader ignores an entry it does not know. |
-| `replacesModified` | number ≥ 0 | with `curator` | The `modified` of the version replaced: the key into the history. Optional with `person`. |
+| `reason` | `misread` \| `entry-error` \| `method-rule` \| `date-misplaced` \| `other` | with `correct` | `misread`: the program or the reading was wrong; `entry-error`: she typed or picked it wrong; `method-rule`: a rule of the method gives another value; `date-misplaced`: it belongs on another moment. |
+| `changed` | 1 to 6 of `type`, `content`, `time`, `duration`, `streamIds`, `clientData`; empty with `confirm` | yes | The fields that differ from the version replaced (`clientData`: a key a correction may change, such as `hdsComparator` or `hdsTimePrecision`). A reader ignores an entry it does not know. |
+| `replacesModified` | number ≥ 0 | with `curator` and `correct` | The `modified` of the version replaced: the key into the history. Optional with `person`; never with `confirm`. |
 | `basedOn` | string, `^[a-zA-Z0-9_-]+$`, ≤ 64 | with `person`, only | The `correction/entry-v1` event applied, also in `clientData.related`. |
 
 Closed (schema `json-schemas/hds-curation.json`), each `appliedBy` with its own fields. **No free text:** what the
@@ -591,7 +595,8 @@ professional has to say is a `correction/entry-v1` `comment`, on her corrections
   writing the new version and the key in one `events.update`. **An HDS app never requests `contribute` on a clinical
   stream to curate**; a contact that only reads her entries writes a `correction/entry-v1`. `person`: her app, with
   her token, when she applies a correction ([CORRECTIONS.md § A correction and the live
-  entry](CORRECTIONS.md#a-correction-and-the-live-entry)). A reading program never writes or reads it.
+  entry](CORRECTIONS.md#a-correction-and-the-live-entry)). `confirm`: her app in a managed session, with her
+  delegate's token, at create (below). A reading program never writes or reads it.
 - **Needs the history.** A writer writes `curator` only on a platform that keeps event history; after the update it
   reads the event's history once and checks that the replaced version is there, and otherwise writes the value back
   as it was and does not curate. On such a platform every earlier value stays in history, her removed conversation
@@ -603,7 +608,8 @@ professional has to say is a `correction/entry-v1` `comment`, on her corrections
   `sourceKey` never overwrites an event that carries `hdsCuration` (§ `clientData.sourceKey`).
 - **Restore my value.** Her value is the latest history version that carries no `hdsCuration`: a reader walks
   `replacesModified` back to it. Her app writes that version back with `hdsCuration: null`; the curated versions stay
-  in the history.
+  in the history. A walk that ends on a `confirm` version (4.63.0) finds no value of hers: her app offers that version
+  back, or to remove the value.
 - **The other keys are untouched.** `hdsExtraction` keeps describing the event as it was created (`confirmedBy`,
   `corrected` keep their meaning); `hdsSourceAnchor` and `hdsSourceGrid` stay where the value was read. A curation
   of `time` keeps the box, as a correction does.
@@ -625,3 +631,64 @@ professional has to say is a `correction/entry-v1` `comment`, on her corrections
 `Provenance` (`target` the Observation, `recorded`, `activity`, `reason`, `agent.role` the role's SNOMED CT
 occupation, `entity` the replaced version, role `revision`, and, with `basedOn`, the correction as a `Task` the
 Provenance names in `basedOn`); not exported today.
+
+### `confirm`: her delegate confirmed a value before it was written (4.63.0)
+
+An account delegate, acting for her account (account delegation: an HDS app in a managed session), confirmed or corrected
+a proposed value of a document conversation ([CONVERSATION.md § Writing a value](CONVERSATION.md#writing-a-value)),
+and the value was written then. The key is written **at create**, in the same `events.create` as the value: the event's
+first version, nothing replaced, nothing in the history.
+
+| Field | With `confirm` |
+|---|---|
+| `activity` | `confirm` |
+| `role` | the `professional-role` the delegate declared for the session (`other` for a researcher or a parent) |
+| `appliedBy` | `curator` (the delegate's access wrote it) |
+| `accessId` | the access that created the event (its `createdBy`), required |
+| `recorded` | when it was written |
+| `changed` | `[]`, required and empty: a reader of 4.59.0 to 4.61.0, which does not know `confirm`, shows "Checked by {role}" |
+| `reason`, `replacesModified`, `basedOn` | never |
+
+```json
+{
+  "streamIds": ["body-vulva-mucus-inspect"],
+  "type": "vulva-mucus-inspect/9d-vector",
+  "time": 1773316800,
+  "clientData": {
+    "related": { "ckq3w8n1x0002": true },
+    "hdsTimePrecision": "day",
+    "sourceKey": "hds-reader:document:ckq3w8n1x0002:r1c14-m",
+    "hdsSourceAnchor": { "eventId": "ckq3w8n1x0002", "attachmentId": "ckq3w8n1x0002a", "page": 1, "bbox": [40.6, 22.4, 2.5, 12.9] },
+    "hdsSourceGrid": { "row": 1, "column": 14 },
+    "hdsExtraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "bedrock:sonnet", "confirmedBy": "delegate", "corrected": true },
+    "hdsCuration": { "activity": "confirm", "role": "other", "appliedBy": "curator", "accessId": "ckq3w8n1x0901", "recorded": 1773400000, "changed": [] }
+  }
+}
+```
+
+**Rules.**
+
+- **Created with `hdsExtraction.confirmedBy: delegate`, and only then.** A `confirm` is never written on an event that
+  is not `delegate`; a `delegate` event may lose the `confirm` later (her "It is right", a plain edit). A delegate's correction before the write is
+  an ordinary correction (`hdsExtraction.corrected: true`); the activity stays `confirm`, since nothing of hers was
+  replaced. **A delegate is never stamped `person`**, whatever its role.
+- **A declared role.** A delegate that declared no role for the session does not confirm: her app refuses Confirm and
+  Change (the delegate may still answer the dialogue's questions). The role is the delegate's statement, never checked
+  against an identity.
+- **Trusted only when it matches.** With no history version, a `confirm` is trusted only when the event's `createdBy` =
+  `accessId`; otherwise a reader shows "Changed by an app".
+- **Needs no history.** Nothing is replaced, so the platform need not keep event history.
+- **Restore my value: none.** There is no earlier version. Her app offers to remove the value, or to keep it as hers
+  ("It is right"), which writes `hdsCuration: null` with her token: from then on the value reads as `confirmedBy:
+  delegate` with no curation, as created. A later change of `type`, `content`, `time`, `duration` or `streamIds` by
+  anyone writes `null` or a `correct` (rules above).
+- **Never removes a value.** A delegate does not answer `not-mine` once a value of the document is written, and is
+  not offered to replace her own records of a day by the document's (CONVERSATION.md § A delegate in the conversation).
+- **Readers show it.** "Confirmed by {role}", and "read by HDS Reader" from `hdsExtraction`.
+
+**Cross-system.** A creating `Provenance` (`activity` `CREATE`), the delegate as an agent of type `verifier` with
+`agent.role` the role, as § `hdsExtraction` already renders a confirmation, `recorded`, no `entity`; not exported
+today. The reserved `verify` is something else: a check of a value already written.
+
+A re-run by `sourceKey` skips a delegate-confirmed value as it skips any event with `hdsCuration`, until she keeps it
+(which clears the key) or removes it.

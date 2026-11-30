@@ -526,7 +526,8 @@ this type outside the relationship's two children.
   profile's birth date. A profile without a birth date is never matched. At most one `profile-match` answer per
   document; the card says "matched to your profile" and offers `not-mine` until the work is `done`; the latest
   `is-this-yours` answer wins. A `not-mine` after values were written: her app deletes them, from the `written` entries
-  of the document's answers. An unknown `basis` is never a confirmation.
+  of the document's answers; it is hers only, never a delegate's (4.63.0, § A delegate in the conversation). An
+  unknown `basis` is never a confirmation.
   - **Her other names (4.47.0).** Each `other-name` event of hers (`contact/other-name-v1`, on the `other-names` root,
     [PROFILE.md](PROFILE.md#other-names-4460)) gives one more pair to compare, normalised the same way: its `given`, else
     her profile's given name, with its `family`, else her profile's family name. A part that is empty after
@@ -672,7 +673,8 @@ from `title` or `body`; no app shows them in a notification list or a push notif
 
 ## Writing a value
 
-Her app writes each confirmed value as an ordinary event on its item, with her token:
+Her app writes each confirmed value as an ordinary event on its item, with her token (or, in a managed session, her
+account delegate's: § A delegate in the conversation, 4.63.0):
 
 - `streamIds`: the item's stream; `type` and `content`: the proposal's, or her correction; `time` and
   `clientData.hdsTimePrecision`: `proposal.time` and its `hdsTimePrecision`, or, when the proposal has no `time`, the
@@ -689,7 +691,8 @@ Her app writes each confirmed value as an ordinary event on its item, with her t
   anchor is written (4.51.0, [PROVENANCE.md](PROVENANCE.md#clientdatahdssourcegrid--the-box-of-a-dated-grid-4510)), also
   after her `correct`; only from `grid`: a value from a table read per column (`column`, an index from the left) or
   dated per page carries none, and `column` is never copied there;
-  `hdsExtraction` = its `extraction` plus `confirmedBy: 'person'`, and
+  `hdsExtraction` = its `extraction` plus `confirmedBy: 'person'` (`'delegate'` in a managed session, with
+  `hdsCuration` `activity: confirm`, 4.63.0), and
   `corrected: true` after a correction ([PROVENANCE.md](PROVENANCE.md#values-read-from-a-document-by-a-program)).
 
 Order: re-read (R3), write the values (looking each `sourceKey` up first), write the `answer` with `written`, post the
@@ -708,6 +711,31 @@ app adds `clientData.hdsPrintedIn.<document event id>: true` to that event, afte
 document's view lists it as found in the document, not read from it. Nothing about it is written on the document,
 which the contacts it is shared with read. On `not-mine`, her app removes the document from the `hdsPrintedIn` of her
 events.
+
+## A delegate in the conversation (4.63.0)
+
+An account delegate acting for her account (account delegation: her app in a managed session, the platform's
+`access-info.delegation`) takes her place in the dialogue, with these limits:
+
+- **Answers questions** (`is-this-yours`, the date questions, `which-unit`…) as she would. Each answer's `createdBy` is
+  the delegate's access; the contact does not need to know who answered.
+- **Confirms or corrects a proposed value only with a declared role.** The delegate declares a `professional-role`
+  once for the session (`other` for a researcher or a parent); each value written then carries
+  `hdsExtraction.confirmedBy: 'delegate'` and `clientData.hdsCuration = { activity: 'confirm', role, appliedBy:
+  'curator', accessId: <the delegate's access id>, recorded, changed: [] }`
+  ([PROVENANCE.md](PROVENANCE.md#confirm-her-delegate-confirmed-a-value-before-it-was-written-4630)). With no role
+  declared, her app refuses Confirm and Change. A delegate is never stamped `person`.
+- **Never removes her values.** `not-mine` is refused to a delegate once a value of the document is written (it would
+  delete them); before that, it is allowed. Her app does not offer a delegate to replace her own records of a day by
+  the document's: a difference stays for her, or for a curation (`correct`), which keeps history.
+- **The first grant is hers.** A contact's grant on its conversation children and on its `shared` child
+  (`consent/scope-update-cmc`) is written in her own session; an HDS app never attempts it from a delegated token (the
+  platform refuses that write from a token obtained through account delegation). Once granted, a delegate shares documents with that contact (DOCUMENTS.md), answers and
+  confirms with no further grant. Her app asks her (or whoever holds the account's own login) once, when she lets her
+  delegates work with the contact.
+- **The index keys.** `hdsDocumentValues` and `hdsPrintedIn` are written in the managed session as in hers.
+
+A contact (a CMC relationship) is never a delegate: it never confirms, and corrects through `correction/entry-v1`.
 
 ## Writing a document's date and kind (4.26.0)
 
