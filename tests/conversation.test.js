@@ -996,4 +996,16 @@ describe('[CNV] conversation', () => {
       assert.strictEqual(root.explicitGrantOnly, true);
     });
   });
+
+  describe('[CNV-GRID-FREQ] a code without its frequency (4.59.1)', () => {
+    it('[CNV-GRID-FREQ-1] is not a not-read: said on the proposed value, never that the box was not read', () => {
+      const conv = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+      for (const s of [
+        '**A code without its frequency is not a `not-read`** (4.59.1). A Creighton observation proposed without `source.annotations.frequency`',
+        'so the contact writes no `not-read` for it, and her app says so on that value (the frequency is not on the chart), never that the box was not read.'
+      ]) assert.ok(conv.includes(s), s);
+      const mc = fs.readFileSync(path.join(__dirname, '../documentation/MENSTRUAL-CYCLE.md'), 'utf-8').replace(/\s+/g, ' ');
+      assert.ok(mc.includes('`frequency` qualifies one observation, so it stays an annotation'), 'the frequency is an annotation of the observation');
+    });
+  });
 });

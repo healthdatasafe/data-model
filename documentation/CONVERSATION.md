@@ -185,6 +185,10 @@ looks like an empty day.
   `anchor` (with `bbox`), no `printed.value`, no `proposal`, no `requestKey`. One per box at most. A box read in part has its
   proposed values and one `not-read` with the same `grid`: her app says part of it was not read. A box with no writing, or
   with only its date or its stamp, is none of them.
+- **A code without its frequency is not a `not-read`** (4.59.1). A Creighton observation proposed without
+  `source.annotations.frequency` ([MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md)) has no frequency read in its box: everything
+  in the box is proposed, so the contact writes no `not-read` for it, and her app says so on that value (the frequency is
+  not on the chart), never that the box was not read.
 - **What she does with it.** `skip`, once she has seen it (a `request-item` from an older app is read as a `skip`). A value she types
   in from it is an entry of her own (no `hdsExtraction`, no engine `sourceKey`); it is not a `correct`, since nothing was proposed.
   It does not hold up the work, and stays after `done` like a kept-aside line, until she answers it (R10).
