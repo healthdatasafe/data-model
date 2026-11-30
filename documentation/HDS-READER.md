@@ -3,9 +3,12 @@
 > **Superseded (4.22.0).** The Reader is now a standard conversation counterparty: questions, proposed values and
 > answers are `message/hds-conversation-v1` events in the relationship's children of `conversation-items`, pointed at
 > by value-free alerts, and the person's app writes the values she confirms. The contract is
-> [CONVERSATION.md](CONVERSATION.md). `message/hds-reader-v1` and the app tree below stay documented because demo
-> accounts hold events of that type; no new writer uses them, and no migration is planned. The provenance keys
-> (`hdsSourceAnchor`, `hdsExtraction`) are unchanged and used by both.
+> [CONVERSATION.md](CONVERSATION.md). `message/hds-reader-v1` stays in the pack so that events written before 4.22.0
+> still validate; no writer uses it, and there was no migration: the demo dialogues were deleted. This page documents
+> the type and the 4.20.0 stream layout; § Where it lived says what replaced the inbox, the dialogue and the Reader's
+> clinical grant. The provenance keys (`hdsSourceAnchor`, `hdsExtraction`) are unchanged and used by both. Everything
+> below is the 4.20.0 contract, kept as written: where it says the Reader writes a value or holds `create-only`, her
+> app writes the value now and the Reader holds no clinical grant.
 
 The HDS Reader is a service that reads values from a document the person sent it (a lab report photographed,
 scanned or downloaded), asks her to confirm them, and writes the confirmed ones to her items. The model defines
@@ -22,11 +25,27 @@ document, `sourceKey` with the `<tool>` `hds-reader` (PROVENANCE.md § sourceKey
 [BLOOD-CHEMISTRY.md](BLOOD-CHEMISTRY.md) and [PARTIAL-DATES.md](PARTIAL-DATES.md). A result with no item of its own
 is a `lab-result/coded-v1` event, as for any importer.
 
-## Where it lives
+## Where it lived (4.20.0), and where it is now
 
-All of it is on the **person's** account. In this version the Reader's streams form its own app tree, created by the
-person's app when she connects the Reader, outside the clinical tree (AGENTS.md § 5, apps and health data live in
-different dimensions):
+**Now (4.22.0 and later).** The Reader reads a document as any contact does
+([DOCUMENTS.md](DOCUMENTS.md#sharing-one-document-the-document-shares-root-3370)): the document stays one `file/xds-v1`
+event on its documents stream (`documents`, or the stream it is filed in, DOCUMENTS.md § Filing), and sharing it with
+the Reader adds the relationship's `shared` child of `document-shares` to its `streamIds`; taking it back removes that
+id. The dialogue is in the relationship's two children of `conversation-items`
+([CONVERSATION.md](CONVERSATION.md#where-it-lives-the-conversation-items-root)).
+
+| 4.20.0 | Now |
+|---|---|
+| `hds-reader-inbox` | the relationship's `shared` child of `document-shares`, granted `read` |
+| `hds-reader-dialogue` | the relationship's `received` (`contribute`) and `sent` (`read`) children of `conversation-items` |
+| `create-only` on a clinical stream, after an `access-request` | none: her app writes the values, the contact holds no grant on a clinical stream |
+
+The ids are no longer fixed: each child is a random `share-…` or `conv-…` id, found by its `clientData` key, and the
+Reader learns of a document from the `document-shared` alert.
+
+The rest of this section describes the 4.20.0 layout. All of it was on the **person's** account. The Reader's streams
+formed its own app tree, created by the person's app when she connected the Reader, outside the clinical tree
+(AGENTS.md § 5, apps and health data live in different dimensions):
 
 ```
 hds-reader/                 the Reader's app base
@@ -39,8 +58,8 @@ hds-reader/                 the Reader's app base
   `definitions/streams`, and `appStreams.yaml` does not describe it: an app-stream suffix goes under the app's
   `{appId}-app` stream, while `hds-reader-inbox` and `hds-reader-dialogue` sit beside it. The ids are fixed: the
   Reader's grant and its webhooks name them.
-- **A document is one event in two streams:** its `file/xds-v1` event on its documents stream and in `hds-reader-inbox`
-  ([DOCUMENTS.md](DOCUMENTS.md)). Removing it from `hds-reader-inbox` withdraws it from the Reader.
+- **A document was one event in two streams:** its `file/xds-v1` event on its documents stream and in
+  `hds-reader-inbox`. Removing it from `hds-reader-inbox` withdrew it from the Reader. (Now: the share id above.)
 - **The Reader's grant:** `read` on `hds-reader-inbox`, `contribute` on `hds-reader-dialogue` and `hds-reader-app`,
   and nothing on the clinical tree until the person accepts a request to write a kind of data, then `create-only` on
   it. It never reads her clinical streams.
@@ -49,6 +68,9 @@ hds-reader/                 the Reader's app base
   so they do not reach the app tree; only a directly minted access with a literal `streamId: '*'` does.
 
 ### Before the first production write
+
+**Settled in 4.22.0:** `conversation-items` is an `explicitGrantOnly` root, and the contact holds `read` on the `sent`
+child, so it cannot write an answer (CONVERSATION.md § Where it lives). What follows is the 4.20.0 reasoning.
 
 The dialogue's placement is a decision to take before the Reader writes on a production account: a top-level root
 `hds-reader-dialogue` (same id) marked `explicitGrantOnly`, so that no `*` access of any kind reaches it, or the app
