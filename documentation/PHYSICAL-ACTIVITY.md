@@ -67,8 +67,9 @@ first where LL734-5 has one, then SNOMED CT, and for HIIT and hiking, which have
 `https://hds.ngo/fhir/CodeSystem/activity` (`hiit`, `hiking`). The intensity item adds one component, 74008-4 with
 its LL2553-7 answer (Light `LA20164-2`, Moderate `LA20165-9`, Vigorous `LA20166-7`), HDS's choice, so no PA profile is
 claimed. A session with a duration states it as `effectivePeriod`. Import only: Running into `activity-jogging`,
-Weightlifting `1386230000` into `activity-weights`, `229070002` into `activity-stretching`; Walking and Mixed are
-refused (no item). The IG's split shape (a separate 55411-3, `PAPanel`) is not matched: a bridge assembles it.
+Weightlifting `1386230000` into `activity-weights`, `229070002` into `activity-stretching`, Hiking `LA26655-3` (an
+answer of LL4118-7 "Outdoor activities", not of LL734-5, so never emitted) into `activity-hiking`; Walking and Mixed are refused (no
+item). The IG's split shape (a separate 55411-3, `PAPanel`) is not matched: a bridge assembles it.
 
 ## Mira
 

@@ -254,7 +254,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
         swimming: [[c(LOINC, 'LA11838-2'), c(SCT, '20461001')], []],
         cycling: [[c(LOINC, 'LA11837-4'), c(SCT, '54391000087108')], []],
         jogging: [[c(LOINC, 'LA11835-8'), c(SCT, '1968006')], [c(LOINC, 'LA11836-6')]],
-        hiking: [[c(ACT, 'hiking')], []]
+        hiking: [[c(ACT, 'hiking')], [c(LOINC, 'LA26655-3')]]
       };
       const pairs = (list) => (list ?? []).map((x) => [x.system, x.code]);
       const blocks = Object.entries(itemsById).filter(([, i]) => i.streamId?.startsWith('activity-') && i.fhir != null);
