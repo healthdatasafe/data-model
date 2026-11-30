@@ -1,5 +1,21 @@
 # Changelog
 
+## [4.60.0] - 2026-11-30
+
+### Added: why a document is on hold, `task-status.holdCode` (CONVERSATION.md, B-2026-11-30-12, plan 128 SUB-F)
+
+Fable review: ship with edits, all applied. Additive: one optional field in the conversation alert's `hds` block.
+
+- **`holdCode`** on a `task-status` `on-hold`, a code like `errorCode` (vendor `x-` codes allowed), never a message:
+  `daily-limit` (a reading limit, hers or everyone's, that resets at least once per 24 h; no day or hour promised),
+  `busy` (the reading service is busy or briefly unavailable), `paused` (reading paused; no time promised). Names no
+  service, provider, limit value, count or reset time (R6). Several reasons: the longest (`paused`, `daily-limit`,
+  `busy`). A document that needs more than a whole limit is never `daily-limit`. A new reason may be posted within the
+  status rate limit; the code is the reason when posted, never a promise. Readers: absent or unknown, the generic text;
+  ignored on any other status.
+- Schema `json-schemas/hds-conversation-alert.json` (`src/schemas/conversationAlert.js`). Tests `[CNV-HOLD-1]`,
+  `[CNV-DOC-9]` (the hold table), `[CNV-SHAPE-2]`.
+
 ## [4.59.1] - 2026-11-30
 
 Patch, documentation only (B-2026-11-30-10, plan 128 SUB-F).

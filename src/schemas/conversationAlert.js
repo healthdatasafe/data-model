@@ -28,7 +28,8 @@ const hdsConversationAlert = {
         additionalProperties: false,
         properties: { proposed: COUNT, questions: COUNT, keptAside: COUNT, dropped: COUNT, notRead: COUNT }
       },
-      errorCode: { ...CODE, description: 'With status error: a code, never a message.' }
+      errorCode: { ...CODE, description: 'With status error: a code, never a message.' },
+      holdCode: { ...CODE, description: 'With status on-hold only, optional (4.60.0): why the work waits, a code, never a message (daily-limit, busy, paused). Absent: not said.' }
     }),
     branch('notice', 'contact to person: a message the app renders from its code. Never free text.', ['code'], {
       code: CODE,
