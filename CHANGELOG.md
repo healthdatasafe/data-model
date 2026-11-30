@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.59.1] - 2026-11-30
+
+Patch, documentation only (B-2026-11-30-10, plan 128 SUB-F).
+
+### Changed
+
+- CONVERSATION.md § A dated grid: **a code without its frequency is not a `not-read`.** A Creighton observation proposed
+  without `source.annotations.frequency` has no frequency read in its box; everything in the box is proposed, so the
+  contact writes no `not-read` for it, and her app says so on that value, never that the box was not read. `not-read`
+  keeps its two meanings (nothing of the box proposed; part of it), told apart from the box's proposed values as before.
+  A first draft (an optional `notRead` sub-code, 4.60.0) was dropped on the Fable review: the fact belongs on the
+  proposed observation, and a stored sub-code would duplicate what readers already derive. Test `[CNV-GRID-FREQ]`.
+
 ## [4.59.0] - 2026-11-29
 
 ### Added: `clientData.hdsCuration`, a third party curated a value (PROVENANCE.md, plan 128 SUB-F, D66)
