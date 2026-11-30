@@ -1,5 +1,30 @@
 # Changelog
 
+## [4.63.0] - 2026-11-30
+
+### Added: a delegate confirms a value before it is written (plan 128, D69)
+
+Fable review: ship with edits, all applied (the "originally read by" and "Restore my value" rules, the wording of
+`confirmedBy` and `corrected`, the FHIR mapping as a creating Provenance with a verifier agent, test pins). Additive. An
+account delegate acting for her account (managed session) who declared a role may confirm or correct a document
+conversation's proposed value; the value says so.
+
+- **`hdsExtraction.confirmedBy: delegate`** (schema `json-schemas/hds-extraction.json`). `person` stays hers only; a
+  delegate is never stamped `person`, whatever its role.
+- **`hdsCuration.activity: confirm`** (un-reserved; schema `json-schemas/hds-curation.json`, a third closed branch):
+  `role` (the role declared), `appliedBy: curator`, `accessId` (the event's `createdBy`), `recorded`, `changed: []`;
+  never `reason`, `replacesModified` or `basedOn`. Written at create, nothing replaced, no history needed. Trusted only
+  when `createdBy` = `accessId`. A 4.59.0 to 4.62.0 reader shows it as "Checked by {role}". The top-level `required`
+  no longer lists `reason` (the `correct` branches still require it), and `changed`'s `minItems: 1` moved into them.
+  Reserved: `amend`, `verify` (a check of a value already written), `retract`.
+- **CONVERSATION.md § A delegate in the conversation:** answers questions; confirms and corrects with a declared role
+  only; `not-mine` refused once a value of the document is written; no "replace her records with the document's"; the
+  first grant to a contact (`consent/scope-update-cmc`) is hers, an HDS app never attempts it from a delegated token
+  (the platform refuses it, seen on demo); `hdsDocumentValues` and `hdsPrintedIn` written in the managed session as in
+  hers. PROVENANCE.md (the two keys, the index keys' writers), DOCUMENTS.md (a delegate shares on a granted child),
+  CORRECTIONS.md (the role).
+- Tests `[CUR-KEY-8]`, `[CUR-KEY-9]`, `[CUR-KEY-4]`, `[CUR-KEY-6]`, `[RDR-KEY-5]`, `[RDR-KEY-6]`.
+
 ## [4.62.0] - 2026-11-30
 
 ### Added: `settings/preferred-instrument`, the default instrument of an item (B-2026-11-21-12)

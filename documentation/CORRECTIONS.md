@@ -140,6 +140,8 @@ document); a correction of another author's correction; her refusal (she may lea
 | `other` | Other | Autre | none |
 
 - **A role, never an identity,** declared by the writer (as `hdsExtraction.confirmedBy`, [PROVENANCE.md](PROVENANCE.md)).
+  The same vocabulary is the role an account delegate declares to confirm a value before it is written
+  (`hdsCuration.activity: confirm`, 4.63.0); that is not a correction.
   Her app adds the contact's name from the relationship; any other reader shows the role only.
 - A fertility-awareness method instructor is a `health-educator`. A specialist physician (a gynaecologist) is a
   `physician`.

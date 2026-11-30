@@ -137,12 +137,12 @@ function extractionSchema () {
         pattern: '^[A-Za-z0-9][A-Za-z0-9._:/+-]*$'
       },
       confirmedBy: {
-        description: 'The role of who confirmed the value before it was written: person (the account holder, from her own app). Never a name or an account id.',
+        description: 'The role of who confirmed the value before it was written: person (the account holder, from her own app); delegate (4.63.0: an account delegate acting for her account; the event is created with hdsCuration, activity confirm and the delegate\'s declared role, and a reader may meet delegate without it once she kept the value or anyone edited it). Never a name or an account id. The list grows by addition.',
         type: 'string',
-        enum: ['person']
+        enum: ['person', 'delegate']
       },
       corrected: {
-        description: 'true when the person changed the value, the item or the unit before it was written. Absent otherwise.',
+        description: 'true when the person, or her delegate (4.63.0), changed the value, the item or the unit before it was written. Absent otherwise.',
         type: 'boolean',
         enum: [true]
       }
@@ -195,28 +195,29 @@ function printedInSchema () {
 }
 
 // On a value event, 4.59.0: a third party curated the current version (PROVENANCE.md § clientData.hdsCuration).
-// `role` is the vocabulary professional-role (a test pins the enum to it, in order). The two closed oneOf branches
-// carry the conditional fields in the portable subset: a curator with accessId and replacesModified, never basedOn;
-// the person with basedOn, never accessId.
+// `role` is the vocabulary professional-role (a test pins the enum to it, in order). The closed oneOf branches carry the
+// conditional fields in the portable subset: a curator's correction with accessId and replacesModified, never basedOn;
+// the person's applied correction with basedOn, never accessId; 4.63.0, a delegate's confirm at create with accessId and
+// an empty changed, never reason, replacesModified or basedOn.
 function curationSchema () {
   const id = { type: 'string', maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$' };
   const properties = {
     activity: {
-      description: 'correct: the value was wrong and this version fixes it (FHIR Observation.status corrected). The list grows by addition (amend, verify, confirm, retract reserved).',
+      description: 'correct: the value was wrong and this version fixes it (FHIR Observation.status corrected). confirm (4.63.0): an account delegate confirmed the proposed value before it was written, the event\'s first version, nothing replaced (FHIR: a creating Provenance, the delegate as a verifier agent). The list grows by addition (amend, verify, retract reserved; verify is a check of a value already written).',
       type: 'string',
-      enum: ['correct']
+      enum: ['correct', 'confirm']
     },
     role: {
-      description: 'The curator\'s role, vocabulary professional-role (FHIR Provenance.agent.role). Never a name or an identifier. A reader reads a role it does not know as other.',
+      description: 'The curator\'s role, vocabulary professional-role (FHIR Provenance.agent.role); with confirm, the role the delegate declared. Never a name or an identifier. A reader reads a role it does not know as other.',
       type: 'string',
       enum: ['physician', 'midwife', 'nurse', 'pharmacist', 'psychologist', 'dietitian', 'physiotherapist', 'health-educator', 'other']
     },
     appliedBy: {
-      description: 'curator: the third party wrote this version with its own access; person: her app applied the third party\'s correction/entry-v1 (basedOn).',
+      description: 'curator: the third party wrote this version with its own access (always with confirm); person: her app applied the third party\'s correction/entry-v1 (basedOn).',
       type: 'string',
       enum: ['curator', 'person']
     },
-    accessId: Object.assign({ description: 'With curator only: the id of the access that wrote this version (the event\'s modifiedBy then). Her app resolves a name from it; no name is stored.' }, id),
+    accessId: Object.assign({ description: 'With curator only: the id of the access that wrote this version (the event\'s modifiedBy then; with confirm, its createdBy). Her app resolves a name from it; no name is stored.' }, id),
     recorded: {
       description: 'When this version was written, Unix seconds (FHIR Provenance.recorded).',
       type: 'number',
@@ -228,9 +229,8 @@ function curationSchema () {
       enum: ['misread', 'entry-error', 'method-rule', 'date-misplaced', 'other']
     },
     changed: {
-      description: 'The event fields that differ from the version replaced, at least one. A reader ignores an entry it does not know.',
+      description: 'The event fields that differ from the version replaced: at least one with correct, none with confirm (nothing is replaced). A reader ignores an entry it does not know.',
       type: 'array',
-      minItems: 1,
       maxItems: 6,
       uniqueItems: true,
       items: { type: 'string', enum: ['type', 'content', 'time', 'duration', 'streamIds', 'clientData'] }
@@ -242,24 +242,27 @@ function curationSchema () {
     },
     basedOn: Object.assign({ description: 'With person only: the id of the correction/entry-v1 event applied, also in clientData.related.' }, id)
   };
-  const common = ['activity', 'role', 'appliedBy', 'recorded', 'reason', 'changed'];
-  const branch = (appliedBy, extra, absent) => {
+  const common = ['activity', 'role', 'appliedBy', 'recorded', 'changed'];
+  const branch = (activity, appliedBy, extra, absent, changed) => {
     const props = {};
-    for (const k of Object.keys(properties)) if (k !== absent) props[k] = {};
+    for (const k of Object.keys(properties)) if (!absent.includes(k)) props[k] = {};
+    props.activity = { enum: [activity] };
     props.appliedBy = { enum: [appliedBy] };
+    props.changed = changed;
     return { additionalProperties: false, properties: props, required: [...common, ...extra] };
   };
   return {
     $id: 'https://model.datasafe.dev/json-schemas/hds-curation.json',
     title: 'HDS clientData.hdsCuration',
-    description: 'On a value event: a third party (a professional, under her consent) curated the current version, which replaces the version in the event history at replacesModified. A role, never an identity; no previous value (it is the history version) and no free text. See documentation/PROVENANCE.md.',
+    description: 'On a value event: a third party (a professional, under her consent) curated the current version, which replaces the version in the event history at replacesModified; or (4.63.0, activity confirm) her account delegate confirmed the value before it was written, nothing replaced. A role, never an identity; no previous value (it is the history version) and no free text. See documentation/PROVENANCE.md.',
     type: 'object',
     additionalProperties: false,
     required: common,
     properties,
     oneOf: [
-      branch('curator', ['accessId', 'replacesModified'], 'basedOn'),
-      branch('person', ['basedOn'], 'accessId')
+      branch('correct', 'curator', ['reason', 'accessId', 'replacesModified'], ['basedOn'], { minItems: 1 }),
+      branch('correct', 'person', ['reason', 'basedOn'], ['accessId'], { minItems: 1 }),
+      branch('confirm', 'curator', ['accessId'], ['reason', 'replacesModified', 'basedOn'], { maxItems: 0 })
     ]
   };
 }
