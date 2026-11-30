@@ -1,6 +1,6 @@
 {
-  "version": "4.60.0",
-  "publicationDate": "2026-11-30T11:03:32.480Z",
+  "version": "4.61.0",
+  "publicationDate": "2026-11-30T13:33:31.332Z",
   "streams": [
     {
       "id": "activity",
@@ -4184,6 +4184,13 @@
               "code": "hiking",
               "display": "Hiking"
             }
+          ],
+          "alsoMatch": [
+            {
+              "system": "http://loinc.org",
+              "code": "LA26655-3",
+              "display": "Hiking"
+            }
           ]
         },
         "effective": {
@@ -4263,6 +4270,13 @@
             {
               "system": "https://hds.ngo/fhir/CodeSystem/activity",
               "code": "hiking",
+              "display": "Hiking"
+            }
+          ],
+          "alsoMatch": [
+            {
+              "system": "http://loinc.org",
+              "code": "LA26655-3",
               "display": "Hiking"
             }
           ],
