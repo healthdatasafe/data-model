@@ -9,7 +9,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 **Normative** (4.22.0; 4.26.0 adds a document's date and kind, her `note`, and the specimen codes; 4.27.0 the notice
 `ready`; 4.33.0 the status `on-hold`; 4.36.0 a dated grid, § A dated grid; 4.39.0 a table read per column; 4.45.0 four
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
-`pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+`pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -100,7 +100,9 @@ A notice may come at any step; `no-result-found`, `several-sampling-dates`, `sev
 to do. A contact that cannot start or go on posts `on-hold`, instead of `reading` (which says the work has started) or
 after it, and only while no question or proposed value of the document waits for her answer: with one open it posts no
 status, and the state stays `awaiting-answers`. Going on hold is not an attempt: `on-hold` carries the `attempt` of the
-work it holds back, and the status that follows keeps it. It carries no `counts` and no `errorCode`. A later `task-status`
+work it holds back, and the status that follows keeps it. It carries no `counts` and no `errorCode`; it may carry a
+`holdCode` (4.60.0, § Notice and error codes) saying why it waits. When the reason changes it may post `on-hold` again,
+within the limit below; past it the earlier code stays, so a `holdCode` is the reason when it was posted, never a promise. A later `task-status`
 supersedes it (R4). A contact does not alternate `on-hold` and `reading` while it retries. It posts `on-hold` again at
 least once per 24 h while it lasts (its own copy is deleted within 24 h, R10), and any current status at most twice per
 24 h per document. A contact whose schema is older than 4.33.0 cannot write it and posts `received`.
@@ -438,7 +440,7 @@ cores do not validate `hds`, so every writer validates against it.
 
 | `hds.kind` | Direction | `hds` fields |
 |---|---|---|
-| `task-status` | contact → person | `about`, `status` (`received`, `reading`, `on-hold` (4.33.0), `awaiting-answers`, `done`, `error`), `attempt` (from 1, a label), `counts?` (`proposed`, `questions`, `keptAside`, `dropped`, `notRead` (4.36.0)), `errorCode?` (with `error`, MUST) |
+| `task-status` | contact → person | `about`, `status` (`received`, `reading`, `on-hold` (4.33.0), `awaiting-answers`, `done`, `error`), `attempt` (from 1, a label), `counts?` (`proposed`, `questions`, `keptAside`, `dropped`, `notRead` (4.36.0)), `errorCode?` (with `error`, MUST), `holdCode?` (with `on-hold` only, 4.60.0) |
 | `notice` | contact → person | `code`, `about?` (a document event id) |
 | `question` | contact → person | `eventId` (the question event), `about` |
 | `proposed-values` | contact → person | `about`, `count` (from 1): a wake-up, her app lists the `received` child by `about` and never trusts `count`; also sent for a `proposed-document` (4.26.0), counted in `count` (the fixed words are not rendered, R12) |
@@ -480,6 +482,17 @@ the first `ready` of a relationship. An app that does not know the code shows th
 | `no-attachment` | The shared document has no attachment, or none of a type the contact reads. Not retried. |
 | `write-failed` | The contact could not write its items on the person's account. |
 | `reading-failed` | The document has an attachment of a type the contact reads, but fetching or reading it failed. The contact retries on its own: a later `task-status` (another `attempt`) supersedes the error (R4), and the person has nothing to do. The error stands once the contact stops retrying. A contact still retrying posts a status within 24 h of the error: past that, the error is final for her notes (§ Her note). |
+
+| `task-status.holdCode` (4.60.0, with `on-hold` only) | Meaning |
+|---|---|
+| `daily-limit` | A reading limit of the contact is reached (hers, or everyone's), one that resets at least once per 24 h. The contact tries again on its own after the reset, and may post `daily-limit` again; it promises no day and no hour. She has nothing to do. |
+| `busy` | The contact's reading service is busy or briefly unavailable. It retries on its own; it promises no time. |
+| `paused` | The contact's reading is paused, for a reason of its own; it promises no time. |
+
+A `holdCode` names no service, provider, limit value, count or reset time (R6). Absent: the reason is not said, as before
+4.60.0. A reader ignores it on any other status. A document that waits for several reasons (pages held for different ones)
+gives the longest: `paused`, then `daily-limit`, then `busy`. A document that needs more reading than a whole limit allows
+is never `daily-limit`.
 
 ## Rules
 
@@ -596,6 +609,7 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 | `timePrecision`, `proposal.clientData.hdsTimePrecision` | absent |
 | `proposal.clientData.hdsInterpretation` | absent |
 | `notice.code`, `task-status.errorCode` | a generic text |
+| `task-status.holdCode` (4.60.0) | absent: the generic on-hold text; on a status other than `on-hold`, ignored |
 | an option code (`question.options`) | not selectable |
 | `proposed-document.proposal.documentKind` | the proposal is not confirmable |
 | `answer.note` | ignored by a contact that does not read notes (it may send `note-not-read`); never an action |

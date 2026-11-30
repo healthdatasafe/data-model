@@ -153,6 +153,7 @@ const VALID_ALERTS = [
   { kind: 'notice', code: 'note-not-read', about: DOC },
   { kind: 'notice', code: 'ready' },
   { kind: 'task-status', about: DOC, status: 'error', attempt: 1, errorCode: 'reading-failed' },
+  { kind: 'task-status', about: DOC, status: 'on-hold', attempt: 1, holdCode: 'daily-limit' },
   { kind: 'question', eventId: 'ckq3w8n1x0011', about: DOC },
   { kind: 'proposed-values', about: DOC, count: 12 },
   { kind: 'answer', eventId: 'ckq3w8n1x0030', inReplyTo: 'ckq3w8n1x0012', about: DOC }
@@ -473,7 +474,7 @@ describe('[CNV] conversation', () => {
       assert.deepStrictEqual(w.required, ['candidateId', 'eventId']);
       assert.deepStrictEqual(Object.keys(w.properties), ['candidateId', 'eventId']);
       const ALERT_SHAPES = {
-        'task-status': [['kind', 'about', 'status', 'attempt'], ['kind', 'about', 'status', 'attempt', 'counts', 'errorCode']],
+        'task-status': [['kind', 'about', 'status', 'attempt'], ['kind', 'about', 'status', 'attempt', 'counts', 'errorCode', 'holdCode']],
         notice: [['kind', 'code'], ['kind', 'code', 'about']],
         question: [['kind', 'eventId', 'about'], ['kind', 'eventId', 'about']],
         'proposed-values': [['kind', 'about', 'count'], ['kind', 'about', 'count']],
@@ -793,7 +794,13 @@ describe('[CNV] conversation', () => {
 
     it('[CNV-DOC-9] the registered notice and error codes are exactly these, bare, and valid in their alert', () => {
       const text = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8');
-      const section = text.slice(text.indexOf('### Notice and error codes'), text.indexOf('## Rules'));
+      const whole = text.slice(text.indexOf('### Notice and error codes'), text.indexOf('## Rules'));
+      // the hold codes (4.60.0) have their own table, after the error codes
+      const holdAt = whole.indexOf('| `task-status.holdCode`');
+      assert.ok(holdAt > 0, 'the hold codes table');
+      const section = whole.slice(0, holdAt);
+      const holds = [...whole.slice(holdAt).matchAll(/^\| `([a-z0-9-]+)` \| [^|]+\|\s*$/gm)].map((m) => m[1]);
+      assert.deepStrictEqual(holds, ['daily-limit', 'busy', 'paused']);
       const notices = [...section.matchAll(/^\| `([a-z0-9-]+)` \| (the document|none) \|/gm)].map((m) => [m[1], m[2]]);
       const errors = [...section.matchAll(/^\| `([a-z0-9-]+)` \| (?!the document \||none \|)[^|]+\|\s*$/gm)].map((m) => m[1]);
       // every code row is parsed: the rows starting with a code, less the two header rows
@@ -818,6 +825,7 @@ describe('[CNV] conversation', () => {
         assert.ok(validate(about === 'none' ? { kind: 'notice', code } : { kind: 'notice', code, about: DOC }), JSON.stringify(validate.errors));
       }
       for (const errorCode of errors) assert.ok(validate({ kind: 'task-status', about: DOC, status: 'error', attempt: 1, errorCode }), JSON.stringify(validate.errors));
+      for (const holdCode of holds) assert.ok(validate({ kind: 'task-status', about: DOC, status: 'on-hold', attempt: 1, holdCode }), JSON.stringify(validate.errors));
     });
 
     it('[CNV-DOC-5] no description says an answer to a question writes a value', () => {
@@ -994,6 +1002,30 @@ describe('[CNV] conversation', () => {
       assert.ok(pack.eventTypes.types[TYPE]);
       const root = pack.streams.find((s) => s.id === 'conversation-items');
       assert.strictEqual(root.explicitGrantOnly, true);
+    });
+  });
+
+  describe('[CNV-HOLD] why a document is on hold (4.60.0)', () => {
+    it('[CNV-HOLD-1] holdCode: an optional code on task-status; the three documented, the fallback, R6', () => {
+      const s = branch(ALERT, 'task-status').properties.holdCode;
+      assert.strictEqual(s.pattern, branch(ALERT, 'task-status').properties.errorCode.pattern, 'a code like errorCode');
+      assert.ok(!branch(ALERT, 'task-status').required.includes('holdCode'));
+      const conv = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+      for (const s of [
+        'it may carry a `holdCode` (4.60.0, § Notice and error codes) saying why it waits. When the reason changes it may post `on-hold` again, within the limit below; past it the earlier code stays, so a `holdCode` is the reason when it was posted, never a promise.',
+        '| `daily-limit` | A reading limit of the contact is reached (hers, or everyone\'s), one that resets at least once per 24 h.',
+        'it promises no day and no hour. She has nothing to do. |',
+        '| `busy` | The contact\'s reading service is busy or briefly unavailable. It retries on its own; it promises no time. |',
+        '| `paused` | The contact\'s reading is paused, for a reason of its own; it promises no time. |',
+        'A `holdCode` names no service, provider, limit value, count or reset time (R6).',
+        'A reader ignores it on any other status.',
+        'gives the longest: `paused`, then `daily-limit`, then `busy`.',
+        'A document that needs more reading than a whole limit allows is never `daily-limit`.',
+        '| `task-status.holdCode` (4.60.0) | absent: the generic on-hold text; on a status other than `on-hold`, ignored |'
+      ]) assert.ok(conv.includes(s), s);
+      const validate = new AjvDraft04({ strict: false, logger: false }).compile(ALERT);
+      assert.ok(validate({ kind: 'task-status', about: DOC, status: 'on-hold', attempt: 1, holdCode: 'x-acme-scanner-queue' }), 'a vendor hold code');
+      assert.ok(!validate({ kind: 'task-status', about: DOC, status: 'on-hold', attempt: 1, holdCode: 'Daily limit reached' }), 'a code, never a message');
     });
   });
 
