@@ -566,6 +566,8 @@ activity-hiking:
       kind: fixed-coded
       codings:
         - { system: https://hds.ngo/fhir/CodeSystem/activity, code: hiking, display: Hiking }
+      alsoMatch:
+        - { system: http://loinc.org, code: LA26655-3, display: Hiking }
     effective: { from: span }
     profiles: {}
 
@@ -602,6 +604,8 @@ activity-hiking-intensity:
       kind: fixed-coded
       codings:
         - { system: https://hds.ngo/fhir/CodeSystem/activity, code: hiking, display: Hiking }
+      alsoMatch:
+        - { system: http://loinc.org, code: LA26655-3, display: Hiking }
       component:
         absent: activity-hiking
         code: { system: http://loinc.org, code: 74008-4, display: Exercise intensity }

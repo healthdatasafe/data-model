@@ -1,5 +1,15 @@
 # Changelog
 
+## [4.61.0] - 2026-11-30
+
+### Added: LOINC Hiking accepted on import (plan 133)
+
+- `activity-hiking` and `activity-hiking-intensity`: LOINC `LA26655-3` "Hiking" (answer list LL4118-7 "Outdoor
+  activities") as `alsoMatch`, import only. The rendered coding stays `https://hds.ngo/fhir/CodeSystem/activity|hiking`.
+  LA status not verified locally (B-2026-11-27-3); the code and its display are in LOINC 2.83's answer list table.
+  No key, stream, eventType or exported code changes. hds-fhir-js adds the same `alsoMatch` to its draft mappings
+  (`check:pack`). Fable review: ship.
+
 ## [4.60.0] - 2026-11-30
 
 ### Added: why a document is on hold, `task-status.holdCode` (CONVERSATION.md, B-2026-11-30-12, plan 128 SUB-F)
