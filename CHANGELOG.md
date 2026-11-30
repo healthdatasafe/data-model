@@ -1,5 +1,24 @@
 # Changelog
 
+## [4.62.0] - 2026-11-30
+
+### Added: `settings/preferred-instrument`, the default instrument of an item (B-2026-11-21-12)
+
+Fable review: ship with edits, all applied (reader rules, per-app scope, registry sentence, wording).
+
+- **New event type `settings/preferred-instrument`**, written by hds-lib HDSSettings (2.91.0) for the dynamic setting
+  `preferred-instrument-<itemKey>`, content `{ itemKey, value }`, closed envelope. `value` is an instrument `id` as on
+  `clientData.hdsInstrument` (`^[A-Za-z0-9_-]{1,64}$`): unlike its two siblings, whose value belongs to the app, this
+  shape is the model's. The entry form of the item starts with that instrument while the person still has it (it is in
+  the reader's list of her instruments); otherwise the setting counts as none. A reader never clears it on its own and
+  ignores a value that is not an id. Only a named instrument is kept. A setting of the writing app; ids are account-level.
+- **`rememberNever`** gains the prompt id `instrument:<item key>` (the offer to keep the instrument chosen in a measure's
+  entry form); "ask again" removes it with the other forms.
+- PROVENANCE.md § `hdsInstrument` describes the default and says the future registry carries no per-item default;
+  `settings.yaml` names the third dynamic type. Tests `[DSET-DYN-4]`, `[DSET-SET-2]`.
+
+Additive: one event type, a description. No item, stream or existing type changes; a minor release.
+
 ## [4.61.0] - 2026-11-30
 
 ### Added: LOINC Hiking accepted on import (plan 133)

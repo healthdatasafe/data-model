@@ -73,7 +73,7 @@ describe('[DSET] Display symbols and app settings types', () => {
         // "remember it?" prompts declined for good (an id this reader does not know is kept)
         assert.ok(validate({ ...layout, rememberNever: ['charting-method', 'some-later-prompt'] }), JSON.stringify(validate.errors));
         // the per-item prompts: an input method, a unit, and one for an item key this model does not have (kept)
-        assert.ok(validate({ ...layout, rememberNever: ['input-method:wellbeing-mood', 'unit:body-weight', 'unit:some-later-item'] }), JSON.stringify(validate.errors));
+        assert.ok(validate({ ...layout, rememberNever: ['input-method:wellbeing-mood', 'unit:body-weight', 'instrument:body-temperature-basal', 'unit:some-later-item'] }), JSON.stringify(validate.errors));
       }
     });
   });
@@ -81,7 +81,7 @@ describe('[DSET] Display symbols and app settings types', () => {
   describe('[DSET-DYN] hds-lib dynamic settings types (B-2026-11-25-17)', () => {
     // hds-lib HDSSettings.setDynamic writes `{ itemKey, value }` (ts/settings/HDSSettings.ts, DYNAMIC_PREFIXES): itemKey is
     // the key after the prefix, value whatever the app sets. A null value deletes the event, so none is stored.
-    const DYNAMIC = { 'settings/preferred-display': 'preferred-display-', 'settings/preferred-input': 'preferred-input-' };
+    const DYNAMIC = { 'settings/preferred-display': 'preferred-display-', 'settings/preferred-input': 'preferred-input-', 'settings/preferred-instrument': 'preferred-instrument-' };
     const validatorsFor = (schema) => {
       const draft04 = new AjvDraft04({ strict: false, allErrors: true, logger: false });
       addFormats(draft04);
@@ -90,7 +90,7 @@ describe('[DSET] Display symbols and app settings types', () => {
     // What hds-lib writes for a key and a value, as setDynamic builds it
     const contentOf = (prefix, key, value) => ({ itemKey: key.slice(prefix.length), value });
 
-    it('[DSET-DYN-1] both are declared', () => {
+    it('[DSET-DYN-1] every dynamic type is declared', () => {
       for (const type of Object.keys(DYNAMIC)) assert.ok(hds.types[type], type + ' must be declared');
     });
 
@@ -110,6 +110,10 @@ describe('[DSET] Display symbols and app settings types', () => {
           ['preferred-input-fertility-cycles-chart-stamp', { peak: true }],
           ['preferred-input-some-item', 3],
           ['preferred-input-some-item', ['a', 'b']]
+        ],
+        'settings/preferred-instrument': [
+          ['preferred-instrument-body-temperature-basal', 'i-lz4k1q-8f3a'],
+          ['preferred-instrument-body-weight', 'scale_1']
         ]
       };
       for (const [type, cases] of Object.entries(writes)) {
@@ -128,6 +132,15 @@ describe('[DSET] Display symbols and app settings types', () => {
           for (const content of [{}, { itemKey: 'x' }, { value: 'x' }, { itemKey: '', value: 'x' }, { itemKey: 'x', value: null }, { itemKey: 1, value: 'x' }, { itemKey: 'x', value: 'y', extra: 1 }, 'x']) {
             assert.ok(!validate(content), type + ' must refuse ' + JSON.stringify(content));
           }
+        }
+      }
+    });
+
+    it('[DSET-DYN-4] settings/preferred-instrument takes an instrument id only (PROVENANCE.md)', () => {
+      for (const validate of validatorsFor(hds.types['settings/preferred-instrument'])) {
+        for (const value of ['', 'has space', 'a:b', 'a.b', 'thermomètre', 'x'.repeat(65), 3, true, { id: 'i-1' }, ['i-1']]) {
+          const content = { itemKey: 'body-temperature-basal', value };
+          assert.ok(!validate(content), 'must refuse ' + JSON.stringify(content));
         }
       }
     });

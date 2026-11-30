@@ -2715,6 +2715,27 @@
         }
       }
     },
+    "settings/preferred-instrument": {
+      "description": "The instrument the person measures an item with by default, written by hds-lib HDSSettings for the dynamic setting key 'preferred-instrument-<itemKey>': one event per itemKey on the writing application's baseStream (a setting of that app; instrument ids are account-level), updated in place and deleted when the person clears it. The entry form of that item starts with this instrument while the person still has it: an instrument with this id is in the reader's list of her instruments (today the instruments found on her events and not forgotten on that device; later, the account's registry, PROVENANCE.md). Otherwise the setting counts as none: the form starts as without it, the remember-it prompt may be offered again and overwrite it, and the reader never clears it on its own, since its list may be partial or device-local; only the person's act clears it. Only a named instrument is remembered, never 'no instrument'. The envelope is closed on purpose, since it is hds-lib's own and hds-lib writes exactly these two keys.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itemKey",
+        "value"
+      ],
+      "properties": {
+        "itemKey": {
+          "description": "The setting key after the 'preferred-instrument-' prefix: the key of an item measured with an instrument (body-temperature-basal, body-weight).",
+          "type": "string",
+          "minLength": 1
+        },
+        "value": {
+          "description": "The instrument's id, as on clientData.hdsInstrument (PROVENANCE.md): opaque, [a-zA-Z0-9_-], at most 64 characters. A reader ignores a value that is not such a string, and never fails on it.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        }
+      }
+    },
     "settings/hds-react-timeline": {
       "description": "Per-user timeline view settings for the hds-react-timeline component, held as a single recurring event on the webapp-settings app stream and updated in place. The shape is owned by hds-react-timeline (its TimelineSettings interface), not by this model, so the known keys below are documented rather than enforced: no 'required', and additional properties are permitted on purpose. Tightening this would make every new setting the component adds unwritable until the model is republished.",
       "type": "object",
@@ -2898,7 +2919,7 @@
           }
         },
         "rememberNever": {
-          "description": "The \"remember it?\" prompts the person said never to show again, as prompt ids. A prompt offers, in an entry form, to keep a choice just made there as the person's setting: Yes sets it, Later hides the prompt in that form only (stored nowhere), Never adds its id here. Ids are defined by hds-webapp; today 'charting-method' (the offer to make the method of a cervical-fluid observation the person's charting method), 'input-method:' followed by an item key (the offer to keep the method chosen in the entry form of a convertible item other than cervical fluid as that item's preferred-input setting) and 'unit:' followed by an item key (the offer to keep the unit chosen in the entry form of an item with variations as that item's preferred-input setting). The item key is everything after the first ':'. An id names a prompt, never the value offered or declined; the item key in it only says which item's form the prompt was in, so an id can say which items the person enters: personal data as the rest of the event. Absent, empty or not an array: none. A reader ignores an id it does not know, or whose item key it does not know, and reads a repeated id once. A writer keeps the ids it does not know. An id leaves only when the person asks for that prompt again; a writer then removes only ids of the forms named here ('charting-method', and ids starting 'input-method:' or 'unit:') and keeps every other. An id stays once the setting is set elsewhere. Holds no observation and no choice: the setting itself lives where it always does (the charting method and the preferred-input settings in HDSSettings).",
+          "description": "The \"remember it?\" prompts the person said never to show again, as prompt ids. A prompt offers, in an entry form, to keep a choice just made there as the person's setting: Yes sets it, Later hides the prompt in that form only (stored nowhere), Never adds its id here. Ids are defined by hds-webapp; today 'charting-method' (the offer to make the method of a cervical-fluid observation the person's charting method), 'input-method:' followed by an item key (the offer to keep the method chosen in the entry form of a convertible item other than cervical fluid as that item's preferred-input setting), 'unit:' followed by an item key (the offer to keep the unit chosen in the entry form of an item with variations as that item's preferred-input setting) and 'instrument:' followed by an item key (the offer to keep the instrument chosen in the entry form of a measure as that item's preferred-instrument setting). The item key is everything after the first ':'. An id names a prompt, never the value offered or declined; the item key in it only says which item's form the prompt was in, so an id can say which items the person enters: personal data as the rest of the event. Absent, empty or not an array: none. A reader ignores an id it does not know, or whose item key it does not know, and reads a repeated id once. A writer keeps the ids it does not know. An id leaves only when the person asks for that prompt again; a writer then removes only ids of the forms named here ('charting-method', and ids starting 'input-method:', 'unit:' or 'instrument:') and keeps every other. An id stays once the setting is set elsewhere. Holds no observation and no choice: the setting itself lives where it always does (the charting method, the preferred-input and the preferred-instrument settings in HDSSettings).",
           "type": "array",
           "items": {
             "type": "string"
