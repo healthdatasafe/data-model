@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+- Dev dependencies: eslint 9 to ^10.16.0 and neostandard 0.12 to ^0.14.1 (B-2026-11-27-59); cross-spawn 7.0.6 to 7.1.2
+  (GHSA-ghv9-86vm-4v8m), lockfile only. Lint only: no change to the model, the pack or any published file.
+
 ## [4.64.0] - 2026-12-01
 
 ### Added: a value handed over by a contact says who read and checked it (plan 128, D76)
