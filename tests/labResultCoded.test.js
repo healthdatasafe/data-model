@@ -104,8 +104,8 @@ describe('[LABC] Coded lab results', () => {
       assert.strictEqual(findItemForEvent('lab-result/coded-v1', 'body-blood-serum'), null);
       const imported = Object.entries(itemsById).filter(([, i]) => i.type === 'imported').map(([k]) => k).sort();
       // the other imported items: genetics-variant (3.43.0, tests/genetics.test.js) and fertility-cycles-chart-stamp
-      // (4.32.0, tests/cycleItems.test.js)
-      assert.deepStrictEqual(imported, [...Object.keys(CODED), 'genetics-variant', 'fertility-cycles-chart-stamp'].sort(), 'the only imported items');
+      // (4.32.0, tests/cycleItems.test.js), immunization-coded (4.65.0, tests/immunization.test.js)
+      assert.deepStrictEqual(imported, [...Object.keys(CODED), 'genetics-variant', 'fertility-cycles-chart-stamp', 'immunization-coded'].sort(), 'the only imported items');
     });
 
     it('[LABC-ITM-2] the three items pass the item checks', () => {

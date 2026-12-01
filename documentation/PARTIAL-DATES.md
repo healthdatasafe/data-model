@@ -90,7 +90,8 @@ every event needs a `time`, and it says nothing about when the event happened.
   `document`: the person's history; since 4.21.0 also `allergy-coded` and `allergy-basic`. Any other item is an addition to this list, made in a later release. A measured
   value (a lab result, a vital sign, a body measure) with no date cannot be compared with anything: it is not written
   as an event, and stays with its document or with the importer's review. A prescription is never written with
-  `unknown`.
+  `unknown`, nor a vaccination (`immunization-coded`, 4.65.0, [IMMUNIZATION.md](IMMUNIZATION.md)): one with no date is
+  not stored.
 - **The end may be known, the length never is.** `duration: null` is a span still running (a medication period, a
   treatment or a stay begun on a date the person does not know). A finite `duration` is allowed only as an end:
   `time + duration` is when the span ended, `hdsEndPrecision` is then required, and no reader computes or shows a
@@ -151,7 +152,7 @@ the value.
 | `month` | `YYYY-MM` | `startDate` (the precision is lost) |
 | `year` | `YYYY` | `startDate` (the precision is lost) |
 | `approx` | `YYYY` of `time`, with `hdsTimeText` as a note ("Date: about …"; `dateTime` has no approximate form, and `Condition.onsetString` / R4 `Procedure.performedString` would leave no date). A resource with no note has no such form: FHIR-MAPPING.md says where the date is refused (`QuestionnaireResponse.authored`) or left out (`Questionnaire.date`); a document's `creation`, when its content states none, is the year alone, with no note (its `DocumentReference.date` is the `time` as an instant) | `startDate` (the precision is lost) |
-| `unknown` | No date: the date element carries only the `data-absent-reason` extension (`http://hl7.org/fhir/StructureDefinition/data-absent-reason`), code `asked-unknown` (`_onsetDateTime`, `_performedDateTime`, `_effectiveDateTime`; in a period, `effectivePeriod._start` with the known `end`); a DocumentReference has no `date` (FHIR-MAPPING.md § DocumentReference), and an allergy (`allergy-coded`, `allergy-basic`) no `onset[x]` at all, with no such extension (FHIR-MAPPING.md § AllergyIntolerance). An event of an item `unknown` is not allowed on is refused where FHIR-MAPPING.md says so | not exported (a sample needs a date) |
+| `unknown` | No date: the date element carries only the `data-absent-reason` extension (`http://hl7.org/fhir/StructureDefinition/data-absent-reason`), code `asked-unknown` (`_onsetDateTime`, `_performedDateTime`, `_effectiveDateTime`; in a period, `effectivePeriod._start` with the known `end`); a DocumentReference has no `date` (FHIR-MAPPING.md § DocumentReference), and an allergy (`allergy-coded`, `allergy-basic`) no `onset[x]` at all, with no such extension (FHIR-MAPPING.md § AllergyIntolerance). An event of an item `unknown` is not allowed on is refused where FHIR-MAPPING.md says so, a vaccination among them (`Immunization.occurrence[x]` is required) | not exported (a sample needs a date) |
 | span | `Period.start` / `Period.end`, each truncated to its own precision | `startDate` / `endDate` |
 | span of an abated condition (`condition-coded`, 4.1.0) | `Condition.onsetDateTime` = `time`, `Condition.abatementDateTime` = `time + duration`, each truncated to its own precision (`hdsEndPrecision`, else the start's) | n/a |
 

@@ -91,7 +91,8 @@ const defsSchema = {
     // MedicationRequest, a Procedure or an AllergyIntolerance), or `{ from: enum, field, codings }`: one coding per
     // value of the string enum the content holds at `field` (the scope of a "no known allergy"; an AllergyIntolerance),
     // or `{ from: concept, field }`: the labelled concept `{ label: { en, … }, codes: [Coding] }` the content holds at
-    // `field`, its codings as stored and `label.en` as the text (a `lab-result/coded-v1` analyte; an Observation).
+    // `field`, its codings as stored and `label.en` as the text (a `lab-result/coded-v1` analyte, an Observation; or an
+    // `immunization/coded-v1` vaccine, an Immunization).
     fhirCode: {
       if: { type: 'object', required: ['from'] },
       then: {
@@ -414,7 +415,7 @@ const defsSchema = {
     fhirMapping: {
       type: 'object',
       properties: {
-        resourceType: { enum: ['Observation', 'Condition', 'DocumentReference', 'MedicationStatement', 'MedicationRequest', 'Procedure', 'QuestionnaireResponse', 'Questionnaire', 'AllergyIntolerance'] },
+        resourceType: { enum: ['Observation', 'Condition', 'DocumentReference', 'MedicationStatement', 'MedicationRequest', 'Procedure', 'QuestionnaireResponse', 'Questionnaire', 'AllergyIntolerance', 'Immunization'] },
         // Required or refused per resourceType, from the category table in definitions/fhir/mapping.yaml.
         category: { type: 'string', minLength: 1 },
         // Further categories of the same table a resource may carry and still import here (import only).
@@ -626,7 +627,8 @@ const itemSchema = {
     // content. Not entered field by field (forms show it as not editable); its eventType
     // must declare `attachmentRequired` (checked in src/items.js). Item-only, like `system`.
     //
-    // `imported` is an object written by an importer from a coded source (`lab-result/coded-v1`) or by a
+    // `imported` is an object written by an importer from a coded source (`lab-result/coded-v1`,
+    // `immunization/coded-v1`) or by a
     // control made for that item alone (`fertility/chart-stamp-v1`), never entered in a generic form: read, shown and requested like any item (unlike `system`), left out
     // of pickers and form sections. Its eventType must be an object (checked in src/items.js).
     // Item-only, like `system`.

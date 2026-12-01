@@ -1277,6 +1277,13 @@
         "fertility-ttc-duration"
       ]
     },
+    "immunization": {
+      "pair": "Immunization",
+      "parent": null,
+      "items": [
+        "immunization-coded"
+      ]
+    },
     "lifestyle-tobacco-smoking": {
       "pair": "Observation|social-history",
       "parent": "lifestyle-tobacco",

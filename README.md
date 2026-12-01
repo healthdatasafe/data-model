@@ -53,6 +53,7 @@ definitions/
     finding.yaml           1 / 1    coded clinical finding
     function.yaml          3 / 3    mobility, self-care, usual activities (ICF/EQ-5D)
     genetics.yaml          1 / 1    genetic test results (`type: imported`)
+    immunization.yaml      1 / 1    vaccinations (`type: imported`)
     lifestyle.yaml         8 / 8    tobacco, alcohol, diet
     medication.yaml        4 / 4    intake basic and coded, prescription coded and basic
     nutrition.yaml         1 / 1    appetite

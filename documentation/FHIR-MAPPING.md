@@ -424,7 +424,7 @@ reviewer checks the code against and what a reader falls back on.
 
 The code comes from one of seven sources: static, a datasource, the eventType, the content's own codings, a text field
 (`from: text`), an enum of the content (`from: enum`, the "no known allergy" only), or a labelled concept of the
-content (`from: concept`, a lab result with no item of its own).
+content (`from: concept`, a lab result with no item of its own, and a vaccination).
 
 - **Static:** `code: { system: http://loinc.org, code: 72166-2, display: Tobacco smoking status }`. Every event of the
   item has this code. When no LOINC or SNOMED CT code exists for the analyte, the static code is the **HDS item
@@ -508,8 +508,9 @@ content (`from: concept`, a lab result with no item of its own).
   No `alsoMatch`, no `alsoEmit`. On import each coding is a match key, like a code from the eventType, and names its
   value back; the import-only codes (a retired concept, the IPS `absent-unknown-uv-ips` codes) are hds-fhir-js rules,
   never block entries. Any other resourceType refuses it.
-- **From a labelled concept of the content** (an `Observation` only, the `lab-result/coded-v1` items of plan 133):
-  `code: { from: concept, field: analyte }`, always with `value: { kind: lab-result }`. The content at `field` is
+- **From a labelled concept of the content** (an `Observation`, the `lab-result/coded-v1` items of plan 133; an
+  `Immunization`, `immunization-coded`, 4.65.0): on an Observation `code: { from: concept, field: analyte }`, always
+  with `value: { kind: lab-result }`. The content at `field` is
   `{ label: { en, <language>? }, codes: [Coding] }`: every entry of `codes` is a coding as stored (the systems are
   already canonical URIs, no `fhirMapping.systems` translation), `version` and `display` kept, `hdsId` dropped, a
   LOINC coding first; `code.text` is `label.en`, every other language a `translation` extension. Named by its
@@ -517,10 +518,17 @@ content (`from: concept`, a lab result with no item of its own).
   systems are canonical URIs as stored and no datasource stands behind it; `from: content` stays the
   DocumentReference source (a Coding list, not a labelled concept). The item's one eventType is `lab-result/coded-v1`
   and `field` is its `analyte`. No `alsoMatch`, no `alsoEmit`, no `alsoMatchCategories`, and the item owns no LOINC
-  code. **A renderer supports the pair**, the `concept` code with the `lab-result` kind, never either alone: a later
-  `lab-result/coded-v2`, or a `concept` code on another resourceType, takes a new kind. **It claims no import key** and is never matched by code or category: the three items share
-  (Observation, laboratory), one per specimen, and nothing in a resource states the specimen for sure, so the
-  importer is told the item (§ Import). Since 4.31.0.
+  code. **On an Observation a renderer supports the pair**, the `concept` code with the `lab-result` kind, never either
+  alone: a later `lab-result/coded-v2` takes a new kind. **It claims no import key** and is never matched by code or
+  category: the three items share (Observation, laboratory), one per specimen, and nothing in a resource states the
+  specimen for sure, so the importer is told the item (§ Import). Since 4.31.0.
+  **On an Immunization** (4.65.0) the concept is the vaccine, `code: { from: concept, field: vaccine }`, and there is
+  no value: the resource has none, so no kind goes with it. The vaccine has the analyte's shape exactly (the build
+  holds the two sub-schemas deep-equal, descriptions aside), so the source keeps one shape. An Immunization takes no
+  other code source, and the `concept` source applies to no resourceType but these two: a third one is a new case,
+  renderer first ([Forward compatibility](#forward-compatibility)). Unlike the lab items, the Immunization block
+  claims an import key, the resourceType alone ([Immunization](#immunization-vaccinations)). Its codings render in
+  stored order (no system is put first).
 
 **The HDS activity code system** (plan 133): `https://hds.ngo/fhir/CodeSystem/activity`, for a sport with no LL734-5
 answer and no SNOMED CT concept, as a `fixed-coded` value ([Value kinds](#value-kinds)): `hiit` "High-intensity interval training" and `hiking`
@@ -997,6 +1005,7 @@ computes the table and publishes it:
   "AllergyIntolerance": ["allergy"],
   "Condition|problem-list-item": ["condition"],
   "DocumentReference|clinical-note": ["documents"],
+  "Immunization": ["immunization"],
   "MedicationRequest": ["medication-prescription"],
   "MedicationStatement": ["medication-intake"],
   "Observation|activity": ["activity-cycling", "activity-distance-walking-running", "…", "activity-yoga"],
@@ -1010,7 +1019,7 @@ computes the table and publishes it:
 
 Keys are `ResourceType|category` for a resourceType with a category table, and the **bare resourceType** for one
 without (`Patient`, `MedicationStatement`, `MedicationRequest`, `Procedure`, `QuestionnaireResponse`,
-`Questionnaire`, `AllergyIntolerance`); values are sorted stream ids.
+`Questionnaire`, `AllergyIntolerance`, `Immunization`); values are sorted stream ids.
 `patient/Patient.rs` and `patient/*.rs` reach the `Patient` key, `patient/MedicationStatement.rs` the
 `MedicationStatement` key, `patient/Procedure.rs` the `Procedure` key (the `procedure` and `treatment` roots, their context streams
 `procedure-fertility` and `treatment-fertility` with them); a scope with `?category=` never reaches a bare key. **A grant root under an `explicitGrantOnly` root is offered unticked**
@@ -1723,6 +1732,73 @@ allergy's `time` is its onset, so a childhood allergy entered today would otherw
 `clinical-status` on the rendered value (an NKA matches `active`), and a type search leaves out an NKA that is not
 current (still readable by `_id`).
 
+## Immunization: vaccinations
+
+The vaccination item of the `immunization` root ([IMMUNIZATION.md](IMMUNIZATION.md)) carries an `Immunization` block
+(4.65.0, plan 133 Part C). One event renders as one `Immunization`: one administered dose.
+
+```yaml
+immunization-coded:
+  fhir:
+    resourceType: Immunization
+    code: { from: concept, field: vaccine }      # vaccine.codes as stored, in stored order, label.en as text
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Immunization-uv-ips
+```
+
+No `ch` profile: it comes with the CH flavour as a whole.
+
+| Event | Immunization (hds-fhir-js `toFhir`) |
+|---|---|
+| (always) | `status: completed`: the eventType means an administered dose and nothing else |
+| `vaccine.codes[]` | `vaccineCode.coding`, in stored order, each `{ system, code, version?, display? }`, `hdsId` dropped |
+| `vaccine.label` | `vaccineCode.text` = `label.en`, every other language a `translation` extension, as the lab analyte |
+| event `time` | `occurrenceDateTime`, truncated to `hdsTimePrecision` ([PARTIAL-DATES.md](PARTIAL-DATES.md)); `approx` gives the year and a note "Date: about …"; `unknown` is refused, never the recording moment (`occurrence[x]` is 1..1) |
+| `primarySource` | `primarySource` as stored; absent renders nothing, never `false` |
+| `lotNumber` | `lotNumber` |
+| `notes` | `note[0].text`, then the date note when there is one (the Procedure and AllergyIntolerance order) |
+| `clientData.sourceKey` | `identifier`, as for every imported event |
+
+Never emitted: `statusReason`, `isSubpotent`, `reportOrigin`, `site`, `route`, `doseQuantity`, `protocolApplied`,
+`performer`, `encounter`, `recorded`. No `meta.tag` item coding: the importer routes by resourceType.
+
+**Profiles.** The IPS profile is always claimed (its `vaccineCode` binding is preferred). The US Core profile is
+claimed **only when a `vaccine.codes` coding has the system `http://hl7.org/fhir/sid/cvx`**: its binding is extensible
+to the CVX value set, and HDS cannot tell whether a CVX code would fit a vaccine it holds in SNOMED CT or ATC only. This
+differs from the lab rule, where an analyte with no LOINC coding drops every profile: here a SNOMED-only dose keeps its
+IPS claim and loses its US one. US Core 6.1.0 sets no date-precision rule on Immunization, so a dose known to the month
+or the year keeps its claim.
+
+**Why a bare key, and why it stays one.** R4 Immunization has no `category` element, and US Core defines no granular
+scope for it. The bare key is a one-way door ([Categories](#categories-per-resourcetype)): no category table is ever
+added for the type.
+
+**Reserved names.** `vaccine`, `primarySource`, `lotNumber` and `notes` are read by name on every eventType an item
+maps to `Immunization`; the build pins them (`IMMUNIZATION_FIELDS` in `src/fhir.js`: the eventType's properties are
+exactly these, each of its type, the texts never empty), and holds `vaccine` deep-equal to the lab analyte. A field
+added later is added in the renderer first.
+
+**Import** (`fromFhir`, § [Import](#import)). An Immunization goes to the one item that maps the resourceType (the
+build allows one), whatever its codes. Refused, each with its reason, never stored:
+- `status` `entered-in-error` (withdrawn), `not-done` (a vaccination not given: the eventType never holds one), or any
+  value other than `completed`;
+- `isSubpotent: true` (a dose that does not count), and any `modifierExtension` (FHIR forbids reading past a modifier
+  the reader does not know);
+- a "no vaccine" statement, when **any** coding of `vaccineCode` is one: SNOMED CT `787482006` "No known immunizations",
+  CVX `998` "no vaccine administered", any code of the IPS `absent-unknown-uv-ips` system (refused by its system URI);
+  CVX `999`, an unknown vaccine, is refused with that reason (the two CVX codes are not verified against a CVX source);
+- a `vaccineCode` with no coding that has a system URI and a code (a vaccine named by text alone), or with neither a
+  `text` nor any coding `display` to label it (never labelled with the bare code);
+- an `occurrenceString` ("childhood"), an absent date, or a date element carrying only a data-absent-reason.
+
+Kept: the codings with a system URI and a code, `version` and `display` kept, in the source's order; the label from
+`text`, else the first display, its translations by language; `primarySource` when a boolean; `lotNumber` when a
+non-empty string; the `note` texts joined by a blank line. Dropped, never refused: `encounter`, `performer`,
+`location`, `manufacturer`, `expirationDate`, `reaction`, `recorded`, `reportOrigin`, `site`, `route`, `doseQuantity`,
+`protocolApplied`, `education`, `fundingSource`, `programEligibility`, `subpotentReason` (hds-fhir-js lists what it
+dropped, so a bridge can count it).
+
 ## QuestionnaireResponse: questionnaire answers
 
 The `questionnaire-answer` item (stream `questionnaire-answer`, eventType `questionnaire/answer-v1`,
@@ -2044,7 +2120,14 @@ the renderer is released (its `check:pack` stays red until step 2, as for any li
 4.31.0 is published to model.datasafe.dev; (3) the facade is re-pinned to both; (4) each core's extension is
 re-pinned, its `fhirScopes` option pinned by hash with the pack. The consent offer and the scope widen at step 4,
 never before: the core extension's `fhirScopes` is what a grant expands to, and a token reads the streams raw at the
-Pryv API as well. **A new value of a medication vocabulary needs the renderer first in the same way**
+Pryv API as well. **Nor for the `concept` code on an Immunization** (4.65.0): a new resourceType on a new item, which
+the paragraph above would let ship pack first (a renderer that does not know Immunization skips the block, and no event
+exists until an importer writes one). It ships renderer first all the same: the library's `check:pack` holds every
+`concept`-coded item to `lab-result/coded-v1` up to hds-fhir-js 0.23.1, so a pack published first would turn its CI
+red, and the release that knows Immunization runs `check:pack` against the local 4.65.0 build before the publish. So:
+(1) the hds-fhir-js release that renders and imports an Immunization; (2) data-model 4.65.0; (3) the facade, with its
+`Immunization` routes, re-pinned to both; (4) each core's extension options regenerated, when the `Immunization` key
+and the Vaccinations row appear. **A new value of a medication vocabulary needs the renderer first in the same way**
 (`when`, the intake and prescription statuses, the skip and stop reasons; MEDICATION.md § Vocabularies): hds-fhir-js
 renders them from a checked copy of `pack.vocabularies` (`check:pack`), so a deployed renderer refuses an event
 carrying a value it does not know until it is released with it. A new dose unit or route, by contrast, rides in the
@@ -2304,7 +2387,8 @@ clinical date: the importer records the facts at import time, as a profile entry
 `onsetDateTime`, else `onsetPeriod.start`, else `recordedDate`. MedicationRequest: `authoredOn` (a point event).
 MedicationStatement: `effectiveDateTime`, else `effectivePeriod.start`; an `effectivePeriod.end` becomes the event
 `duration` as an abatement does (below). Procedure: `performedDateTime`, else `performedPeriod.start`, a
-`performedPeriod.end` becoming the `duration` the same way. The event time of a `condition-coded` event is when
+`performedPeriod.end` becoming the `duration` the same way. Immunization: `occurrenceDateTime`, a point event; an
+`occurrenceString` or no date is refused, never written `unknown`. The event time of a `condition-coded` event is when
 the patient has had the condition from (its onset, or the date of the diagnosis when that is all the source knows),
 not when someone wrote it down, as for the "March 1999" diagnosis of [PARTIAL-DATES.md](PARTIAL-DATES.md); so the
 rendering states it as `onsetDateTime`, and the import prefers the onset. An `onsetPeriod`'s end is not kept (the
@@ -2405,6 +2489,15 @@ Cross-system: `sourceKey` corresponds to FHIR `Resource.identifier` (system nami
   a `select` field of the composite (never `canBeNull`) whose options are that enum; the `codings` keys are exactly the
   enum, each a SNOMED CT coding, unique, each key `all` or an allergy category. `{ from: enum }` on any other
   resourceType is refused. Import keys: each coding, as for a code from eventType.
+- **Immunizations (`[IMM-FHIR-*]`):** an `Immunization` takes `{ from: concept, field: vaccine }` and no other code
+  source, and the block holds `resourceType`, `code` and `profiles` only (no `category`, `value`, `split`, `ignore`,
+  `alsoMatch`, `alsoMatchCategories`, `alsoEmit`, `dosage`, `status`, `effective`); its item is `imported`, with one
+  eventType, `immunization/coded-v1`, no `duration` and no `references.loinc` or `loincMethod`. The eventType's
+  properties are exactly `vaccine`, `primarySource`, `lotNumber`, `notes` (`IMMUNIZATION_FIELDS`), of their types,
+  `vaccine` required, the two texts `minLength: 1`; `vaccine` passes the concept checks and is deep-equal to the lab
+  `analyte`, descriptions aside. Import key: the resourceType alone, one active item.
+- **The `concept` source:** on an Observation (the lab items) or an Immunization only; on an Observation it goes with
+  `value.kind: lab-result` and the reverse.
 - **Questionnaire answers (`[FHIR-MAP-26]`):** a `QuestionnaireResponse` block holds `resourceType` and `profiles`
   only (`profiles` may be empty; no `code`, which every other mapping requires; no `category`, `value`, `split`, `ignore` or `dosage`), on a
   `system` item with one eventType whose content has a string `requestEventId` and an object `answers`, the two

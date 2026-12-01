@@ -1,0 +1,27 @@
+# ── Vaccinations (immunization/coded-v1) ─────────────────────────────────────
+# Written by importers, never entered in a form (type: imported). The vaccine is coded per event, as the source coded
+# it, so the item carries no references. See IMMUNIZATION.md.
+
+immunization-coded:
+  version: v1
+  type: imported
+  label:
+    en: Vaccination
+    fr: Vaccination
+  description:
+    en: A vaccine you received, as your health records list it.
+    fr: Un vaccin que vous avez reçu, tel que vos dossiers de santé le mentionnent.
+  streamId: immunization
+  eventType: immunization/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    One event is one administered dose (IMMUNIZATION.md § What the type means): a vaccination not given, a dose that
+    does not count (isSubpotent) or one without a date never becomes an event. The vaccine is content, coded as the
+    source sent it (`code: { from: concept, field: vaccine }`; FHIR-MAPPING.md § Immunization). The block claims the
+    resourceType alone as its import key. The US Core profile is claimed only when the vaccine has a CVX coding.
+  fhir:
+    resourceType: Immunization
+    code: { from: concept, field: vaccine }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Immunization-uv-ips
