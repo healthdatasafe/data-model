@@ -1869,6 +1869,19 @@
     }
   },
   {
+    "id": "immunization",
+    "name": "Vaccinations",
+    "label": {
+      "en": "Vaccinations",
+      "fr": "Vaccinations",
+      "de": "Impfungen",
+      "es": "Vacunas",
+      "it": "Vaccinazioni",
+      "pt-BR": "Vacinas"
+    },
+    "parentId": null
+  },
+  {
     "id": "lifestyle",
     "name": "Lifestyle",
     "label": {

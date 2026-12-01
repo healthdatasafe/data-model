@@ -18054,6 +18054,41 @@
     "repeatable": "unlimited",
     "devNotes": "Written by importers from a genetic test report, never entered in a form. One event per tested variant;\nevent `time` = the sample collection date, no duration.\nA panel of several variants is several events. Writes wait for the consumers to honour the root's\n`explicitGrantOnly` marker (documentation/GENETICS.md § Before the first write)."
   },
+  "immunization-coded": {
+    "version": "v1",
+    "type": "imported",
+    "label": {
+      "en": "Vaccination",
+      "fr": "Vaccination",
+      "de": "Impfung",
+      "es": "Vacunación",
+      "it": "Vaccinazione",
+      "pt-BR": "Vacinação"
+    },
+    "description": {
+      "en": "A vaccine you received, as your health records list it.",
+      "fr": "Un vaccin que vous avez reçu, tel que vos dossiers de santé le mentionnent.",
+      "de": "Eine Impfung, die Sie erhalten haben, wie sie in Ihren Gesundheitsunterlagen aufgeführt ist.",
+      "es": "Una vacuna que recibió, tal como figura en sus registros de salud.",
+      "it": "Un vaccino che ha ricevuto, come risulta dalla sua documentazione sanitaria.",
+      "pt-BR": "Uma vacina que você recebeu, conforme consta nos seus registros de saúde."
+    },
+    "streamId": "immunization",
+    "eventType": "immunization/coded-v1",
+    "repeatable": "unlimited",
+    "devNotes": "One event is one administered dose (IMMUNIZATION.md § What the type means): a vaccination not given, a dose that does not count (isSubpotent) or one without a date never becomes an event. The vaccine is content, coded as the source sent it (`code: { from: concept, field: vaccine }`; FHIR-MAPPING.md § Immunization). The block claims the resourceType alone as its import key. The US Core profile is claimed only when the vaccine has a CVX coding.",
+    "fhir": {
+      "resourceType": "Immunization",
+      "code": {
+        "from": "concept",
+        "field": "vaccine"
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-immunization",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Immunization-uv-ips"
+      }
+    }
+  },
   "lifestyle-tobacco-smoking": {
     "version": "v1",
     "label": {

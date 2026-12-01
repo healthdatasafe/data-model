@@ -8,6 +8,9 @@
   "DocumentReference|clinical-note": [
     "documents"
   ],
+  "Immunization": [
+    "immunization"
+  ],
   "MedicationRequest": [
     "medication-prescription"
   ],

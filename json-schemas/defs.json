@@ -767,7 +767,8 @@
             "Procedure",
             "QuestionnaireResponse",
             "Questionnaire",
-            "AllergyIntolerance"
+            "AllergyIntolerance",
+            "Immunization"
           ]
         },
         "category": {
