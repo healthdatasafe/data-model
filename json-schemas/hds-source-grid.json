@@ -1,7 +1,7 @@
 {
   "$id": "https://model.datasafe.dev/json-schemas/hds-source-grid.json",
   "title": "HDS clientData.hdsSourceGrid",
-  "description": "The box of a dated grid a value was read from: its row and column, nothing of what is written there. Written with hdsSourceAnchor, whose page it is on, never without it; no date is stored here (the day is the event time). See documentation/PROVENANCE.md.",
+  "description": "The box of a dated grid a value was read from: its row and column, nothing of what is written there. Written with hdsSourceAnchor, whose page it is on, never without it: on a value, or (4.64.0) on a contact's correction/entry-v1 add and the value applied from it; no date is stored here (the day is the event time). See documentation/PROVENANCE.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [

@@ -38,15 +38,16 @@
       "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/+-]*$"
     },
     "confirmedBy": {
-      "description": "The role of who confirmed the value before it was written: person (the account holder, from her own app); delegate (4.63.0: an account delegate acting for her account; the event is created with hdsCuration, activity confirm and the delegate's declared role, and a reader may meet delegate without it once she kept the value or anyone edited it). Never a name or an account id. The list grows by addition.",
+      "description": "The role of who confirmed the value before it was written: person (the account holder, from her own app); delegate (4.63.0: an account delegate acting for her account; the event is created with hdsCuration, activity confirm and the delegate's declared role, and a reader may meet delegate without it once she kept the value or anyone edited it); contact (4.64.0: a contact checked the value and handed it over as a correction/entry-v1 add, which carries the key; her app copies it as is when she applies the add, with hdsCuration, activity confirm, appliedBy person; a reader may meet contact without it once she kept the value or anyone edited it). Never a name or an account id. The list grows by addition.",
       "type": "string",
       "enum": [
         "person",
-        "delegate"
+        "delegate",
+        "contact"
       ]
     },
     "corrected": {
-      "description": "true when the person, or her delegate (4.63.0), changed the value, the item or the unit before it was written. Absent otherwise.",
+      "description": "true when the person, her delegate (4.63.0) or the contact (4.64.0) changed the value, the item or the unit before it was written. Absent otherwise.",
       "type": "boolean",
       "enum": [
         true

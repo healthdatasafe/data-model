@@ -1,7 +1,7 @@
 {
   "$id": "https://model.datasafe.dev/json-schemas/hds-curation.json",
   "title": "HDS clientData.hdsCuration",
-  "description": "On a value event: a third party (a professional, under her consent) curated the current version, which replaces the version in the event history at replacesModified; or (4.63.0, activity confirm) her account delegate confirmed the value before it was written, nothing replaced. A role, never an identity; no previous value (it is the history version) and no free text. See documentation/PROVENANCE.md.",
+  "description": "On a value event: a third party (a professional, under her consent) curated the current version, which replaces the version in the event history at replacesModified; or (4.63.0, activity confirm) her account delegate confirmed the value before it was written, nothing replaced; or (4.64.0, confirm with person) a contact checked the value and her app wrote it from the contact's correction/entry-v1 add. A role, never an identity; no previous value (it is the history version) and no free text. See documentation/PROVENANCE.md.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,7 +13,7 @@
   ],
   "properties": {
     "activity": {
-      "description": "correct: the value was wrong and this version fixes it (FHIR Observation.status corrected). confirm (4.63.0): an account delegate confirmed the proposed value before it was written, the event's first version, nothing replaced (FHIR: a creating Provenance, the delegate as a verifier agent). The list grows by addition (amend, verify, retract reserved; verify is a check of a value already written).",
+      "description": "correct: the value was wrong and this version fixes it (FHIR Observation.status corrected). confirm (4.63.0): an account delegate confirmed the proposed value before it was written, the event's first version, nothing replaced (FHIR: a creating Provenance, the delegate as a verifier agent); 4.64.0, with appliedBy person: a contact checked it and her app wrote it from the contact's correction/entry-v1 add (basedOn). The list grows by addition (amend, verify, retract reserved; verify is a check of a value already written).",
       "type": "string",
       "enum": [
         "correct",
@@ -21,7 +21,7 @@
       ]
     },
     "role": {
-      "description": "The curator's role, vocabulary professional-role (FHIR Provenance.agent.role); with confirm, the role the delegate declared. Never a name or an identifier. A reader reads a role it does not know as other.",
+      "description": "The curator's role, vocabulary professional-role (FHIR Provenance.agent.role); with confirm, the role the delegate declared, or (4.64.0, appliedBy person) the correction's authorRole when it counts, else other. Never a name or an identifier. A reader reads a role it does not know as other.",
       "type": "string",
       "enum": [
         "physician",
@@ -36,7 +36,7 @@
       ]
     },
     "appliedBy": {
-      "description": "curator: the third party wrote this version with its own access (always with confirm); person: her app applied the third party's correction/entry-v1 (basedOn).",
+      "description": "curator: the third party wrote this version with its own access (a delegate's confirm); person: her app applied the third party's correction/entry-v1 (basedOn): a change with correct, or (4.64.0) a checked add with confirm.",
       "type": "string",
       "enum": [
         "curator",
@@ -88,7 +88,7 @@
       "minimum": 0
     },
     "basedOn": {
-      "description": "With person only: the id of the correction/entry-v1 event applied, also in clientData.related.",
+      "description": "With person only: the id of the correction/entry-v1 event applied (a change, or 4.64.0 an add), also in clientData.related.",
       "type": "string",
       "maxLength": 64,
       "pattern": "^[a-zA-Z0-9_-]+$"
@@ -187,6 +187,35 @@
         "recorded",
         "changed",
         "accessId"
+      ]
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "activity": {
+          "enum": [
+            "confirm"
+          ]
+        },
+        "role": {},
+        "appliedBy": {
+          "enum": [
+            "person"
+          ]
+        },
+        "recorded": {},
+        "changed": {
+          "maxItems": 0
+        },
+        "basedOn": {}
+      },
+      "required": [
+        "activity",
+        "role",
+        "appliedBy",
+        "recorded",
+        "changed",
+        "basedOn"
       ]
     }
   ]
