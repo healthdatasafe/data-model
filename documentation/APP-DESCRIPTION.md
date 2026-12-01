@@ -3,7 +3,8 @@
 An implementer (a registry, a cycle-charting app, a clinic's tool) holds an access to a person's account. Every HDS
 app that lists or asks about that access (the person's app, the account app's consent screen and connected apps)
 names it by **one rule**, from three sources: the platform operator's **catalogue**, an OAuth client's
-**registration**, and the app's own **manifest**, pointed to from its access. This page defines the pointer, the
+**registration**, and the app's own **manifest**, pointed to from its access; and, for a plain request, the name it
+declares. This page defines the pointer, the
 manifest and the rule.
 
 None of this changes an item, a stream or an eventType. The manifest's JSON Schema is published with the pack:
@@ -30,6 +31,7 @@ Where it rides:
 |---|---|---|
 | Plain app access (`/auth`, `requestingAppId`) | `clientData.hdsApp` on the access | the app, in its access request (`clientData`) |
 | CMC relationship | `requesterMeta.hdsApp` in the invite; mirrored as `content.hdsApp` on the person's `consent/accept-cmc` event | the implementer, in its invite; the person's app, at accept |
+| CMC: the requester's profile (name, picture; not hers) | `requesterMeta.hdsProfile`, mirrored as `content.hdsProfile` (§ The requester's profile) | same |
 
 For a CMC relationship the person's app does not write the access: the platform mints it from the offer when she
 accepts, with `clientData.cmc` (and `cmc.acceptEventId`, her accept event). The offer itself sits on the
@@ -56,8 +58,9 @@ scope update).
   [CUSTOM-FIELDS-AND-SYSTEM.md](CUSTOM-FIELDS-AND-SYSTEM.md)), whatever its app code. Two exceptions: an older
   `hds-collector` accept without a mirrored spec is read as a data set; an HDS bridge's grant (`hds-bridge-*`) never
   is.
-- **Every person's app that accepts an invite must mirror** `hdsFormSpec` and `hdsApp` onto her `consent/accept-cmc`
-  event (`hdsApp` as above, `hdsFormSpec` as in CUSTOM-FIELDS-AND-SYSTEM.md), an account app's accept page included:
+- **Every person's app that accepts an invite must mirror** `hdsFormSpec`, `hdsApp` and, when it passes the binding
+  check, `hdsProfile` onto her `consent/accept-cmc` event (`hdsApp` as above, `hdsFormSpec` as in
+  CUSTOM-FIELDS-AND-SYSTEM.md, `hdsProfile` as in § The requester's profile), an account app's accept page included:
   the platform copies neither, and an accept without the spec is not read as a data set. An invite with no `hdsApp`
   also gets `requesterName` (§ The requester behind a relationship).
 - **A reader never relies on `clientData.cmc.appCode` alone**: the platform copies `requesterMeta.appId` to it
@@ -128,6 +131,7 @@ First match wins.
 |---|---|---|
 | `vouched` | A catalogue entry matches by `id` / `appCode`, and for CMC the entry has a `counterparty` that matches, whatever the pointer | The entry's fields, gaps from the manifest as above; icon; Open links |
 | `registered` | An OAuth client's operator-curated registration | Its `client_name`, `logo_uri`, `client_uri` |
+| `declared` | A plain access request (`/auth`) carrying `requesterDisplay.name` (open-pryv.io 2.0.0-rc.94+), no entry, no registration, no readable manifest | The declared name as the heading, with a fixed "not verified" note and the raw id beside it; the declared purpose only inside its attributed frame ("{name} says: …"); its `logoUri` only when the core lists its host in `access:logoHosts` (none on HDS). Since 2026-12-01 |
 | `unvouched` | A readable manifest, no entry, no registration | **Before consent** (the consent screen): the raw id as the heading, then "calls itself “name” · not listed by Health Data Safe · `host`". **After consent** (lists of connections and apps): the manifest's name, with "not listed by Health Data Safe · `host`". Never its icon (initials); never framed; each Open link with its host |
 | `none` | Nothing readable | The raw id, access name or counterparty username |
 
@@ -160,6 +164,59 @@ The name is self-given, exactly as trustworthy as the invite screen that showed 
 for anything, a name the rule or the operator gives (a vouched app, Health Data Safe's support account) wins over it,
 and a reader never shows it as the only identity: where the requester is described (a contact's details), the
 counterparty username is shown alongside. Relationships accepted before an app mirrored it keep the username.
+
+When the invite carries a readable requester profile (§ The requester's profile), its display name replaces
+`requesterMeta.displayName` wherever this section uses that name, before consent and in the mirrored
+`requesterName`; the typed name stays the fallback.
+
+## The requester's profile: `hdsProfile = { apiEndpoint }` (CMC, opt-in)
+
+A CMC requester, whether a group account or a user account (a practitioner), can show its own name and picture, kept
+on its account profile (`profile-display-name`, `profile-avatar`). It points its invites at a read-only access on those
+two streams. The feature is opt-in. Health Data Safe recommends it to every implementer and turns it on in every app it
+ships.
+
+```json
+{ "requesterMeta": { "displayName": "Cycle Intelligence", "hdsProfile": { "apiEndpoint": "https://<token>@<user>.<host>/" } } }
+```
+
+- **The access:** one `shared` access on the requester's account, `read` on `profile-display-name` and
+  `profile-avatar` only, never on `profile` itself (the root also holds the account's name, birth date and sex). One
+  per account, reused by every invite, long-lived; deleting it withdraws the picture from every invite and
+  relationship. A group's admin mints it once, and the group's app keeps the endpoint in its configuration.
+- **Carrier:** `requesterMeta.hdsProfile` in the invite, beside `hdsApp`. The offer is copied verbatim, so the
+  person's app reads it from the offer through the capability, **before consent**. At accept it mirrors it as
+  `content.hdsProfile` on her `consent/accept-cmc` event, so her apps read it **afterwards**. Only invites sent
+  after the requester opted in carry it; relationships accepted before it are not updated.
+- **Binding:** before any request, the endpoint must be `https:` and its host must be the counterparty's host or
+  `<username>.` + that host; anything else is ignored with no call. Then `access-info` must name the counterparty's
+  username, type `shared`, and permissions exactly `read` on `profile-display-name` and `profile-avatar`; otherwise
+  the endpoint is ignored and not mirrored. The counterparty is the requester the capability read reveals before
+  consent, and `clientData.cmc.counterparty` afterwards. A group member writes `requesterMeta` for the group, so an
+  endpoint that names another account, or a wider access, is never used.
+- **Reading:** `events.get` on the two streams (not on `profile`, which the access cannot see), the most recent
+  event of each. The name is a `contact/display-name` event, cleaned as `requesterName` is (control and format
+  characters, 100 code points); an empty result is no name. The picture is a `picture/attached` event (first
+  attachment, `image/png|jpeg|webp`, its declared `size` checked before the fetch, fetched with the access's token)
+  or a `picture/base64` event holding a `data:image/png|jpeg|webp` URL. `picture/url`, SVG and anything over 512 KB
+  (decoded bytes) are refused. Read once per counterparty per session, from the endpoint on the most recent accept
+  carrying one (`acceptedAt`); a failed or unreadable read behaves as if there were no pointer. A reader ignores
+  unknown keys in `hdsProfile`; new keys are added here first.
+- **Live, not a snapshot:** the profile is read live, so a requester may change its name and picture after consent;
+  that is why the counterparty `username@host` always stays beside it. `requesterName` is the snapshot at accept.
+- **What the token is:** a bearer secret in every invite and on every accepter's accept event. Anyone holding either
+  (a forwarded link, a `*` grant, an export) reads the name and picture until the access is deleted. The requester
+  puts nothing else on these two streams and never reuses the access for anything else. Each read tells the
+  requester's core when she opens her app, as for an unvouched manifest.
+- **Display:** the picture is an account picture, not an app icon. It is drawn round, never in an app-icon frame,
+  always beside the counterparty `username@host` and the not-listed note, before and after consent. A vouched
+  catalogue entry (with a matching `counterparty`) wins: its name and icon are shown, and the profile is not read.
+  Without a profile picture: the catalogue icon, else initials.
+- **Order for a CMC requester's name and picture:** the vouched entry; the requester's profile; the invite's
+  `requesterMeta.displayName` / the mirrored `requesterName`; the counterparty username (initials for the picture).
+  With an `unvouched` manifest (`hdsApp`), the rule's words are unchanged (raw id, "calls itself …"); the profile
+  gives the picture and names the requester account, shown where the counterparty username is (perki, 2026-12-01).
+- Plain accesses (`/auth`) have no requester account, so no profile: they keep the rule above.
 
 ## Reading a manifest
 
