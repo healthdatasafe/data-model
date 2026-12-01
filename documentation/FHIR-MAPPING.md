@@ -2123,7 +2123,7 @@ never before: the core extension's `fhirScopes` is what a grant expands to, and 
 Pryv API as well. **Nor for the `concept` code on an Immunization** (4.65.0): a new resourceType on a new item, which
 the paragraph above would let ship pack first (a renderer that does not know Immunization skips the block, and no event
 exists until an importer writes one). It ships renderer first all the same: the library's `check:pack` holds every
-`concept`-coded item to `lab-result/coded-v1` up to hds-fhir-js 0.23.1, so a pack published first would turn its CI
+`concept`-coded item to `lab-result/coded-v1` up to hds-fhir-js 0.24.0, so a pack published first would turn its CI
 red, and the release that knows Immunization runs `check:pack` against the local 4.65.0 build before the publish. So:
 (1) the hds-fhir-js release that renders and imports an Immunization; (2) data-model 4.65.0; (3) the facade, with its
 `Immunization` routes, re-pinned to both; (4) each core's extension options regenerated, when the `Immunization` key

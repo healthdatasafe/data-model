@@ -46,7 +46,7 @@ for allergies; its arrival is acknowledged in the scope lock (a reader of the Va
 | Field | Type | Meaning |
 |---|---|---|
 | `vaccine` | `{ label: { en, <language>… }, codes: [Coding] }`, required | The vaccine as the source coded it. `codes` holds at least one coding, each `{ system, code, version?, display?, hdsId? }` with a canonical system URI, in the source's order. `label.en` is the source's text, else its first display; other languages by BCP 47 tag in canonical case |
-| `primarySource` | boolean | `true`: recorded by whoever gave the dose, or from their record; `false`: reported by someone else (the person, another provider, a registry). Absent: not stated, never read as `false` |
+| `primarySource` | boolean | `true`: the information comes from whoever gave the dose; `false`: reported by someone else (the person's recall, another provider, a written or school record). Absent: not stated, never read as `false` |
 | `lotNumber` | string, non-empty | The vaccine lot, as the source wrote it |
 | `notes` | string, non-empty | The source's notes, in its order, separated by a blank line |
 

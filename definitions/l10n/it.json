@@ -4849,7 +4849,7 @@
     },
     "immunization-coded/description": {
       "en": "A vaccine you received, as your health records list it.",
-      "text": "Un vaccino che ha ricevuto, come risulta dalla Sua documentazione sanitaria.",
+      "text": "Un vaccino che ha ricevuto, come risulta dalla sua documentazione sanitaria.",
       "status": "draft"
     },
     "lifestyle-tobacco-smoking/label": {

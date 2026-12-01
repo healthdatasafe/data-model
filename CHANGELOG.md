@@ -6,10 +6,10 @@
 
 Fable review of the design: go with changes, all applied (`concept` widened to Immunization with one shared shape
 check, the import key by resourceType, `minLength` on the texts, the profile claims, the import refusals, renderer
-first). Meaning decided by perki (2026-12-01): a root of its own with plain consent, one administered dose, codes as
-received, no undated dose, four fields now. Additive. **Release order: renderer first** (FHIR-MAPPING.md § Forward
-compatibility): hds-fhir-js with the Immunization renderer and importer, then this pack, then the facade, then the
-cores' extension options.
+first). Fable diff review: ship with fixes, applied. Meaning decided by perki (2026-12-01): a root of its own with
+plain consent, one administered dose, codes as received, no undated dose, four fields now. Additive. **Release order:
+renderer first** (FHIR-MAPPING.md § Forward compatibility): hds-fhir-js (the release after 0.24.0) with the
+Immunization renderer and importer, then this pack, then the facade, then the cores' extension options.
 
 - **Stream `immunization`**, a root labelled "Vaccinations" (the consent row; de, it, pt-BR, es drafts), plain: no
   `explicitGrantOnly`, no `consentOptIn`.
