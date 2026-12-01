@@ -896,9 +896,14 @@ The category key is `clinical-note` for every document: US Core's category value
 `DocumentReference|clinical-note` is a grant on `documents`, the whole of it, filing streams included, as DOCUMENTS.md says of the root.
 A class of documents is asked by its scope class (`?category=filed-clinical`, `filed-administrative`, `filed-insurance`),
 which reads its filing stream only, never a document not filed yet. IPS has no
-DocumentReference profile, so the `ips` and `ch` flavours render the base resource. **Import is not implemented:** a
-DocumentReference matches the item by category (`matchResource`), and `fromFhir` refuses the block until a writer that
-stores the file exists; the block is permanent either way.
+DocumentReference profile, so the `ips` and `ch` flavours render the base resource. **Import** (hds-fhir-js 0.25.0 and
+later): a DocumentReference matches the item by category (`matchResource`), and imports through `documentFromFhir`,
+not `fromFhir` (which refuses the block with a pointer to it); a DiagnosticReport's `presentedForm` gives the same
+document candidate through `reportFromFhir`'s `plan.document`. One document per file key: the key file is the first
+`application/pdf` rendition by lowest file key, else the lowest file key, and its key (`Binary/<id>`, or `sha256:<hex>`
+for inline bytes) makes the `sourceKey`; a `DiagnosticReport.identifier` is never a `uniqueId`; inline data is never
+copied into a `clientData._raw`. The rules: [DOCUMENTS.md § FHIR](DOCUMENTS.md#fhir-documentreference-and-binary-420).
+The block is permanent either way.
 
 ### Qualifiers: `companionOf`
 
@@ -2123,7 +2128,7 @@ never before: the core extension's `fhirScopes` is what a grant expands to, and 
 Pryv API as well. **Nor for the `concept` code on an Immunization** (4.65.0): a new resourceType on a new item, which
 the paragraph above would let ship pack first (a renderer that does not know Immunization skips the block, and no event
 exists until an importer writes one). It ships renderer first all the same: the library's `check:pack` holds every
-`concept`-coded item to `lab-result/coded-v1` up to hds-fhir-js 0.24.0, so a pack published first would turn its CI
+`concept`-coded item to `lab-result/coded-v1` up to hds-fhir-js 0.25.0, so a pack published first would turn its CI
 red, and the release that knows Immunization runs `check:pack` against the local 4.65.0 build before the publish. So:
 (1) the hds-fhir-js release that renders and imports an Immunization; (2) data-model 4.65.0; (3) the facade, with its
 `Immunization` routes, re-pinned to both; (4) each core's extension options regenerated, when the `Immunization` key
@@ -2192,8 +2197,16 @@ wrong. The two "unspecified" options need no renderer change (`coded` renders a 
 
 ## Import
 
-`fromFhir(resource, mapping, { item })` places one FHIR resource as content of the item the mapping belongs to.
-Anything it cannot place is **rejected, never guessed**.
+`fromFhir(resource, mapping, ctx)` places one FHIR resource as content of the item the mapping belongs to.
+Anything it cannot place is **rejected, never guessed**. The context (hds-fhir-js `ImportContext`): `item`, the pack
+item object (not its key), always; `itemKey`, the item's key, and `mappings`, the pack's import mappings
+(`packIndex(pack).importMappings`), both required to import into a concept-coded lab item (below) and read on a
+lifetime tally; `now`, the present, for the rules that compare a date with it; `defaultCategory` (hds-fhir-js 0.24.0),
+the category a container gives an Observation that states none of its own, spread in from `reportFromFhir`'s
+`context`. `matchResource(resource, mappings, context)` names the item, or says why none. A DiagnosticReport is never
+placed by `fromFhir`: it is a container, and `reportFromFhir(report, fetched, { base })` returns its results (each then
+placed by `fromFhir`), the ones it withdraws, and its document ([DocumentReference](#documentreference-documents)); a DocumentReference imports
+through `documentFromFhir`.
 
 **Which item.** A resource matches an item by **(resourceType, code)**, with a **compatible category**: any coding of
 `resource.code` equal (system and code) to the block's static code, an eventType's code or one of its `alsoMatch` codings. A block whose
@@ -2259,7 +2272,8 @@ refused); `289530006` lands on bleeding `0.5`, `70256003` on sexual activity `un
 **Concept-coded lab items are never matched** (`body-blood-coded`, `body-urine-coded`, `body-csf-coded`; plan 133).
 They claim no import key. A laboratory Observation whose codes match no item is reported with the three as
 candidates and the specimen as what is missing, and nothing is imported; the caller names the item
-(`fromFhir(resource, mapping, { item })`), from the LOINC System axis or the source report. An HDS export carries
+(`fromFhir(resource, mapping, { item, itemKey, mappings })`: the pack item, its key and the pack's import mappings,
+which the owned-analyte guard below needs), from the LOINC System axis or the source report. An HDS export carries
 the item key as `meta.tag` (`https://hds.ngo/fhir/CodeSystem/item`), which names the item back on its own re-import.
 Into such an item the importer also requires an explicit `laboratory` category, and refuses an analyte an active item
 owns (its static, eventType or `alsoMatch` code, `references.loincMethod` included) unless the owning item lacks the

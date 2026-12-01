@@ -134,8 +134,21 @@ makes a document readable by a SMART on FHIR app as one `DocumentReference` whos
 - **Not rendered:** `encounterId` (no Encounter resource), `pages`, and whether another document supersedes this one
   (a reader would need a second query; the stored `status` is rendered as it is). `uniqueId` is not rendered yet; it
   maps to `masterIdentifier` as it is, once the renderer has a release that reads it (plan 115).
-- **Import** (D12) is not implemented: `fromFhir` refuses the block. A DocumentReference import needs a writer that
-  stores the file, so it comes with the first FHIR ingestion of documents.
+- **Import** (D12) is implemented in hds-fhir-js 0.25.0 and later, not by `fromFhir` (which refuses the block and points
+  to it) but by `documentFromFhir(resource, { base, fetched })`, and for a DiagnosticReport's `presentedForm` by
+  `reportFromFhir`'s `plan.document` (plan 133). Both give the same candidate, pure: the bridge fetches the files and
+  writes one `file/xds-v1` event with all of them in the same create, never an event without its file.
+  - **One document per file key.** Each file is keyed `Binary/<id>` (a url naming a Binary on the source) or
+    `sha256:<hex>` (inline `data`); the document's key is its **key file**'s: the first `application/pdf` rendition by
+    lowest file key, else the lowest file key, whatever the order of the renditions. Its `clientData.sourceKey` is
+    `<tool>:Binary:<source>/<id>` or `<tool>:sha256:<hex>`, so the same Binary through a DocumentReference and a
+    DiagnosticReport is one document.
+  - **`uniqueId`:** a DocumentReference's `masterIdentifier`, normalised (hds-lib `normalizeDocumentUniqueId`). A
+    `DiagnosticReport.identifier` names the report, never the document: never its key, never its `uniqueId`.
+  - **Inline data never in `_raw`:** the bytes go to the attachment only; the copy a `clientData._raw` holds has every
+    inline `data` removed (`withoutInlineData`).
+  - Kind, date (per the kind's `timeBasis`, § Which date), authors, what is kept, dropped (listed for the bridge to
+    count) and refused (no file, no date, a withdrawn record): hds-fhir-js README § Documents from FHIR.
 
 ## `file/xds-v1`
 

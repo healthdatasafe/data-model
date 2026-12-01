@@ -8,8 +8,8 @@ Fable review of the design: go with changes, all applied (`concept` widened to I
 check, the import key by resourceType, `minLength` on the texts, the profile claims, the import refusals, renderer
 first). Fable diff review: ship with fixes, applied. Meaning decided by perki (2026-12-01): a root of its own with
 plain consent, one administered dose, codes as received, no undated dose, four fields now. Additive. **Release order:
-renderer first** (FHIR-MAPPING.md § Forward compatibility): hds-fhir-js (the release after 0.24.0) with the
-Immunization renderer and importer, then this pack, then the facade, then the cores' extension options.
+renderer first** (FHIR-MAPPING.md § Forward compatibility): hds-fhir-js 0.26.0 with the Immunization renderer and
+importer, then this pack, then the facade, then the cores' extension options.
 
 - **Stream `immunization`**, a root labelled "Vaccinations" (the consent row; de, it, pt-BR, es drafts), plain: no
   `explicitGrantOnly`, no `consentOptIn`.
@@ -29,6 +29,14 @@ Immunization renderer and importer, then this pack, then the facade, then the co
   never `unknown`.
 
 ### Changed
+- **Docs, documents from FHIR:** DOCUMENTS.md § FHIR and FHIR-MAPPING.md § DocumentReference no longer say a
+  DocumentReference import is not implemented: hds-fhir-js 0.25.0 imports it with `documentFromFhir`, and a
+  DiagnosticReport's `presentedForm` through `reportFromFhir`'s `plan.document`; one document per file key (the key
+  file is the first `application/pdf` rendition by lowest file key, else the lowest file key), a
+  `DiagnosticReport.identifier` never a `uniqueId`, inline data never in `_raw`.
+- **Docs, the import context:** FHIR-MAPPING.md § Import gives `fromFhir`'s real context (`item` the pack item object,
+  `itemKey` and `mappings` for the concept-coded lab items, `now`, `defaultCategory` from `reportFromFhir`), and says
+  where a DiagnosticReport and a DocumentReference go instead. Fixes B-2026-12-01-22.
 - Dev dependencies: eslint 9 to ^10.16.0 and neostandard 0.12 to ^0.14.1 (B-2026-11-27-59); cross-spawn 7.0.6 to 7.1.2
   (GHSA-ghv9-86vm-4v8m), lockfile only. Lint only: no change to the model, the pack or any published file (Fable
   review: ship).
