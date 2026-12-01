@@ -32,7 +32,7 @@ importer, then this pack, then the facade, then the cores' extension options.
 - **Docs, documents from FHIR:** DOCUMENTS.md § FHIR and FHIR-MAPPING.md § DocumentReference no longer say a
   DocumentReference import is not implemented: hds-fhir-js 0.25.0 imports it with `documentFromFhir`, and a
   DiagnosticReport's `presentedForm` through `reportFromFhir`'s `plan.document`; one document per file key (the key
-  file is the first `application/pdf` rendition by lowest file key, else the lowest file key), a
+  file is the `application/pdf` file with the lowest file key, else the file with the lowest file key), a
   `DiagnosticReport.identifier` never a `uniqueId`, inline data never in `_raw`.
 - **Docs, the import context:** FHIR-MAPPING.md § Import gives `fromFhir`'s real context (`item` the pack item object,
   `itemKey` and `mappings` for the concept-coded lab items, `now`, `defaultCategory` from `reportFromFhir`), and says

@@ -139,8 +139,8 @@ makes a document readable by a SMART on FHIR app as one `DocumentReference` whos
   `reportFromFhir`'s `plan.document` (plan 133). Both give the same candidate, pure: the bridge fetches the files and
   writes one `file/xds-v1` event with all of them in the same create, never an event without its file.
   - **One document per file key.** Each file is keyed `Binary/<id>` (a url naming a Binary on the source) or
-    `sha256:<hex>` (inline `data`); the document's key is its **key file**'s: the first `application/pdf` rendition by
-    lowest file key, else the lowest file key, whatever the order of the renditions. Its `clientData.sourceKey` is
+    `sha256:<hex>` (inline `data`); the document's key is its **key file**'s: the `application/pdf` file with the lowest
+    file key, else the file with the lowest file key, whatever the order of the renditions. Its `clientData.sourceKey` is
     `<tool>:Binary:<source>/<id>` or `<tool>:sha256:<hex>`, so the same Binary through a DocumentReference and a
     DiagnosticReport is one document.
   - **`uniqueId`:** a DocumentReference's `masterIdentifier`, normalised (hds-lib `normalizeDocumentUniqueId`). A
@@ -148,7 +148,8 @@ makes a document readable by a SMART on FHIR app as one `DocumentReference` whos
   - **Inline data never in `_raw`:** the bytes go to the attachment only; the copy a `clientData._raw` holds has every
     inline `data` removed (`withoutInlineData`).
   - Kind, date (per the kind's `timeBasis`, § Which date), authors, what is kept, dropped (listed for the bridge to
-    count) and refused (no file, no date, a withdrawn record): hds-fhir-js README § Documents from FHIR.
+    count) and refused (no file, no date, a withdrawn record, a status other than `current` or `superseded`): the
+    hds-fhir-js README (Documents from FHIR).
 
 ## `file/xds-v1`
 

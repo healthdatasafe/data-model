@@ -899,8 +899,8 @@ which reads its filing stream only, never a document not filed yet. IPS has no
 DocumentReference profile, so the `ips` and `ch` flavours render the base resource. **Import** (hds-fhir-js 0.25.0 and
 later): a DocumentReference matches the item by category (`matchResource`), and imports through `documentFromFhir`,
 not `fromFhir` (which refuses the block with a pointer to it); a DiagnosticReport's `presentedForm` gives the same
-document candidate through `reportFromFhir`'s `plan.document`. One document per file key: the key file is the first
-`application/pdf` rendition by lowest file key, else the lowest file key, and its key (`Binary/<id>`, or `sha256:<hex>`
+document candidate through `reportFromFhir`'s `plan.document`. One document per file key: the key file is the
+`application/pdf` file with the lowest file key, else the file with the lowest file key, and its key (`Binary/<id>`, or `sha256:<hex>`
 for inline bytes) makes the `sourceKey`; a `DiagnosticReport.identifier` is never a `uniqueId`; inline data is never
 copied into a `clientData._raw`. The rules: [DOCUMENTS.md § FHIR](DOCUMENTS.md#fhir-documentreference-and-binary-420).
 The block is permanent either way.
@@ -2200,8 +2200,8 @@ wrong. The two "unspecified" options need no renderer change (`coded` renders a 
 `fromFhir(resource, mapping, ctx)` places one FHIR resource as content of the item the mapping belongs to.
 Anything it cannot place is **rejected, never guessed**. The context (hds-fhir-js `ImportContext`): `item`, the pack
 item object (not its key), always; `itemKey`, the item's key, and `mappings`, the pack's import mappings
-(`packIndex(pack).importMappings`), both required to import into a concept-coded lab item (below) and read on a
-lifetime tally; `now`, the present, for the rules that compare a date with it; `defaultCategory` (hds-fhir-js 0.24.0),
+(`packIndex(pack).importMappings`), both required to import into a concept-coded lab item (below); `itemKey` is also
+read on a lifetime tally (its item tag must name that item); `now`, the present, for the rules that compare a date with it; `defaultCategory` (hds-fhir-js 0.24.0),
 the category a container gives an Observation that states none of its own, spread in from `reportFromFhir`'s
 `context`. `matchResource(resource, mappings, context)` names the item, or says why none. A DiagnosticReport is never
 placed by `fromFhir`: it is a container, and `reportFromFhir(report, fetched, { base })` returns its results (each then
