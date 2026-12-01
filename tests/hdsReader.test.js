@@ -71,6 +71,7 @@ describe('[RDR] HDS Reader', () => {
           EXTRACTION,
           { ...EXTRACTION, engineVersion: '0.3.0-rc.1', corrected: true },
           { ...EXTRACTION, backend: 'ollama:qwen2.5vl:7b' },
+          { ...EXTRACTION, confirmedBy: 'contact' }, { ...EXTRACTION, confirmedBy: 'contact', corrected: true },
           { ...EXTRACTION, backend: 'mlx:mlx-community/Qwen2.5-VL-7B-Instruct-4bit' }
         ]) {
           assert.ok(extraction(e), JSON.stringify(e) + ' ' + JSON.stringify(extraction.errors));
@@ -173,7 +174,7 @@ describe('[RDR] HDS Reader', () => {
       assert.deepStrictEqual(keys.hdsSourceAnchor.required, ['attachmentId', 'page']);
       assert.deepStrictEqual(Object.keys(keys.hdsExtraction.properties), ['engine', 'engineVersion', 'kbVersion', 'backend', 'confirmedBy', 'corrected']);
       assert.deepStrictEqual(keys.hdsExtraction.required, ['engine', 'engineVersion', 'kbVersion', 'backend', 'confirmedBy']);
-      assert.deepStrictEqual(keys.hdsExtraction.properties.confirmedBy.enum, ['person', 'delegate']);
+      assert.deepStrictEqual(keys.hdsExtraction.properties.confirmedBy.enum, ['person', 'delegate', 'contact']);
       assert.deepStrictEqual(keys.hdsExtraction.properties.corrected.enum, [true]);
     });
 

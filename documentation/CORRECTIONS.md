@@ -102,6 +102,27 @@ never by time.**
 ([PROVENANCE.md](PROVENANCE.md#clientdatarelatedeventid--a-link-to-another-event)). With `about`,
 `clientData.hdsSourceAnchor` may point at the box the correction was read from; its `eventId` is `about`.
 
+### A value a contact checked: provenance on an `add` (4.64.0)
+
+A contact who read her chart with a reading program and checked its values (plan 128 D76) hands each value over as an
+`add`. On an `add` only, the event's `clientData` may also carry:
+
+| Key | When | What |
+|---|---|---|
+| `hdsSourceGrid` | only beside an `hdsSourceAnchor` | the proposed value's `grid` ([PROVENANCE.md](PROVENANCE.md#clientdatahdssourcegrid--the-box-of-a-dated-grid-4510)); **never a grid without an anchor** |
+| `hdsExtraction` | a value a program read | the program's `engine`, `engineVersion`, `kbVersion` and `backend`, `confirmedBy: contact`, and `corrected: true` when the contact changed the value, the item or the unit ([PROVENANCE.md](PROVENANCE.md#clientdatahdsextraction--which-program-read-a-value-and-who-confirmed-it)). The role is the correction's `authorRole`, never here |
+
+- **`about` is her original document:** a `file/xds-v1` on her account that the contact reads through its grant. A
+  picture with no such document gets no `about`, no anchor and no grid; `hdsExtraction` alone still says who read and
+  checked the value.
+- **The anchor points at her document,** `eventId` = `about`, `attachmentId` = her attachment's id, only when the
+  contact read a copy made from that attachment's bytes, unchanged; then `page` and `bbox` are the copy's. Otherwise no
+  anchor, and no grid.
+- **No `sourceKey`, no candidate id.** Those belong to the contact's own conversation with the program, not to her
+  document.
+- **No row date anywhere.** The day is the event `time` (§ Event `time`); nothing derives a row's days from the grid.
+- On a `change` or a `remove`, a reader ignores these keys: the entry keeps its own.
+
 ### What a writer MUST include
 
 | When | The event MUST |
@@ -114,10 +135,12 @@ never by time.**
 | `corrected.type` | be an eventType of `itemKey`, and `corrected.content` valid against it |
 | any id in content | be mirrored in `clientData.related` |
 | `replaces` | name a correction on the same `corr-` child, with the same `entryId` (for `add`, the same `itemKey`) |
+| `add` with `hdsExtraction` (4.64.0) | carry `confirmedBy: contact`; `hdsSourceGrid` only beside `hdsSourceAnchor`; the anchor's `eventId` = `about` |
 
 **Visibility.** Every reader of the root or of the child reads `corrected` and `comment`, even one with no grant on
 the item they concern. That is why items under an `explicitGrantOnly` root are excluded, and why her consent screen
-says that a contact who reads corrections reads what they say. `comment` is free text from the professional.
+says that a contact who reads corrections reads what they say. `comment` is free text from the professional. The
+provenance keys of an `add` (4.64.0) are ids, a box and versions: nothing of what is printed.
 
 **Out of scope of v1.** Several entries in one correction (write one per entry; `about` groups those read from one
 document); a correction of another author's correction; her refusal (she may leave a correction open).
@@ -155,7 +178,8 @@ document); a correction of another author's correction; her refusal (she may lea
   role is not shown.
 - **It is checked before it is shown** against § What a writer MUST include and the pack (the item exists, `corrected`
   validates against its type). One that fails is shown as not applicable, and never offered to apply. An `authorRole`
-  the reader does not know is not a failure: it reads as `other`.
+  the reader does not know is not a failure: it reads as `other`. A provenance key (4.64.0) that fails is ignored; the
+  correction still counts.
 
 ## Lifecycle: supersede and withdraw
 
@@ -188,7 +212,34 @@ the trace survives a purge of the correction. Nothing is written on the correcti
 `appliedBy: person`, `basedOn` = the correction's id, `role` = its `authorRole` when the correction counts (§ Where a
 correction counts), else `other`, `activity: correct`, `changed` = the fields the change touched; so every reader of
 the entry sees "Corrected by {role}" without reading the corrections. The correction's `comment` is never copied to
-the entry. Applying an `add` or a `remove` writes no `hdsCuration`.
+the entry. Applying a `remove`, or an `add` with no `hdsExtraction`, writes no `hdsCuration`.
+
+**Applying a checked `add` (4.64.0).** When the `add` carries `hdsExtraction` with `confirmedBy: contact`, and her app
+writes the entry exactly as the `add` says (`corrected`'s `type` and `content`, the event's `time` and
+`hdsTimePrecision`, the item's stream; if she changes anything first, it is a plain `add`: none of these keys, no
+`hdsCuration`), it also writes on the entry, each key only when it passes its schema:
+
+- `related`: the correction's id and, when she can read that document, `about`;
+- `hdsSourceAnchor`, copied, only when its `eventId` is `about` and she can read that document and its attachment;
+  otherwise dropped, and the grid with it;
+- `hdsSourceGrid`, copied, only with the anchor;
+- `hdsExtraction`, copied as it is, `confirmedBy: contact` (never rewritten to `person`);
+- `hdsCuration` `{ activity: confirm, role, appliedBy: person, basedOn: <correction id>, recorded, changed: [] }`,
+  `role` = the `authorRole` when the correction counts, else `other`
+  ([PROVENANCE.md](PROVENANCE.md#a-contact-checked-a-value-she-applied-4640)); written exactly when the copied
+  `hdsExtraction` is `contact`.
+
+An `hdsExtraction` on an `add` whose `confirmedBy` is not `contact`, or that fails its schema, is ignored whole: her
+app applies a plain `add` and copies no anchor, grid or `hdsExtraction`. Her app never writes `person` or `delegate`
+from a correction. In a managed session her app does not offer to apply a checked `add` (4.64.0); it stays open for
+her.
+
+No `sourceKey`. When the entry's `related` names her document, `hdsDocumentValues.<entry id>: source` on it, best
+effort. `hdsPrintedIn` never names a document the entry's `related` names. Every reader of the entry then sees "read
+by HDS Reader, checked by {role}".
+
+**Release order.** A contact writes a checked `add` only once her apps read 4.64.0 (hds-lib with the fourth
+`hdsCuration` branch): a 4.63.0 reader shows the applied value as "Changed by an app".
 
 **A direct curation is not a correction.** An account delegate (an access she granted that may update her stream) may
 instead write the new version itself, with `hdsCuration` `appliedBy: curator`
@@ -237,6 +288,49 @@ A `change` read from a photo of her paper chart, on the instructor's child:
     "related": { "ckq3w8n1x0042": true, "ckq3w8n1x0001": true },
     "hdsTimePrecision": "day",
     "hdsTextFormat": "text/markdown"
+  }
+}
+```
+
+A checked `add` (4.64.0): the instructor read her chart document `ckq3w8n1x0001` with HDS Reader and checked the value:
+
+```json
+{
+  "streamIds": ["corr-4k2m9x0q7a1b"],
+  "type": "correction/entry-v1",
+  "time": 1773316800,
+  "content": {
+    "kind": "add",
+    "authorRole": "health-educator",
+    "itemKey": "body-vulva-bleeding",
+    "corrected": { "type": "ratio/proportion", "content": 0.5 },
+    "about": "ckq3w8n1x0001"
+  },
+  "clientData": {
+    "related": { "ckq3w8n1x0001": true },
+    "hdsTimePrecision": "day",
+    "hdsSourceAnchor": { "eventId": "ckq3w8n1x0001", "attachmentId": "ckq3w8n1x0001a", "page": 1, "bbox": [40.6, 22.4, 2.5, 12.9] },
+    "hdsSourceGrid": { "row": 2, "column": 14 },
+    "hdsExtraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "bedrock:sonnet", "confirmedBy": "contact" }
+  }
+}
+```
+
+The entry her app writes when she applies it (the correction is `ckq3w8n1x0778`):
+
+```json
+{
+  "streamIds": ["body-vulva-bleeding"],
+  "type": "ratio/proportion",
+  "content": 0.5,
+  "time": 1773316800,
+  "clientData": {
+    "related": { "ckq3w8n1x0778": true, "ckq3w8n1x0001": true },
+    "hdsTimePrecision": "day",
+    "hdsSourceAnchor": { "eventId": "ckq3w8n1x0001", "attachmentId": "ckq3w8n1x0001a", "page": 1, "bbox": [40.6, 22.4, 2.5, 12.9] },
+    "hdsSourceGrid": { "row": 2, "column": 14 },
+    "hdsExtraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "bedrock:sonnet", "confirmedBy": "contact" },
+    "hdsCuration": { "activity": "confirm", "role": "health-educator", "appliedBy": "person", "basedOn": "ckq3w8n1x0778", "recorded": 1773400000, "changed": [] }
   }
 }
 ```

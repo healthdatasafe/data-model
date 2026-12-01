@@ -81,7 +81,7 @@ function sourceGridSchema () {
   return {
     $id: 'https://model.datasafe.dev/json-schemas/hds-source-grid.json',
     title: 'HDS clientData.hdsSourceGrid',
-    description: 'The box of a dated grid a value was read from: its row and column, nothing of what is written there. Written with hdsSourceAnchor, whose page it is on, never without it; no date is stored here (the day is the event time). See documentation/PROVENANCE.md.',
+    description: 'The box of a dated grid a value was read from: its row and column, nothing of what is written there. Written with hdsSourceAnchor, whose page it is on, never without it: on a value, or (4.64.0) on a contact\'s correction/entry-v1 add and the value applied from it; no date is stored here (the day is the event time). See documentation/PROVENANCE.md.',
     type: 'object',
     additionalProperties: false,
     required: ['row', 'column'],
@@ -137,12 +137,12 @@ function extractionSchema () {
         pattern: '^[A-Za-z0-9][A-Za-z0-9._:/+-]*$'
       },
       confirmedBy: {
-        description: 'The role of who confirmed the value before it was written: person (the account holder, from her own app); delegate (4.63.0: an account delegate acting for her account; the event is created with hdsCuration, activity confirm and the delegate\'s declared role, and a reader may meet delegate without it once she kept the value or anyone edited it). Never a name or an account id. The list grows by addition.',
+        description: 'The role of who confirmed the value before it was written: person (the account holder, from her own app); delegate (4.63.0: an account delegate acting for her account; the event is created with hdsCuration, activity confirm and the delegate\'s declared role, and a reader may meet delegate without it once she kept the value or anyone edited it); contact (4.64.0: a contact checked the value and handed it over as a correction/entry-v1 add, which carries the key; her app copies it as is when she applies the add, with hdsCuration, activity confirm, appliedBy person; a reader may meet contact without it once she kept the value or anyone edited it). Never a name or an account id. The list grows by addition.',
         type: 'string',
-        enum: ['person', 'delegate']
+        enum: ['person', 'delegate', 'contact']
       },
       corrected: {
-        description: 'true when the person, or her delegate (4.63.0), changed the value, the item or the unit before it was written. Absent otherwise.',
+        description: 'true when the person, her delegate (4.63.0) or the contact (4.64.0) changed the value, the item or the unit before it was written. Absent otherwise.',
         type: 'boolean',
         enum: [true]
       }
@@ -198,22 +198,23 @@ function printedInSchema () {
 // `role` is the vocabulary professional-role (a test pins the enum to it, in order). The closed oneOf branches carry the
 // conditional fields in the portable subset: a curator's correction with accessId and replacesModified, never basedOn;
 // the person's applied correction with basedOn, never accessId; 4.63.0, a delegate's confirm at create with accessId and
-// an empty changed, never reason, replacesModified or basedOn.
+// an empty changed, never reason, replacesModified or basedOn; 4.64.0, the person's applied add of a contact's checked
+// value (confirm, basedOn, an empty changed), never accessId, reason or replacesModified.
 function curationSchema () {
   const id = { type: 'string', maxLength: 64, pattern: '^[a-zA-Z0-9_-]+$' };
   const properties = {
     activity: {
-      description: 'correct: the value was wrong and this version fixes it (FHIR Observation.status corrected). confirm (4.63.0): an account delegate confirmed the proposed value before it was written, the event\'s first version, nothing replaced (FHIR: a creating Provenance, the delegate as a verifier agent). The list grows by addition (amend, verify, retract reserved; verify is a check of a value already written).',
+      description: 'correct: the value was wrong and this version fixes it (FHIR Observation.status corrected). confirm (4.63.0): an account delegate confirmed the proposed value before it was written, the event\'s first version, nothing replaced (FHIR: a creating Provenance, the delegate as a verifier agent); 4.64.0, with appliedBy person: a contact checked it and her app wrote it from the contact\'s correction/entry-v1 add (basedOn). The list grows by addition (amend, verify, retract reserved; verify is a check of a value already written).',
       type: 'string',
       enum: ['correct', 'confirm']
     },
     role: {
-      description: 'The curator\'s role, vocabulary professional-role (FHIR Provenance.agent.role); with confirm, the role the delegate declared. Never a name or an identifier. A reader reads a role it does not know as other.',
+      description: 'The curator\'s role, vocabulary professional-role (FHIR Provenance.agent.role); with confirm, the role the delegate declared, or (4.64.0, appliedBy person) the correction\'s authorRole when it counts, else other. Never a name or an identifier. A reader reads a role it does not know as other.',
       type: 'string',
       enum: ['physician', 'midwife', 'nurse', 'pharmacist', 'psychologist', 'dietitian', 'physiotherapist', 'health-educator', 'other']
     },
     appliedBy: {
-      description: 'curator: the third party wrote this version with its own access (always with confirm); person: her app applied the third party\'s correction/entry-v1 (basedOn).',
+      description: 'curator: the third party wrote this version with its own access (a delegate\'s confirm); person: her app applied the third party\'s correction/entry-v1 (basedOn): a change with correct, or (4.64.0) a checked add with confirm.',
       type: 'string',
       enum: ['curator', 'person']
     },
@@ -240,7 +241,7 @@ function curationSchema () {
       type: 'number',
       minimum: 0
     },
-    basedOn: Object.assign({ description: 'With person only: the id of the correction/entry-v1 event applied, also in clientData.related.' }, id)
+    basedOn: Object.assign({ description: 'With person only: the id of the correction/entry-v1 event applied (a change, or 4.64.0 an add), also in clientData.related.' }, id)
   };
   const common = ['activity', 'role', 'appliedBy', 'recorded', 'changed'];
   const branch = (activity, appliedBy, extra, absent, changed) => {
@@ -254,7 +255,7 @@ function curationSchema () {
   return {
     $id: 'https://model.datasafe.dev/json-schemas/hds-curation.json',
     title: 'HDS clientData.hdsCuration',
-    description: 'On a value event: a third party (a professional, under her consent) curated the current version, which replaces the version in the event history at replacesModified; or (4.63.0, activity confirm) her account delegate confirmed the value before it was written, nothing replaced. A role, never an identity; no previous value (it is the history version) and no free text. See documentation/PROVENANCE.md.',
+    description: 'On a value event: a third party (a professional, under her consent) curated the current version, which replaces the version in the event history at replacesModified; or (4.63.0, activity confirm) her account delegate confirmed the value before it was written, nothing replaced; or (4.64.0, confirm with person) a contact checked the value and her app wrote it from the contact\'s correction/entry-v1 add. A role, never an identity; no previous value (it is the history version) and no free text. See documentation/PROVENANCE.md.',
     type: 'object',
     additionalProperties: false,
     required: common,
@@ -262,7 +263,8 @@ function curationSchema () {
     oneOf: [
       branch('correct', 'curator', ['reason', 'accessId', 'replacesModified'], ['basedOn'], { minItems: 1 }),
       branch('correct', 'person', ['reason', 'basedOn'], ['accessId'], { minItems: 1 }),
-      branch('confirm', 'curator', ['accessId'], ['reason', 'replacesModified', 'basedOn'], { maxItems: 0 })
+      branch('confirm', 'curator', ['accessId'], ['reason', 'replacesModified', 'basedOn'], { maxItems: 0 }),
+      branch('confirm', 'person', ['basedOn'], ['accessId', 'reason', 'replacesModified'], { maxItems: 0 })
     ]
   };
 }

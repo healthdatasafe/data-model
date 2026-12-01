@@ -19,6 +19,7 @@ const PORTABLE = /"(if|then|else|const|not|\$ref)"/;
 const CURATOR = { activity: 'correct', role: 'health-educator', appliedBy: 'curator', accessId: 'ckq3w8n1x0900', recorded: 1773400000, reason: 'misread', changed: ['content'], replacesModified: 1773320000.5 };
 const PERSON = { activity: 'correct', role: 'physician', appliedBy: 'person', basedOn: 'ckq3w8n1x0777', recorded: 1773400000, reason: 'method-rule', changed: ['time'] };
 const CONFIRM = { activity: 'confirm', role: 'other', appliedBy: 'curator', accessId: 'ckq3w8n1x0901', recorded: 1773400000, changed: [] };
+const APPLIED_ADD = { activity: 'confirm', role: 'health-educator', appliedBy: 'person', basedOn: 'ckq3w8n1x0778', recorded: 1773400000, changed: [] };
 
 const doc = (file) => fs.readFileSync(path.join(__dirname, '../documentation', file), 'utf-8').replace(/\s+/g, ' ');
 
@@ -74,12 +75,28 @@ describe('[CUR] clientData.hdsCuration (4.59.0)', () => {
         }
       });
 
-      it('[CUR-KEY-9] hdsExtraction.confirmedBy takes delegate (4.63.0), never another role', () => {
+      it('[CUR-KEY-9] hdsExtraction.confirmedBy takes delegate (4.63.0) and contact (4.64.0), never another role', () => {
         const ext = make().compile(keys.hdsExtraction);
         const base = { engine: 'hds-reader', engineVersion: '0.9.0', kbVersion: '0.4.0', backend: 'bedrock:sonnet' };
         assert.ok(ext({ ...base, confirmedBy: 'delegate' }), JSON.stringify(ext.errors));
         assert.ok(ext({ ...base, confirmedBy: 'delegate', corrected: true }), JSON.stringify(ext.errors));
+        assert.ok(ext({ ...base, confirmedBy: 'contact', corrected: true }), JSON.stringify(ext.errors));
         for (const role of ['professional', 'curator', 'health-educator']) assert.ok(!ext({ ...base, confirmedBy: role }), role);
+      });
+
+      it('[CUR-KEY-10] a contact\'s checked value she applied (4.64.0): confirm, person, basedOn, an empty changed', () => {
+        assert.ok(check(APPLIED_ADD), JSON.stringify(check.errors));
+        assert.ok(check({ ...APPLIED_ADD, role: 'other' }), JSON.stringify(check.errors));
+      });
+
+      it('[CUR-KEY-11] the applied add refuses accessId, reason, replacesModified, a non-empty changed, no basedOn', () => {
+        const without = (o, k) => { const c = { ...o }; delete c[k]; return c; };
+        for (const bad of [
+          { ...APPLIED_ADD, accessId: 'ckq3w8n1x0900' }, { ...APPLIED_ADD, reason: 'misread' }, { ...APPLIED_ADD, replacesModified: 1773320000 },
+          { ...APPLIED_ADD, changed: ['content'] }, without(APPLIED_ADD, 'basedOn'), without(APPLIED_ADD, 'changed'), { ...APPLIED_ADD, appliedBy: 'contact' }
+        ]) {
+          assert.ok(!check(bad), JSON.stringify(bad));
+        }
       });
     });
   }
@@ -92,7 +109,7 @@ describe('[CUR] clientData.hdsCuration (4.59.0)', () => {
       assert.deepStrictEqual(Object.keys(s.properties), ['activity', 'role', 'appliedBy', 'accessId', 'recorded', 'reason', 'changed', 'replacesModified', 'basedOn']);
       assert.deepStrictEqual(s.required, ['activity', 'role', 'appliedBy', 'recorded', 'changed']);
       assert.deepStrictEqual(s.properties.activity.enum, ['correct', 'confirm']);
-      assert.strictEqual(s.oneOf.length, 3);
+      assert.strictEqual(s.oneOf.length, 4);
       for (const b of s.oneOf) assert.strictEqual(b.additionalProperties, false);
       assert.strictEqual(s.$id, 'https://model.datasafe.dev/json-schemas/hds-curation.json');
     });
@@ -132,7 +149,7 @@ describe('[CUR] clientData.hdsCuration (4.59.0)', () => {
         '### `confirm`: her delegate confirmed a value before it was written (4.63.0)',
         'is trusted only when the event\'s `createdBy` = `accessId`',
         'A delegate is never stamped `person`',
-        'other than a `confirm` written at create (4.63.0)',
+        'other than a `confirm` written at create (4.63.0, 4.64.0)',
         'A walk that ends on a `confirm` version (4.63.0) finds no value of hers'
       ]) assert.ok(flat.includes(s), s);
       const conv = doc('CONVERSATION.md');
