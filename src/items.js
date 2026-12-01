@@ -301,7 +301,8 @@ function checkItemVsEvenType (key, item, eventType) {
     }
     return true;
   }
-  // `imported` items hold an object an importer wrote from a coded source (`lab-result/coded-v1`);
+  // `imported` items hold an object an importer wrote from a coded source (`lab-result/coded-v1`,
+  // `immunization/coded-v1`);
   // nothing is entered field by field, so the one rule is that the content is an object.
   if (item.type === 'imported') {
     if (eventType.type !== 'object') {

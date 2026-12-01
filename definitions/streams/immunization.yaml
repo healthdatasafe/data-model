@@ -1,0 +1,9 @@
+# Vaccinations (plan 133 Part C, IMMUNIZATION.md). A root of its own: the SMART key `Immunization` is granted on it,
+# and no grant issued before reaches it. Plain: no explicitGrantOnly, no consentOptIn (perki, 2026-12-01); a
+# Vaccinations grant reads every vaccination, as a Condition grant reads every diagnosis.
+id: immunization
+name: Vaccinations
+label:
+  en: "Vaccinations"
+  fr: "Vaccinations"
+parentId: null

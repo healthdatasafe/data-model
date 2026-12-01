@@ -375,6 +375,11 @@
       "text": "Permite que el equipo de Health Data Safe intercambie mensajes con usted. No contiene ninguno de sus datos.",
       "status": "draft"
     },
+    "[id=\"immunization\"]/label": {
+      "en": "Vaccinations",
+      "text": "Vacunas",
+      "status": "draft"
+    },
     "[id=\"lifestyle\"]/label": {
       "en": "Lifestyle",
       "text": "Estilo de vida",
@@ -4835,6 +4840,16 @@
     "genetics-variant/description": {
       "en": "The result of a genetic test for one gene variant, as the laboratory reported it.",
       "text": "El resultado de una prueba genética para una variante de un gen, tal como lo informó el laboratorio.",
+      "status": "draft"
+    },
+    "immunization-coded/label": {
+      "en": "Vaccination",
+      "text": "Vacunación",
+      "status": "draft"
+    },
+    "immunization-coded/description": {
+      "en": "A vaccine you received, as your health records list it.",
+      "text": "Una vacuna que recibió, tal como figura en sus registros de salud.",
       "status": "draft"
     },
     "lifestyle-tobacco-smoking/label": {

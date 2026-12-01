@@ -5919,6 +5919,100 @@
         }
       }
     },
+    "immunization/coded-v1": {
+      "description": "A vaccine the person was given: one administered dose. Never a vaccination not given, never a dose that does not count (subpotent), never one with no date: this type does not hold them. 'vaccine' is the vaccine as the source coded it (CVX, SNOMED CT, WHO ATC, NDC, CIS...), stored as received. event.time is when the dose was given, at its precision (clientData.hdsTimePrecision, documentation/PARTIAL-DATES.md; never 'unknown'); no duration. Maps to FHIR Immunization, status completed: vaccine → vaccineCode, time → occurrenceDateTime, primarySource → primarySource, lotNumber → lotNumber, notes → note. See documentation/IMMUNIZATION.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vaccine"
+      ],
+      "properties": {
+        "vaccine": {
+          "description": "The vaccine, coded by the source and stored as received: no datasource stands behind it, and two sources may code one vaccine differently.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "label",
+            "codes"
+          ],
+          "properties": {
+            "label": {
+              "description": "The vaccine name, by language: keys are BCP 47 language tags in canonical case, language[-Script][-REGION] (en, fr, es, it, pt-BR, de, zh-Hant, es-419); 'en' is required.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "en"
+              ],
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "patternProperties": {
+                "^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "codes": {
+              "description": "FHIR Codings of the vaccine, in the order the source gave them (CVX http://hl7.org/fhir/sid/cvx, SNOMED CT, WHO ATC, NDC, CIS...). At least one: a vaccine named by text alone is not stored.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "system",
+                  "code"
+                ],
+                "properties": {
+                  "system": {
+                    "description": "Canonical URI of the code system.",
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9+.-]*:"
+                  },
+                  "version": {
+                    "description": "The code system version, when the source gave one.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "code": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "display": {
+                    "description": "The code system's display name, as the source gave it.",
+                    "type": "string"
+                  },
+                  "hdsId": {
+                    "description": "The datasource id of the vaccine, when a datasource provides one. Never written by an importer.",
+                    "type": "string",
+                    "minLength": 1
+                  }
+                }
+              }
+            }
+          }
+        },
+        "primarySource": {
+          "description": "true: the information comes from whoever gave the dose; false: reported by someone else (the person's recall, another provider, a written or school record). Absent: not stated, never read as false.",
+          "type": "boolean"
+        },
+        "lotNumber": {
+          "description": "The vaccine lot number, as written by the source.",
+          "type": "string",
+          "minLength": 1
+        },
+        "notes": {
+          "description": "The notes the source wrote with the vaccination, in the order given, separated by a blank line.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
     "genetic-variant/coded-v1": {
       "description": "The result of a genetic test for one variant of one gene, as the laboratory reported it: one event per tested variant, event.time the sample collection date. 'gene' and 'variant' are coded (HGNC; HGVS, dbSNP, ClinVar) with the labels as printed; 'result' is whether the variant was found, 'zygosity' its allelic state when printed. Lives under the 'genetics' root, which only an explicit grant covers. Maps to the HL7 Genomics Reporting variant Observation: gene → 48018-6, variant → 81252-9 / 48004-6, result → 69548-6, zygosity → 53034-5. The laboratory eventId is mirrored in clientData.related.<eventId> (documentation/PROVENANCE.md). See documentation/GENETICS.md.",
       "type": "object",

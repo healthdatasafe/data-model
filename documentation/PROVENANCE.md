@@ -138,7 +138,7 @@ convention): one key per referenced event id, value `true`.
 ```
 
 Here `ckq3w8n1x0001` is the document event (`file/xds-v1`, [DOCUMENTS.md](DOCUMENTS.md)) of the lab report the value
-was read from.
+was read from or came with.
 
 **Rules.**
 
@@ -147,7 +147,11 @@ was read from.
   carry an index of them, `hdsDocumentValues` (4.26.0, [below](#clientdatahdsdocumentvalues--the-values-read-from-a-document)),
   for a reader that holds the document and wants its values without a query; `related` on each value stays the link.
 - **`true` is the only value.** The kind of link follows from the two events' types (a value and a
-  document: read from it; an answer and a request: answers it; a procedure or a condition and the visit it
+  document: the document is where the value is reported, either because the value was read from it or because it
+  came with it, as an imported result whose source delivered it with its report: a FHIR DiagnosticReport's `result`
+  beside its `presentedForm`, plan 133, 4.65.0. The link says neither which nor whether anyone checked the value: a
+  value read by a program carries `hdsExtraction`, and the document lists what she confirmed in `hdsDocumentValues`,
+  which an importer never writes; an answer and a request: answers it; a procedure or a condition and the visit it
   happened during, `related` only: [ENCOUNTER.md](ENCOUNTER.md)). A link that needs more than that gets its
   own documented key.
 - **Write the whole `related` object** when changing the set of links.
@@ -173,7 +177,9 @@ was read from.
   link is queryable; see [QUESTIONNAIRE.md](QUESTIONNAIRE.md#cross-reference-convention--clientdatarelatedeventid-true).
 
 **Cross-system.** FHIR `Observation.derivedFrom` (a reference to the `DocumentReference`, `Observation` or
-`QuestionnaireResponse` it was derived from); for a questionnaire answer, the reference to the request.
+`QuestionnaireResponse` it was derived from); for a questionnaire answer, the reference to the request. A value that
+came with a report is, in FHIR, one of the report's `DiagnosticReport.result`; HDS stores no report event and renders
+no DiagnosticReport, so the link to the document is all that is kept.
 
 ### An entry typed in answer to a connection's request
 

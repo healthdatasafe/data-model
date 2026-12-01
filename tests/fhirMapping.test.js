@@ -2002,7 +2002,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       c.fhir.resourceType = 'Condition';
       c.fhir.category = 'problem-list-item';
       delete c.fhir.value;
-      assert.throws(() => check(c), /a concept code source applies to an Observation only/);
+      assert.throws(() => check(c), /a concept code source applies to an Observation \(a lab-result\/coded-v1 analyte\) or an Immunization \(an immunization\/coded-v1 vaccine\) only/);
       const d = item('body-blood-coded');
       d.fhir.code.field = 'notes';
       assert.throws(() => check(d), /code.field "notes" is not the analyte of "lab-result\/coded-v1"/);
@@ -2489,6 +2489,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
         AllergyIntolerance: ['allergy'],
         'Condition|problem-list-item': ['condition'],
         'DocumentReference|clinical-note': ['documents'],
+        Immunization: ['immunization'],
         MedicationRequest: ['medication-prescription'],
         MedicationStatement: ['medication-intake'],
         'Observation|activity': ['activity-cycling', 'activity-distance-walking-running', 'activity-duration-active', 'activity-hiit', 'activity-hiking', 'activity-jogging', 'activity-pilates', 'activity-steps', 'activity-stretching', 'activity-swimming', 'activity-weights', 'activity-yoga'],

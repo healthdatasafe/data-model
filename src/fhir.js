@@ -32,16 +32,28 @@ const PROCEDURE_TYPE = 'Procedure';
  */
 const LAB_RESULT_CODED = 'lab-result/coded-v1';
 const LAB_RESULT_FIELDS = ['analyte', 'value', 'comparator', 'unit', 'unitText', 'valueText', 'valueCodes', 'notes'];
-const LAB_RESULT_ANALYTE_FIELDS = ['label', 'codes'];
-// `analyte.label`: `en` by name, then a language tag in canonical case (language[-Script][-REGION]), each a non-empty
+// A labelled concept of the content (`code: { from: concept }`: the lab analyte, the vaccine) is `{ label, codes }`.
+const CONCEPT_FIELDS = ['label', 'codes'];
+// `label`: `en` by name, then a language tag in canonical case (language[-Script][-REGION]), each a non-empty
 // string. Every such key also matches the wider LANGUAGE of hds-fhir-js `localized` (render.ts,
 // `^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$`), which keeps it as a `translation` extension.
-const LAB_RESULT_LABEL_LANGS = ['en'];
-const LAB_RESULT_LABEL_LANGUAGE = '^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$';
-const LAB_RESULT_ANALYTE_CODING_FIELDS = ['system', 'version', 'code', 'display', 'hdsId'];
+const CONCEPT_LABEL_LANGS = ['en'];
+const CONCEPT_LABEL_LANGUAGE = '^[a-z]{2,3}(-[A-Z][a-z]{3})?(-([A-Z]{2}|[0-9]{3}))?$';
+const CONCEPT_CODING_FIELDS = ['system', 'version', 'code', 'display', 'hdsId'];
 const LAB_RESULT_VALUE_CODING_FIELDS = ['system', 'version', 'code', 'display'];
 // FHIR Quantity.comparator, which `comparator` renders as is.
 const LAB_RESULT_COMPARATORS = ['<', '<=', '>', '>='];
+
+/**
+ * The resourceType whose block maps the vaccination item (IMMUNIZATION.md, FHIR-MAPPING.md § Immunization): the vaccine
+ * from a labelled concept of the content (`code: { from: concept, field: vaccine }`), no value, no category. The
+ * renderer reads these content properties by name, each of this JSON type: the eventType's properties are exactly these,
+ * so a property added later fails the build until the renderers place it. `vaccine` has the shape of the lab analyte,
+ * held deep-equal to it (checkImmunizationContent).
+ */
+const IMMUNIZATION_TYPE = 'Immunization';
+const IMMUNIZATION_CODED = 'immunization/coded-v1';
+const IMMUNIZATION_FIELDS = { vaccine: 'object', primarySource: 'boolean', lotNumber: 'string', notes: 'string' };
 
 /**
  * The resourceType whose block maps an allergy item (ALLERGY.md, FHIR-MAPPING.md § AllergyIntolerance): a datasource or
@@ -167,6 +179,7 @@ module.exports = {
   ALLERGY_FIELDS,
   ALLERGY_REACTION_SEVERITIES,
   ALLERGY_NONE_KNOWN_FIELDS,
+  IMMUNIZATION_FIELDS,
   VECTOR_CONTENT_FIELDS,
   VECTOR_SOURCE_FIELDS,
   PATIENT_ELEMENTS,
@@ -369,6 +382,7 @@ function checkFhirMapping (key, item, itemEventTypes) {
   const isMedication = MEDICATION_TYPES.includes(f.resourceType);
   const isProcedure = f.resourceType === PROCEDURE_TYPE;
   const isAllergy = f.resourceType === ALLERGY_TYPE;
+  const isImmunization = f.resourceType === IMMUNIZATION_TYPE;
   // An eventType source may give two eventTypes the same coding (two units of one property store one LOINC code): the
   // coding counts once here, with one display.
   const distinctCodings = (codings) => {
@@ -393,6 +407,8 @@ function checkFhirMapping (key, item, itemEventTypes) {
   const alsoMatchCodings = alsoMatchCodingsOf(f);
   const alsoEmitCodings = f.alsoEmit || [];
   if (f.alsoEmit != null && f.code.from != null) fail('"alsoEmit" applies to a static code only');
+  // A vaccine is the labelled concept the source coded, and an Immunization takes no other code (IMMUNIZATION.md).
+  if (isImmunization && !isConceptCode) fail('an Immunization takes its vaccine from the content: code: { from: concept, field: vaccine }');
   // A DocumentReference's type is the document's own codings, translated for the profile's binding (DOCUMENTS.md).
   if (f.resourceType === 'DocumentReference' && !isContentCode) fail('a DocumentReference takes its type from the content: code: { from: content, field, translate, unknown }');
   if (isContentCode && f.resourceType !== 'DocumentReference') fail('a content code source applies to a DocumentReference only (the renderer places it as DocumentReference.type)');
@@ -406,11 +422,12 @@ function checkFhirMapping (key, item, itemEventTypes) {
   if (isTextCode && !isMedication && !isProcedure && !isAllergy) fail('a text code source applies to a MedicationStatement, a MedicationRequest, a Procedure or an AllergyIntolerance only (the renderer places it as medication[x].text or code.text)');
   if (isEnumCode && !isAllergy) fail('an enum code source applies to an AllergyIntolerance only (a "no known allergy", one SNOMED CT code per scope)');
   // A lab result with no item of its own carries its analyte and its value in content (BLOOD-CHEMISTRY.md): the two
-  // go together, so a renderer that knows neither, or one of them only, skips the block.
-  if (isConceptCode && f.resourceType !== 'Observation') fail('a concept code source applies to an Observation only (a lab-result/coded-v1 analyte)');
-  if (isConceptCode !== (f.value?.kind === 'lab-result')) fail('a concept code source and value.kind "lab-result" go together: the analyte and the result are both read from the content');
+  // go together, so a renderer that knows neither, or one of them only, skips the block. An Immunization has no value.
+  if (isConceptCode && f.resourceType !== 'Observation' && !isImmunization) fail('a concept code source applies to an Observation (a lab-result/coded-v1 analyte) or an Immunization (an immunization/coded-v1 vaccine) only');
+  if (!isImmunization && isConceptCode !== (f.value?.kind === 'lab-result')) fail('a concept code source and value.kind "lab-result" go together on an Observation: the analyte and the result are both read from the content');
   if (isConceptCode) {
-    checkLabResultContent(item, f, itemEventTypes, fail);
+    if (isImmunization) checkImmunizationContent(item, f, itemEventTypes, fail);
+    else checkLabResultContent(item, f, itemEventTypes, fail);
     if (f.alsoMatch != null) fail('"alsoMatch" applies to a static or eventType code only');
   }
   if (f.status != null && !isProcedure) fail('"status" applies to a Procedure only (the status of a course, from the event\'s span)');
@@ -473,8 +490,8 @@ function checkFhirMapping (key, item, itemEventTypes) {
   }
   checkLoincAgreement(key, item, f, itemEventTypes, fail);
 
-  if ((f.resourceType === 'Condition' || f.resourceType === 'DocumentReference' || isMedication || isProcedure || isAllergy) && f.value != null) fail(`a ${f.resourceType} has no value[x]; remove "value"`);
-  if ((isProcedure || isAllergy) && f.split != null) fail(`a ${f.resourceType} has no numeric field to split; remove "split"`);
+  if ((f.resourceType === 'Condition' || f.resourceType === 'DocumentReference' || isMedication || isProcedure || isAllergy || isImmunization) && f.value != null) fail(`a ${f.resourceType} has no value[x]; remove "value"`);
+  if ((isProcedure || isAllergy || isImmunization) && f.split != null) fail(`a ${f.resourceType} has no numeric field to split; remove "split"`);
 
   const numericField = (what, k) => {
     const field = composite?.[k];
@@ -888,30 +905,87 @@ function checkLabResultContent (item, f, itemEventTypes, fail) {
   if (item.references?.loinc != null || item.references?.loincMethod != null) fail('a concept-coded item owns no LOINC code (references.loinc, references.loincMethod): its analyte is per event');
   // Every key the renderer meets, at every level, is one it places.
   const et = eventTypesById(itemEventTypes[0]);
-  const keysOf = (what, prop, expected) => {
-    const props = Object.keys(prop?.properties || {});
-    const missing = expected.filter((k) => !props.includes(k));
-    const unplaced = props.filter((k) => !expected.includes(k));
-    if (prop?.type !== 'object' || missing.length > 0 || unplaced.length > 0) {
-      fail(`value.kind "lab-result" reads ${what} { ${expected.join(', ')} }; eventType "${itemEventTypes[0]}"${prop?.type !== 'object' ? ' has no such object' : ''}${unplaced.length > 0 ? ` adds ${unplaced.join(', ')}, which no renderer places` : ''}${missing.length > 0 ? ` lacks ${missing.join(', ')}` : ''}`);
-    }
-  };
+  const keysOf = conceptKeysOf('value.kind "lab-result"', itemEventTypes[0], fail);
   keysOf('the content', et, LAB_RESULT_FIELDS);
-  const analyte = et.properties.analyte;
-  keysOf('analyte', analyte, LAB_RESULT_ANALYTE_FIELDS);
-  keysOf('analyte.label', analyte.properties.label, LAB_RESULT_LABEL_LANGS);
-  const labelSchema = analyte.properties.label;
-  const languages = Object.keys(labelSchema.patternProperties || {});
-  const text = labelSchema.patternProperties?.[LAB_RESULT_LABEL_LANGUAGE];
-  const textOk = text != null && Object.keys(text).length === 2 && text.type === 'string' && text.minLength === 1;
-  if (languages.length !== 1 || languages[0] !== LAB_RESULT_LABEL_LANGUAGE || labelSchema.additionalProperties !== false || !textOk) {
-    fail(`value.kind "lab-result" places analyte.label languages matching ${LAB_RESULT_LABEL_LANGUAGE} only, each { type: string, minLength: 1 }; eventType "${itemEventTypes[0]}" declares ${languages.join(', ') || 'no patternProperties'}${languages.length === 1 && languages[0] === LAB_RESULT_LABEL_LANGUAGE && !textOk ? ' with another text schema' : ''}${labelSchema.additionalProperties !== false ? ' and leaves other keys open' : ''}`);
-  }
-  keysOf('analyte.codes[]', analyte.properties.codes?.items, LAB_RESULT_ANALYTE_CODING_FIELDS);
+  checkConceptContent(et.properties.analyte, 'analyte', 'value.kind "lab-result"', itemEventTypes[0], fail);
   keysOf('valueCodes[]', et.properties.valueCodes?.items, LAB_RESULT_VALUE_CODING_FIELDS);
   const comparators = et.properties.comparator?.enum || [];
   if (comparators.length !== LAB_RESULT_COMPARATORS.length || comparators.some((c) => !LAB_RESULT_COMPARATORS.includes(c))) {
     fail(`value.kind "lab-result" renders comparator as Quantity.comparator (${LAB_RESULT_COMPARATORS.join(' ')}); eventType "${itemEventTypes[0]}" allows ${comparators.join(' ')}`);
+  }
+}
+
+/**
+ * `keysOf(what, prop, expected)`: the object `prop` has exactly the properties `expected`, else the build fails with
+ * `reader` (what reads them) in the message.
+ */
+function conceptKeysOf (reader, eventType, fail) {
+  return (what, prop, expected) => {
+    const props = Object.keys(prop?.properties || {});
+    const missing = expected.filter((k) => !props.includes(k));
+    const unplaced = props.filter((k) => !expected.includes(k));
+    if (prop?.type !== 'object' || missing.length > 0 || unplaced.length > 0) {
+      fail(`${reader} reads ${what} { ${expected.join(', ')} }; eventType "${eventType}"${prop?.type !== 'object' ? ' has no such object' : ''}${unplaced.length > 0 ? ` adds ${unplaced.join(', ')}, which no renderer places` : ''}${missing.length > 0 ? ` lacks ${missing.join(', ')}` : ''}`);
+    }
+  };
+}
+
+/**
+ * A labelled concept of the content, as a `concept` code source reads it (the lab analyte, the vaccine): exactly
+ * `{ label, codes }`, the label `en` by name and the one language pattern (closed, each text `{ type: string,
+ * minLength: 1 }`), each coding exactly `CONCEPT_CODING_FIELDS`.
+ */
+function checkConceptContent (concept, field, reader, eventType, fail) {
+  const keysOf = conceptKeysOf(reader, eventType, fail);
+  keysOf(field, concept, CONCEPT_FIELDS);
+  keysOf(`${field}.label`, concept.properties.label, CONCEPT_LABEL_LANGS);
+  const labelSchema = concept.properties.label;
+  const languages = Object.keys(labelSchema.patternProperties || {});
+  const text = labelSchema.patternProperties?.[CONCEPT_LABEL_LANGUAGE];
+  const textOk = text != null && Object.keys(text).length === 2 && text.type === 'string' && text.minLength === 1;
+  if (languages.length !== 1 || languages[0] !== CONCEPT_LABEL_LANGUAGE || labelSchema.additionalProperties !== false || !textOk) {
+    fail(`${reader} places ${field}.label languages matching ${CONCEPT_LABEL_LANGUAGE} only, each { type: string, minLength: 1 }; eventType "${eventType}" declares ${languages.join(', ') || 'no patternProperties'}${languages.length === 1 && languages[0] === CONCEPT_LABEL_LANGUAGE && !textOk ? ' with another text schema' : ''}${labelSchema.additionalProperties !== false ? ' and leaves other keys open' : ''}`);
+  }
+  keysOf(`${field}.codes[]`, concept.properties.codes?.items, CONCEPT_CODING_FIELDS);
+}
+
+/** A JSON schema without its `description` texts (a property named "description" is a schema, never a string: kept). */
+function withoutDescriptions (node) {
+  if (Array.isArray(node)) return node.map(withoutDescriptions);
+  if (node == null || typeof node !== 'object') return node;
+  return Object.fromEntries(Object.entries(node).filter(([k, v]) => !(k === 'description' && typeof v === 'string')).map(([k, v]) => [k, withoutDescriptions(v)]));
+}
+
+/**
+ * An Immunization block (IMMUNIZATION.md, FHIR-MAPPING.md § Immunization): `code: { from: concept, field: vaccine }`
+ * and nothing else to read, on an `imported` item with no duration and no LOINC ownership, whose one eventType is
+ * `immunization/coded-v1`. The renderer reads the content by name (`IMMUNIZATION_FIELDS`): the eventType's properties
+ * are exactly those, each of its type, `vaccine` required, the two texts never empty. `vaccine` is the lab analyte's
+ * shape, held deep-equal to it with the descriptions left out: the `concept` source has one shape, so a change to
+ * either one alone fails the build.
+ */
+function checkImmunizationContent (item, f, itemEventTypes, fail) {
+  for (const k of ['category', 'alsoMatch', 'alsoMatchCategories', 'alsoEmit', 'value', 'split', 'ignore', 'dosage', 'status', 'effective']) {
+    if (f[k] != null) fail(`an Immunization block holds resourceType, code and profiles only (the vaccine is read from the content); remove "${k}"`);
+  }
+  if (item.type !== 'imported') fail(`an Immunization block sits on an "imported" item (a vaccination written by importers); item type is "${item.type}"`);
+  if (itemEventTypes.length !== 1 || itemEventTypes[0] !== IMMUNIZATION_CODED) fail(`an Immunization block needs an item whose one eventType is "${IMMUNIZATION_CODED}"`);
+  if (f.code.field !== 'vaccine') fail(`code.field "${f.code.field}" is not the vaccine of "${IMMUNIZATION_CODED}" ("vaccine")`);
+  if (item.duration != null) fail('an Immunization item declares no "duration": a dose is given at one moment');
+  if (item.references?.loinc != null || item.references?.loincMethod != null) fail('an Immunization item owns no LOINC code (references.loinc, references.loincMethod): its vaccine is per event');
+  const et = eventTypesById(itemEventTypes[0]);
+  const reader = 'an Immunization block';
+  conceptKeysOf(reader, itemEventTypes[0], fail)('the content', et, Object.keys(IMMUNIZATION_FIELDS));
+  if (!et.required?.includes('vaccine')) fail(`eventType "${itemEventTypes[0]}" must require "vaccine" (Immunization.vaccineCode, 1..1)`);
+  for (const [name, type] of Object.entries(IMMUNIZATION_FIELDS)) {
+    const prop = et.properties[name];
+    if (prop.type !== type) fail(`content property "${name}" of eventType "${itemEventTypes[0]}" is not of type ${type} (the renderer reads it by name)`);
+    if (type === 'string' && prop.minLength !== 1) fail(`content property "${name}" of eventType "${itemEventTypes[0]}" needs minLength 1: the renderer refuses an empty text`);
+  }
+  checkConceptContent(et.properties.vaccine, 'vaccine', reader, itemEventTypes[0], fail);
+  const analyte = eventTypesById(LAB_RESULT_CODED)?.properties?.analyte;
+  if (!isDeepStrictEqual(withoutDescriptions(et.properties.vaccine), withoutDescriptions(analyte))) {
+    fail(`"vaccine" of eventType "${itemEventTypes[0]}" differs from "analyte" of "${LAB_RESULT_CODED}" (descriptions aside): a concept code source reads one shape`);
   }
 }
 
@@ -1577,15 +1651,17 @@ function checkFhirImportKeys (items, roots = streams.roots) {
       }
     } else if (f.element != null) {
       claim(`${f.resourceType}.${f.element}`, key);
-    } else if (f.resourceType === QUESTIONNAIRE_RESPONSE_TYPE || f.resourceType === QUESTIONNAIRE_TYPE) {
+    } else if (f.resourceType === QUESTIONNAIRE_RESPONSE_TYPE || f.resourceType === QUESTIONNAIRE_TYPE || f.resourceType === IMMUNIZATION_TYPE) {
       // No code to match on: a QuestionnaireResponse, or a Questionnaire, goes to the one item that maps the resourceType.
       // A Questionnaire is never imported: its claim is kept so the refusal names one item, and it can be lifted when
-      // a second item maps the type.
+      // a second item maps the type. An Immunization has a code, but a vaccine coded per event, as the source sent it:
+      // every one goes to the one item that maps the type (IMMUNIZATION.md), until a second item (a vaccination not
+      // given) needs a rule by status.
       claim(f.resourceType, key);
     } else if (f.code.from === 'concept') {
-      // The code is per event and nothing in a resource names the specimen for sure, so a concept-coded item (one per
-      // specimen) claims no import key and is never matched by code or category: the importer is told the item
-      // (FHIR-MAPPING.md § Import), or reads it back from the `meta.tag` of an HDS export.
+      // The lab items (an Observation): the code is per event and nothing in a resource names the specimen for sure,
+      // so a concept-coded item (one per specimen) claims no import key and is never matched by code or category: the
+      // importer is told the item (FHIR-MAPPING.md § Import), or reads it back from the `meta.tag` of an HDS export.
       continue;
     } else if (f.status?.from === 'span') {
       // Nothing in a Procedure tells a course from one act (not its code, not the shape of its date), so a treatment

@@ -1,11 +1,45 @@
 # Changelog
 
-## [Unreleased]
+## [4.65.0] - 2026-12-01
+
+### Added: vaccinations (plan 133 Part C)
+
+Fable review of the design: go with changes, all applied (`concept` widened to Immunization with one shared shape
+check, the import key by resourceType, `minLength` on the texts, the profile claims, the import refusals, renderer
+first). Fable diff review: ship with fixes, applied. Meaning decided by perki (2026-12-01): a root of its own with
+plain consent, one administered dose, codes as received, no undated dose, four fields now. Additive. **Release order:
+renderer first** (FHIR-MAPPING.md § Forward compatibility): hds-fhir-js 0.26.0 with the Immunization renderer and
+importer, then this pack, then the facade, then the cores' extension options.
+
+- **Stream `immunization`**, a root labelled "Vaccinations" (the consent row; de, it, pt-BR, es drafts), plain: no
+  `explicitGrantOnly`, no `consentOptIn`.
+- **Item `immunization-coded`** (`type: imported`, `repeatable: unlimited`, no duration) and **eventType
+  `immunization/coded-v1`**: one administered dose, never one not given, never a dose that does not count, never one
+  with no date. `vaccine` (required, `{ label, codes }`, the lab analyte's shape, codes as the source sent them,
+  `hdsId` optional and never written by an importer), `primarySource`, `lotNumber`, `notes`.
+- **FHIR:** an `Immunization` block, `code: { from: concept, field: vaccine }`, US Core and IPS profiles; the bare scope
+  key `Immunization: ["immunization"]`, locked. The `concept` source now applies to an Observation (with
+  `value.kind: lab-result`, unchanged) or an Immunization (no value), nothing else. The Immunization block claims the
+  resourceType as its import key. Build checks: `checkImmunizationContent` (the field list, the types, the vaccine
+  held deep-equal to the lab analyte, descriptions aside); the concept-shape test shared with the lab items
+  (`checkConceptContent`).
+- **Docs:** IMMUNIZATION.md (new); FHIR-MAPPING.md § code, § Immunization (new), § SMART scopes, § Forward
+  compatibility, § Import, § Build checks; PROVENANCE.md § `related`: a value and its document, read from it **or
+  came with it** (an imported result delivered with its report, plan 133 D-M7); PARTIAL-DATES.md: a vaccination is
+  never `unknown`.
 
 ### Changed
+- **Docs, documents from FHIR:** DOCUMENTS.md § FHIR and FHIR-MAPPING.md § DocumentReference no longer say a
+  DocumentReference import is not implemented: hds-fhir-js 0.25.0 imports it with `documentFromFhir`, and a
+  DiagnosticReport's `presentedForm` through `reportFromFhir`'s `plan.document`; one document per file key (the key
+  file is the `application/pdf` file with the lowest file key, else the file with the lowest file key), a
+  `DiagnosticReport.identifier` never a `uniqueId`, inline data never in `_raw`.
+- **Docs, the import context:** FHIR-MAPPING.md § Import gives `fromFhir`'s real context (`item` the pack item object,
+  `itemKey` and `mappings` for the concept-coded lab items, `now`, `defaultCategory` from `reportFromFhir`), and says
+  where a DiagnosticReport and a DocumentReference go instead. Fixes B-2026-12-01-22.
 - Dev dependencies: eslint 9 to ^10.16.0 and neostandard 0.12 to ^0.14.1 (B-2026-11-27-59); cross-spawn 7.0.6 to 7.1.2
-  (GHSA-ghv9-86vm-4v8m), lockfile only. Lint only: no change to the model, the pack or any published file. Folded
-  into the next release: whoever cuts it moves this line under that version's heading (Fable review: ship).
+  (GHSA-ghv9-86vm-4v8m), lockfile only. Lint only: no change to the model, the pack or any published file (Fable
+  review: ship).
 
 ## [4.64.0] - 2026-12-01
 
