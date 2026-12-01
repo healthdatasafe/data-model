@@ -735,7 +735,10 @@ An account delegate acting for her account (account delegation: her app in a man
   delegates work with the contact.
 - **The index keys.** `hdsDocumentValues` and `hdsPrintedIn` are written in the managed session as in hers.
 
-A contact (a CMC relationship) is never a delegate: it never confirms, and corrects through `correction/entry-v1`.
+A contact (a CMC relationship) is never a delegate: it never confirms, and corrects through `correction/entry-v1`. A
+contact that read her chart with a program hands its checked values over as `add` corrections, which she applies
+([CORRECTIONS.md § A value a contact checked](CORRECTIONS.md#a-value-a-contact-checked-provenance-on-an-add-4640),
+4.64.0).
 
 ## Writing a document's date and kind (4.26.0)
 

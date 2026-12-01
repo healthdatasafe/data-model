@@ -188,4 +188,78 @@ describe('[COR] corrections of an entry', () => {
       assert.ok(prov.includes('`correction/entry-v1` `entryId`, `about` and `replaces`'), 'the related mirror list');
     });
   });
+
+  describe('[COR-PRV] a value a contact checked: provenance on an add (4.64.0)', () => {
+    const keys = require('../src/schemas/clientDataKeys');
+    const doc = fs.readFileSync(path.join(__dirname, '../documentation/CORRECTIONS.md'), 'utf8');
+    const prov = fs.readFileSync(path.join(__dirname, '../documentation/PROVENANCE.md'), 'utf8');
+    const examples = [...doc.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => JSON.parse(m[1]));
+    const add = examples.find((e) => e.type === TYPE && e.content.kind === 'add');
+    const entry = examples.find((e) => e.type !== TYPE && e.clientData?.hdsCuration);
+
+    it('[COR-PRV-1] the CORRECTIONS.md examples validate against their schemas', () => {
+      assert.ok(add && entry, 'an add and the entry applied from it');
+      const ajv = new AjvDraft04({ strict: false, logger: false });
+      assert.ok(ajv.validate(eventTypesById(TYPE), add.content), JSON.stringify(ajv.errors));
+      assert.ok(ajv.validate(eventTypesById(add.content.corrected.type), add.content.corrected.content), JSON.stringify(ajv.errors));
+      const draft07 = new Ajv({ strict: false });
+      for (const e of [add, entry]) {
+        for (const k of ['hdsSourceAnchor', 'hdsSourceGrid', 'hdsExtraction']) {
+          assert.ok(draft07.validate(keys[k], e.clientData[k]), k + ' ' + JSON.stringify(draft07.errors));
+        }
+        assert.strictEqual(e.clientData.hdsExtraction.confirmedBy, 'contact');
+      }
+      assert.ok(draft07.validate(keys.hdsCuration, entry.clientData.hdsCuration), JSON.stringify(draft07.errors));
+      assert.strictEqual(add.clientData.hdsCuration, undefined, 'never on the correction');
+    });
+
+    it('[COR-PRV-2] the add\'s anchor points at about, which related names', () => {
+      assert.strictEqual(add.clientData.hdsSourceAnchor.eventId, add.content.about);
+      assert.strictEqual(add.clientData.related[add.content.about], true);
+      assert.strictEqual(add.clientData.sourceKey, undefined);
+    });
+
+    it('[COR-PRV-3] the entry: related to both, the keys copied, no sourceKey, basedOn the correction', () => {
+      const corrId = Object.keys(entry.clientData.related).find((id) => id !== add.content.about);
+      assert.ok(corrId);
+      assert.strictEqual(entry.clientData.related[add.content.about], true);
+      assert.strictEqual(entry.clientData.hdsCuration.basedOn, corrId);
+      assert.strictEqual(entry.clientData.hdsCuration.activity, 'confirm');
+      assert.strictEqual(entry.clientData.hdsCuration.appliedBy, 'person');
+      assert.strictEqual(entry.clientData.hdsCuration.role, add.content.authorRole);
+      assert.deepStrictEqual(entry.clientData.hdsCuration.changed, []);
+      assert.strictEqual(entry.clientData.sourceKey, undefined);
+      for (const k of ['hdsSourceAnchor', 'hdsSourceGrid', 'hdsExtraction']) assert.deepStrictEqual(entry.clientData[k], add.clientData[k], k);
+      assert.strictEqual(entry.type, add.content.corrected.type);
+      assert.strictEqual(entry.content, add.content.corrected.content);
+      assert.strictEqual(entry.time, add.time);
+    });
+
+    it('[COR-PRV-4] the rules are written: add only, never a grid without an anchor, no row date', () => {
+      const flat = doc.replace(/\s+/g, ' ');
+      for (const s of [
+        '### A value a contact checked: provenance on an `add` (4.64.0)',
+        '**never a grid without an anchor**',
+        '**No row date anywhere.**',
+        'On a `change` or a `remove`, a reader ignores these keys',
+        '**No `sourceKey`, no candidate id.**',
+        'only when the contact read a copy made from that attachment\'s bytes, unchanged',
+        'copied as it is, `confirmedBy: contact` (never rewritten to `person`)',
+        '`related`: the correction\'s id and, when she can read that document, `about`',
+        'written exactly when the copied `hdsExtraction` is `contact`',
+        'Applying a `remove`, or an `add` with no `hdsExtraction`, writes no `hdsCuration`.',
+        '`hdsPrintedIn` never names a document the entry\'s `related` names',
+        'is ignored whole: her app applies a plain `add` and copies no anchor, grid or `hdsExtraction`',
+        'Her app never writes `person` or `delegate` from a correction.',
+        'In a managed session her app does not offer to apply a checked `add` (4.64.0)',
+        'A contact writes a checked `add` only once her apps read 4.64.0'
+      ]) assert.ok(flat.includes(s), s);
+      const pflat = prov.replace(/\s+/g, ' ');
+      for (const s of [
+        '### A contact checked a value she applied (4.64.0)',
+        '**Written with `hdsExtraction.confirmedBy: contact`, and only then.**',
+        'A value a contact checked is `contact` (4.64.0)'
+      ]) assert.ok(pflat.includes(s), s);
+    });
+  });
 });

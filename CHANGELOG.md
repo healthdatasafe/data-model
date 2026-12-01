@@ -1,5 +1,33 @@
 # Changelog
 
+## [4.64.0] - 2026-12-01
+
+### Added: a value handed over by a contact says who read and checked it (plan 128, D76)
+
+Fable review: ship with edits, all applied (a non-`contact` or invalid `hdsExtraction` on an `add` is ignored whole,
+her app never writes `person` or `delegate` from a correction; no apply in a managed session; `about` kept without an
+anchor when she reads the document; the entry written exactly as the `add` says; wording of `confirmedBy`, `role` and
+the reader versions; the release order). Additive. A contact (a professional under her consent) who read her chart with
+HDS Reader and checked its values hands each over as a `correction/entry-v1` `add`; the `add`, and the entry she
+applies from it, say "read by HDS Reader, checked by {role}" and point at the box of her own chart document.
+
+- **`hdsExtraction.confirmedBy: contact`** (schema `json-schemas/hds-extraction.json`): on the contact's `add`, copied
+  as it is onto the entry she applies; never rewritten to `person`.
+- **`hdsCuration` `confirm` with `appliedBy: person`** (a fourth closed branch, `json-schemas/hds-curation.json`):
+  `role` (the correction's `authorRole` when it counts, else `other`), `basedOn` (the `add`), `recorded`,
+  `changed: []`; never `accessId`, `reason` or `replacesModified`. Written exactly when the copied `hdsExtraction` is
+  `contact`.
+- **CORRECTIONS.md § A value a contact checked:** on an `add` only, event-level `hdsSourceGrid` (only beside an
+  `hdsSourceAnchor` whose `eventId` is `about`, her `file/xds-v1` document; the anchor only when the contact read a
+  copy of her attachment's bytes, unchanged) and `hdsExtraction`; no `sourceKey`, no candidate id, no row date.
+  § Applying: what her app copies, the `hdsCuration`, `hdsDocumentValues` best effort, never `hdsPrintedIn` for a
+  related document; an `hdsExtraction` that is not `contact`, or fails its schema, is ignored whole (a plain `add`);
+  in a managed session a checked `add` is not offered to apply; a contact writes one only once her apps read 4.64.0.
+  Two examples. PROVENANCE.md (the keys, § A contact checked a value she applied), CONVERSATION.md
+  (a pointer).
+- `correction/entry-v1`, `message/hds-conversation-v1` and `message/hds-reader-v1` unchanged.
+- Tests `[RDR-KEY-3]`, `[RDR-KEY-5]`, `[CUR-KEY-4]`, `[CUR-KEY-9]`, `[CUR-KEY-10]`, `[CUR-KEY-11]`, `[COR-PRV-1..4]`.
+
 ## [4.63.0] - 2026-11-30
 
 ### Added: a delegate confirms a value before it is written (plan 128, D69)

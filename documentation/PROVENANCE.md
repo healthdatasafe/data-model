@@ -34,7 +34,7 @@ conventions below are contracts between HDS apps, documented here so every write
 | `clientData.hdsDocumentPending` (on a document event, 4.26.0) | The fields of a document she has not confirmed yet (`time`, `kind`): a placeholder waiting for its date and kind | [DOCUMENTS.md](DOCUMENTS.md#a-document-waiting-for-its-date-and-kind-4260) |
 | `clientData.hdsEntryCorrections` (stream clientData, 4.43.0) | A corrections child's relationship; visible to every reader of the `entry-corrections` root | [CORRECTIONS.md](CORRECTIONS.md#where-it-lives-the-entry-corrections-root) |
 | `clientData.hdsTextFormat` (4.43.0) | The event's text is markdown (`text/markdown`), else plain | this page, [below](#clientdatahdstextformat--markdown-text) |
-| `clientData.hdsCuration` (4.59.0) | A third party curated the value's current version: activity, role, reason, when; the value replaced is in the event history. 4.63.0: `confirm`, her account delegate confirmed it before it was written | this page, [below](#clientdatahdscuration--a-third-party-curated-a-value-4590) |
+| `clientData.hdsCuration` (4.59.0) | A third party curated the value's current version: activity, role, reason, when; the value replaced is in the event history. 4.63.0: `confirm`, her account delegate confirmed it before it was written. 4.64.0: `confirm` with `appliedBy: person`, a contact checked it and she applied it | this page, [below](#clientdatahdscuration--a-third-party-curated-a-value-4590) |
 
 A reader ignores any `clientData` key it does not know. A new key is `hds`-prefixed and documented here (or in
 its domain document, and indexed here) before an app ships it. `related` and `sourceKey` predate the prefix
@@ -370,7 +370,8 @@ it, a note about it, a conversation item (CONVERSATION.md: a proposed value's `a
   stream it has no permission for), or the document has no attachment `attachmentId`, it ignores the anchor.
 - **It does not follow a replacement.** A document that supersedes another is a new event; values read from the older
   one keep their anchor into it.
-- **Written by the program that read the value**, at create. An app that moves the value to another document's
+- **Written by the program that read the value**, at create (4.64.0: or copied by her app from a contact's checked
+  `add`). An app that moves the value to another document's
   reading writes the new anchor with the new `related` link, or removes it.
 
 **Cross-system.** No FHIR or HealthKit element holds a position in a document. The link to the document could render
@@ -410,7 +411,9 @@ closed (schema `json-schemas/hds-source-grid.json`), nothing of what is written 
 
 - **With `hdsSourceAnchor`, never without it.** Her app writes it with the anchor (the page is the anchor's) on a value
   written from a dated-grid proposal. A reader ignores it on an event with no anchor. **Removed with the anchor, and
-  whenever the anchor is rewritten.**
+  whenever the anchor is rewritten.** Also (4.64.0) on a contact's `correction/entry-v1` `add` beside its anchor, and
+  on the entry her app writes from it ([CORRECTIONS.md § A value a contact
+  checked](CORRECTIONS.md#a-value-a-contact-checked-provenance-on-an-add-4640)).
 - **Only from `grid`.** A value from a table read per column (`column`, an index from the left) or dated per page carries
   none; `column` is never copied here.
 - **The row is identified** by the anchor's `eventId`, `attachmentId` and `page`, and `row`; a reader uses these ids
@@ -437,16 +440,17 @@ closed (schema `json-schemas/hds-source-grid.json`), nothing of what is written 
 | `engineVersion` | semver, optional pre-release, ≤ 64 | yes | The program's version (`0.2.0`, `0.3.0-rc.1`). |
 | `kbVersion` | semver `MAJOR.MINOR.PATCH`, ≤ 32 | yes | The version of the knowledge-base pack the program used to read and map the line. |
 | `backend` | string, `^[A-Za-z0-9][A-Za-z0-9._:/+-]*$`, ≤ 128 | yes | An **opaque** id of the program's backend configuration record that read the printed line, never parsed: for example `<runtime>:<model>` (`ollama:qwen2.5vl:7b`), or `text-layer` when no backend ran (a born-digital PDF's text read deterministically). No spaces; never a URL, a host name, a device name or a user name. |
-| `confirmedBy` | `person` \| `delegate` | yes | The **role** of who confirmed the value before it was written: `person`, the account holder, from her own app; `delegate` (4.63.0), an account delegate acting for her account (an HDS app in a managed session); the event is created with [`hdsCuration`](#confirm-her-delegate-confirmed-a-value-before-it-was-written-4630) `activity: confirm` and the role the delegate declared, and a reader may meet `delegate` without it once she kept the value or anyone edited it. |
-| `corrected` | `true` | no | The person, or her delegate (4.63.0), changed the value, the item or the unit before it was written. Absent otherwise. |
+| `confirmedBy` | `person` \| `delegate` \| `contact` | yes | The **role** of who confirmed the value before it was written: `person`, the account holder, from her own app; `delegate` (4.63.0), an account delegate acting for her account (an HDS app in a managed session); the event is created with [`hdsCuration`](#confirm-her-delegate-confirmed-a-value-before-it-was-written-4630) `activity: confirm` and the role the delegate declared, and a reader may meet `delegate` without it once she kept the value or anyone edited it; `contact` (4.64.0), a contact checked the value and handed it over as a `correction/entry-v1` `add` carrying the key, which her app copies as it is when she applies it, with [`hdsCuration`](#a-contact-checked-a-value-she-applied-4640) `confirm`, `appliedBy: person`; a reader may meet `contact` without it once she kept the value or anyone edited it. |
+| `corrected` | `true` | no | The person, her delegate (4.63.0) or the contact (4.64.0) changed the value, the item or the unit before it was written. Absent otherwise. |
 
 **Rules.**
 
-- **Written only after a confirmation.** The key is written on a value the person, or her delegate (4.63.0),
-  confirmed, so it always names a role. A value written with no confirmation carries no `hdsExtraction`.
+- **Written only after a confirmation.** The key is written on a value the person, her delegate (4.63.0) or a contact
+  (4.64.0) confirmed, so it always names a role. A value written with no confirmation carries no `hdsExtraction`.
 - **A role, never an identity.** No name, no account id, no username. The writing access is already the event's
   `createdBy`; who answered is on the dialogue, on the person's own account. `confirmedBy` is the program's claim, and
-  can be checked against the dialogue's answer events.
+  can be checked against the dialogue's answer events; with `contact` (4.64.0) it is the contact's claim, copied by
+  her app, and the dialogue is not on her account.
 - **Ids and versions only.** No prompt, no model output, no confidence, no document text. A correction is the value
   itself (or its item, or its unit), with `corrected: true`.
 - **`backend` names a configuration, not a place or a person.** It is never a URL, a host name, a device name or a user
@@ -457,12 +461,13 @@ closed (schema `json-schemas/hds-source-grid.json`), nothing of what is written 
   the person's own private corrections that the program may also apply (its private overlay, on her account).
 - **As created.** The program writes under `create-only` and cannot update the event. When the event's `modifiedBy`
   differs from its `createdBy`, or when the event carries `hdsCuration` (4.59.0) other than a `confirm` written at
-  create (4.63.0), the key describes the event as it was created: a reader presents it as "originally read by".
+  create (4.63.0, 4.64.0), the key describes the event as it was created: a reader presents it as "originally read by".
 - **A role list that grows by addition.** A reader that meets a `confirmedBy` it does not know shows the value as
   confirmed, without naming the role.
 - **`person` is hers only (4.63.0).** A value confirmed in a managed session is `delegate`, whatever the delegate's
-  role; a parent who manages a child's account is a delegate too. The professional role, when there is one, is in
-  `hdsCuration.role`, not here.
+  role; a parent who manages a child's account is a delegate too. A value a contact checked is `contact` (4.64.0), on
+  the contact's `add` and on the entry she applies from it, even though her app writes the entry. The professional
+  role, when there is one, is in `hdsCuration.role` (or the correction's `authorRole`), not here.
 
 **Cross-system.** A FHIR export may later render it as a `Provenance` (the program as an agent of type `assembler`, the
 role as a `verifier`); not exported today.
@@ -487,7 +492,7 @@ already had that the document also prints is not listed here: it carries the lin
 
 | Role | The event | Its own link |
 |---|---|---|
-| `source` | was read from this document and written from it: confirmed or corrected from a proposed value | `clientData.related.<document event id>`, its `sourceKey` (`<engine>:document:<document event id>:<candidateId>`) and its `hdsSourceAnchor` |
+| `source` | was read from this document and written from it: confirmed or corrected from a proposed value, or (4.64.0) applied from a contact's checked `add` about it | `clientData.related.<document event id>`, its `sourceKey` (`<engine>:document:<document event id>:<candidateId>`) when written from her conversation, and its `hdsSourceAnchor` |
 
 Schema: `json-schemas/hds-document-values.json` (source `src/schemas/clientDataKeys.js`). Keys are event ids
 (`^[a-zA-Z0-9_-]{1,64}$`, a `clientData` query path), at most 1000 entries.
@@ -557,15 +562,15 @@ result. **The value she had is not here: it is the version the event history kee
 
 | Field | Type | Required | Meaning |
 |---|---|---|---|
-| `activity` | `correct` \| `confirm` | yes | `correct`: the value was wrong and this version fixes it. `confirm` (4.63.0): her account delegate confirmed the value before it was written ([below](#confirm-her-delegate-confirmed-a-value-before-it-was-written-4630)); its fields differ, as the schema's third branch says. The list grows by addition (`amend`, `verify`, `retract` reserved). |
+| `activity` | `correct` \| `confirm` | yes | `correct`: the value was wrong and this version fixes it. `confirm` (4.63.0): her account delegate confirmed the value before it was written ([below](#confirm-her-delegate-confirmed-a-value-before-it-was-written-4630)); its fields differ, as the schema's third branch says; with `appliedBy: person` (4.64.0), a contact checked the value and she applied it ([below](#a-contact-checked-a-value-she-applied-4640)), the fourth branch. The list grows by addition (`amend`, `verify`, `retract` reserved). |
 | `role` | a `professional-role` key | yes | The curator's role ([CORRECTIONS.md § The author's role](CORRECTIONS.md#the-authors-role)). Never a name or an identifier. |
-| `appliedBy` | `curator` \| `person` | yes | `curator`: the third party wrote this version with its own access. `person`: her app applied the third party's `correction/entry-v1`. |
+| `appliedBy` | `curator` \| `person` | yes | `curator`: the third party wrote this version with its own access. `person`: her app applied the third party's `correction/entry-v1` (a `change` with `correct`; 4.64.0, a checked `add` with `confirm`). |
 | `accessId` | string, `^[a-zA-Z0-9_-]+$`, ≤ 64 | with `curator`, only | The access that wrote this version (the event's `modifiedBy` then; with `confirm`, its `createdBy`). Her app resolves a name from it; no name is stored. |
 | `recorded` | number ≥ 0 | yes | When this version was written, Unix seconds. |
 | `reason` | `misread` \| `entry-error` \| `method-rule` \| `date-misplaced` \| `other` | with `correct` | `misread`: the program or the reading was wrong; `entry-error`: she typed or picked it wrong; `method-rule`: a rule of the method gives another value; `date-misplaced`: it belongs on another moment. |
 | `changed` | 1 to 6 of `type`, `content`, `time`, `duration`, `streamIds`, `clientData`; empty with `confirm` | yes | The fields that differ from the version replaced (`clientData`: a key a correction may change, such as `hdsComparator` or `hdsTimePrecision`). A reader ignores an entry it does not know. |
 | `replacesModified` | number ≥ 0 | with `curator` and `correct` | The `modified` of the version replaced: the key into the history. Optional with `person`; never with `confirm`. |
-| `basedOn` | string, `^[a-zA-Z0-9_-]+$`, ≤ 64 | with `person`, only | The `correction/entry-v1` event applied, also in `clientData.related`. |
+| `basedOn` | string, `^[a-zA-Z0-9_-]+$`, ≤ 64 | with `person`, only | The `correction/entry-v1` event applied (a `change`, or 4.64.0 an `add`), also in `clientData.related`. |
 
 Closed (schema `json-schemas/hds-curation.json`), each `appliedBy` with its own fields. **No free text:** what the
 professional has to say is a `correction/entry-v1` `comment`, on her corrections root behind its own consent
@@ -596,7 +601,8 @@ professional has to say is a `correction/entry-v1` `comment`, on her corrections
   stream to curate**; a contact that only reads her entries writes a `correction/entry-v1`. `person`: her app, with
   her token, when she applies a correction ([CORRECTIONS.md § A correction and the live
   entry](CORRECTIONS.md#a-correction-and-the-live-entry)). `confirm`: her app in a managed session, with her
-  delegate's token, at create (below). A reading program never writes or reads it.
+  delegate's token, at create (below); with `person` (4.64.0), her app at create, applying a contact's checked `add`.
+  A reading program never writes or reads it.
 - **Needs the history.** A writer writes `curator` only on a platform that keeps event history; after the update it
   reads the event's history once and checks that the replaced version is there, and otherwise writes the value back
   as it was and does not curate. On such a platform every earlier value stays in history, her removed conversation
@@ -646,7 +652,7 @@ first version, nothing replaced, nothing in the history.
 | `appliedBy` | `curator` (the delegate's access wrote it) |
 | `accessId` | the access that created the event (its `createdBy`), required |
 | `recorded` | when it was written |
-| `changed` | `[]`, required and empty: a reader of 4.59.0 to 4.61.0, which does not know `confirm`, shows "Checked by {role}" |
+| `changed` | `[]`, required and empty: a reader of 4.59.0 to 4.62.0, which does not know `confirm`, shows "Checked by {role}" |
 | `reason`, `replacesModified`, `basedOn` | never |
 
 ```json
@@ -668,8 +674,9 @@ first version, nothing replaced, nothing in the history.
 
 **Rules.**
 
-- **Created with `hdsExtraction.confirmedBy: delegate`, and only then.** A `confirm` is never written on an event that
-  is not `delegate`; a `delegate` event may lose the `confirm` later (her "It is right", a plain edit). A delegate's correction before the write is
+- **Created with `hdsExtraction.confirmedBy: delegate`, and only then** (with `appliedBy: curator`; `appliedBy:
+  person` goes with `contact`, [below](#a-contact-checked-a-value-she-applied-4640)). A `confirm` is never written on an event that
+  is not `delegate` or `contact`; a `delegate` event may lose the `confirm` later (her "It is right", a plain edit). A delegate's correction before the write is
   an ordinary correction (`hdsExtraction.corrected: true`); the activity stays `confirm`, since nothing of hers was
   replaced. **A delegate is never stamped `person`**, whatever its role.
 - **A declared role.** A delegate that declared no role for the session does not confirm: her app refuses Confirm and
@@ -692,3 +699,42 @@ today. The reserved `verify` is something else: a check of a value already writt
 
 A re-run by `sourceKey` skips a delegate-confirmed value as it skips any event with `hdsCuration`, until she keeps it
 (which clears the key) or removes it.
+
+### A contact checked a value she applied (4.64.0)
+
+A contact (a CMC relationship, a professional under her consent) read her chart with a reading program, checked a
+value and handed it over as a `correction/entry-v1` `add` carrying `hdsExtraction` `confirmedBy: contact`
+([CORRECTIONS.md § A value a contact checked](CORRECTIONS.md#a-value-a-contact-checked-provenance-on-an-add-4640));
+she applied it, and her app wrote the value then, with her token. The key is written **at create**: nothing replaced.
+In a managed session her app does not offer to apply a checked `add`; it stays open for her.
+
+| Field | With `confirm` and `person` |
+|---|---|
+| `activity` | `confirm` |
+| `role` | the correction's `authorRole` when the correction counts (CORRECTIONS.md § Where a correction counts), else `other` |
+| `appliedBy` | `person` (her app wrote it) |
+| `basedOn` | the `add` applied, also in `clientData.related`, required |
+| `recorded` | when it was written |
+| `changed` | `[]`, required and empty |
+| `accessId`, `reason`, `replacesModified` | never |
+
+The example is in [CORRECTIONS.md § Example](CORRECTIONS.md#example).
+
+**Rules.**
+
+- **Written with `hdsExtraction.confirmedBy: contact`, and only then.** Her app writes both, or neither: a plain `add`
+  (no `hdsExtraction`) writes no `hdsCuration`. `hdsExtraction` is the contact's, copied as it is, never rewritten to
+  `person`.
+- **A claim.** `contact` and the role are her app's copy of what the contact declared. A reader of the entry alone
+  cannot check `basedOn` and shows the role as written; her app, which reads the corrections, names the contact from
+  the correction's `createdBy` as CORRECTIONS.md § Where a correction counts says.
+- **Restore my value: none.** As with a delegate's `confirm`: her app offers to remove the value, or to keep it as hers
+  ("It is right", `hdsCuration: null` with her token). A later change of `type`, `content`, `time`, `duration` or
+  `streamIds` writes `null` or a `correct` (rules above).
+- **Readers show it.** "Checked by {role}", and "read by HDS Reader" from `hdsExtraction`. A reader of 4.63.0, which
+  meets `confirm` without `accessId`, may show "Changed by an app"; one of 4.59.0 to 4.62.0 shows "Checked by {role}".
+- **Where it was read.** `hdsSourceAnchor` and `hdsSourceGrid` point at her own document when the `add` carried them
+  and she can read it; no row date is stored, and nothing derives a row's days from the grid.
+
+**Cross-system.** A creating `Provenance` with the contact as a `verifier` agent (`agent.role` the role) and `basedOn`
+the correction as a `Task`; not exported today.
