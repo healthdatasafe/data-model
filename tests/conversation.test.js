@@ -806,7 +806,7 @@ describe('[CNV] conversation', () => {
       assert.ok(holdAt > 0, 'the hold codes table');
       const section = whole.slice(0, holdAt);
       const holds = [...whole.slice(holdAt).matchAll(/^\| `([a-z0-9-]+)` \| [^|]+\|\s*$/gm)].map((m) => m[1]);
-      assert.deepStrictEqual(holds, ['daily-limit', 'busy', 'paused']);
+      assert.deepStrictEqual(holds, ['daily-limit', 'monthly-limit', 'busy', 'paused']);
       const notices = [...section.matchAll(/^\| `([a-z0-9-]+)` \| (the document|none) \|/gm)].map((m) => [m[1], m[2]]);
       const errors = [...section.matchAll(/^\| `([a-z0-9-]+)` \| (?!the document \||none \|)[^|]+\|\s*$/gm)].map((m) => m[1]);
       // every code row is parsed: the rows starting with a code, less the two header rows
@@ -1025,13 +1025,24 @@ describe('[CNV] conversation', () => {
         '| `paused` | The contact\'s reading is paused, for a reason of its own; it promises no time. |',
         'A `holdCode` names no service, provider, limit value, count or reset time (R6).',
         'A reader ignores it on any other status.',
-        'gives the longest: `paused`, then `daily-limit`, then `busy`.',
-        'A document that needs more reading than a whole limit allows is never `daily-limit`.',
-        '| `task-status.holdCode` (4.60.0) | absent: the generic on-hold text; on a status other than `on-hold`, ignored |'
+        'gives the longest: `paused`, then `monthly-limit`, then `daily-limit`, then `busy`.',
+        'A document that needs more reading than a whole limit allows is never `daily-limit` or `monthly-limit`.',
+        '| `task-status.holdCode` (4.60.0) | absent: the generic on-hold text; on a status other than `on-hold`, ignored; a code it does not know (`monthly-limit` before 4.67.0): the generic on-hold text |'
       ]) assert.ok(conv.includes(s), s);
       const validate = new AjvDraft04({ strict: false, logger: false }).compile(ALERT);
       assert.ok(validate({ kind: 'task-status', about: DOC, status: 'on-hold', attempt: 1, holdCode: 'x-acme-scanner-queue' }), 'a vendor hold code');
       assert.ok(!validate({ kind: 'task-status', about: DOC, status: 'on-hold', attempt: 1, holdCode: 'Daily limit reached' }), 'a code, never a message');
+    });
+
+    it('[CNV-HOLD-2] monthly-limit (4.67.0): a calendar month, her account, valid in its alert, no count or date said', () => {
+      const conv = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+      const row = conv.slice(conv.indexOf('| `monthly-limit` |'), conv.indexOf('| `busy` |'));
+      assert.match(row, /resets with the calendar month \(4\.67\.0\)/);
+      assert.match(row, /it promises no hour/);
+      assert.doesNotMatch(row.replace('(4.67.0)', ''), /[0-9]/, 'no count, limit value or date in the meaning');
+      const validate = new AjvDraft04({ strict: false, logger: false }).compile(ALERT);
+      assert.ok(validate({ kind: 'task-status', about: DOC, status: 'on-hold', attempt: 1, holdCode: 'monthly-limit' }), JSON.stringify(validate.errors));
+      assert.match(branch(ALERT, 'task-status').properties.holdCode.description, /monthly-limit/);
     });
   });
 

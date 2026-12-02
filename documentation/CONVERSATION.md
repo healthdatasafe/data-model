@@ -527,13 +527,14 @@ the first `ready` of a relationship. An app that does not know the code shows th
 | `task-status.holdCode` (4.60.0, with `on-hold` only) | Meaning |
 |---|---|
 | `daily-limit` | A reading limit of the contact is reached (hers, or everyone's), one that resets at least once per 24 h. The contact tries again on its own after the reset, and may post `daily-limit` again; it promises no day and no hour. She has nothing to do. |
+| `monthly-limit` | A monthly reading allowance of her account is reached, one that resets with the calendar month (4.67.0). The contact tries again on its own after the reset, and may post `monthly-limit` again; it promises no hour. She has nothing to do in the conversation. |
 | `busy` | The contact's reading service is busy or briefly unavailable. It retries on its own; it promises no time. |
 | `paused` | The contact's reading is paused, for a reason of its own; it promises no time. |
 
 A `holdCode` names no service, provider, limit value, count or reset time (R6). Absent: the reason is not said, as before
 4.60.0. A reader ignores it on any other status. A document that waits for several reasons (pages held for different ones)
-gives the longest: `paused`, then `daily-limit`, then `busy`. A document that needs more reading than a whole limit allows
-is never `daily-limit`.
+gives the longest: `paused`, then `monthly-limit`, then `daily-limit`, then `busy`. A document that needs more reading than a whole limit allows
+is never `daily-limit` or `monthly-limit`.
 
 ## Rules
 
@@ -652,7 +653,7 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 | `timePrecision`, `proposal.clientData.hdsTimePrecision` | absent |
 | `proposal.clientData.hdsInterpretation` | absent |
 | `notice.code`, `task-status.errorCode` | a generic text |
-| `task-status.holdCode` (4.60.0) | absent: the generic on-hold text; on a status other than `on-hold`, ignored |
+| `task-status.holdCode` (4.60.0) | absent: the generic on-hold text; on a status other than `on-hold`, ignored; a code it does not know (`monthly-limit` before 4.67.0): the generic on-hold text |
 | an option code (`question.options`) | not selectable |
 | `proposed-document.proposal.documentKind` | the proposal is not confirmable |
 | `answer.note` | ignored by a contact that does not read notes (it may send `note-not-read`); never an action |

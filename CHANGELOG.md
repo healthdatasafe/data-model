@@ -1,5 +1,26 @@
 # Changelog
 
+## [4.67.0] - 2026-12-02
+
+### Added: AI usage and allowance on the managed store (plan 128 D87)
+
+Design: plan 128 `MANAGED-USAGE.md` (Fable); Fable review of this diff: ship with fixes, all applied (per-writer month
+sums, a `service` on both types, `chf` meaning on work with no model call and a rounding rule, `engineVersion`, the
+generic `usage/ai-v1` name and `steps`, no CHF cap in v1, a cap of at least 1, `resumed`, `writer` a registered code,
+`pricing` with `chf`, the compatibility and retention notes, the hold row's wording). Additive.
+
+- **EventType `usage/ai-v1`**: one record per step of work of an AI service for the person (the HDS Reader: a read, an
+  answer that reads again, a preparation), the step's cost records summed: `service`, `writer`, `engineVersion`,
+  `task`, `kind`, `model`, `backend`, `device`, `calls`, tokens, `ms`, `chf` with `pricing`, `period` and the writer's
+  `monthToDate`. Closed; nothing of a document's content. Written on `:_managed:ai-usage` of open-pryv managed storage.
+- **EventType `budget/ai-v1`**: activation and monthly cap in model calls, set by HDS only, one event per change, the
+  latest per `service` rules; on `:_managed:ai-budget`.
+- **`task-status.holdCode` `monthly-limit`** (CONVERSATION.md § Notice and error codes): a monthly allowance of her
+  account is reached; order `paused`, `monthly-limit`, `daily-limit`, `busy`. An app that does not know it shows the
+  generic on-hold text.
+- **Docs:** AI-USAGE.md (new: the two types, the registered `service` and `writer` codes, what she sees, compatibility,
+  retention).
+
 ## [4.66.0] - 2026-12-02
 
 ### Changed: a dated grid read in one pass (plan 128 D84, C-5)
