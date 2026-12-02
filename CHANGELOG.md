@@ -1,5 +1,30 @@
 # Changelog
 
+## [4.66.0] - 2026-12-02
+
+### Changed: a dated grid read in one pass (plan 128 D84, C-5)
+
+No schema change (`proposal.time` was already optional); documentation, an example and the tests updated. Design: plan
+128 `C5-WHOLE-PAGE.md` (provisional, Fable, D64); Fable review of this diff: ship with fixes, all applied (the writer
+rule on a written row, a re-share after `done`, the hand-back conditions, `done` and undated values, the pre-fill
+conditions, an old app's view, the tests and an undated example). CONVERSATION.md § A dated grid:
+
+- **Undated values.** A contact may propose a row's values before her `which-row-date` answer: `grid`, `anchor` and
+  `proposal` without `proposal.time`. Her app shows them as waiting for their row's day; never confirmable,
+  correctable or matched, no answer on them. After her `confirm` the row is proposed again with its days and the
+  undated candidates are deleted (one candidate per record). A contact that proposes nothing before the answer stays
+  conformant; every released hds-lib already refuses to write such a value (`no-date`).
+- **A row's pre-filled day**: the one rule every app uses to pre-fill a row's question from the row above, with its
+  conditions; a pre-filled day is never an answer. Replaces "a row that continues the one above is not asked" (never
+  built).
+- **A day handed back**: a `confirm` the contact cannot keep (written dates, after today, overlapping rows) is voided by
+  rewriting the question in place, unchanged (a named exception to R3's "never updated"); the row's values stay
+  undated instead of becoming `not-read`. A row set aside (`skip`) keeps its values undated. `not-read` no longer means
+  "row not dated"; a reader meeting the older shape shows the day as not kept.
+- Writer rule for a `which-row-date` document's values: `proposal.time` only after her counting `confirm`, her day by
+  column; a rule for the rewritten question. R10: undated values are deleted with their row's question at `done`.
+  `counts.proposed` counts values dated or not.
+
 ## [4.65.0] - 2026-12-01
 
 ### Added: vaccinations (plan 133 Part C)
