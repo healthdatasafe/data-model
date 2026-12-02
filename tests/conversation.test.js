@@ -1053,6 +1053,7 @@ describe('[CNV] conversation', () => {
 
   describe('[CNV-C89] a row\'s printed day and month, a written date that disagrees, a reading\'s progress, not-accepted (4.69.0)', () => {
     const conv = () => fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+    const PRINTED_PARA = '- **The printed day and month (4.69.0; 4.72.0: never a day her app would refuse; 4.73.0: the year never from today).**';
     const ROW_Q = { kind: 'question', about: GRID, code: 'which-row-date', context: { grid: { row: 2, column: 1 }, anchor: BOX } };
     const NOT_READ_BOX = { kind: 'proposed-value', about: GRID, candidateId: 'g-nr-2-5', printed: { label: '5' }, grid: { row: 2, column: 5 }, anchor: BOX, status: 'unmapped', reason: 'not-read', extraction: EXTRACTION };
 
@@ -1079,8 +1080,8 @@ describe('[CNV] conversation', () => {
       const text = conv();
       for (const s of [
         'the question carries it in `context.printedDate`, `{ dayOfMonth, month }` (1 to 31, 1 to 12), never a year: a chart prints none, and the contact infers none.',
-        'the first date with that day and month on or after the day she gave for the row above\'s asked box',
-        'A pre-filled day is never an answer: she saves it, or changes it.',
+        'the first date with that day and month on or after the day that gives the year.',
+        'A pre-filled day is never an answer: she saves it, or changes it',
         'on a kept row, the box\'s `not-read` carries `mismatch`, `{ printedDate: { dayOfMonth, month }, day }`',
         'on a row whose day is handed back (below), the rewritten question carries `context.mismatches`',
         'an absent `context.mismatches` on a handed-back question says nothing of why.',
@@ -1133,8 +1134,8 @@ describe('[CNV] conversation', () => {
 
     it('[CNV-C89-5] the printed day never pre-fills a day her app would refuse (4.72.0): four drops, no other year, no deduction in its place', () => {
       const text = conv();
-      const para = text.slice(text.indexOf('- **The printed day and month (4.69.0; 4.72.0: never a day her app would refuse).**'), text.indexOf('- **A written date that disagrees (4.69.0).**'));
-      assert.ok(para.length > 0, 'the paragraph');
+      const para = text.slice(text.indexOf(PRINTED_PARA), text.indexOf('- **A written date that disagrees (4.69.0).**'));
+      assert.ok(text.indexOf(PRINTED_PARA) >= 0 && para.length > 0, 'the paragraph');
       for (const s of [
         'Nothing is pre-filled from it when: that day does not exist in the year found (a 29.02, or a misread 31.02); or, since 4.72.0, when with that day a box of the row',
         'or, since 4.72.0, when with that day a box of the row, its asked box or one with a proposed value, would fall after today;',
@@ -1146,6 +1147,33 @@ describe('[CNV] conversation', () => {
       ]) assert.ok(para.includes(s), s);
       assert.ok(!para.includes('this day wins over'), 'the 4.69.0 sentence is replaced');
       assert.ok(text.includes('4.72.0 a printed day and month never pre-fills a day her app would refuse'), 'in the Normative list');
+    });
+
+    it('[CNV-C89-6] the year of a printed day and month never from today (4.73.0): the chain, firstDay, no day without her act, one is-this-yours', () => {
+      const text = conv();
+      const para = text.slice(text.indexOf(PRINTED_PARA), text.indexOf('- **A written date that disagrees (4.69.0).**'));
+      assert.ok(text.indexOf(PRINTED_PARA) >= 0 && para.length > 0, 'the paragraph');
+      for (const s of [
+        'the first date with that day and month on or after the day that gives the year.',
+        'Since 4.73.0 that day is the day of the asked box of the nearest row before it that has a day, on the same attachment, the rows taken in order (page, then `grid.row`), whichever its page:',
+        'her day when that row\'s question has a `confirm` that counts, else the day her app pre-fills for that row in the same pass',
+        'is passed over.',
+        'When no row before it has a day, the day that gives the year is the first day her app was given for the chart',
+        'when it was given none, nothing is pre-filled from the printed day and month.',
+        'Today never gives the year:',
+        'since 4.73.0 after the day that gives the year, whichever it is',
+        'or, since 4.73.0, the row would not start after the last box of the row that gives the year, whichever its page.',
+        'Nor does it take the year from a row further up.',
+        '(R3: her app never sends it by itself)'
+      ]) assert.ok(para.includes(s), s);
+      assert.ok(!para.includes('else the latest such date not after today, her device\'s day.'), 'today never gives the year');
+      assert.ok(!para.includes('(when that row has a `confirm` that counts), else'), 'the 4.69.0 year rule is replaced');
+      for (const s of [
+        '**No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself.',
+        'never by itself, whatever gave the day',
+        '**One `is-this-yours` per document (4.73.0).** While one exists on `received` for the document, answered or not, the contact writes no other:',
+        '4.73.0 the year of a printed day and month, never from today, no `which-row-date` answered without her act, one `is-this-yours` per document'
+      ]) assert.ok(text.includes(s), s);
     });
   });
 
