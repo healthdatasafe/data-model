@@ -1177,6 +1177,8 @@ describe('[CNV] conversation', () => {
         'which questions and proposed values the act sets aside',
         'on a professional\'s copy of a person\'s document',
         'No other action is ever sent by itself without one of the three `basis` values.',
+        'It sends one by itself only on a professional\'s copy of a person\'s document',
+        'A contact reads such a `skip` as any other.',
         'never by itself, whatever gave the day',
         'and never again by itself when the rules later give another day than the one she saved (it may offer the new day).',
         'One act of hers may save several rows, each shown to her with its day and its box. No `basis` exists for it.',

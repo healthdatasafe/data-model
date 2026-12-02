@@ -678,14 +678,15 @@ this type outside the relationship's two children.
   day that follows the row above, a first day it was given, a monitor, the day its written values carry), and never
   again by itself when the rules later give another day than the one she saved (it may offer the new day). One act of
   hers may save several rows, each shown to her with its day and its box. No `basis` exists for it.
-  - **A `skip` without `basis` (4.73.1, a clarification: no wire change).** It is no answer of the kind above: it
-    confirms nothing, writes nothing and has every effect of a `skip` (§ Answers, by what they answer). Her app may
-    send it for several open items on one act of hers (a "Done" that closes a panel), once it has told her, before or
-    in that act, which questions and proposed values the act sets aside. It sends one by itself only on a
-    professional's copy of a person's document (a copy on the professional's account, bound to that person, for a
-    check): on an open `is-this-yours`, which is not the professional's to answer, and on what is still open when the
-    check ends, before the copy is unshared. No other action is ever sent by itself without one of the three `basis`
-    values. A contact reads such a `skip` as any other.
+  - **A `skip` without `basis` (4.73.1, a clarification: no wire change).** It is not one of the three and carries no
+    `basis`: it confirms nothing, writes nothing, says nothing of her record, and has every effect of a `skip` she taps
+    (§ Answers, by what they answer). Her app may send it for several open items on one act of hers (a "Done" that
+    closes a panel), once it has told her, before or in that act, which questions and proposed values the act sets
+    aside. It sends one by itself only on a professional's copy of a person's document (a copy on the professional's
+    account, bound to that person, for a check): on an open `is-this-yours`, which is not the professional's to answer,
+    and on what is still open when the check ends (handed over, or ended by her app when left open), before the copy is
+    unshared. No other action is ever sent by itself without one of the three `basis` values. A contact reads such a
+    `skip` as any other.
 
 **R4. The state of the work is the latest `task-status`** of the document by alert `time`; `attempt` labels it and
 breaks a tie, never orders it (the contact deletes its alert copies, R10, so after a restart it may not know the last
