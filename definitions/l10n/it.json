@@ -500,6 +500,16 @@
       "text": "Le sue risposte ai questionari: per ogni domanda, se ha risposto sì o no, se non sapeva o se ha preferito non rispondere, con i dettagli che ha aggiunto e il motivo che ha dato per non rispondere, su qualsiasi argomento di salute. I dati a cui rimandano le sue risposte sono condivisi separatamente. Mai incluse quando condivide tutti i suoi dati: condivise solo quando le nomina.",
       "status": "draft"
     },
+    "[id=\"reader-checks\"]/label": {
+      "en": "Charts checked for others",
+      "text": "Schede verificate per altre persone",
+      "status": "draft"
+    },
+    "[id=\"reader-checks\"]/description": {
+      "en": "Your record of each chart you check for another person with HDS Reader: who it is for, the copy you check and the role you check in. Never included when you share all your data: shared only when you name it.",
+      "text": "La sua traccia di ogni scheda che verifica per un'altra persona con HDS Reader: per chi è, la copia che verifica e il ruolo in cui la verifica. Mai incluso quando condivide tutti i suoi dati: condiviso solo quando lo nomina.",
+      "status": "draft"
+    },
     "[id=\"symptom\"]/label": {
       "en": "Symptoms",
       "text": "Sintomi",

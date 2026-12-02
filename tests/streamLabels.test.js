@@ -68,4 +68,24 @@ describe('[STRL] Localised stream labels', () => {
     assert.match(d('profile').en, /pregnancy/);
     assert.match(d('profile').fr, /grossesse/);
   });
+
+  it('[STRL-4] reader-checks (4.72.0, plan 128 D70): a root with that id, explicitGrantOnly, no item, no child, named in every locale', () => {
+    const root = streams.streamsById['reader-checks'];
+    assert.ok(root, 'the stream apps already create, same id');
+    assert.ok(streams.roots.find((r) => r.id === 'reader-checks'), 'a root, where apps create it');
+    assert.strictEqual(root.parentId, null);
+    assert.strictEqual(root.explicitGrantOnly, true, 'a record names another person: never reached by *');
+    assert.strictEqual(root.children, undefined);
+    assert.deepStrictEqual(Object.entries(itemsById).filter(([, i]) => i.streamId === 'reader-checks').map(([k]) => k), [], 'no item');
+    assert.strictEqual(root.name, 'Charts checked for others');
+    assert.strictEqual(root.label.en, root.name);
+    assert.ok(root.label.fr && root.description.en && root.description.fr);
+    assert.match(root.description.en, /Never included when you share all your data/);
+    const { locales } = require('../src/l10n').loadLocales();
+    for (const locale of ['de', 'es', 'it', 'pt-BR']) {
+      const texts = locales[locale]['streamsTree.json'];
+      assert.ok(texts['[id="reader-checks"]/label']?.text, `${locale} label`);
+      assert.ok(texts['[id="reader-checks"]/description']?.text, `${locale} description`);
+    }
+  });
 });

@@ -1130,6 +1130,23 @@ describe('[CNV] conversation', () => {
       assert.match(row, /A contact before 4\.69\.0 sends `no-attachment` instead\./);
       assert.ok(text.includes('A share of the document again after an `error` starts its work again (4.69.0): the contact reads it anew, its attempts counted from 1, whatever the error, `not-accepted` apart (above).'));
     });
+
+    it('[CNV-C89-5] the printed day never pre-fills a day her app would refuse (4.72.0): four drops, no other year, no deduction in its place', () => {
+      const text = conv();
+      const para = text.slice(text.indexOf('- **The printed day and month (4.69.0; 4.72.0: never a day her app would refuse).**'), text.indexOf('- **A written date that disagrees (4.69.0).**'));
+      assert.ok(para.length > 0, 'the paragraph');
+      for (const s of [
+        'Nothing is pre-filled from it when: that day does not exist in the year found (a 29.02, or a misread 31.02);',
+        'or (4.72.0) with that day a box of the row, its asked box or one with a proposed value, would fall after today;',
+        'or the row would not start after the last box of the nearest row above that has her day, or not end before the first box of the nearest row below that has her day (same attachment and page);',
+        'or the date found is more than 100 days after the day she gave for the row above\'s asked box',
+        'never a year to guess',
+        'Her app then tries no other year, and does not pre-fill the day that follows the row above in its place: the question stays asked, and she gives the day from her document.',
+        'Where the asked box has a `printedDate`, the day it gives, or none, replaces the day that follows the row above;'
+      ]) assert.ok(para.includes(s), s);
+      assert.ok(!para.includes('this day wins over'), 'the 4.69.0 sentence is replaced');
+      assert.ok(text.includes('4.72.0 a printed day and month never pre-fills a day her app would refuse'), 'in the Normative list');
+    });
   });
 
   describe('[CNV-SMALL] picture-too-small (4.70.0)', () => {

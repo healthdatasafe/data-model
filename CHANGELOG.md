@@ -1,5 +1,31 @@
 # Changelog
 
+## [4.72.0] - 2026-12-02
+
+### Changed: C-8's printed day and month never pre-fills a day her app would refuse; Added: the root `reader-checks` (plan 128)
+
+Minor: a contract rule tightened for her apps (contacts and the wire unchanged) and one root stream added. No item and no
+event type change.
+
+- **C-8, the printed day and month never pre-fills a day her app would refuse** (CONVERSATION.md § A dated grid, "The
+  printed day and month"). Before, with a row above, the year rule could give a day after today (row above 2026-11-20, a
+  printed 15.11 → 2027-11-15), a row overlapping the row above or below, or a date a year after the row above. Now nothing
+  is pre-filled when a box of the row would fall after today, when the row would overlap the nearest dated row above or
+  below, or when the date found is more than 100 days after her day for the row above's asked box; no other year is tried
+  and the day that follows the row above is not pre-filled in its place. The question stays asked. Contacts and the wire
+  are unchanged; her apps on hds-lib 2.107.0. Fable ruling (provisional, D64).
+- **Root `reader-checks`** ("Charts checked for others" / "Tableaux vérifiés pour d'autres personnes"; de, es, it, pt-BR
+  as drafts in `definitions/l10n`), **`explicitGrantOnly`**, no item, no child (plan 128 D70). On a professional's own
+  account, the record of each chart checked for another person with HDS Reader (the copy, the person's accept event
+  and username, the role), written by hds-webapp and partner apps, which already create it at the root under this id
+  and name; a partner app names it in its access request. In the model, consent screens (the account app's
+  `streamLabels`) show its localised `label` and `description` instead of the English name the app created it with.
+  Marked because a record names another person: a `*` grant, expanded into the model roots minus the marked ones, still
+  never reaches it, as before it was in the model; a directly minted `*` access adds a `level: none` mask on it.
+  GENETICS.md § `explicitGrantOnly` (six roots), AGENTS.md.
+- Tests: `[CNV-C89-5]` (the four drop conditions, no other year, no deduction in its place, the Normative list),
+  `[STRL-4]` (reader-checks), `[GEN-STR-2]` (the marked roots). README and AGENTS.md counts: 30 roots, 358 streams.
+
 ## [4.71.0] - 2026-12-02
 
 ### Changed: `eventTypes-legacy.json` mirror refreshed to pryv/data-types 1.5.0

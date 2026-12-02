@@ -500,6 +500,16 @@
       "text": "Ihre Antworten auf Fragebögen: zu jeder Frage, ob Sie mit Ja oder Nein geantwortet haben, es nicht wussten oder lieber keine Angabe machen wollten, mit allen Details, die Sie ergänzt haben, und dem Grund, den Sie für eine fehlende Antwort angegeben haben, zu jedem Gesundheitsthema. Die Daten, auf die Ihre Antworten verweisen, werden separat geteilt. Nie enthalten, wenn Sie alle Ihre Daten teilen: nur geteilt, wenn Sie sie ausdrücklich nennen.",
       "status": "draft"
     },
+    "[id=\"reader-checks\"]/label": {
+      "en": "Charts checked for others",
+      "text": "Für andere geprüfte Zyklusblätter",
+      "status": "draft"
+    },
+    "[id=\"reader-checks\"]/description": {
+      "en": "Your record of each chart you check for another person with HDS Reader: who it is for, the copy you check and the role you check in. Never included when you share all your data: shared only when you name it.",
+      "text": "Ihre Aufzeichnung jedes Zyklusblatts, das Sie mit HDS Reader für eine andere Person prüfen: für wen, die geprüfte Kopie und die Rolle, in der Sie prüfen. Nie enthalten, wenn Sie alle Ihre Daten teilen: nur geteilt, wenn Sie diesen Bereich ausdrücklich nennen.",
+      "status": "draft"
+    },
     "[id=\"symptom\"]/label": {
       "en": "Symptoms",
       "text": "Symptome",
