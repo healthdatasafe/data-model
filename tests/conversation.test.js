@@ -591,7 +591,7 @@ describe('[CNV] conversation', () => {
 
     it('[CNV-DOC-1] the CONVERSATION.md examples are valid events, related-mirrored, and the proposal is valid against its type and item', () => {
       const validate = new AjvDraft04({ strict: false, logger: false }).compile(schema);
-      assert.deepStrictEqual(docs.map((e) => e.content.kind), ['question', 'proposed-value', 'answer', 'answer', 'proposed-document', 'answer', 'question', 'proposed-value', 'proposed-value']);
+      assert.deepStrictEqual(docs.map((e) => e.content.kind), ['question', 'proposed-value', 'answer', 'answer', 'proposed-document', 'answer', 'question', 'proposed-value', 'proposed-value', 'proposed-value']);
       assert.strictEqual(docs[3].content.basis, 'existing-value', 'the automatic duplicate is documented');
       assert.strictEqual(docs[1].content.anchor.eventId, docs[1].content.about, 'a self-contained anchor names its document');
       for (const e of docs) {
@@ -615,7 +615,9 @@ describe('[CNV] conversation', () => {
         assert.ok(v(m.proposal.content), m.candidateId + ' ' + JSON.stringify(v.errors));
         const gridItem = itemsById[m.proposal.itemKey];
         assert.ok((gridItem.eventType ? [gridItem.eventType] : gridItem.variations.eventType.options.map((o) => o.value)).includes(m.proposal.type), m.proposal.itemKey);
-        assert.deepStrictEqual([m.proposal.time % 86400, m.proposal.clientData.hdsTimePrecision], [43200, 'day'], m.candidateId);
+        // 4.66.0: an undated value has neither time nor precision
+        if (m.proposal.time !== undefined) assert.deepStrictEqual([m.proposal.time % 86400, m.proposal.clientData.hdsTimePrecision], [43200, 'day'], m.candidateId);
+        else assert.strictEqual(m.proposal.clientData?.hdsTimePrecision, undefined, m.candidateId);
       }
       const { proposal } = docs[1].content;
       const validateProposal = new Ajv({ strict: false }).compile(eventTypesById(proposal.type));
@@ -713,7 +715,11 @@ describe('[CNV] conversation', () => {
           assert.strictEqual(m.candidateId ?? m.options, undefined, 'no candidate, no options');
           const about = messages.filter((x) => x.about === m.about);
           assert.ok(!about.some((x) => x.kind === 'question' && x.code === 'which-date'), 'no which-date on a dated grid');
-          assert.ok(!about.some((x) => x.kind === 'proposed-value' && x.reason !== 'not-read' && x.proposal?.time === undefined), 'no value without its day');
+          // 4.66.0: a value may be undated (no time, no precision); one with a time has it at 12:00 UTC, day
+          for (const p of about.filter((x) => x.kind === 'proposed-value' && x.reason !== 'not-read' && x.proposal?.time !== undefined)) {
+            assert.deepStrictEqual([p.proposal.time % 86400, p.proposal.clientData?.hdsTimePrecision], [43200, 'day'], 'a value with proposal.time has it at 12:00 UTC, day');
+          }
+          assert.ok(about.some((x) => x.kind === 'proposed-value' && x.reason !== 'not-read' && x.proposal?.time === undefined && x.proposal?.clientData?.hdsTimePrecision === undefined), 'the fixtures hold an undated value (4.66.0)');
           for (const p of about.filter((x) => x.kind === 'proposed-value')) assert.ok(p.grid, 'every box says where it is');
           for (const a of messages.filter((x) => x.kind === 'answer' && x.about === m.about && x.action === 'confirm' && !x.candidateIds)) {
             assert.deepStrictEqual([a.time % 86400, a.timePrecision], [43200, 'day'], 'a day at 12:00 UTC');

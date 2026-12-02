@@ -9,7 +9,8 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 **Normative** (4.22.0; 4.26.0 adds a document's date and kind, her `note`, and the specimen codes; 4.27.0 the notice
 `ready`; 4.33.0 the status `on-hold`; 4.36.0 a dated grid, § A dated grid; 4.39.0 a table read per column; 4.45.0 four
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
-`pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+`pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
+4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -183,7 +184,8 @@ looks like an empty day.
   her record (`hdsSourceGrid` needs the anchor, 4.51.0): a contact writes `anchor` on every grid value. `printed.label` is the column number too, and
   `printed.value` the part as written ("10KL x2"); a text longer than `value` allows is never cut: the part is `not-read`.
 - **`not-read`.** Status `unmapped`, reason `not-read`: the contact sees writing in this box and proposes nothing from it, or not
-  from all of it (it cannot read it, reads nothing of that kind, or cannot date the row). It carries `printed.label`, `grid` and
+  from all of it (it cannot read it, or reads nothing of that kind; 4.66.0: a row not dated is no longer a reason, its
+  values stay undated, below). It carries `printed.label`, `grid` and
   `anchor` (with `bbox`), no `printed.value`, no `proposal`, no `requestKey`. One per box at most. A box read in part has its
   proposed values and one `not-read` with the same `grid`: her app says part of it was not read. A box with no writing, or
   with only its date or its stamp, is none of them.
@@ -195,23 +197,61 @@ looks like an empty day.
   in from it is an entry of her own (no `hdsExtraction`, no engine `sourceKey`); it is not a `correct`, since nothing was proposed.
   It does not hold up the work, and stays after `done` like a kept-aside line, until she answers it (R10).
 - **`counts.notRead`**: the proposed values with reason `not-read`, in neither `proposed` nor `keptAside`. `counts` are those of the
-  reading: `proposed` also counts the values read that are proposed once their row is dated. Her app counts the items.
-- **Nothing is proposed without its day.** The contact asks it, `which-row-date`, one question per row, with `context.grid` and
-  `context.anchor` naming one box of the row: its first box with a written date, else its first with writing; the `bbox` covers the
-  written date. She answers the day of that box, with its year, from her own document. The contact derives the other days
-  from the columns (her app never computes a day) and proposes the row's values, each with `proposal.time` (12:00 UTC) and
-  `hdsTimePrecision: day`, while the state is `awaiting-answers`, with their `proposed-values` alert and no new `task-status`. Before
-  that answer only the row's `not-read` boxes exist. A row that continues the one above is not asked: it follows it.
+  reading: `proposed` counts the values read, dated or not (an undated value counts in `proposed`, never in `notRead`;
+  `proposed` does not change when a row is dated, the records are the same). Her app counts the items.
+- **Nothing is confirmed without its day (4.66.0; "nothing is proposed without its day" before).** The contact asks the
+  day, `which-row-date`, one question per row, with `context.grid` and `context.anchor` naming one box of the row: its
+  first box with a written date, else its first with writing; the `bbox` covers the written date. She answers the day of
+  that box, with its year, from her own document. The contact may propose a row's values before that answer: such a value
+  carries `grid`, `anchor` and `proposal`, **without `proposal.time`** (and without `hdsTimePrecision`); it is *undated*.
+  Her app shows it as waiting for its row's day: it is not confirmable, not correctable (no `correct`, no value typed
+  over it), not compared with a value she already has (§ A value she already has), and her app offers no answer on it
+  (an answer on it would be lost when the row is dated: other `candidateId`s). An undated value never holds up the work,
+  its row's question does; at `done` the contact deletes it though it has no answer (R10). After her `confirm` of the
+  row's question the contact derives the days from the columns (her app never computes a value's day) and proposes the
+  row again, each value with `proposal.time` (12:00 UTC) and `hdsTimePrecision: day`, while the state is
+  `awaiting-answers`, with their `proposed-values` alert and no new `task-status`; it deletes the row's undated
+  candidates (one candidate per record). A record never has an undated and a dated candidate at once. A contact that
+  proposes nothing before the answer (before 4.66.0) stays conformant. An app before 4.66.0 shows an undated value as
+  not confirmable (§ Writing a value, since 4.36.0), may offer `skip` on it (lost when the row is dated), and shows a
+  handed-back question as a new one.
+- **A row's pre-filled day (4.66.0).** Rows of a chart are consecutive cycles, so her app may pre-fill a row's question
+  with the day that follows the row above; a pre-filled day is never an answer: she saves it, or changes it. From 4.66.0
+  every app computes it the same way: the day of row n's asked box = her day for row n − 1's asked box + (the last
+  column of row n − 1 − row n − 1's asked column) + 1 + (row n's asked column − 1). It is offered only when all hold:
+  rows n − 1 and n are on the same attachment and page, and their `grid.row` values differ by one (a printed row with no
+  question between them breaks it); row n − 1's question has a `confirm` that counts (not voided, R3); the last box of
+  row n − 1 (the highest `grid.column` among its proposed values, whatever their state) has a part that was read, not a
+  `not-read` alone; and row n's last box (when row n has no proposed value, its asked box) would not fall after today,
+  her device's day. A question that was handed back (below) is never pre-filled with the day that was not kept. The
+  first asked row of the first page is pre-filled only from a first day her app was given (the day of column 1, hers or
+  her monitor's): that day + (its asked column − 1). The first row of any other page is never pre-filled. A known
+  limit: days at the end of a row with no value proposed (only a date or a stamp) are not counted, so the day is then
+  early. Every row with a value is asked, also one whose cycle continues from the row above.
 - **Never a date for the whole document.** On a document with a `which-row-date`, the contact asks no `which-date`, and writes no
-  value to confirm without `proposal.time`; her app takes a value's day from `proposal.time` only (§ Writing a value). A document's
+  value with `proposal.time` before her `confirm` of its row; her app takes a value's day from `proposal.time` only (§ Writing a value). A document's
   own date never dates a value.
-- **A row not dated** (she answered `skip`, or the written dates do not follow her answer): the contact writes its boxes as
-  `not-read` and no longer waits for that question; `done` waits for every other. While the question exists, a later `confirm` counts as a
-  first answer: the contact deletes those `not-read` she has not answered and proposes the row. At `done` the question is deleted,
-  answered or skipped (R10); after that she shares the document again.
+- **A row set aside** (she answered `skip`): its values stay undated, and the contact no longer waits for that question;
+  `done` waits for every other. While the question exists, a later `confirm` counts as a first answer: the contact
+  proposes the row with its days. At `done` the question is deleted, answered or skipped, and so are the undated values
+  (R10); after that she shares the document again.
+- **A day handed back (4.66.0).** A `confirm` the contact cannot keep (boxes of the row whose written date contradicts
+  it or that fall after today: more than one, or more than 10 % of the row's boxes with a value; two rows that overlap
+  or run backwards): the contact rewrites the row's question in place, with the same content, so her answer is void
+  (R3: the question was modified after the answer) and the question waits again; the row's values stay, or go back to,
+  undated (the same `candidateId`s as before its day). The contact rewrites only after reading her latest answer on the
+  question; every earlier answer on it is void too, a `skip` and a kept `confirm` included; it checks that the question's
+  `modified` is later than that answer's `created`. Never on a row with a written value: its question is not
+  rewritten. Her app tells a handed-back question from one never answered by her latest `confirm` on it, now void, and
+  may say which day was not kept. One box of a kept row whose own day is in doubt (its written date, or after today)
+  stays `not-read`. Before 4.66.0 the contact wrote such a row's boxes as `not-read`; a reader meeting that shape (an
+  answered question, the row's boxes all `not-read`, no value dated) shows the day as not kept.
 - **She changes the day.** Until a value of the row is in a `written`, a later `confirm` replaces the earlier: the contact
-  proposes the row again (other days, so other `candidateId`s) and deletes the row's earlier candidates that are not written. Once one is written, a later answer changes nothing; her
-  app shows each value's own day, never the question's answer.
+  proposes the row again (other days, so other `candidateId`s) and deletes the row's earlier candidates that are not
+  written; a new day it cannot keep returns the row to undated (above). Once one is written, a later answer changes
+  nothing; her app shows each value's own day, never the question's answer. After `done` and a new share, a row that
+  has a written value is asked again; the contact proposes its other boxes only if her day is the day the written
+  values carry, else it hands the day back.
 - **One candidate per record.** Before writing a candidate, the contact deletes the candidates of the same record under another
   `candidateId` that are not written, answered or not, and writes none for a record that has a `written` entry.
 
@@ -319,7 +359,7 @@ shown, not answerable.
   `which-analyte` (and on `is-fasting` when fasting changes the item) with a new `proposed-value`, a new
   `candidateId` carrying `replaces` = the candidate the question was about, which she confirms like any other. Once a
   replacement exists, the replaced proposed value is shown as not confirmable. An answer to `which-date` or
-  `is-this-yours` settles that question only. One to `which-row-date` writes nothing: the contact then proposes the row's values; one to `which-column-date`, the column's; one to `which-page-date`, that page's. An answer to `which-document-kind` or `which-document-date` writes
+  `is-this-yours` settles that question only. One to `which-row-date` writes nothing: the contact then proposes the row's values with their days (4.66.0: or hands the day back, § A dated grid); one to `which-column-date`, the column's; one to `which-page-date`, that page's. An answer to `which-document-kind` or `which-document-date` writes
   nothing either: it supplies a field of its `proposed-document`, written when she confirms that one.
 
 ### Specimen codes
@@ -417,7 +457,8 @@ The schema cannot express conditions between fields, so writers check them befor
 | `question` `which-column-date` (4.39.0) | carry `context.column`, and `context.anchor` with its `bbox`; be the only one of its document for that attachment, page and `column.index`; be on a document with no `which-date` question |
 | `question` `which-page-date` (4.49.0) | carry `context.anchor` with `attachmentId` and `page`, and no other context; be the only one of its document for that attachment and page; be on a document with no `which-date`, `which-row-date` or `which-column-date` question |
 | `proposed-value` on a document with a `which-page-date` question (4.49.0) | carry `anchor` (`attachmentId`, `page`), never `grid` or `column`; when it has a `proposal`, `proposal.time` at 12:00 UTC with `hdsTimePrecision: day`; on an asked page, be written only after her `confirm`, with her day |
-| `proposed-value` on a document with a `which-row-date` question, `not-read` apart | carry `grid` and `proposal.time`, at 12:00 UTC with `hdsTimePrecision: day` |
+| `proposed-value` on a document with a `which-row-date` question, `not-read` apart | carry `grid` and `anchor`; `proposal.time` (12:00 UTC, `hdsTimePrecision: day`) only once the question of its attachment, page and `grid.row` has her `confirm` that counts, and then the day of the answer the row was dated with (her latest `confirm` that counts; once a value of the row is in a `written`, the day those values carry) plus the value's `grid.column` minus the question's; otherwise no `proposal.time` and no `hdsTimePrecision` (an undated value, 4.66.0) |
+| `question` `which-row-date` rewritten in place (4.66.0) | keep its content unchanged, and be rewritten only to hand back a `confirm` the contact cannot keep (§ A dated grid) |
 | `proposed-value` on a document with a `which-column-date` question | carry `column`, never `grid`; when it has a `proposal`, `proposal.time` at 12:00 UTC with `hdsTimePrecision: day` |
 | `answer` to a `which-row-date`, `which-column-date` or `which-page-date` question with `confirm` | carry `time` at 12:00 UTC and `timePrecision: day` |
 | `proposed-value` with reason `not-read` (4.36.0) | have `status: unmapped`, carry `grid` and `anchor` with its `bbox`, and no `printed.value`, `proposal` or `requestKey` |
@@ -512,7 +553,8 @@ this type outside the relationship's two children.
   pending (§ Writing a document's date and kind). It needs no `is-this-yours` (it is about her document, not about
   her), and is refused once the document is `not-mine`.
 - A proposed value, a proposed document or a question that has an answer is never updated (R5 says when a re-read
-  writes a new one).
+  writes a new one). One exception (4.66.0): a `which-row-date` whose `confirm` the contact cannot keep is rewritten in
+  place, unchanged, to void that answer (§ A dated grid, a day handed back).
 - An answer covers `inReplyTo`, each of its `candidateIds`, and the question's `candidateId`. It is void when any event
   it covers was modified after the answer was created (that event's `modified` is later than the answer's
   `created`). Just before writing, her app re-reads what an answer covers and does not write if one changed since it
@@ -641,7 +683,8 @@ document. Deleted means deleted (twice), not only trashed.
   `request-item`, those replaced (`replaces`), and the questions answered (a `which-row-date`, `which-column-date` or `which-page-date` answered or skipped). An `is-this-yours` question carrying
   `identity` is deleted on `not-mine`, on `document-unshared` and when the work is `done`, whatever else stays. A
   kept-aside value stays until she dismisses it or its item ships; offering it again means reading the document again
-  (it must still be shared). A `not-read` one stays until she answers it (4.36.0);
+  (it must still be shared). A `not-read` one stays until she answers it (4.36.0); an undated one (4.66.0, § A dated
+  grid) is deleted at `done` with its row's question, answered or not, since it can never be confirmed;
   the contact keeps reading her answers about it until it is gone. In a dated grid, the contact also deletes at once the
   candidates, not written, that it supersedes (§ A dated grid).
 - **A `proposed-document`** is deleted by the contact once answered (an answer whose `inReplyTo` is it) with
@@ -680,8 +723,8 @@ account delegate's: § A delegate in the conversation, 4.63.0):
   `clientData.hdsTimePrecision`: `proposal.time` and its `hdsTimePrecision`, or, when the proposal has no `time`, the
   `time` and `timePrecision` of her `which-date` answer about it or about the whole document (PARTIAL-DATES.md; with
   `unknown`, no `time`: the value is written at its recording moment). On a document with a `which-row-date` (4.36.0), `which-column-date`
-  (4.39.0) or `which-page-date` (4.49.0) question, the day comes from `proposal.time` only: a proposed value without it is not confirmable, whatever
-  `which-date` answer exists.
+  (4.39.0) or `which-page-date` (4.49.0) question, the day comes from `proposal.time` only: a proposed value without it is not confirmable (an undated value of a
+  dated grid, 4.66.0), whatever `which-date` answer exists.
 - `clientData.related.<document event id>: true`; `clientData.sourceKey` = `<engine>:document:<document event
   id>:<candidateId>` ([PROVENANCE.md](PROVENANCE.md#clientdatasourcekey--the-identity-of-an-imported-record)), so a
   retry finds it (`state: 'all'`; a trashed one is left trashed);
@@ -1009,6 +1052,28 @@ A dated grid (4.36.0): a row's question, a mark proposed once she answered, and 
     "grid": { "row": 2, "column": 15 },
     "status": "unmapped",
     "reason": "not-read",
+    "extraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "bedrock:sonnet" }
+  },
+  "clientData": { "related": { "ckq3w8n1x0002": true } }
+}
+```
+
+A dated grid, a mark proposed before her answer (4.66.0, undated): no `proposal.time`, no `hdsTimePrecision`; proposed
+again with its day (as `c-91be04d7` above) once she confirmed the row's day:
+
+```json
+{
+  "streamIds": ["conv-k3x9q2m7a1b0"],
+  "type": "message/hds-conversation-v1",
+  "content": {
+    "kind": "proposed-value",
+    "about": "ckq3w8n1x0002",
+    "candidateId": "c-5be1a0c3",
+    "printed": { "label": "14", "value": "P" },
+    "anchor": { "eventId": "ckq3w8n1x0002", "attachmentId": "ckq3w8n1x0002a", "page": 1, "bbox": [40.6, 22.4, 2.5, 12.9] },
+    "grid": { "row": 2, "column": 14 },
+    "proposal": { "itemKey": "fertility-cycles-peak-day", "type": "activity/plain", "content": null },
+    "status": "check",
     "extraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "bedrock:sonnet" }
   },
   "clientData": { "related": { "ckq3w8n1x0002": true } }
