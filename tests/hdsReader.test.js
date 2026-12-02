@@ -197,7 +197,8 @@ describe('[RDR] HDS Reader', () => {
 
     it('[RDR-KEY-7] the key schemas are published with the pack, under json-schemas/', () => {
       const files = keys.toBePublished();
-      assert.deepStrictEqual(files.map((f) => f.path + f.filename), ['./json-schemas/hds-source-anchor.json', './json-schemas/hds-extraction.json', './json-schemas/hds-document-pending.json', './json-schemas/hds-document-values.json', './json-schemas/hds-printed-in.json', './json-schemas/hds-source-grid.json', './json-schemas/hds-curation.json']);
+      assert.deepStrictEqual(files.map((f) => f.path + f.filename), ['./json-schemas/hds-source-anchor.json', './json-schemas/hds-extraction.json', './json-schemas/hds-document-pending.json', './json-schemas/hds-document-values.json', './json-schemas/hds-printed-in.json', './json-schemas/hds-source-grid.json', './json-schemas/hds-curation.json', './json-schemas/hds-file-source-keys.json']);
+      assert.strictEqual(files[7].content, keys.hdsFileSourceKeys);
       assert.strictEqual(files[5].content, keys.hdsSourceGrid);
       assert.strictEqual(files[6].content, keys.hdsCuration);
       assert.strictEqual(files[0].content, keys.hdsSourceAnchor);

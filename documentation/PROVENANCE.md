@@ -17,6 +17,7 @@ conventions below are contracts between HDS apps, documented here so every write
 | `clientData.hdsBasis` | Where a cycle value comes from: on the four cycle boundaries, `'predicted'` or `'confirmed'` by its source; on `fertility-cycles-coverline`, `'auto'` (computed by the method's rule) or `'manual'` (drawn or moved by the person) | [MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md) |
 | `clientData.hdsCustomField`, `clientData.hdsSystemFeature` | Custom-field and system-stream declarations | [CUSTOM-FIELDS-AND-SYSTEM.md](CUSTOM-FIELDS-AND-SYSTEM.md) |
 | `clientData.sourceKey` | The stable identity of an imported record in its source, for re-runs and removal | this page |
+| `clientData.hdsFileSourceKeys` (on an imported document event, 4.68.0) | The `sourceKey` of every file known to be the document (an entry does not mean the file is attached), so a run naming any one of them finds it | this page, [below](#clientdatahdsfilesourcekeys-the-files-of-an-imported-document-4680) |
 | `clientData.hdsTimePrecision`, `hdsTimeText`, `hdsTimeZone`, `hdsEndPrecision` | How much of `time` is known: partial and approximate dates ("March 1999", "about spring 1998") | [PARTIAL-DATES.md](PARTIAL-DATES.md) |
 | `clientData.hdsRefRange`, `hdsFlag`, `hdsInterpretation` | The reference range and flag a lab printed for one result, and the flag normalised | [BLOOD-CHEMISTRY.md](BLOOD-CHEMISTRY.md#the-printed-reference-range-flag-and-interpretation-of-one-result) |
 | `clientData.hdsComparator` | The value is a printed limit (`<`, `<=`, `>`, `>=`), not an exact figure | [BLOOD-CHEMISTRY.md](BLOOD-CHEMISTRY.md#a-censored-value-hdscomparator) |
@@ -299,6 +300,80 @@ site: <https://agents.datasafe.dev/llms-full.txt>, § "5f".
 **Cross-system.** FHIR `Resource.identifier` with a `system` naming the tool; HealthKit
 `HKMetadataKeyExternalUUID`, or `HKMetadataKeySyncIdentifier` (which HealthKit requires together with
 `HKMetadataKeySyncVersion`).
+
+### `clientData.hdsFileSourceKeys`: the files of an imported document (4.68.0)
+
+An importer that keys a document on its files ([DOCUMENTS.md § FHIR](DOCUMENTS.md#fhir-documentreference-and-binary-420):
+one document per file, the key file's key as its `sourceKey`) sees the same document again under another set of
+files: a report's renditions in another order, or a later pull that no longer names the key file. `sourceKey` holds
+one key, so a run naming only another of the document's files would miss it and write a second document. This key
+records the keys of all the files known to be this document.
+
+```json
+{
+  "streamIds": ["documents"],
+  "type": "file/xds-v1",
+  "clientData": {
+    "sourceKey": "ehrbridge:Binary:src1/XR-197198634",
+    "hdsFileSourceKeys": {
+      "87aeab614690065a5d58dff92e942dfea7d6bd762bbc8c5e1cc0723ba6e2fb38": "ehrbridge:Binary:src1/XR-197198634",
+      "3bbf01183353a90c36e251c6ff6fe655d0a1292020f7f242b0b0465902e32e3c": "ehrbridge:Binary:src1/TR-197198634",
+      "8f5537ec80d6be29e9d133aa022ca5ecb3d41922c3fdcb6c1151764d2a93cc42": "ehrbridge:Binary:src1/XML-197198634"
+    }
+  }
+}
+```
+
+- **Meaning.** The files known to be this document. An entry does not mean the file is attached to the event: the
+  map names the files a source delivered as this document, and the attachments are whatever the event holds now.
+- **Shape.** One entry per file: the value is the file's `sourceKey` (the key the importer would give a document
+  keyed on that file alone, `<tool>:Binary:<source>/<id>` or `<tool>:sha256:<hex>` for a FHIR file), the property name
+  the lowercase hex SHA-256 of the value's UTF-8 bytes. At least 1 entry, at most 50; a value of at most 256
+  characters. Schema `json-schemas/hds-file-source-keys.json` (source `src/schemas/clientDataKeys.js`, tests
+  `[FSK-*]`). The schema cannot check that a name is its value's hash: a mismatch is a writer bug, and a reader trusts
+  the value.
+- **Charset.** A value is printable ASCII without spaces (`!` to `~`), `<tool>:<kind>:<id>` with `<tool>` lowercase:
+  narrower than `sourceKey`, which states no charset. An importer whose ids hold other characters encodes them (for
+  example percent-encoding) and writes the same spelling in `sourceKey`.
+- **Why a hash.** `events.get` reaches a `clientData` value only through object keys made of `[a-zA-Z0-9_:-]`: it
+  does not look into arrays, and a file's `sourceKey` holds `/`, and `.` when the FHIR id has one. An array of keys
+  could not be searched, and a map keyed by attachment id could only be searched by someone who already knows the
+  event. The hash is a fixed-length, searchable spelling of the key; the value keeps the key readable.
+- **`sourceKey` is unchanged.** It stays the document's identity (the key file's key). It is one of the values when
+  the map was created by the tool that wrote `sourceKey`; a tool that creates the map on its own older event includes
+  that `sourceKey`. The rules of `sourceKey` apply to every value: no identifying data, the same file gives the same
+  key on every run.
+- **Who writes it.** The importer, in the same create as `sourceKey`, on every document it keys on its files, one
+  file included. On a later run that finds the document, by its keys or by `uniqueId` (a DiagnosticReport's document
+  has no `uniqueId`, its DocumentReference twin may), it adds the keys of the candidate's files the map lacks, writing
+  the whole object (re-read just before, as for `hdsPrintedIn`). **A tool adds only entries with its own `<tool>:`
+  prefix** and never changes or removes another tool's. It never removes an entry and never changes `sourceKey`. Her
+  app never writes it and keeps it on an update (`events.update` merges `clientData`).
+- **At most 50 entries.** At 50 the importer adds nothing, evicts nothing, and counts it in its run report. A
+  candidate with more than 50 files writes its key file's key first, then the others in sorted key order, up to 50.
+- **Finding a document by any of its files.** For a candidate whose files have the keys `k1 … kn`, with `types:
+  ['file/xds-v1']` and `state: 'all'`, the importer makes the call `clientData: [{ "path": "sourceKey", "in": ["k1",
+  "…", "kn"] }]` (it also finds a document written before 4.68.0) and, for every `ki`, the call
+  `clientData: [{ "path": "hdsFileSourceKeys.<sha256 hex of ki>", "eq": "ki" }]`. **It takes the union of all the
+  hits and chooses the oldest `created`**, never merged, so the result depends neither on the order of the files nor
+  on the order of the calls. The platform takes at most 100 `in` values: with more keys the `sourceKey` call is split.
+  No stream filter: a document she filed is still found. When none is found, the
+  `uniqueId` lookup of [DOCUMENTS.md](DOCUMENTS.md#filexds-v1), as before.
+- **A document written before 4.68.0** has no map. It is found by `sourceKey` when a run names its key file, and that
+  run adds the map; until then a run naming only another of its files still writes a second document.
+- **A trashed document** is found like any other. Its keys are still added on a hit, so a later pull naming only a
+  newer file of it does not write it again; it stays trashed and is never restored.
+- **She deletes a file or files the document.** Deleting an attachment leaves its entry, so a pull naming that file
+  finds the document instead of writing a second one. This key does not change what a run does to a found document's
+  attachments (DOCUMENTS.md § A document already held). Filing moves the event between streams and leaves
+  `clientData` as it is.
+- **Files shared by two documents.** A `<tool>:sha256:<hex>` key names bytes, with no source: identical bytes in two
+  reports (a boilerplate page, a logo sent as its own file) make them one document, across pulls as within one.
+- **Visible.** Every reader of the event, and each contact the document is shared with, sees the map. It keeps the
+  key of a file she deleted, with its source id. A `sha256:` value is a fingerprint of the file's content: anyone
+  holding the same file can tell it is this one. `<source>` is an opaque id the importer gives the server, never its
+  URL or name.
+- **Not rendered to FHIR:** an index for importers, nothing a reader of the document needs.
 
 ---
 

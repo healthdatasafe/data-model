@@ -410,7 +410,7 @@ data-model/
 │   ├── schemas/vocabularies.js            # AJV JSON Schema for a vocabulary (published json-schemas/vocabulary.json)
 │   ├── documentKinds.js                   # Document-kind loader: one kind per class / type pair, one Coding per code
 │   ├── schemas/documentKinds.js           # AJV JSON Schema for the table (published json-schemas/documentKinds.json)
-│   ├── schemas/clientDataKeys.js          # JSON Schemas of the closed clientData keys (published json-schemas/hds-source-anchor.json, hds-extraction.json)
+│   ├── schemas/clientDataKeys.js          # JSON Schemas of the closed clientData keys (published json-schemas/hds-*.json: source anchor, extraction, … file source keys)
 │   ├── conversions.js                     # Unit conversion loader
 │   ├── settings.js                        # Settings loader
 │   ├── build.js                           # Pack generation (writes dist/pack.json)
