@@ -6624,6 +6624,203 @@
           "pattern": "^[a-zA-Z0-9_-]+$"
         }
       }
+    },
+    "usage/ai-v1": {
+      "description": "One step of work of an AI service for the person, as the service accounts for it (for a document-reading service: a read, an answer that reads the document again, a preparation), the step's cost records summed. Written by the service through its platform access on the account's managed store (:_managed:ai-usage, open-pryv managed storage), never by the person; she reads it. Holds nothing of a document's content: no document, event, session or attachment id, no file name, no label, value, name or date read from a document; task and kind name the category of work and of document. The event's time is when the step ended. Period totals: the sum, over the service's writers, of each writer's latest record's monthToDate. See documentation/AI-USAGE.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service",
+        "writer",
+        "engineVersion",
+        "task",
+        "device",
+        "calls",
+        "ms",
+        "period",
+        "monthToDate"
+      ],
+      "dependencies": {
+        "chf": [
+          "pricing"
+        ],
+        "pricing": [
+          "chf"
+        ]
+      },
+      "properties": {
+        "service": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "The AI service this is about, a code (hds-reader: the HDS Reader). Registered in documentation/AI-USAGE.md."
+        },
+        "writer": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Which of the service's processes wrote it, a code registered in documentation/AI-USAGE.md (hds-reader-chat: the HDS Reader in her chat; hds-reader-partner: the HDS Reader checking a document for a partner she follows)."
+        },
+        "engineVersion": {
+          "description": "The writing process's version (semver).",
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$"
+        },
+        "task": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "The step's task as the service's cost record names it, from the service's fixed list (e.g. reading-print, form-creighton, prepare; pipeline when the step ran several). Never text derived from a document."
+        },
+        "kind": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "The kind of document the service read it as, when it decided: a code registered in documentation/AI-USAGE.md (for hds-reader: laboratory-report, menstrual-cycle-chart). Absent: not decided, or not a document service."
+        },
+        "model": {
+          "description": "The model that worked, when one did: the provider's model id (e.g. eu.anthropic.claude-sonnet-5-5), never an ARN, a path or a URL. Absent: no model call, or several models.",
+          "type": "string",
+          "maxLength": 96,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+        },
+        "backend": {
+          "description": "The backend, as the cost record names it (e.g. bedrock:eu.anthropic.claude-sonnet-5-5, text-layer), never an ARN, a path or a URL. Absent: several.",
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:/-]*$"
+        },
+        "device": {
+          "description": "Where the work ran, the most remote part of the step: phone, mac, host-ch (an HDS host in Switzerland), provider (the model provider).",
+          "type": "string",
+          "enum": [
+            "phone",
+            "mac",
+            "host-ch",
+            "provider"
+          ]
+        },
+        "calls": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Model calls made by the step (0: work with no model call)."
+        },
+        "inputTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Input tokens of its model calls, when the provider reports them."
+        },
+        "outputTokens": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Output tokens of its model calls, when the provider reports them."
+        },
+        "ms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "The step's working time, in whole milliseconds."
+        },
+        "chf": {
+          "type": "number",
+          "minimum": 0,
+          "not": {
+            "enum": [
+              0
+            ]
+          },
+          "description": "Its cost in CHF from the versioned pricing data, over 0, rounded to 6 decimals (a priced cost under that is 0.000001). Absent on a step with calls 0 (it costs nothing, counted as 0), or when a model call of the step is unpriced. Never 0 for unknown. With pricing."
+        },
+        "pricing": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "The pricing data version chf was computed with; present exactly when chf is."
+        },
+        "period": {
+          "description": "The calendar month (UTC) of the event's time, YYYY-MM.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        "monthToDate": {
+          "description": "This writer's sums for the period so far, this step included: steps recorded, model calls, and chf. The service's period total is the sum of the latest record of each writer.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "steps",
+            "calls"
+          ],
+          "properties": {
+            "steps": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Steps this writer recorded in the period."
+            },
+            "calls": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Model calls this writer made in the period."
+            },
+            "chf": {
+              "type": "number",
+              "minimum": 0,
+              "not": {
+                "enum": [
+                  0
+                ]
+              },
+              "description": "CHF in the period, over 0, rounded to 6 decimals. Absent when a step with calls over 0 was unpriced, or when nothing has cost yet (tell them apart by calls)."
+            }
+          }
+        }
+      }
+    },
+    "budget/ai-v1": {
+      "description": "The person's allowance for an AI service, set by the platform on the account's managed store (:_managed:ai-budget, open-pryv managed storage): one event per change, never updated, never backdated; for each service the latest one by time rules, and the earlier ones are the activation log. The person reads it and cannot change it. Holds no health data. See documentation/AI-USAGE.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "service",
+        "active",
+        "setBy",
+        "reason"
+      ],
+      "properties": {
+        "service": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "The AI service this is about, a code (hds-reader: the HDS Reader). Registered in documentation/AI-USAGE.md."
+        },
+        "active": {
+          "description": "false: the service does no paid work for her (her documents wait, on-hold with holdCode paused); true: it works within the caps.",
+          "type": "boolean"
+        },
+        "monthlyCapCalls": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Model calls a calendar month (UTC) allows, all the service's writers together; past it a document waits (on-hold, holdCode monthly-limit) until the next month. Absent: no monthly cap in calls. To allow none, active is false."
+        },
+        "setBy": {
+          "description": "Who set it: hds (the platform operator), the only value in this version.",
+          "type": "string",
+          "enum": [
+            "hds"
+          ]
+        },
+        "reason": {
+          "description": "Why it changed: enabled (first enablement), resumed (after suspended or a revocation), relationship-accepted (she connected the service again), relationship-revoked (she ended it), cap-changed, suspended (the platform paused it).",
+          "type": "string",
+          "enum": [
+            "enabled",
+            "resumed",
+            "relationship-accepted",
+            "relationship-revoked",
+            "cap-changed",
+            "suspended"
+          ]
+        }
+      }
     }
   },
   "extras": {

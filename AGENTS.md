@@ -383,7 +383,7 @@ data-model/
 │   ├── items/*.yaml                       # Health data point definitions (369 items, 300 active, 27 YAML files)
 │   ├── streams/*.yaml                     # Clinical-domain tree (28 top-level roots, 356 streams in all)
 │   ├── eventTypes/
-│   │   ├── eventTypes-hds.json            # Custom HDS event type JSON Schemas (98)
+│   │   ├── eventTypes-hds.json            # Custom HDS event type JSON Schemas (102)
 │   │   └── eventTypes-legacy.json         # Pryv's dictionary, MIRRORED (365) — see below
 │   ├── converters/
 │   │   ├── cervical-fluid/                # 9D vector converter (12 charting methods)
@@ -442,6 +442,7 @@ data-model/
 │   ├── MEDICATION.md                      # Intake vs period, regimen timing, skipped / stopped, typed prescription, vocabularies, coding (Swiss brand label, ATC hdsId)
 │   ├── GENETICS.md                        # Genetic test results: genetics root, explicitGrantOnly, genetic-variant/coded-v1
 │   ├── SUPPORT.md                         # HDS support channel: hds-support anchor root, support/conversation-v1, retention
+│   ├── AI-USAGE.md                        # AI usage and allowance on the managed store: usage/ai-v1, budget/ai-v1 (no model stream)
 │   ├── RESEARCH.md                        # HDS research relationship: hds-research tree, research/topics-v1, research alert kinds
 │   ├── BLOOD-CHEMISTRY.md                 # Lab analytes: body-blood tree, units and conversions, LOINC codes, lab-result/coded-v1
 │   ├── FUNCTION.md                        # Functional status: function-* items, ICF, EQ-5D-5L dimensions
