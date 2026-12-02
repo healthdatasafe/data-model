@@ -1,6 +1,6 @@
 {
-  "version": "4.71.0",
-  "publicationDate": "2026-12-02T12:52:27.833Z",
+  "version": "4.72.0",
+  "publicationDate": "2026-12-02T15:31:30.998Z",
   "streams": [
     {
       "id": "activity",
@@ -2271,6 +2271,28 @@
           "parentId": "questionnaire"
         }
       ]
+    },
+    {
+      "id": "reader-checks",
+      "name": "Charts checked for others",
+      "parentId": null,
+      "explicitGrantOnly": true,
+      "label": {
+        "en": "Charts checked for others",
+        "fr": "Tableaux vérifiés pour d'autres personnes",
+        "de": "Für andere geprüfte Zyklusblätter",
+        "es": "Gráficos revisados para otras personas",
+        "it": "Schede verificate per altre persone",
+        "pt-BR": "Gráficos verificados para outras pessoas"
+      },
+      "description": {
+        "en": "Your record of each chart you check for another person with HDS Reader: who it is for, which copy you check and the role you check in.",
+        "fr": "Votre registre des tableaux que vous vérifiez pour d'autres personnes avec HDS Reader : pour qui, quelle copie vous vérifiez et dans quel rôle.",
+        "de": "Ihre Aufzeichnung jedes Zyklusblatts, das Sie mit HDS Reader für eine andere Person prüfen: für wen, welche Kopie Sie prüfen und die Rolle, in der Sie prüfen.",
+        "es": "Su registro de cada gráfico que revisa para otra persona con HDS Reader: para quién es, qué copia revisa y el rol en el que la revisa.",
+        "it": "Il suo registro di ogni scheda che verifica per un'altra persona con HDS Reader: per chi è, quale copia verifica e il ruolo in cui la verifica.",
+        "pt-BR": "Seu registro de cada gráfico que você verifica para outra pessoa com o HDS Reader: para quem é, qual cópia você verifica e o papel em que você verifica."
+      }
     },
     {
       "id": "symptom",
