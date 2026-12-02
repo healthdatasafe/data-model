@@ -150,6 +150,7 @@ const VALID_ALERTS = [
   { kind: 'notice', code: 'lines-may-be-missing', about: TABLE },
   { kind: 'notice', code: 'grid-not-located', about: GRID },
   { kind: 'notice', code: 'kind-not-read', about: GRID },
+  { kind: 'notice', code: 'picture-too-small', about: PICTURE },
   { kind: 'notice', code: 'note-not-read', about: DOC },
   { kind: 'notice', code: 'ready' },
   { kind: 'task-status', about: DOC, status: 'error', attempt: 1, errorCode: 'reading-failed' },
@@ -812,7 +813,7 @@ describe('[CNV] conversation', () => {
       // every code row is parsed: the rows starting with a code, less the two header rows
       const rows = section.split('\n').filter((l) => l.startsWith('| `')).length - 2;
       assert.strictEqual(notices.length + errors.length, rows, 'a table row matched neither pattern');
-      assert.deepStrictEqual(notices, [['no-result-found', 'the document'], ['several-sampling-dates', 'the document'], ['several-result-columns', 'the document'], ['columns-not-read', 'the document'], ['pages-not-read', 'the document'], ['lines-may-be-missing', 'the document'], ['grid-not-located', 'the document'], ['kind-not-read', 'the document'], ['typed-text-not-read', 'none'], ['note-not-read', 'the document'], ['ready', 'none']]);
+      assert.deepStrictEqual(notices, [['no-result-found', 'the document'], ['several-sampling-dates', 'the document'], ['several-result-columns', 'the document'], ['columns-not-read', 'the document'], ['pages-not-read', 'the document'], ['lines-may-be-missing', 'the document'], ['grid-not-located', 'the document'], ['picture-too-small', 'the document'], ['kind-not-read', 'the document'], ['typed-text-not-read', 'none'], ['note-not-read', 'the document'], ['ready', 'none']]);
       // the notices that end the work are the ones § The flow names, and each says so in its row (4.45.0). An ending
       // notice row MUST say "the work ends `done` with zero counts": a row that proposes and asks nothing and omits it fails here.
       const codeRows = section.split('\n').filter((l) => /^\| `[a-z0-9-]+` \| (the document|none) \|/.test(l));
@@ -822,7 +823,7 @@ describe('[CNV] conversation', () => {
       }
       const flowAt = text.indexOf('A notice may come at any step;');
       const flow = text.slice(flowAt, text.indexOf('(§ Notice and error codes)', flowAt));
-      assert.deepStrictEqual(ending, ['no-result-found', 'several-sampling-dates', 'several-result-columns', 'grid-not-located', 'kind-not-read']);
+      assert.deepStrictEqual(ending, ['no-result-found', 'several-sampling-dates', 'several-result-columns', 'grid-not-located', 'picture-too-small', 'kind-not-read']);
       assert.deepStrictEqual([...flow.matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]), ending, '§ The flow lists every ending notice');
       assert.deepStrictEqual(errors, ['no-attachment', 'write-failed', 'reading-failed', 'not-accepted']);
       const validate = new AjvDraft04({ strict: false, logger: false }).compile(ALERT);
@@ -1128,6 +1129,21 @@ describe('[CNV] conversation', () => {
       assert.match(row, /it posts `error` \/ `not-accepted` again \(no `received`, no `reading`\), at most twice per 24 h per document\./);
       assert.match(row, /A contact before 4\.69\.0 sends `no-attachment` instead\./);
       assert.ok(text.includes('A share of the document again after an `error` starts its work again (4.69.0): the contact reads it anew, its attempts counted from 1, whatever the error, `not-accepted` apart (above).'));
+    });
+  });
+
+  describe('[CNV-SMALL] picture-too-small (4.70.0)', () => {
+    it('[CNV-SMALL-1] ends the work, instead of no-result-found and grid-not-located, names no size', () => {
+      const text = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+      const row = text.slice(text.indexOf('| `picture-too-small` |'), text.indexOf('| `kind-not-read` |'));
+      assert.match(row, /the work ends `done` with zero counts/);
+      assert.match(row, /Sent instead of `no-result-found` and `grid-not-located`, never with them/);
+      assert.match(row, /The notice names no size and never says what the document is \(R6\)\./);
+      assert.match(row, /A contact may still read a small picture; it then never sends this notice\./);
+      assert.match(row, /when other pages are read, the small page is one `pages-not-read` speaks of, and this notice is not sent\./);
+      assert.ok(text.includes('A picture too small to read is `picture-too-small` (4.70.0), not this notice.'));
+      assert.ok(text.includes('Not a picture that is whole and too small (`picture-too-small`, 4.70.0).'));
+      assert.doesNotMatch(row.replace(/4\.70\.0|R6/g, ''), /[0-9]/, 'no pixel count in the contract');
     });
   });
 
