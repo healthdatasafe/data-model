@@ -1,5 +1,22 @@
 # Changelog
 
+## [4.70.0] - 2026-12-02
+
+### Added: the notice `picture-too-small` (plan 128, C-8/C-9 round)
+
+A chart photo under the HDS Reader's floor today (its own preparation threshold, not part of the contract) was read with
+no model call and ended `done` with `no-result-found`, so neither she nor a calling app was told why (seen by a partner on
+engine 0.55.1). Additive. Fable review: ship with changes, all applied (sent only when nothing of the document is read
+for that reason, `pages-not-read` for one small page among others, the neighbouring rows point back, the release order,
+a larger picture added as a new document, never what the document is).
+
+- **Notice `picture-too-small`** (CONVERSATION.md § Notice and error codes): a picture of the document has fewer pixels
+  than the contact needs and nothing of the document was read for that reason; nothing proposed, no question, the work
+  ends `done` with zero counts. The floor is the contact's own and the notice names no size (R6). Sent instead of
+  `no-result-found` and `grid-not-located`; listed among the notices that end the work (§ The flow). An app that does not
+  know it shows the generic notice text (R8); apps first, then the engine.
+- Tests `[CNV-DOC-9]` (the registered notices, the ending ones), `[CNV-SMALL-1]`.
+
 ## [4.69.0] - 2026-12-02
 
 ### Added: a row's printed day and month, a written date that disagrees, a reading's progress, `not-accepted`, a remark on an entry (plan 128 C-8, C-9, C-10)
