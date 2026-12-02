@@ -380,11 +380,11 @@ data-model/
 ├── package.json, eslint.config.mjs, etc.
 │
 ├── definitions/                           # THE SOURCE OF TRUTH
-│   ├── items/*.yaml                       # Health data point definitions (369 items, 300 active, 27 YAML files)
-│   ├── streams/*.yaml                     # Clinical-domain tree (28 top-level roots, 356 streams in all)
+│   ├── items/*.yaml                       # Health data point definitions (370 items, 301 active, 28 YAML files)
+│   ├── streams/*.yaml                     # Clinical-domain tree (29 top-level roots, 357 streams in all)
 │   ├── eventTypes/
 │   │   ├── eventTypes-hds.json            # Custom HDS event type JSON Schemas (102)
-│   │   └── eventTypes-legacy.json         # Pryv's dictionary, MIRRORED (365) — see below
+│   │   └── eventTypes-legacy.json         # Pryv's dictionary, MIRRORED (366) — see below
 │   ├── converters/
 │   │   ├── cervical-fluid/                # 9D vector converter (12 charting methods)
 │   │   └── mood/                          # 5D vector converter (5 methods)
@@ -495,7 +495,9 @@ hand-edited and must not be. HDS additions go in `eventTypes-hds.json`, always.
    `version` field: 1.1.2 was untagged upstream and two different byte-contents shipped under that
    same label on a single day (2026-09-17). The SHA is the only honest identifier. If the published
    document matches no commit's `dist/flat.json` (4.53.0: published 1.4.0 while `master` moved on),
-   record its sha256, byte size, `etag` and `last-modified` instead.
+   record its sha256, byte size, `etag` and `last-modified` instead. **Search every branch, not only
+   `master`:** since 1.4.0 the published catalogue is built from `publish/transfer-free` (master minus
+   the account-transfer fields); the 4.53.0 content is its `4cbd716`, the 4.71.0 content its `5bfca98`.
 4. Run `npm test`. `tests/eventTypesLegacyMirror.test.js` is the tripwire suite for this file.
    The "portable subset" rule (schemas compile under both draft-07 and draft-04) binds
    `eventTypes-hds.json`. An upstream construct outside it cannot be repaired in the mirror: pin it
@@ -513,7 +515,7 @@ hand-edited and must not be. HDS additions go in `eventTypes-hds.json`, always.
 - **Never use `$ref` in any event type schema.** Schemas are compiled one at a time with no
   dictionary root, so a `#/types/...` pointer cannot resolve and the compile throws. Inline the
   shape instead, even when it duplicates a standalone type, and add a test pinning the copy to its
-  original. Upstream's 365 types contain no `$ref` at all. See the `medication/prescription-v1`
+  original. Upstream's 366 types contain no `$ref` at all. See the `medication/prescription-v1`
   entry in CHANGELOG 3.7.0.
 
 **What the cores actually enforce.** A core validates content only for types in *Pryv's* dictionary;
