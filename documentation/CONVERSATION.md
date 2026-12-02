@@ -11,7 +11,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
 4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
-the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -242,15 +242,22 @@ looks like an empty day.
   her monitor's): that day + (its asked column − 1). The first row of any other page is never pre-filled. A known
   limit: days at the end of a row with no value proposed (only a date or a stamp) are not counted, so the day is then
   early. Every row with a value is asked, also one whose cycle continues from the row above.
-- **The printed day and month (4.69.0).** When the asked box has a written date the contact read, the question carries it in
-  `context.printedDate`, `{ dayOfMonth, month }` (1 to 31, 1 to 12), never a year: a chart prints none, and the contact infers
-  none. Absent (never `null`) when the box has no written date, or the contact could not read it whole, or does not trust it.
-  Her app may pre-fill the day from it, the year being hers, and every app computes the year the same way: the first date with
-  that day and month on or after the day she gave for the row above's asked box (when that row has a `confirm` that counts),
-  else the latest such date not after today, her device's day; nothing is pre-filled when that day does not exist in the year
-  found (a 29.02, or a misread 31.02). A pre-filled day is never an answer: she saves it, or changes it. Where both apply,
-  this day wins over the day that follows the row above; a disagreement between them is hers to settle, on her document. On
-  a handed-back question, the printed day and month may be pre-filled, never the day that was not kept.
+- **The printed day and month (4.69.0; 4.72.0: never a day her app would refuse).** When the asked box has a written date the
+  contact read, the question carries it in `context.printedDate`, `{ dayOfMonth, month }` (1 to 31, 1 to 12), never a year: a
+  chart prints none, and the contact infers none. Absent (never `null`) when the box has no written date, or the contact could
+  not read it whole, or does not trust it. Her app may pre-fill the day from it, the year being hers, and every app computes
+  the year the same way: the first date with that day and month on or after the day she gave for the row above's asked box
+  (when that row has a `confirm` that counts), else the latest such date not after today, her device's day. Nothing is
+  pre-filled from it when: that day does not exist in the year found (a 29.02, or a misread 31.02); or, since 4.72.0, when
+  with that day a box of the row, its asked box or one with a proposed value, would fall after today; or the row would not start after the
+  last box of the nearest row above that has her day, or not end before the first box of the nearest row below that has her
+  day (same attachment and page); or the date found is more than 100 days after the day she gave for the row above's asked
+  box (a row is one cycle: a date that far, the next year's for a written date that precedes the row above's, is a date
+  misread or miswritten, or rows that do not follow each other, never a year to guess). Her app then tries no other year, and
+  does not pre-fill the day that follows the row above in its place: the question stays asked, and she gives the day from her
+  document. A pre-filled day is never an answer: she saves it, or changes it. Where the asked box has a `printedDate`, the day
+  it gives, or none, replaces the day that follows the row above; a disagreement between them is hers to settle, on her
+  document. On a handed-back question, the printed day and month may be pre-filled, never the day that was not kept.
 - **A written date that disagrees (4.69.0).** When her day gives a box a day whose day and month are not the box's written
   date, the contact says which box, what was read and the day given, in the item she sees next: on a kept row, the box's
   `not-read` carries `mismatch`, `{ printedDate: { dayOfMonth, month }, day }` (`day`: the day her answer gives the box,

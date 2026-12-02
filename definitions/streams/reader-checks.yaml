@@ -1,0 +1,20 @@
+# A professional's record of the charts they check for other people with HDS Reader, on the professional's own account
+# (plan 128 D70: a monitor or a researcher checks a person's chart from their own account). One event per check,
+# written by the professional's app (hds-webapp, or a partner app that names this stream): the copy of her chart it
+# concerns, the person (her relationship's accept event and username) and the role checked in. Granted to nobody by
+# the app that writes it; a partner app names it in its access request. A root, as apps create it (the id is kept for
+# the demo accounts that hold it). `explicitGrantOnly`: a record names another person, so no `*` grant and no grant on
+# another root reaches it (existing `*` accesses are swept first: GENETICS.md § explicitGrantOnly). No item (the
+# records are written by apps, never entered in a form), no child. The record's shape is the writing app's
+# (`clientData`), not a model contract: the model declares the stream and its consent names only.
+# `label` and `description` are for consent screens.
+id: reader-checks
+name: Charts checked for others
+parentId: null
+explicitGrantOnly: true
+label:
+  en: Charts checked for others
+  fr: Tableaux vérifiés pour d'autres personnes
+description:
+  en: "Your record of each chart you check for another person with HDS Reader: who it is for, which copy you check and the role you check in."
+  fr: "Votre registre des tableaux que vous vérifiez pour d'autres personnes avec HDS Reader : pour qui, quelle copie vous vérifiez et dans quel rôle."
