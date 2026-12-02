@@ -16,13 +16,15 @@ event type change.
   are unchanged; her apps on hds-lib 2.107.0. Fable ruling (provisional, D64).
 - **Root `reader-checks`** ("Charts checked for others" / "Tableaux vérifiés pour d'autres personnes"; de, es, it, pt-BR
   as drafts in `definitions/l10n`), **`explicitGrantOnly`**, no item, no child (plan 128 D70). On a professional's own
-  account, the record of each chart checked for another person with HDS Reader (the copy, the person's accept event
+  account, the record of each chart checked for another person with HDS Reader (which copy, the person's accept event
   and username, the role), written by hds-webapp and partner apps, which already create it at the root under this id
-  and name; a partner app names it in its access request. In the model, consent screens (the account app's
-  `streamLabels`) show its localised `label` and `description` instead of the English name the app created it with.
-  Marked because a record names another person: a `*` grant, expanded into the model roots minus the marked ones, still
-  never reaches it, as before it was in the model; a directly minted `*` access adds a `level: none` mask on it.
-  GENETICS.md § `explicitGrantOnly` (six roots), AGENTS.md.
+  and name; a partner app names it in its access request. The record's shape is the writing app's (`clientData`), not
+  a model contract. In the model, consent screens (the account app's `streamLabels`) show its localised `label` and
+  `description` instead of the English name the app created it with. Marked because a record names another person:
+  a `*` consent request, expanded into the model roots minus the marked ones, does not reach it (as before, when it was
+  not a model root); a directly minted `*` access gets a `level: none` mask from minters on 4.72.0; existing `*`
+  accesses are swept before the first production write (GENETICS.md). The marker covers the record only: the chart
+  copy sits on `documents-clinical` (B-2026-12-01-16). GENETICS.md § `explicitGrantOnly` (six roots), AGENTS.md.
 - Tests: `[CNV-C89-5]` (the four drop conditions, no other year, no deduction in its place, the Normative list),
   `[STRL-4]` (reader-checks), `[GEN-STR-2]` (the marked roots). README and AGENTS.md counts: 30 roots, 358 streams.
 

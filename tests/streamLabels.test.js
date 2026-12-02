@@ -80,7 +80,6 @@ describe('[STRL] Localised stream labels', () => {
     assert.strictEqual(root.name, 'Charts checked for others');
     assert.strictEqual(root.label.en, root.name);
     assert.ok(root.label.fr && root.description.en && root.description.fr);
-    assert.match(root.description.en, /Never included when you share all your data/);
     const { locales } = require('../src/l10n').loadLocales();
     for (const locale of ['de', 'es', 'it', 'pt-BR']) {
       const texts = locales[locale]['streamsTree.json'];

@@ -1136,8 +1136,8 @@ describe('[CNV] conversation', () => {
       const para = text.slice(text.indexOf('- **The printed day and month (4.69.0; 4.72.0: never a day her app would refuse).**'), text.indexOf('- **A written date that disagrees (4.69.0).**'));
       assert.ok(para.length > 0, 'the paragraph');
       for (const s of [
-        'Nothing is pre-filled from it when: that day does not exist in the year found (a 29.02, or a misread 31.02);',
-        'or (4.72.0) with that day a box of the row, its asked box or one with a proposed value, would fall after today;',
+        'Nothing is pre-filled from it when: that day does not exist in the year found (a 29.02, or a misread 31.02); or, since 4.72.0, when with that day a box of the row',
+        'or, since 4.72.0, when with that day a box of the row, its asked box or one with a proposed value, would fall after today;',
         'or the row would not start after the last box of the nearest row above that has her day, or not end before the first box of the nearest row below that has her day (same attachment and page);',
         'or the date found is more than 100 days after the day she gave for the row above\'s asked box',
         'never a year to guess',

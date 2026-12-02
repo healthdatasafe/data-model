@@ -97,6 +97,11 @@ a second row).
 minter of `*` accesses on a pack of 4.47.0 or later, then `mask-star-accesses` on ch1 and us1 (demo unswept), then
 the first write. Not done yet: record it here when it is.
 
+**`reader-checks` (4.72.0): the same sweep, in order**: every minter of `*` accesses on a pack of 4.72.0 or later, then
+`mask-star-accesses` on ch1 and us1 (demo unswept), then the first production write (hds-webapp's check is demo-only
+until then). Not done yet: record it here when it is. The marker covers the record only: the chart copy sits on
+`documents-clinical` and stays readable by the professional's other grants on that stream (B-2026-12-01-16).
+
 ## `genetic-variant/coded-v1`
 
 Closed, portable subset (no `const`, `if`, `not` or `$ref`). Item `genetics-variant`, `type: imported`: written by

@@ -506,8 +506,8 @@
       "status": "draft"
     },
     "[id=\"reader-checks\"]/description": {
-      "en": "Your record of each chart you check for another person with HDS Reader: who it is for, the copy you check and the role you check in. Never included when you share all your data: shared only when you name it.",
-      "text": "La sua traccia di ogni scheda che verifica per un'altra persona con HDS Reader: per chi è, la copia che verifica e il ruolo in cui la verifica. Mai incluso quando condivide tutti i suoi dati: condiviso solo quando lo nomina.",
+      "en": "Your record of each chart you check for another person with HDS Reader: who it is for, which copy you check and the role you check in.",
+      "text": "Il suo registro di ogni scheda che verifica per un'altra persona con HDS Reader: per chi è, quale copia verifica e il ruolo in cui la verifica.",
       "status": "draft"
     },
     "[id=\"symptom\"]/label": {
