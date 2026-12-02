@@ -83,6 +83,32 @@
           "type": "string",
           "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
           "description": "With status on-hold only, optional (4.60.0): why the work waits, a code, never a message (daily-limit, monthly-limit (4.67.0), busy, paused). Absent: not said."
+        },
+        "progress": {
+          "description": "With status reading only, optional (4.69.0): how far the reading has gone, a step code and counts whose unit the step defines, never what was read (grid-found with total; rows-read with done of total rows). An unknown step reads as the plain reading.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "step"
+          ],
+          "properties": {
+            "step": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+            },
+            "done": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9999,
+              "description": "Units of the step done so far."
+            },
+            "total": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9999,
+              "description": "Units of the step in all."
+            }
+          }
         }
       }
     },
