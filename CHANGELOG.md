@@ -1,5 +1,25 @@
 # Changelog
 
+## [4.73.1] - 2026-12-02
+
+### Fixed: R3's "No day without her act" no longer reads as forbidding a `skip` without `basis` (plan 128)
+
+Patch: documentation only. No schema, item, stream or event type change; the wire is unchanged and contacts read the
+same things.
+
+- **A `skip` without `basis`** (CONVERSATION.md R3, "No day without her act"). 4.73.0 said the three `basis` values are
+  the only answers her app gives by itself; read to the letter, that forbade every `skip` an app sends without a tap on
+  that item. Clarified: the three `basis` values stay the only `confirm` (`profile-match`), `duplicate`
+  (`existing-value`) and `basis`-carrying `skip` (`not-pending`) her app gives by itself. A `skip` without `basis` stays
+  allowed on one act of hers that covers several open items (a "Done"), once her app has told her which questions and
+  proposed values that act sets aside, and by itself on a professional's copy of a person's document: an open
+  `is-this-yours`, and what is still open when the check ends, before the copy is unshared. The rule on
+  `which-row-date` is unchanged: no `confirm` without her saved day. The Normative list says "no `which-row-date`
+  confirmed without her act" (was "answered": a `skip` is an answer).
+- `package-lock.json` carries the package version again (it still said 4.72.0).
+- Fable wording (provisional, D64) and Fable review of the diff.
+- Tests: `[CNV-C89-6]` follows the bullet's first sentence and the Normative line, and asserts the 4.73.1 clause.
+
 ## [4.73.0] - 2026-12-02
 
 ### Changed: C-8's printed day and month takes its year from the chart, never from today; no row day without her act; one `is-this-yours` per document (plan 128)
