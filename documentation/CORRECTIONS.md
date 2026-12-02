@@ -2,12 +2,13 @@
 
 A professional who holds a CMC relationship with the person (a fertility-awareness method instructor reviewing her
 chart, a clinician) says that one of her entries should have been different, should exist, or should not exist, and
-why. **A correction never changes the entry, and a contact that only reads her entries never does.** The correction is an event of its own, and HDS apps show
-"corrected by <role>" next to the entry. She applies a correction herself, with her own app, if she agrees. (A
+why; or, without correcting it, adds a remark to one (4.69.0, `annotate`). **A correction never changes the entry, and
+a contact that only reads her entries never does.** The correction is an event of its own, and HDS apps show
+"corrected by <role>" next to the entry (a remark: "Remark from <role>"). She applies a correction herself, with her own app, if she agrees. (A
 professional she lets update her stream may curate the entry directly instead, 4.59.0: § A correction and the live
 entry.)
 
-**Normative** (4.43.0). "MUST" and "never" bind writers; readers follow § Where a correction counts.
+**Normative** (4.43.0; 4.64.0 a checked `add`; 4.69.0 a remark, `annotate`). "MUST" and "never" bind writers; readers follow § Where a correction counts.
 
 ## Where it lives: the `entry-corrections` root
 
@@ -74,13 +75,13 @@ A closed object (`additionalProperties: false`). One event per entry.
 
 | Field | Req. | Meaning |
 |---|---|---|
-| `kind` | ✔ | `change`: the entry should have been `corrected`. `add`: there is no entry, one should exist. `remove`: the entry should not exist |
+| `kind` | ✔ | `change`: the entry should have been `corrected`. `add`: there is no entry, one should exist. `remove`: the entry should not exist. `annotate` (4.69.0): the entry stays as it is; the author says something about it (§ A remark on an entry) |
 | `authorRole` | ✔ | the author's role (§ The author's role) |
 | `itemKey` | ✔ | the pack item the entry is, or should be, on |
-| `entryId` | with `change`, `remove` | the corrected event's id |
-| `entryModified` | with `change`, `remove` | the entry's `modified` (Unix seconds) as the writer saw it |
+| `entryId` | with `change`, `remove`, `annotate` | the corrected (or remarked) event's id |
+| `entryModified` | with `change`, `remove`, `annotate` | the entry's `modified` (Unix seconds) as the writer saw it |
 | `corrected` | with `change`, `add` | what the entry should have been: `{ type?, content?, time?, clientData? }`, the shape of a conversation proposal ([CONVERSATION.md](CONVERSATION.md)) |
-| `comment` | | the author's explanation, 1 to 4000 characters; markdown when `clientData.hdsTextFormat` is `text/markdown` ([PROVENANCE.md](PROVENANCE.md#clientdatahdstextformat--markdown-text)) |
+| `comment` | with `annotate` | the author's explanation (with `annotate`: the remark itself), 1 to 4000 characters; markdown when `clientData.hdsTextFormat` is `text/markdown` ([PROVENANCE.md](PROVENANCE.md#clientdatahdstextformat--markdown-text)) |
 | `about` | | the `file/xds-v1` document the correction was read from (a photo of a paper chart) |
 | `replaces` | | an earlier correction that this one replaces: on the same `corr-` child, with the same `entryId` (for `add`, the same `itemKey`) |
 
@@ -93,7 +94,7 @@ entry belongs on another moment, a day misplaced on a chart; it goes with `chang
 [PROVENANCE.md](PROVENANCE.md#clientdatahdssourcegrid--the-box-of-a-dated-grid-4510)): it is never in `corrected`. A
 `change` of `time` leaves the box where it was read; readers show the new day and never derive a row's days from it.
 
-**Event `time`.** The corrected entry's `time`, copied, for `change` and `remove`; for `add`, the moment the missing
+**Event `time`.** The corrected entry's `time`, copied, for `change`, `remove` and `annotate`; for `add`, the moment the missing
 entry is about (a day: 12:00 UTC with `clientData.hdsTimePrecision: day`). Not the moment it was written (`created`
 is). A timeline thus places a correction next to its entry. **Readers join a correction to its entry by `entryId`,
 never by time.**
@@ -101,6 +102,31 @@ never by time.**
 **Links.** `entryId`, `about` and `replaces` are mirrored in `clientData.related.<eventId>: true` in the same write
 ([PROVENANCE.md](PROVENANCE.md#clientdatarelatedeventid--a-link-to-another-event)). With `about`,
 `clientData.hdsSourceAnchor` may point at the box the correction was read from; its `eventId` is `about`.
+
+### A remark on an entry: `annotate` (4.69.0)
+
+A contact who reviews her chart may say something about an entry without saying it is wrong: "looks like 8C, check
+next time". An `annotate` is that remark, on one entry she has.
+
+- **It names the entry** (`entryId`, `entryModified`, the event `time` copied from it, `itemKey` its item) and carries
+  the remark in `comment`. It carries no `corrected`: nothing about the entry is said to be different.
+- **Her app shows it beside the entry** (on its day), labelled as a remark from the role ("Remark from {role}", never
+  "Corrected by"), with the comment. It **never alters her entry**: there is nothing to apply, her app offers no apply,
+  and writes nothing on the entry from it (no `related`, no `hdsCuration`).
+- **`about` and the anchor** say where the author looked, as for any correction (§ Links): her document and the box.
+  `hdsSourceGrid` and `hdsExtraction` stay on an `add` only (4.64.0); on an `annotate` a reader ignores them.
+- **Lifecycle** as for any correction (§ Lifecycle): immutable, superseded by a new `annotate` (or another kind) with
+  `replaces` and the same `entryId`, withdrawn by trashing. A remark on a day with no entry is out of scope: an `add`
+  says that an entry should exist.
+- **`replaces` across kinds.** An `annotate` may replace a `change` or a `remove` of the same entry, and the reverse (one
+  slot per entry); never an `add`, nor an `add` an `annotate`. A remark does not have to replace: an author may hold a
+  current `change` and a current `annotate` on one entry, both shown. An `annotate` that replaces an applied `change` leaves
+  the entry and its `hdsCuration` as they are.
+- **Never counted as a correction.** A remark is never counted or labelled as a correction ("corrected by", a count of
+  corrections); hds-lib tells them apart (`isAnnotation`, `isApplicable`). The name is unrelated to the
+  `source.annotations` of [MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md).
+- **Release order.** A contact writes an `annotate` only once her apps are on hds-lib 2.104.0. A reader before that does
+  not know the kind (hds-lib `unknown-kind`): it shows it as not applicable and never offers to apply it.
 
 ### A value a contact checked: provenance on an `add` (4.64.0)
 
@@ -121,20 +147,21 @@ A contact who read her chart with a reading program and checked its values (plan
 - **No `sourceKey`, no candidate id.** Those belong to the contact's own conversation with the program, not to her
   document.
 - **No row date anywhere.** The day is the event `time` (§ Event `time`); nothing derives a row's days from the grid.
-- On a `change` or a `remove`, a reader ignores these keys: the entry keeps its own.
+- On a `change`, a `remove` or an `annotate`, a reader ignores these keys: the entry keeps its own.
 
 ### What a writer MUST include
 
 | When | The event MUST |
 |---|---|
 | always | be written on the writer's own `corr-` child, and nowhere else; carry an `itemKey` that is an item of the published pack (not an app's overload item: every reader must be able to check it), whose `type` is neither `system` nor `attachments`, and whose stream is not under an `explicitGrantOnly` root (genetics, questionnaires, ...); carry an `authorRole` of the writer's pack |
-| `change`, `remove` | carry `entryId` and `entryModified`; the entry is on the item's stream, or a stream under it, with one of the item's types |
+| `change`, `remove`, `annotate` | carry `entryId` and `entryModified`; the entry is on the item's stream, or a stream under it, with one of the item's types |
 | `change` | carry `corrected` with `type` and `content`, or `time`, or both |
 | `add` | carry `corrected` with `type` and `content`; no `entryId`, no `entryModified`, no `corrected.time` |
 | `remove` | carry no `corrected` |
+| `annotate` (4.69.0) | carry `comment`; no `corrected`; no `hdsSourceGrid`, no `hdsExtraction` |
 | `corrected.type` | be an eventType of `itemKey`, and `corrected.content` valid against it |
 | any id in content | be mirrored in `clientData.related` |
-| `replaces` | name a correction on the same `corr-` child, with the same `entryId` (for `add`, the same `itemKey`) |
+| `replaces` | name a correction on the same `corr-` child, with the same `entryId` (for `add`, the same `itemKey`); an `add` and an `annotate` never replace each other (4.69.0) |
 | `add` with `hdsExtraction` (4.64.0) | carry `confirmedBy: contact`; `hdsSourceGrid` only beside `hdsSourceAnchor`; the anchor's `eventId` = `about` |
 
 **Visibility.** Every reader of the root or of the child reads `corrected` and `comment`, even one with no grant on
@@ -143,7 +170,8 @@ says that a contact who reads corrections reads what they say. `comment` is free
 provenance keys of an `add` (4.64.0) are ids, a box and versions: nothing of what is printed.
 
 **Out of scope of v1.** Several entries in one correction (write one per entry; `about` groups those read from one
-document); a correction of another author's correction; her refusal (she may leave a correction open).
+document); a correction of another author's correction; her refusal (she may leave a correction open); a remark with no
+entry (4.69.0).
 
 ## The author's role
 
@@ -201,9 +229,9 @@ The state is computed by the reader, never stored:
 | State | When |
 |---|---|
 | `applied` | `change`: the entry equals `corrected` on what `corrected` holds. With `type` and `content`: the same type and an equal content, as [CONVERSATION.md § A value she already has](CONVERSATION.md#a-value-she-already-has) compares them (the comparator too, absent equals absent; a convertible item by its method, reading and annotations); with `time`: the same `time` and the same `clientData.hdsTimePrecision`; with only `time`, type and content are not compared; `hdsBasis` when `corrected` holds it. `add`: an entry carries `clientData.related.<correction id>`. `remove`: the entry is gone or trashed |
-| `outdated` | not `applied`, and the entry's `modified` is later than `entryModified`: a signal ("the entry changed since"), never a reason to refuse applying; her app's own index writes on the entry also change `modified` |
-| `entry-gone` | `change` whose entry is gone or trashed |
-| `open` | otherwise, and whenever the reader cannot read the entry (a contact that reads the root but not the item): it cannot tell |
+| `outdated` | not `applied`, and the entry's `modified` is later than `entryModified`: a signal ("the entry changed since"), never a reason to refuse applying; her app's own index writes on the entry also change `modified`. An `annotate` too (4.69.0): the remark was about the entry as it was; her app still shows the remark, `outdated` only adds "the entry changed since" |
+| `entry-gone` | `change` or `annotate` whose entry is gone or trashed |
+| `open` | otherwise, and whenever the reader cannot read the entry (a contact that reads the root but not the item): it cannot tell. An `annotate` is never `applied`: it is `open` while its entry is there as the author saw it |
 
 **Applying is hers.** Her app may offer it: she edits her own entry with her token (or, for `add`, writes it, or for
 `remove`, trashes it), and her app adds `clientData.related.<correction id>: true` to the entry it edits or writes, so
@@ -212,7 +240,8 @@ the trace survives a purge of the correction. Nothing is written on the correcti
 `appliedBy: person`, `basedOn` = the correction's id, `role` = its `authorRole` when the correction counts (§ Where a
 correction counts), else `other`, `activity: correct`, `changed` = the fields the change touched; so every reader of
 the entry sees "Corrected by {role}" without reading the corrections. The correction's `comment` is never copied to
-the entry. Applying a `remove`, or an `add` with no `hdsExtraction`, writes no `hdsCuration`.
+the entry. Applying a `remove`, or an `add` with no `hdsExtraction`, writes no `hdsCuration`. An `annotate` is never
+applied (4.69.0): nothing is written on the entry from it.
 
 **Applying a checked `add` (4.64.0).** When the `add` carries `hdsExtraction` with `confirmedBy: contact`, and her app
 writes the entry exactly as the `add` says (`corrected`'s `type` and `content`, the event's `time` and
@@ -253,7 +282,7 @@ stream to curate, and a `correction/entry-v1` stays the way for a contact that o
   `Task` (`focus` the Observation, `requester` a PractitionerRole with the role's SNOMED CT code, `input` the corrected
   value, `note` the comment); once she applies it, the entry is `Observation.status` `corrected` (or
   `entered-in-error` for `remove`) with a `Provenance`, which `clientData.hdsCuration` holds (4.59.0). Not
-  `DetectedIssue`. Not exported today.
+  `DetectedIssue`. An `annotate` would be `Observation.note` (an Annotation). Not exported today.
 - **Apple HealthKit:** no equivalent; not exported.
 
 ## Open points
@@ -316,7 +345,32 @@ A checked `add` (4.64.0): the instructor read her chart document `ckq3w8n1x0001`
 }
 ```
 
-The entry her app writes when she applies it (the correction is `ckq3w8n1x0778`):
+A remark (4.69.0): the instructor looked at the box on her chart document and says something about her entry, which stays
+as it is:
+
+```json
+{
+  "streamIds": ["corr-4k2m9x0q7a1b"],
+  "type": "correction/entry-v1",
+  "time": 1773316800,
+  "content": {
+    "kind": "annotate",
+    "authorRole": "health-educator",
+    "itemKey": "body-vulva-mucus-inspect",
+    "entryId": "ckq3w8n1x0043",
+    "entryModified": 1773320000.5,
+    "comment": "Looks like 8C on your chart: check the stretch next time.",
+    "about": "ckq3w8n1x0001"
+  },
+  "clientData": {
+    "related": { "ckq3w8n1x0043": true, "ckq3w8n1x0001": true },
+    "hdsTimePrecision": "day",
+    "hdsSourceAnchor": { "eventId": "ckq3w8n1x0001", "attachmentId": "ckq3w8n1x0001a", "page": 1, "bbox": [40.6, 22.4, 2.5, 12.9] }
+  }
+}
+```
+
+The entry her app writes when she applies the checked `add` above (the correction is `ckq3w8n1x0778`):
 
 ```json
 {

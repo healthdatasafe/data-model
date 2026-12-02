@@ -29,7 +29,18 @@ const hdsConversationAlert = {
         properties: { proposed: COUNT, questions: COUNT, keptAside: COUNT, dropped: COUNT, notRead: COUNT }
       },
       errorCode: { ...CODE, description: 'With status error: a code, never a message.' },
-      holdCode: { ...CODE, description: 'With status on-hold only, optional (4.60.0): why the work waits, a code, never a message (daily-limit, monthly-limit (4.67.0), busy, paused). Absent: not said.' }
+      holdCode: { ...CODE, description: 'With status on-hold only, optional (4.60.0): why the work waits, a code, never a message (daily-limit, monthly-limit (4.67.0), busy, paused). Absent: not said.' },
+      progress: {
+        description: 'With status reading only, optional (4.69.0): how far the reading has gone, a step code and counts whose unit the step defines, never what was read (grid-found with total; rows-read with done of total rows). An unknown step reads as the plain reading.',
+        type: 'object',
+        additionalProperties: false,
+        required: ['step'],
+        properties: {
+          step: CODE,
+          done: { ...COUNT, maximum: 9999, description: 'Units of the step done so far.' },
+          total: { type: 'integer', minimum: 1, maximum: 9999, description: 'Units of the step in all.' }
+        }
+      }
     }),
     branch('notice', 'contact to person: a message the app renders from its code. Never free text.', ['code'], {
       code: CODE,

@@ -1,5 +1,40 @@
 # Changelog
 
+## [4.69.0] - 2026-12-02
+
+### Added: a row's printed day and month, a written date that disagrees, a reading's progress, `not-accepted`, a remark on an entry (plan 128 C-8, C-9, C-10)
+
+Requests from a partner app (Easy-Monitor), accepted by the product owner. Additive. Fable review of this diff, two
+passes: ship with changes, all applied (names `printedDate` / `dayOfMonth` and `progress.done` / `total`, a
+`not-read` box's `mismatch` part of its `candidateId`, a per-document cap on progress, the stale-mismatch reader rule,
+the year rule, `not-accepted` on a share again, the alert duplicate key, the release order of `annotate`, `replaces`
+across kinds, a remark never counted as a correction).
+
+- **C-8 (1), `which-row-date` `context.printedDate`** `{ dayOfMonth, month }`: the date written in the asked box, as
+  read, never a year (the contact infers none); absent when not read whole or not trusted. Her app may pre-fill the day,
+  the year computed the same way by every app (CONVERSATION.md § A dated grid, "The printed day and month").
+- **C-8 (2), a written date that disagrees:** a kept row's `not-read` box carries `mismatch`
+  `{ printedDate, day }` (part of its `candidateId`, R5); a handed-back `which-row-date` carries `context.mismatches`
+  (`column`, `printedDate`, `day`), the one change a rewrite in place may make (R3). Her app shows it while the voided
+  `confirm` is the latest answer; nothing when a box falls after today or two rows overlap.
+- **C-9, `task-status.progress`** `{ step, done?, total? }` with `reading` only: `grid-found` (`total` rows) and
+  `rows-read` (`done` of `total`), an open step code (`x-<vendor>-` for a third party's). At most 5 per attempt and 10 per
+  document per 24 h, 15 s apart, never on a read for her answers or while something waits for her answer, outside the
+  twice-per-24-h limit; at equal time and attempt a status without `progress` wins. R6 states that a step and counts go
+  over CMC. Alert schema `hds-conversation-alert.json`; CUSTOM-FIELDS-AND-SYSTEM.md: the duplicate key adds
+  `progress.step` and `progress.done`, and of two alerts with one key the latest by `time` is kept.
+- **`task-status.errorCode` `not-accepted`:** a document the contact is set never to read (an exclusion list): never
+  which rule or why, not retried, posted again on a share again while still not accepted (at most twice per 24 h).
+  Before 4.69.0 a contact sent `no-attachment`.
+- **A share again after an `error` restarts the work** (attempts from 1), `not-accepted` apart.
+- **C-10, `correction/entry-v1` kind `annotate`** (CORRECTIONS.md § A remark on an entry): an entry and a remark in
+  `comment` (required), no `corrected`, never applied, never altering her entry; shown beside it as "Remark from
+  {role}", never counted as a correction. `about` and the anchor as for any correction; `hdsSourceGrid` and
+  `hdsExtraction` stay `add`-only. States `open` / `outdated` / `entry-gone`, never `applied`. `replaces` across
+  `change`, `remove` and `annotate` of one entry; never with an `add`. A contact writes it once her apps are on hds-lib
+  2.104.0.
+- Tests `[CNV-C89-*]`, `[COR-ET-6]`, `[COR-ANN-*]`.
+
 ## [4.68.1] - 2026-12-02
 
 ### Changed
