@@ -1,0 +1,17 @@
+{
+  "$id": "https://model.datasafe.dev/json-schemas/hds-file-source-keys.json",
+  "title": "HDS clientData.hdsFileSourceKeys",
+  "description": "On an imported document event (file/xds-v1): the sourceKey of every file known to be this document, each under the lowercase hex SHA-256 of its UTF-8 bytes; an entry does not mean the file is attached. A later run naming any one of the files finds the document: events.get clientData [{ path: \"sourceKey\", in: [<keys>] }] and, per key, [{ path: \"hdsFileSourceKeys.<hex>\", eq: \"<key>\" }], the union of the hits, the oldest created. Written by the importer: a tool adds only entries with its own <tool>: prefix and never touches another's; the sourceKey is one of the values when the tool that wrote it created the map. Entries are added on a hit, a trashed document included (it stays trashed), never removed, also when she deletes the file; at 50 entries nothing is added or evicted (counted), and a candidate with more files writes its key file's key first, then the others in sorted order. Values are printable ASCII without spaces; an importer with other ids encodes them. Visible to every reader of the event: a sha256: value fingerprints the file's content, <source> is opaque (never a URL or a name). See documentation/PROVENANCE.md.",
+  "type": "object",
+  "minProperties": 1,
+  "maxProperties": 50,
+  "additionalProperties": false,
+  "patternProperties": {
+    "^[0-9a-f]{64}$": {
+      "description": "A file's sourceKey, <tool>:<kind>:<id> (PROVENANCE.md § sourceKey); its property name is the SHA-256 of this value.",
+      "type": "string",
+      "maxLength": 256,
+      "pattern": "^[a-z][a-z0-9-]*:[A-Za-z0-9-]+:[!-~]+$"
+    }
+  }
+}
