@@ -11,7 +11,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
 4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
-the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` answered without her act, one `is-this-yours` per document). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -672,12 +672,20 @@ this type outside the relationship's two children.
 - **`basis: not-pending`** (4.26.0, also without a tap): only with `skip` on a proposed document none of whose
   proposed fields is still pending on the document (she set them, or confirmed another contact's). It writes nothing
   and tells the contact nothing it cannot read on the shared document; the contact deletes the proposal (R10).
-- **No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself. It
-  sends a `confirm` on a `which-row-date` only after she saved that day for that row, shown to her with the row's box:
-  never by itself, whatever gave the day (the printed day and month, the day that follows the row above, a first day it
-  was given, a monitor, the day its written values carry), and never again by itself when the rules later give another
-  day than the one she saved (it may offer the new day). One act of hers may save several rows, each shown to her with
-  its day and its box. No `basis` exists for it.
+- **No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself, a
+  `skip` without `basis` apart (4.73.1, below). It sends a `confirm` on a `which-row-date` only after she saved that day
+  for that row, shown to her with the row's box: never by itself, whatever gave the day (the printed day and month, the
+  day that follows the row above, a first day it was given, a monitor, the day its written values carry), and never
+  again by itself when the rules later give another day than the one she saved (it may offer the new day). One act of
+  hers may save several rows, each shown to her with its day and its box. No `basis` exists for it.
+  - **A `skip` without `basis` (4.73.1, a clarification: no wire change).** It is no answer of the kind above: it
+    confirms nothing, writes nothing and has every effect of a `skip` (§ Answers, by what they answer). Her app may
+    send it for several open items on one act of hers (a "Done" that closes a panel), once it has told her, before or
+    in that act, which questions and proposed values the act sets aside. It sends one by itself only on a
+    professional's copy of a person's document (a copy on the professional's account, bound to that person, for a
+    check): on an open `is-this-yours`, which is not the professional's to answer, and on what is still open when the
+    check ends, before the copy is unshared. No other action is ever sent by itself without one of the three `basis`
+    values. A contact reads such a `skip` as any other.
 
 **R4. The state of the work is the latest `task-status`** of the document by alert `time`; `attempt` labels it and
 breaks a tie, never orders it (the contact deletes its alert copies, R10, so after a restart it may not know the last

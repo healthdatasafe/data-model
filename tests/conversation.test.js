@@ -1172,7 +1172,11 @@ describe('[CNV] conversation', () => {
       assert.ok(!para.includes('else the latest such date not after today, her device\'s day.'), 'today never gives the year');
       assert.ok(!para.includes('(when that row has a `confirm` that counts), else'), 'the 4.69.0 year rule is replaced');
       for (const s of [
-        '**No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself.',
+        '**No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself, a `skip` without `basis` apart (4.73.1, below).',
+        '**A `skip` without `basis` (4.73.1, a clarification: no wire change).**',
+        'which questions and proposed values the act sets aside',
+        'on a professional\'s copy of a person\'s document',
+        'No other action is ever sent by itself without one of the three `basis` values.',
         'never by itself, whatever gave the day',
         'and never again by itself when the rules later give another day than the one she saved (it may offer the new day).',
         'One act of hers may save several rows, each shown to her with its day and its box. No `basis` exists for it.',
@@ -1180,8 +1184,11 @@ describe('[CNV] conversation', () => {
         'an unanswered one may be rewritten in place, only when its content differs; an answered one is never updated, R3',
         'One without `identity` stays, with her answer, and is not asked again.',
         'A reader is unchanged: it still requires a `confirm` on every `is-this-yours` it finds (R3)',
-        '4.73.0 the year of a printed day and month, never from today, no `which-row-date` answered without her act, one `is-this-yours` per document'
+        '4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document'
       ]) assert.ok(text.includes(s), s);
+      // 4.73.1: the rule is scoped to what her app confirms by itself; a `skip` without `basis` is not forbidden
+      assert.ok(!text.includes('The three `basis` values above are the only answers her app gives by itself.'), '4.73.0 wording read as forbidding every skip');
+      assert.ok(!text.includes('no `which-row-date` answered without her act'), 'a skip is an answer: the Normative line says confirmed');
     });
   });
 
