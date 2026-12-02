@@ -901,7 +901,9 @@ later): a DocumentReference matches the item by category (`matchResource`), and 
 not `fromFhir` (which refuses the block with a pointer to it); a DiagnosticReport's `presentedForm` gives the same
 document candidate through `reportFromFhir`'s `plan.document`. One document per file key: the key file is the
 `application/pdf` file with the lowest file key, else the file with the lowest file key, and its key (`Binary/<id>`, or `sha256:<hex>`
-for inline bytes) makes the `sourceKey`; a `DiagnosticReport.identifier` is never a `uniqueId`; inline data is never
+for inline bytes) makes the `sourceKey`, and the key of every file known to be the document goes in
+`clientData.hdsFileSourceKeys` (4.68.0, so a pull naming only another of its files finds it; not rendered); a
+`DiagnosticReport.identifier` is never a `uniqueId`; inline data is never
 copied into a `clientData._raw`. The rules: [DOCUMENTS.md § FHIR](DOCUMENTS.md#fhir-documentreference-and-binary-420).
 The block is permanent either way.
 

@@ -1,8 +1,8 @@
 // JSON Schemas of the documented `clientData` keys that have a closed shape (documentation/PROVENANCE.md).
 // Most keys are conventions defined in prose; these have a closed shape, so it is pinned here, tested
-// (tests/hdsReader.test.js, tests/conversation.test.js) and published as json-schemas/hds-source-anchor.json,
+// (tests/hdsReader.test.js, tests/conversation.test.js, tests/curation.test.js, tests/fileSourceKeys.test.js) and published as json-schemas/hds-source-anchor.json,
 // hds-extraction.json, hds-document-pending.json, hds-document-values.json and hds-printed-in.json (4.26.0), and
-// hds-source-grid.json (4.51.0), hds-curation.json (4.59.0).
+// hds-source-grid.json (4.51.0), hds-curation.json (4.59.0), hds-file-source-keys.json (4.68.0).
 // The eventType `message/hds-reader-v1` inlines the same shapes (no `$ref` in event type schemas, AGENTS.md), and a
 // test pins each copy to the schema below.
 // Portable subset: compiles under draft-04 (the cores) and draft-07, so no const, not, if/then/else or $ref. Compile
@@ -23,11 +23,13 @@ const hdsDocumentPending = documentPendingSchema();
 const hdsDocumentValues = documentValuesSchema();
 const hdsPrintedIn = printedInSchema();
 const hdsCuration = curationSchema();
+const hdsFileSourceKeys = fileSourceKeysSchema();
 
 module.exports = {
   hdsSourceAnchor,
   hdsSourceGrid,
   hdsCuration,
+  hdsFileSourceKeys,
   hdsExtraction,
   hdsDocumentPending,
   hdsDocumentValues,
@@ -269,6 +271,30 @@ function curationSchema () {
   };
 }
 
+// On an imported document event (file/xds-v1), 4.68.0: the sourceKey of every file known to be this document, so a later
+// run naming any one of them finds it (PROVENANCE.md § clientData.hdsFileSourceKeys). Keyed by the SHA-256 of the
+// value because events.get reaches a clientData value only through object keys of [a-zA-Z0-9_:-] (no array, no `.`
+// or `/`), and a file's sourceKey may hold `/` and `.`.
+function fileSourceKeysSchema () {
+  return {
+    $id: 'https://model.datasafe.dev/json-schemas/hds-file-source-keys.json',
+    title: 'HDS clientData.hdsFileSourceKeys',
+    description: 'On an imported document event (file/xds-v1): the sourceKey of every file known to be this document, each under the lowercase hex SHA-256 of its UTF-8 bytes; an entry does not mean the file is attached. A later run naming any one of the files finds the document: events.get clientData [{ path: "sourceKey", in: [<keys>] }] and, per key, [{ path: "hdsFileSourceKeys.<hex>", eq: "<key>" }], the union of the hits, the oldest created. Written by the importer: a tool adds only entries with its own <tool>: prefix and never touches another\'s; the sourceKey is one of the values when the tool that wrote it created the map. Entries are added on a hit, a trashed document included (it stays trashed), never removed, also when she deletes the file; at 50 entries nothing is added or evicted (counted), and a candidate with more files writes its key file\'s key first, then the others in sorted order. Values are printable ASCII without spaces; an importer with other ids encodes them. Visible to every reader of the event: a sha256: value fingerprints the file\'s content, <source> is opaque (never a URL or a name). See documentation/PROVENANCE.md.',
+    type: 'object',
+    minProperties: 1,
+    maxProperties: 50,
+    additionalProperties: false,
+    patternProperties: {
+      '^[0-9a-f]{64}$': {
+        description: 'A file\'s sourceKey, <tool>:<kind>:<id> (PROVENANCE.md § sourceKey); its property name is the SHA-256 of this value.',
+        type: 'string',
+        maxLength: 256,
+        pattern: '^[a-z][a-z0-9-]*:[A-Za-z0-9-]+:[!-~]+$'
+      }
+    }
+  };
+}
+
 function toBePublished () {
   return [
     { title: 'Json Schema clientData.hdsSourceAnchor', path: './json-schemas/', filename: 'hds-source-anchor.json', type: 'json', content: hdsSourceAnchor },
@@ -277,6 +303,7 @@ function toBePublished () {
     { title: 'Json Schema clientData.hdsDocumentValues', path: './json-schemas/', filename: 'hds-document-values.json', type: 'json', content: hdsDocumentValues },
     { title: 'Json Schema clientData.hdsPrintedIn', path: './json-schemas/', filename: 'hds-printed-in.json', type: 'json', content: hdsPrintedIn },
     { title: 'Json Schema clientData.hdsSourceGrid', path: './json-schemas/', filename: 'hds-source-grid.json', type: 'json', content: hdsSourceGrid },
-    { title: 'Json Schema clientData.hdsCuration', path: './json-schemas/', filename: 'hds-curation.json', type: 'json', content: hdsCuration }
+    { title: 'Json Schema clientData.hdsCuration', path: './json-schemas/', filename: 'hds-curation.json', type: 'json', content: hdsCuration },
+    { title: 'Json Schema clientData.hdsFileSourceKeys', path: './json-schemas/', filename: 'hds-file-source-keys.json', type: 'json', content: hdsFileSourceKeys }
   ];
 }

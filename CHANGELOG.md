@@ -1,5 +1,39 @@
 # Changelog
 
+## [4.68.0] - 2026-12-02
+
+### Added: every file known to be an imported document, `clientData.hdsFileSourceKeys` (plan 133 DESIGN-FROMFHIR-C1.md § 7)
+
+Closes the residual of the file-keyed document `sourceKey` (T5, hds-fhir-js test RPRT-41): a document stored under its
+key file A, and a later pull naming only another of its files B (A gone from the source), became a second document.
+Additive; no eventType, item or stream change.
+
+Fable review of the draft: go with changes, all applied (the cap rule, a deterministic lookup, trashed documents, other
+writers' events, the wording, visibility, the charset, false merges, the tests). The digit-leading hex path was
+checked on the demo core: found by `eq` and `exists`, a `sourceKey` `in` found too.
+
+- **`clientData.hdsFileSourceKeys`** on an imported `file/xds-v1` event: `{ "<sha256 hex of the key>": "<a file's
+  sourceKey>" }`, one entry per file known to be this document, the key file's included; an entry does not mean the
+  file is attached. 1 to 50 entries; values printable ASCII without spaces, at most 256 characters. Keyed by the hash
+  because `events.get` reaches a `clientData` value only through object keys of `[a-zA-Z0-9_:-]` (no array lookup),
+  and a file's key holds `/` and `.`.
+- **Lookup:** `sourceKey` `in` all the candidate's keys (older documents too) and `hdsFileSourceKeys.<hex>` `eq` every
+  key; the union of the hits, the oldest `created`, so the result does not depend on the order of the calls.
+- **Rules** (PROVENANCE.md § `hdsFileSourceKeys`): written by the importer with `sourceKey`, which stays the document's
+  identity and is unchanged. Entries are added on a later hit and never removed, also when she deletes a file. **A
+  trashed document** still gets its keys added and stays trashed. **Another writer's event** (found by `uniqueId`):
+  a tool adds only entries with its own `<tool>:` prefix and never touches the others. **Cap:** at 50 entries nothing
+  is added or evicted, and the importer counts it; a candidate with more than 50 files writes its key file's key
+  first, then the others in sorted key order. A document written before 4.68.0 gets the map from the first run that
+  finds it by `sourceKey`. `<tool>:sha256:` keys have no source, so identical bytes in two reports make them one
+  document. Visible to every reader; not rendered to FHIR. A candidate with more than 100 keys splits the `sourceKey`
+  `in` call (the platform takes at most 100 values).
+- **Not changed:** what a run does to a found document's attachments. The importer re-adding a file to a document
+  she emptied is a known open issue (B-2026-12-02-15), not fixed here.
+- **Schema** `json-schemas/hds-file-source-keys.json` (draft-04 and draft-07), tests `[FSK-*]`.
+- **Docs:** PROVENANCE.md (index row, new section), DOCUMENTS.md § FHIR and § A document already held, FHIR-MAPPING.md
+  § DocumentReference.
+
 ## [4.67.0] - 2026-12-02
 
 ### Added: AI usage and allowance on the managed store (plan 128 D87)

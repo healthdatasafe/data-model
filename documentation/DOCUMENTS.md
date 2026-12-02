@@ -143,6 +143,15 @@ makes a document readable by a SMART on FHIR app as one `DocumentReference` whos
     file key, else the file with the lowest file key, whatever the order of the renditions. Its `clientData.sourceKey` is
     `<tool>:Binary:<source>/<id>` or `<tool>:sha256:<hex>`, so the same Binary through a DocumentReference and a
     DiagnosticReport is one document.
+  - **Every file's key on the event (4.68.0).** `clientData.hdsFileSourceKeys` holds the `sourceKey` of each file
+    known to be this document, the key file's included (an entry does not mean the file is attached), so a later pull
+    naming only another of them (the key file gone from the source) finds the document instead of writing a second
+    one. The bridge looks up `sourceKey` `in` all the candidate's keys and each key in that index, takes the union of
+    the hits and chooses the oldest `created`. On a hit, a trashed document included (it stays trashed), it adds the
+    keys of its own `<tool>:` prefix the index lacks, up to 50 entries (then adds nothing and counts it), and never
+    removes one, also when she deletes a file. A `<tool>:sha256:` key has no source: identical bytes in two reports
+    make them one document. [PROVENANCE.md § `hdsFileSourceKeys`](PROVENANCE.md#clientdatahdsfilesourcekeys-the-files-of-an-imported-document-4680)
+    has the rules and what every reader sees.
   - **`uniqueId`:** a DocumentReference's `masterIdentifier`, normalised (hds-lib `normalizeDocumentUniqueId`). A
     `DiagnosticReport.identifier` names the report, never the document: never its key, never its `uniqueId`.
   - **Inline data never in `_raw`:** the bytes go to the attachment only; the copy a `clientData._raw` holds has every
@@ -228,7 +237,10 @@ PDF loaded by hand carries none, so it is recognised by its importer's `sourceKe
   and removed with it (set to `null`: `events.update` merges `clientData`). It is the cross-writer lookup key: content
   is not searchable, `clientData` is, by exact match. If the two disagree, the content is authoritative and the key is
   a writer bug.
-- **Before creating a document, a writer holding a `uniqueId` looks it up**: its own `sourceKey` first, then
+- **Before creating a document, a writer holding a `uniqueId` looks it up**: its own `sourceKey` first (and, for a
+  document keyed on its files, its files' keys in `hdsFileSourceKeys`, 4.68.0: the union of the hits, the oldest
+  `created`; an event found by `uniqueId`, another writer's included, gets the keys of the writer's own `<tool>:`
+  prefix added, never another tool's touched), then
   `events.get` with `types: ['file/xds-v1']`, `clientData: [{ "path": "hdsDocumentUniqueId", "eq": "<system>|<value>" }]`,
   `state: 'all'`. On a found event it only fills fields that are absent: it never replaces a value, never changes
   `sourceKey`, `status` or `supersedes`, and adds its file only when the event has no attachment. Several matches: the
@@ -239,7 +251,8 @@ PDF loaded by hand carries none, so it is recognised by its importer's `sourceKe
 - **Visible.** The identifier is shown to every reader of the stream and to each contact the document is shared with,
   in content and in `clientData`. An OID root can name the issuing institution even when `authors` is empty, and the
   id lets a reader with access to the source system match the document there. A writer does not store an identifier
-  built from a patient or case number.
+  built from a patient or case number. The same readers see `hdsFileSourceKeys` (4.68.0): it keeps the key of a file
+  she deleted, with its opaque source id, and a `sha256:` value is a fingerprint of the file's content.
 
 **No attachment.** Pryv lets an event exist before its attachment is uploaded. A reader shows a `file/xds-v1` event
 without an attachment as a failed import, never drops it silently.
