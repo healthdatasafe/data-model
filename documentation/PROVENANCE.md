@@ -364,9 +364,9 @@ records the keys of all the files known to be this document.
 - **A trashed document** is found like any other. Its keys are still added on a hit, so a later pull naming only a
   newer file of it does not write it again; it stays trashed and is never restored.
 - **She deletes a file or files the document.** Deleting an attachment leaves its entry, so a pull naming that file
-  finds the document instead of writing a second one. This key does not change what a run does to a found document's
-  attachments (DOCUMENTS.md § A document already held). Filing moves the event between streams and leaves
-  `clientData` as it is.
+  finds the document instead of writing a second one. A run never adds a file to a found document (DOCUMENTS.md § A
+  document already held), so a file she deleted is not attached again. Filing moves the event between streams and
+  leaves `clientData` as it is.
 - **Files shared by two documents.** A `<tool>:sha256:<hex>` key names bytes, with no source: identical bytes in two
   reports (a boilerplate page, a logo sent as its own file) make them one document, across pulls as within one.
 - **Visible.** Every reader of the event, and each contact the document is shared with, sees the map. It keeps the
