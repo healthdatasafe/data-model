@@ -82,7 +82,7 @@
         "holdCode": {
           "type": "string",
           "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
-          "description": "With status on-hold only, optional (4.60.0): why the work waits, a code, never a message (daily-limit, busy, paused). Absent: not said."
+          "description": "With status on-hold only, optional (4.60.0): why the work waits, a code, never a message (daily-limit, monthly-limit (4.67.0), busy, paused). Absent: not said."
         }
       }
     },
