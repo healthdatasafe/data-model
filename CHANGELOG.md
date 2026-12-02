@@ -11,16 +11,19 @@ change; the wire is unchanged.
   and month"). Before, a row with no kept row above took the latest such date not after today: a chart started in 2025
   and read in 2026 got 2026 days. Now the year comes from the nearest row before it that has a day, on the same
   attachment, whichever its page: her day, else the day her app pre-fills for that row in the same pass; with none, from
-  the first day her app was given for the chart; with none given, nothing is pre-filled. A chart longer than a year gets
-  its later rows in the right year. The 100-day bound of 4.72.0 applies to whichever day gives the year, and the row
-  must start after the last box of the row that gives it; a row with no day is passed over, no other year is tried and
-  no row further up is used. Her apps on hds-lib 2.108.0.
+  the first day her app was given for the chart, on the attachment of the first asked row only; with none given,
+  nothing is pre-filled. A chart longer than a year gets its later rows in the following year. The 100-day bound of
+  4.72.0 applies to whichever day gives the year, and the row must start after the last box of the row that gives it;
+  a row with no day is passed over when looking for the row that gives the year; once a drop applies, no other year is
+  tried and no row further up is used. Known limit: a sheet scanned out of the chart's order may get the year after
+  its own. Her apps on hds-lib 2.108.0.
 - **No day without her act** (R3). Her app sends a `confirm` on a `which-row-date` only after she saved that day for
-  that row, whatever pre-filled it; the three `basis` values stay the only answers her app gives by itself. 4.66.0
+  that row, shown to her with its day and its box (several rows in one act, each shown so), whatever pre-filled it;
+  the three `basis` values stay the only answers her app gives by itself. 4.66.0
   already said a pre-filled day is never an answer; an app that sent one by itself kept wrong-year days.
 - **One `is-this-yours` per document** (§ Question codes): while one exists on `received`, the contact writes no other.
   Readers are unchanged. hds-lib 2.108.0's `writeQuestion` refuses a second one.
-- Fable ruling (provisional, D64).
+- Fable ruling (provisional, D64) and Fable review of the diff (its four required wording changes applied).
 - Tests: `[CNV-C89-6]` (the year rule, today never, the two 4.73.0 clauses, R3, one `is-this-yours`, the Normative
   list); `[CNV-C89-5]` and `[CNV-C89-2]` follow the paragraph's new heading and year sentence.
 

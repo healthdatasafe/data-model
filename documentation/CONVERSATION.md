@@ -250,22 +250,26 @@ looks like an empty day.
   day is the day of the asked box of the nearest row before it that has a day, on the same attachment, the rows taken in
   order (page, then `grid.row`), whichever its page: her day when that row's question has a `confirm` that counts, else the
   day her app pre-fills for that row in the same pass (from its own printed day and month, or the day that follows the row
-  above), the rows computed from the first to the last. A row with no day (no `confirm` that counts and nothing pre-filled,
+  above, § A row's pre-filled day, unchanged: only after a row with her `confirm` that counts, or from the first day), the
+  rows computed from the first to the last. A row with no day (no `confirm` that counts and nothing pre-filled,
   a row set aside, a row with no question) is passed over. When no row before it has a day, the day that gives the year is
-  the first day her app was given for the chart (the day of column 1, hers or her monitor's, as above); when it was given
-  none, nothing is pre-filled from the printed day and month. Today never gives the year: before 4.73.0 a row with no kept
+  the first day her app was given for the chart (the day of column 1, hers or her monitor's, as above), on the attachment
+  of the first asked row only; on another attachment, or when it was given none, nothing is pre-filled from the printed
+  day and month. Today never gives the year: before 4.73.0 a row with no kept
   row above took the latest such date not after today, which gave a chart from an earlier year this year's dates. A
   pre-filled day that gives the year dates nothing and is no answer; when she saves another day for its row, the rows after
-  it are computed again. Nothing is
+  it are computed again. A known limit: the pages are taken in the attachment's order; a sheet scanned out of the chart's
+  order may get the year after its own, which she corrects. Nothing is
   pre-filled from it when: that day does not exist in the year found (a 29.02, or a misread 31.02); or, since 4.72.0, when
   with that day a box of the row, its asked box or one with a proposed value, would fall after today; or the row would not start after the
   last box of the nearest row above that has her day, or not end before the first box of the nearest row below that has her
   day (same attachment and page); or the date found is more than 100 days after the day she gave for the row above's asked
   box, since 4.73.0 after the day that gives the year, whichever it is (a row is one cycle: a date that far, the next year's for a written date that precedes the row above's, is a date
   misread or miswritten, or rows that do not follow each other, never a year to guess); or, since 4.73.0, the row would not
-  start after the last box of the row that gives the year, whichever its page. Her app then tries no other year, and
+  start after the last box of the row that gives the year (its asked box when it has no proposed value), whichever its
+  page; this drop has no object when the first day gives the year. Her app then tries no other year, and
   does not pre-fill the day that follows the row above in its place: the question stays asked, and she gives the day from her
-  document. Nor does it take the year from a row further up. A pre-filled day is never an answer: she saves it, or changes it
+  document. Nor, after a drop, does it take the year from a row further up. A pre-filled day is never an answer: she saves it, or changes it
   (R3: her app never sends it by itself). Where the asked box has a `printedDate`, the day
   it gives, or none, replaces the day that follows the row above; a disagreement between them is hers to settle, on her
   document. On a handed-back question, the printed day and month may be pre-filled, never the day that was not kept.
@@ -409,7 +413,7 @@ shown, not answerable.
   `context.anchor` and no `identity`, and she answers it by tap.
 - **One `is-this-yours` per document (4.73.0).** While one exists on `received` for the document, answered or not, the
   contact writes no other: on a re-read or a restart it keeps the one that is there (an unanswered one may be rewritten
-  in place; an answered one is never updated, R3). It asks again only once that one is gone (R10: with `identity`,
+  in place, only when its content differs; an answered one is never updated, R3). It asks again only once that one is gone (R10: with `identity`,
   deleted on `not-mine`, on `document-unshared` and at `done`). One without `identity` stays, with her answer, and is not
   asked again. A reader is unchanged: it still requires a `confirm` on every `is-this-yours` it finds (R3), as a contact
   before 4.73.0 may have written two.
@@ -671,8 +675,9 @@ this type outside the relationship's two children.
 - **No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself. It
   sends a `confirm` on a `which-row-date` only after she saved that day for that row, shown to her with the row's box:
   never by itself, whatever gave the day (the printed day and month, the day that follows the row above, a first day it
-  was given, a monitor), and never again by itself when the rules later give another day than the one she saved (it may
-  offer the new day). One act of hers may save several rows, each with its day shown. No `basis` exists for it.
+  was given, a monitor, the day its written values carry), and never again by itself when the rules later give another
+  day than the one she saved (it may offer the new day). One act of hers may save several rows, each shown to her with
+  its day and its box. No `basis` exists for it.
 
 **R4. The state of the work is the latest `task-status`** of the document by alert `time`; `attempt` labels it and
 breaks a tie, never orders it (the contact deletes its alert copies, R10, so after a restart it may not know the last

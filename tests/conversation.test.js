@@ -1158,12 +1158,15 @@ describe('[CNV] conversation', () => {
         'Since 4.73.0 that day is the day of the asked box of the nearest row before it that has a day, on the same attachment, the rows taken in order (page, then `grid.row`), whichever its page:',
         'her day when that row\'s question has a `confirm` that counts, else the day her app pre-fills for that row in the same pass',
         'is passed over.',
+        '§ A row\'s pre-filled day, unchanged: only after a row with her `confirm` that counts, or from the first day), the rows computed from the first to the last.',
         'When no row before it has a day, the day that gives the year is the first day her app was given for the chart',
-        'when it was given none, nothing is pre-filled from the printed day and month.',
+        'on the attachment of the first asked row only; on another attachment, or when it was given none, nothing is pre-filled from the printed day and month.',
         'Today never gives the year:',
+        'A pre-filled day that gives the year dates nothing and is no answer; when she saves another day for its row, the rows after it are computed again.',
+        'A known limit: the pages are taken in the attachment\'s order; a sheet scanned out of the chart\'s order may get the year after its own, which she corrects.',
         'since 4.73.0 after the day that gives the year, whichever it is',
-        'or, since 4.73.0, the row would not start after the last box of the row that gives the year, whichever its page.',
-        'Nor does it take the year from a row further up.',
+        'or, since 4.73.0, the row would not start after the last box of the row that gives the year (its asked box when it has no proposed value), whichever its page; this drop has no object when the first day gives the year.',
+        'Nor, after a drop, does it take the year from a row further up.',
         '(R3: her app never sends it by itself)'
       ]) assert.ok(para.includes(s), s);
       assert.ok(!para.includes('else the latest such date not after today, her device\'s day.'), 'today never gives the year');
@@ -1171,7 +1174,12 @@ describe('[CNV] conversation', () => {
       for (const s of [
         '**No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself.',
         'never by itself, whatever gave the day',
+        'and never again by itself when the rules later give another day than the one she saved (it may offer the new day).',
+        'One act of hers may save several rows, each shown to her with its day and its box. No `basis` exists for it.',
         '**One `is-this-yours` per document (4.73.0).** While one exists on `received` for the document, answered or not, the contact writes no other:',
+        'an unanswered one may be rewritten in place, only when its content differs; an answered one is never updated, R3',
+        'One without `identity` stays, with her answer, and is not asked again.',
+        'A reader is unchanged: it still requires a `confirm` on every `is-this-yours` it finds (R3)',
         '4.73.0 the year of a printed day and month, never from today, no `which-row-date` answered without her act, one `is-this-yours` per document'
       ]) assert.ok(text.includes(s), s);
     });
