@@ -1,5 +1,39 @@
 # Changelog
 
+## [4.71.0] - 2026-12-02
+
+### Changed: `eventTypes-legacy.json` mirror refreshed to pryv/data-types 1.5.0
+
+Minor: one event type added by the mirror, one gains optional properties. No item, stream or HDS eventType change.
+
+- **`eventTypes-legacy.json` mirrors pryv/data-types 1.5.0** (365 → 366 types). Byte-faithful copy of the published
+  document (`pryv.github.io/event-types/flat.json`, byte-identical to `api.pryv.com/event-types/flat.json` after its
+  redirect), fetched and re-fetched 2026-12-02: sha256 `aec10ddd33d2d5d0e2926131a57139591b4381e680f43d66bf3e2852bcaf3013`,
+  183,267 bytes, `last-modified` 2 Dec 2026 08:09:41 GMT, etag `"6b0fd245-2cbe3"`. **Source commit:** pryv/data-types
+  `5bfca981c3acd54c2570784f82c052b763d57081` (2026-12-01, branch `publish/transfer-free`, "Merge master (1.5.0 …) into
+  the transfer-free catalogue"). `master`'s `1546a62` (1.5.0) differs: it still carries the account-transfer fields on
+  `audit-log/account-auto-deletion` and `audit-log/account`, which the published catalogue leaves out. The 4.53.0
+  content (1.4.0) is that branch's `4cbd716`.
+- **Added:** `consent/relationship-cmc`, the requester core's record of one accepted relationship (`counterparty`,
+  `scopeStreamId`, `appCode`, `state` `live` / `ended`, …). Platform-written (a client write is refused), so no HDS writer
+  and not in the test's CMC list; 14 `*-cmc` types now.
+- **Changed:** `message/chat-cmc` gains two optional, platform-set properties, `from` (the counterparty's
+  `username` / `host` on a received message) and `sentBy` (the group member who wrote a group account's reply), and a
+  description saying so. `required` unchanged (`content`), no `additionalProperties`, so every content valid before is
+  valid now. hds-support-js already reads `content.from` to tell a received line from the user's own.
+- No removal, `extras`, `classes` and `sets` unchanged. No `$ref`, no key shared with `eventTypes-hds.json`;
+  `KNOWN_DRAFT07_INCOMPATIBLE` unchanged.
+- Test `[ETLM-CMC-6]`: `message/chat-cmc` keeps `required: ['content']` and no `additionalProperties`, and accepts a
+  line without `from`, with `from`, and with `from` and `sentBy`, under both validator flavours. Readers tell the
+  user's own line by the absence of `from`.
+- SUPPORT.md § Which member wrote a line: from open-pryv.io 2.0.0-rc.97 (which bundles event types 1.5.0) a member can
+  reply directly on the person's chat, sent as the group with `content.sentBy` (the member's account) forwarded to the
+  person, so such a reply discloses the member's account identity; the console still attributes by
+  `hdsSupport.agent`, not `sentBy`. HDS prod runs rc.96 (members still refused), demo rc.97.
+- Fable review: ship with these changes (docs and tests only). README counts recounted from the loaders as of 4.71.0:
+  370 items (301 active, 69 deprecated), 29 roots and 357 streams, 102 HDS event types (said 369 / 300, 28 / 356, 98);
+  AGENTS.md's file tree likewise (and 28 item YAML files).
+
 ## [4.70.0] - 2026-12-02
 
 ### Added: the notice `picture-too-small` (plan 128, C-8/C-9 round)

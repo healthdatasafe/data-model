@@ -10,9 +10,9 @@ const HDS_PATH = path.join(__dirname, '../definitions/eventTypes/eventTypes-hds.
 
 // The CMC event types are owned by pryv/data-types and hardcoded as ET_* constants in @pryv/cmc.
 // The ten below are the ones HDS code writes today (hds-lib-js, doctor-dashboard, hds-webapp,
-// bridge-mira, bridge-redcap), so the mirror must keep carrying them. Dictionary 1.4.0 carries 13
-// `*-cmc` types; `notification/ack-cmc`, `consent/member-access-cmc` and `consent/member-revoke-cmc`
-// are platform-written and left out. No `*-cmc` type may ever be copied into eventTypes-hds.json
+// bridge-mira, bridge-redcap), so the mirror must keep carrying them. Dictionary 1.5.0 carries 14
+// `*-cmc` types; `notification/ack-cmc`, `consent/member-access-cmc`, `consent/member-revoke-cmc`
+// and `consent/relationship-cmc` are platform-written and left out. No `*-cmc` type may ever be copied into eventTypes-hds.json
 // ([ETLM-CMC-2]): src/eventTypes.js throws on a duplicate key across the two files.
 const CMC_TYPES = [
   'consent/request-cmc',
@@ -219,6 +219,33 @@ describe('[ETLM] eventTypes-legacy.json upstream mirror', () => {
         );
       }
     });
+
+    it('[ETLM-CMC-6] message/chat-cmc keeps `from` and `sentBy` optional, with only `content` required', () => {
+      // Readers tell the user's own line from a received one by the absence of `content.from`
+      // (hds-support-js messages.ts, hds-lib Contact.chatEventInfos), and the user's own outgoing
+      // line never carries one. A `from` or `sentBy` made required, or a closed schema, would
+      // change that contract (data-types 1.5.0 added both as platform-set properties).
+      const schema = legacy.types['message/chat-cmc'];
+      assert.ok(schema, 'message/chat-cmc should exist');
+      assert.deepStrictEqual(schema.required, ['content']);
+      assert.strictEqual(schema.additionalProperties, undefined, 'message/chat-cmc must not constrain additionalProperties');
+      const draft04 = new AjvDraft04({ strict: false, allErrors: true, logger: false });
+      addFormats(draft04);
+      const validators = [
+        new Ajv({ strict: false, allErrors: true, logger: false }).compile(schema),
+        draft04.compile(schema)
+      ];
+      const lines = [
+        { content: 'Hello' },
+        { content: 'Hello', from: { username: 'support', host: 'demo.datasafe.dev' } },
+        { content: 'Hello', from: { username: 'support', host: 'demo.datasafe.dev' }, sentBy: { username: 'agent', host: 'demo.datasafe.dev' } }
+      ];
+      for (const validate of validators) {
+        for (const line of lines) {
+          assert.ok(validate(line), 'a chat line no longer validates against message/chat-cmc: ' + JSON.stringify(validate.errors));
+        }
+      }
+    });
   });
 
   describe('[ETLM-INLINE] inlined shapes stay in step with the type they copy', () => {
@@ -243,7 +270,7 @@ describe('[ETLM] eventTypes-legacy.json upstream mirror', () => {
     // (jsonValidator.ts createValidator builds a fresh ajv per schema), so a "#/types/..." pointer
     // cannot resolve and the compile throws. medication/prescription-v1 shipped that way in
     // be77036; it went unnoticed because nothing compiles the HDS schemas yet (see [ETLM-AJV-2]).
-    // Upstream's 365 types contain no $ref at all. Inline the shape instead.
+    // Upstream's 366 types contain no $ref at all. Inline the shape instead.
     // Walks the schema looking for an actual `$ref` KEY, rather than matching the serialised text.
     // A substring search over JSON.stringify cannot tell a key from a value, so it also fires on a
     // string that merely equals `$ref`: a data field named `$ref` listed in `required`, or such a

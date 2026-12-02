@@ -123,8 +123,8 @@ written: it never leaves the group account.
 
 ## Which member wrote a line (`clientData.hdsSupport`)
 
-Members cannot write chat (CMC refuses `message/chat-cmc` from a `member` access), so the support service writes the
-team's lines with the group's token and stamps the group-side event:
+Up to open-pryv.io 2.0.0-rc.96, members cannot write chat (CMC refuses `message/chat-cmc` from a `member` access), so
+the support service writes the team's lines with the group's token and stamps the group-side event:
 
 ```
 clientData.hdsSupport = { agent: { membershipAccessId, username, host }, kind: 'message' | 'joined' }
@@ -133,6 +133,13 @@ clientData.hdsSupport = { agent: { membershipAccessId, username, host }, kind: '
 The platform does not forward `clientData` to the person's copy, and a chat body is a string, so the person sees the
 member only as the text prefix `"<display name>: "`. The console attributes a line by `hdsSupport.agent`, and the
 person's lines by `content.from`.
+
+**From open-pryv.io 2.0.0-rc.97 (event types 1.5.0) a member can reply directly**, through its membership on the
+person's chat stream: the line is sent as the group (`content.from`) and the group's core stamps
+`content.sentBy: { username, host }`, the member's own account, which is forwarded to the person's copy. So a direct
+member reply discloses the member's account identity to the person; the service-written lines above carry no
+`sentBy`. The console still attributes a team line by `hdsSupport.agent`, never by `sentBy`, and a direct member reply
+has no `hdsSupport` stamp. The HDS cores run rc.96 on prod (members still refused there) and rc.97 on demo.
 
 ## Not here
 
