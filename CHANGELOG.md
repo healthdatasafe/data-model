@@ -1,5 +1,23 @@
 # Changelog
 
+## [4.68.1] - 2026-12-02
+
+### Changed
+
+Documentation only: no schema, pack or eventType change. Closes B-2026-12-02-15 (Fable's ruling).
+
+- **An importer never adds a file to an event it found** (DOCUMENTS.md § A document already held), also when the event
+  has no attachment: files are attached only in the create that writes the event, so it cannot tell a failed upload
+  from a file she removed, and a re-run never restores what the person removed. Replaces "adds its file only when the
+  event has no attachment", which re-attached a file after she had deleted every attachment.
+- **A failed import** (DOCUMENTS.md § No attachment): only the writer whose upload failed repairs it, by uploading the
+  file again in its own run; any other writer leaves the event as it is. If she deletes it for good, the next import
+  writes the document again.
+- PROVENANCE.md § `hdsFileSourceKeys`: a run never adds a file to a found document, so a file she deleted is not
+  attached again. Tests `[FSK-DOC-2]` pin the new sentences and the removal of the old rule.
+- Checked on the demo core: one `events.create` with two files is all-or-nothing (a second file over the upload limit
+  is refused with `payload-too-large` and no event is created).
+
 ## [4.68.0] - 2026-12-02
 
 ### Added: every file known to be an imported document, `clientData.hdsFileSourceKeys` (plan 133 DESIGN-FROMFHIR-C1.md § 7)

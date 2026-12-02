@@ -109,7 +109,7 @@ describe('[FSK] clientData.hdsFileSourceKeys (4.68.0)', () => {
       'by its keys or by `uniqueId`',
       'It never removes an entry',
       'Deleting an attachment leaves its entry',
-      'This key does not change what a run does to a found document\'s attachments',
+      'A run never adds a file to a found document (DOCUMENTS.md § A document already held), so a file she deleted is not attached again.',
       '**A document written before 4.68.0** has no map.',
       'printable ASCII without spaces',
       'A `<tool>:sha256:<hex>` key names bytes, with no source',
@@ -123,7 +123,11 @@ describe('[FSK] clientData.hdsFileSourceKeys (4.68.0)', () => {
       'a trashed document included (it stays trashed)',
       'keys of its own `<tool>:` prefix the index lacks, up to 50 entries (then adds nothing and counts it)',
       'never another tool\'s touched',
-      'a `sha256:` value is a fingerprint of the file\'s content'
+      'a `sha256:` value is a fingerprint of the file\'s content',
+      // 4.68.1 (B-2026-12-02-15): an importer never adds a file to an event it found
+      'and never adds a file to it, also when the event has no attachment: an importer attaches files only in the create that writes the event, so it cannot tell a failed upload from a file she removed, and a re-run never restores what the person removed.',
+      'Only the writer whose upload failed repairs it, by uploading the file again in its own run; any other writer leaves the event as it is. If she deletes it for good, the next import writes the document again.'
     ]) assert.ok(d.includes(s), s);
+    assert.ok(!d.includes('adds its file only when'), 'the old rule is gone');
   });
 });

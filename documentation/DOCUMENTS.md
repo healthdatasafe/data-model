@@ -243,7 +243,9 @@ PDF loaded by hand carries none, so it is recognised by its importer's `sourceKe
   prefix added, never another tool's touched), then
   `events.get` with `types: ['file/xds-v1']`, `clientData: [{ "path": "hdsDocumentUniqueId", "eq": "<system>|<value>" }]`,
   `state: 'all'`. On a found event it only fills fields that are absent: it never replaces a value, never changes
-  `sourceKey`, `status` or `supersedes`, and adds its file only when the event has no attachment. Several matches: the
+  `sourceKey`, `status` or `supersedes`, and never adds a file to it, also when the event has no attachment: an
+  importer attaches files only in the create that writes the event, so it cannot tell a failed upload from a file she
+  removed, and a re-run never restores what the person removed. Several matches: the
   oldest `created`, never merged. An event found by `sourceKey` without a `uniqueId` gets it added. A trashed event is
   left trashed: a re-run never restores what the person removed ([PROVENANCE.md](PROVENANCE.md)). Only when nothing is
   found does it create the event. The lookup sees only what the writer's access reads; a `create-only` writer cannot
@@ -255,7 +257,9 @@ PDF loaded by hand carries none, so it is recognised by its importer's `sourceKe
   she deleted, with its opaque source id, and a `sha256:` value is a fingerprint of the file's content.
 
 **No attachment.** Pryv lets an event exist before its attachment is uploaded. A reader shows a `file/xds-v1` event
-without an attachment as a failed import, never drops it silently.
+without an attachment as a failed import, never drops it silently. Only the writer whose upload failed repairs it, by
+uploading the file again in its own run; any other writer leaves the event as it is. If she deletes it for good, the
+next import writes the document again.
 
 **Ids in content.** `supersedes[]`, `authors[].eventId` and `encounterId` are event ids. `supersedes[]` points at
 other `file/xds-v1` events, `authors[].eventId` at a provider (`provider/practitioner-v1` or
