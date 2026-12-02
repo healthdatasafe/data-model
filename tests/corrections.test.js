@@ -130,6 +130,11 @@ describe('[COR] corrections of an entry', () => {
       const ok = (c, why) => assert.ok(validate(c), `${why}: ${JSON.stringify(validate.errors)}`);
       const ko = (c, why) => assert.ok(!validate(c), `${why}: accepted`);
 
+      it('[COR-ET-6] annotate (4.69.0): an entry and a remark, nothing corrected', () => {
+        ok({ kind: 'annotate', authorRole: 'health-educator', itemKey: 'body-vulva-mucus-inspect', entryId: 'e1', entryModified: 1, comment: 'Looks like 8C: check the stretch next time.' }, 'a remark');
+        ok({ kind: 'annotate', authorRole: 'health-educator', itemKey: 'body-vulva-mucus-inspect', entryId: 'e1', entryModified: 1, comment: 'x', about: 'ckq3w8n1x0001' }, 'with the document looked at');
+      });
+
       it('[COR-ET-1] the three kinds', () => {
         ok(base(), 'a full change');
         ok({ kind: 'change', authorRole: 'physician', itemKey: 'body-weight', entryId: 'e1', entryModified: 1, corrected: { time: 1773316800, clientData: { hdsTimePrecision: 'day' } } }, 'a change of day only');
@@ -189,6 +194,41 @@ describe('[COR] corrections of an entry', () => {
     });
   });
 
+  describe('[COR-ANN] a remark on an entry: annotate (4.69.0)', () => {
+    const doc = fs.readFileSync(path.join(__dirname, '../documentation/CORRECTIONS.md'), 'utf8');
+    const flat = doc.replace(/\s+/g, ' ');
+    const examples = [...doc.matchAll(/```json\n([\s\S]*?)\n```/g)].map((m) => JSON.parse(m[1]));
+
+    it('[COR-ANN-1] the rules: beside the entry, never applied, never altering it; the MUST row; the states', () => {
+      for (const s of [
+        '| `annotate` (4.69.0) | carry `comment`; no `corrected`; no `hdsSourceGrid`, no `hdsExtraction` |',
+        '| `change`, `remove`, `annotate` | carry `entryId` and `entryModified`;',
+        'It **never alters her entry**: there is nothing to apply, her app offers no apply, and writes nothing on the entry from it (no `related`, no `hdsCuration`).',
+        'labelled as a remark from the role ("Remark from {role}", never "Corrected by")',
+        '| `entry-gone` | `change` or `annotate` whose entry is gone or trashed |',
+        'An `annotate` is never `applied`',
+        'A contact writes an `annotate` only once her apps are on hds-lib 2.104.0.',
+        'an `add` and an `annotate` never replace each other (4.69.0)',
+        'A remark is never counted or labelled as a correction',
+        '| `entry-gone` | `change` or `annotate` whose entry is gone or trashed |',
+        'On a `change`, a `remove` or an `annotate`, a reader ignores these keys'
+      ]) assert.ok(flat.includes(s), s);
+      assert.deepStrictEqual(resolveEnum(TYPE, 'kind'), ['change', 'add', 'remove', 'annotate']);
+    });
+
+    it('[COR-ANN-2] the example validates, names its entry, related mirrors every id', () => {
+      const ann = examples.find((e) => e.type === TYPE && e.content.kind === 'annotate');
+      assert.ok(ann, 'an annotate example');
+      const ajv = new AjvDraft04({ strict: false, logger: false });
+      assert.ok(ajv.validate(eventTypesById(TYPE), ann.content), JSON.stringify(ajv.errors));
+      assert.ok(ann.content.entryId && ann.content.entryModified && ann.content.comment);
+      assert.strictEqual(ann.content.corrected, undefined);
+      for (const id of [ann.content.entryId, ann.content.about]) assert.strictEqual(ann.clientData.related[id], true, id);
+      assert.strictEqual(ann.clientData.hdsSourceAnchor.eventId, ann.content.about);
+      assert.deepStrictEqual([ann.clientData.hdsSourceGrid, ann.clientData.hdsExtraction], [undefined, undefined], 'add only');
+    });
+  });
+
   describe('[COR-PRV] a value a contact checked: provenance on an add (4.64.0)', () => {
     const keys = require('../src/schemas/clientDataKeys');
     const doc = fs.readFileSync(path.join(__dirname, '../documentation/CORRECTIONS.md'), 'utf8');
@@ -241,7 +281,7 @@ describe('[COR] corrections of an entry', () => {
         '### A value a contact checked: provenance on an `add` (4.64.0)',
         '**never a grid without an anchor**',
         '**No row date anywhere.**',
-        'On a `change` or a `remove`, a reader ignores these keys',
+        'On a `change`, a `remove` or an `annotate`, a reader ignores these keys',
         '**No `sourceKey`, no candidate id.**',
         'only when the contact read a copy made from that attachment\'s bytes, unchanged',
         'copied as it is, `confirmedBy: contact` (never rewritten to `person`)',

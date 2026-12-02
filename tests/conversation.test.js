@@ -443,7 +443,7 @@ describe('[CNV] conversation', () => {
     it('[CNV-SHAPE-2] every kind has exactly these fields, and these required', () => {
       const SHAPES = {
         question: [['kind', 'about', 'code'], ['kind', 'about', 'code', 'candidateId', 'options', 'context']],
-        'proposed-value': [['kind', 'about', 'candidateId', 'printed', 'status', 'extraction'], ['kind', 'about', 'candidateId', 'replaces', 'printed', 'anchor', 'grid', 'column', 'proposal', 'status', 'reason', 'requestKey', 'askOneByOne', 'specimenImplied', 'extraction']],
+        'proposed-value': [['kind', 'about', 'candidateId', 'printed', 'status', 'extraction'], ['kind', 'about', 'candidateId', 'replaces', 'printed', 'anchor', 'grid', 'mismatch', 'column', 'proposal', 'status', 'reason', 'requestKey', 'askOneByOne', 'specimenImplied', 'extraction']],
         'proposed-document': [['kind', 'about', 'candidateId', 'proposal', 'status'], ['kind', 'about', 'candidateId', 'replaces', 'proposal', 'anchor', 'status', 'extraction']],
         answer: [['kind', 'inReplyTo', 'about', 'action'], ['kind', 'inReplyTo', 'about', 'action', 'candidateIds', 'option', 'time', 'timePrecision', 'basis', 'written', 'applied', 'note']]
       };
@@ -461,7 +461,7 @@ describe('[CNV] conversation', () => {
         assert.deepStrictEqual(Object.keys(branch(schema, k).properties), props, k + ' properties');
       }
       const ctx = branch(schema, 'question').properties.context;
-      assert.deepStrictEqual(Object.keys(ctx.properties), ['identity', 'dates', 'grid', 'column', 'anchor']);
+      assert.deepStrictEqual(Object.keys(ctx.properties), ['identity', 'dates', 'grid', 'column', 'anchor', 'printedDate', 'mismatches']);
       assert.deepStrictEqual([ctx.properties.column.required, Object.keys(ctx.properties.column.properties)], [['index'], ['index']]);
       assert.deepStrictEqual(strip(ctx.properties.column), strip(branch(schema, 'proposed-value').properties.column), 'a value\'s column is its question\'s');
       assert.deepStrictEqual(strip(ctx.properties.grid), strip(branch(schema, 'proposed-value').properties.grid));
@@ -474,7 +474,7 @@ describe('[CNV] conversation', () => {
       assert.deepStrictEqual(w.required, ['candidateId', 'eventId']);
       assert.deepStrictEqual(Object.keys(w.properties), ['candidateId', 'eventId']);
       const ALERT_SHAPES = {
-        'task-status': [['kind', 'about', 'status', 'attempt'], ['kind', 'about', 'status', 'attempt', 'counts', 'errorCode', 'holdCode']],
+        'task-status': [['kind', 'about', 'status', 'attempt'], ['kind', 'about', 'status', 'attempt', 'counts', 'errorCode', 'holdCode', 'progress']],
         notice: [['kind', 'code'], ['kind', 'code', 'about']],
         question: [['kind', 'eventId', 'about'], ['kind', 'eventId', 'about']],
         'proposed-values': [['kind', 'about', 'count'], ['kind', 'about', 'count']],
@@ -710,7 +710,7 @@ describe('[CNV] conversation', () => {
           for (const a of answers) assert.deepStrictEqual([a.time % 86400, a.timePrecision], [43200, 'day'], 'a day at 12:00 UTC');
         }
         if (m.code === 'which-row-date') {
-          assert.deepStrictEqual(Object.keys(m.context).sort(), ['anchor', 'grid'], 'its context is the box and its anchor, only');
+          assert.deepStrictEqual(Object.keys(m.context).filter((k) => k !== 'printedDate' && k !== 'mismatches').sort(), ['anchor', 'grid'], 'its context is the box and its anchor, its printed day and month and its mismatches (4.69.0), only');
           assert.ok(m.context.anchor.bbox, 'with its box');
           assert.strictEqual(m.candidateId ?? m.options, undefined, 'no candidate, no options');
           const about = messages.filter((x) => x.about === m.about);
@@ -824,7 +824,7 @@ describe('[CNV] conversation', () => {
       const flow = text.slice(flowAt, text.indexOf('(§ Notice and error codes)', flowAt));
       assert.deepStrictEqual(ending, ['no-result-found', 'several-sampling-dates', 'several-result-columns', 'grid-not-located', 'kind-not-read']);
       assert.deepStrictEqual([...flow.matchAll(/`([a-z0-9-]+)`/g)].map((m) => m[1]), ending, '§ The flow lists every ending notice');
-      assert.deepStrictEqual(errors, ['no-attachment', 'write-failed', 'reading-failed']);
+      assert.deepStrictEqual(errors, ['no-attachment', 'write-failed', 'reading-failed', 'not-accepted']);
       const validate = new AjvDraft04({ strict: false, logger: false }).compile(ALERT);
       for (const [code, about] of notices) {
         assert.ok(!code.startsWith('x-'), code + ' is a bare HDS code');
@@ -875,7 +875,11 @@ describe('[CNV] conversation', () => {
         for (const kind of kindsCell.match(/[a-z-]+/g)) {
           seen.push(kind);
           const props = ALERT.oneOf.find((b) => b.properties.kind.enum[0] === kind).properties;
-          for (const f of tuple.split(',').map((s) => s.trim())) assert.ok(props[f], `${kind} has ${f}`);
+          // a field of an object field (4.69.0: progress.step)
+          for (const f of tuple.split(',').map((s) => s.trim())) {
+            const [top, sub] = f.split('.');
+            assert.ok(props[top] && (sub === undefined || props[top].properties?.[sub]), `${kind} has ${f}`);
+          }
         }
       }
       assert.deepStrictEqual(seen.sort(), [...ALERT_KINDS].sort());
@@ -1043,6 +1047,87 @@ describe('[CNV] conversation', () => {
       const validate = new AjvDraft04({ strict: false, logger: false }).compile(ALERT);
       assert.ok(validate({ kind: 'task-status', about: DOC, status: 'on-hold', attempt: 1, holdCode: 'monthly-limit' }), JSON.stringify(validate.errors));
       assert.match(branch(ALERT, 'task-status').properties.holdCode.description, /monthly-limit/);
+    });
+  });
+
+  describe('[CNV-C89] a row\'s printed day and month, a written date that disagrees, a reading\'s progress, not-accepted (4.69.0)', () => {
+    const conv = () => fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+    const ROW_Q = { kind: 'question', about: GRID, code: 'which-row-date', context: { grid: { row: 2, column: 1 }, anchor: BOX } };
+    const NOT_READ_BOX = { kind: 'proposed-value', about: GRID, candidateId: 'g-nr-2-5', printed: { label: '5' }, grid: { row: 2, column: 5 }, anchor: BOX, status: 'unmapped', reason: 'not-read', extraction: EXTRACTION };
+
+    for (const [flavour, make] of FLAVOURS) {
+      it(`[CNV-C89-1] ${flavour}: context.printedDate and context.mismatches on a which-row-date, mismatch on a not-read box`, () => {
+        const validate = make().compile(eventTypesById(TYPE));
+        const ok = (c) => assert.ok(validate(c), JSON.stringify(validate.errors));
+        const ko = (c, why) => assert.ok(!validate(c), why);
+        const d = (dayOfMonth, month) => ({ dayOfMonth, month });
+        ok({ ...ROW_Q, context: { ...ROW_Q.context, printedDate: d(27, 10) } });
+        ok({ ...ROW_Q, context: { ...ROW_Q.context, printedDate: d(27, 10), mismatches: [{ column: 1, printedDate: d(27, 10), day: '2026-09-29' }] } });
+        ok({ ...NOT_READ_BOX, mismatch: { printedDate: d(3, 11), day: '2026-11-04' } });
+        ko({ ...ROW_Q, context: { ...ROW_Q.context, printedDate: { ...d(27, 10), year: 2026 } } }, 'never a year');
+        ko({ ...ROW_Q, context: { ...ROW_Q.context, printedDate: { dayOfMonth: 27 } } }, 'day and month, both');
+        ko({ ...ROW_Q, context: { ...ROW_Q.context, printedDate: d(32, 10) } }, 'a day of a month');
+        ko({ ...ROW_Q, context: { ...ROW_Q.context, printedDate: null } }, 'absent, never null');
+        ko({ ...ROW_Q, context: { ...ROW_Q.context, mismatches: [] } }, 'no empty list: left out');
+        ko({ ...ROW_Q, context: { ...ROW_Q.context, mismatches: [{ column: 1, printedDate: d(27, 10) }] } }, 'the day given, always');
+        ko({ ...NOT_READ_BOX, mismatch: { printedDate: d(3, 11), day: '4.11.2026' } }, 'a day, YYYY-MM-DD');
+      });
+    }
+
+    it('[CNV-C89-2] the rules: no year inferred, her year, mismatches only when handed back, never over CMC', () => {
+      const text = conv();
+      for (const s of [
+        'the question carries it in `context.printedDate`, `{ dayOfMonth, month }` (1 to 31, 1 to 12), never a year: a chart prints none, and the contact infers none.',
+        'the first date with that day and month on or after the day she gave for the row above\'s asked box',
+        'A pre-filled day is never an answer: she saves it, or changes it.',
+        'on a kept row, the box\'s `not-read` carries `mismatch`, `{ printedDate: { dayOfMonth, month }, day }`',
+        'on a row whose day is handed back (below), the rewritten question carries `context.mismatches`',
+        'an absent `context.mismatches` on a handed-back question says nothing of why.',
+        '`mismatch` is part of what a `not-read` box\'s `candidateId` derives from (R5)',
+        'her app shows it only while no answer on the question is later than the question\'s `modified`',
+        'with the same content (4.69.0: but for `context.mismatches`, set to the boxes whose written date disagrees with that day, or left out when none does)',
+        '| `question` `which-row-date` rewritten in place (4.66.0) | keep its content unchanged but for `context.mismatches` (4.69.0)',
+        '| `context.printedDate`, `context.mismatches`, `mismatch` (4.69.0) | ignored:'
+      ]) assert.ok(text.includes(s), s);
+      const schema = eventTypesById(TYPE);
+      const ctx = branch(schema, 'question').properties.context.properties;
+      const shape = (s) => strip({ ...s, description: undefined });
+      assert.deepStrictEqual(shape(ctx.printedDate), shape(ctx.mismatches.items.properties.printedDate), 'one shape of a written date');
+      assert.deepStrictEqual(shape(ctx.printedDate), shape(branch(schema, 'proposed-value').properties.mismatch.properties.printedDate));
+    });
+
+    it('[CNV-C89-3] progress: with reading only, a code and counts, the write limits, the duplicate key', () => {
+      const text = conv();
+      for (const s of [
+        '`grid-found` (a dated grid is located; `total`: the grid rows it will read, every page counted) or `rows-read` (`done` of `total` rows read so far); a third party\'s own steps start with `x-<vendor>-`.',
+        'at least 15 s after its previous status, at most 5 times per `attempt` and at most 10 times per document per 24 h',
+        'never on a read made for her answers (the state then stays `awaiting-answers`)',
+        'answer (an undated value does not, § A dated grid)',
+        'at equal `time` and `attempt` a status without `progress` wins.',
+        '| `task-status.progress` (4.69.0) | ignored: the plain `reading`',
+        '| `task-status` with `progress` (4.69.0) | have `status: reading`; `grid-found` carries `total`, `rows-read` carries `done` and `total`, `done` below `total` |'
+      ]) assert.ok(text.includes(s), s);
+      const cf = fs.readFileSync(path.join(__dirname, '../documentation/CUSTOM-FIELDS-AND-SYSTEM.md'), 'utf-8').replace(/\s+/g, ' ');
+      assert.ok(cf.includes('| `task-status` | `(kind, about, attempt, status, progress.step, progress.done)`'), 'two progress statuses of one attempt are not duplicates');
+      assert.ok(cf.includes('Of two alerts with one key, the latest by `time` is kept (4.69.0)'));
+      for (const [, make] of FLAVOURS) {
+        const validate = make().compile(ALERT);
+        assert.ok(validate({ kind: 'task-status', about: DOC, status: 'reading', attempt: 1, progress: { step: 'grid-found', total: 12 } }), JSON.stringify(validate.errors));
+        assert.ok(validate({ kind: 'task-status', about: DOC, status: 'reading', attempt: 1, progress: { step: 'rows-read', done: 4, total: 12 } }), JSON.stringify(validate.errors));
+        assert.ok(validate({ kind: 'task-status', about: DOC, status: 'reading', attempt: 1, progress: { step: 'x-acme-pages-read', done: 1, total: 3 } }), 'a vendor step');
+        assert.ok(!validate({ kind: 'task-status', about: DOC, status: 'reading', attempt: 1, progress: { done: 4, total: 12 } }), 'a step, always');
+        assert.ok(!validate({ kind: 'task-status', about: DOC, status: 'reading', attempt: 1, progress: { step: 'Row 4 of 12' } }), 'a code, never a message');
+        assert.ok(!validate({ kind: 'task-status', about: DOC, status: 'reading', attempt: 1, progress: { step: 'rows-read', done: 4, total: 12, day: '2026-10-27' } }), 'counts only (R6)');
+      }
+    });
+
+    it('[CNV-C89-4] not-accepted: its own code, never which or why; a share again restarts every other error', () => {
+      const text = conv();
+      const row = text.slice(text.indexOf('| `not-accepted` |'), text.indexOf('A share of the document again after an `error`'));
+      assert.match(row, /It says neither which rule nor why \(R6\)\./);
+      assert.match(row, /it posts `error` \/ `not-accepted` again \(no `received`, no `reading`\), at most twice per 24 h per document\./);
+      assert.match(row, /A contact before 4\.69\.0 sends `no-attachment` instead\./);
+      assert.ok(text.includes('A share of the document again after an `error` starts its work again (4.69.0): the contact reads it anew, its attempts counted from 1, whatever the error, `not-accepted` apart (above).'));
     });
   });
 

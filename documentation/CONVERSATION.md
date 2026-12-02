@@ -10,7 +10,8 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 `ready`; 4.33.0 the status `on-hold`; 4.36.0 a dated grid, § A dated grid; 4.39.0 a table read per column; 4.45.0 four
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
-4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -108,6 +109,19 @@ supersedes it (R4). A contact does not alternate `on-hold` and `reading` while i
 least once per 24 h while it lasts (its own copy is deleted within 24 h, R10), and any current status at most twice per
 24 h per document. A contact whose schema is older than 4.33.0 cannot write it and posts `received`.
 
+**`progress` (4.69.0): how far a reading has gone.** While it reads, a contact may post `reading` again with `progress`,
+`{ step, done?, total? }`: a step code and counts, never what was read (R6). `step` is an open code, whose unit `done`
+and `total` count: `grid-found` (a dated grid is located; `total`: the grid rows it will read, every page counted) or
+`rows-read` (`done` of `total` rows read so far); a third party's own steps start with `x-<vendor>-`. A step a reader
+does not know is shown as the plain `reading`. Each one is a write on both accounts (the contact's own account receives
+the copies of every person it reads for), so a contact posts it only on a change of `step` or of `done`, at least 15 s
+after its previous status, at most 5 times per `attempt` and at most 10 times per document per 24 h; never one that says
+everything was read (`done` equal to `total`: the status that follows says it), never on a read made for her answers
+(the state then stays `awaiting-answers`), and never while a question or a proposed value of the document waits for her
+answer (an undated value does not, § A dated grid). These statuses are not counted in the twice-per-24-h limit above.
+`progress` appears with `reading` only; a later status without it supersedes it (R4), and at equal `time` and `attempt`
+a status without `progress` wins.
+
 ## `message/hds-conversation-v1`
 
 One event per item, on a child of `conversation-items`. `content.kind` discriminates; each kind is a closed object
@@ -117,8 +131,8 @@ only). Every event carries `about` (the document's event id) and
 
 | `kind` | Child | Written by | Content |
 |---|---|---|---|
-| `question` | `received` | the contact | `about`, `code`, `candidateId?`, `options?` (codes), `context?` (`identity?`, `dates?`, `grid?`, `column?`, `anchor?`) |
-| `proposed-value` | `received` | the contact | `about`, `candidateId`, `replaces?` (the candidateId it replaces), `printed` (`label`, `value` (absent only with reason `not-read`, 4.36.0), `unit?`, `refRange?`, `flag?`, `section?`, `samplingTime?`: the line as printed; `samplingTime` is the time printed over the value's column, normalised to `HH:MM`, display only), `anchor?` (`hdsSourceAnchor`, with `eventId` = `about`), `grid?` (`row`, `column`, 4.36.0: § A dated grid), `column?` (`index`, 4.39.0: § A table read per column), `proposal?` (`itemKey`, `type`, `content`, `time?`, `clientData?`: the event proposed), `status` (`clear`, `check`, `unmapped`, `unit-missing`, `kept-aside`), `reason?`, `requestKey?`, `askOneByOne?`, `specimenImplied?`, `extraction` (`engine`, `engineVersion`, `kbVersion`, `backend`) |
+| `question` | `received` | the contact | `about`, `code`, `candidateId?`, `options?` (codes), `context?` (`identity?`, `dates?`, `grid?`, `column?`, `anchor?`, `printedDate?` and `mismatches?` (4.69.0)) |
+| `proposed-value` | `received` | the contact | `about`, `candidateId`, `replaces?` (the candidateId it replaces), `printed` (`label`, `value` (absent only with reason `not-read`, 4.36.0), `unit?`, `refRange?`, `flag?`, `section?`, `samplingTime?`: the line as printed; `samplingTime` is the time printed over the value's column, normalised to `HH:MM`, display only), `anchor?` (`hdsSourceAnchor`, with `eventId` = `about`), `grid?` (`row`, `column`, 4.36.0: § A dated grid), `mismatch?` (on a `not-read` box, 4.69.0: § A dated grid), `column?` (`index`, 4.39.0: § A table read per column), `proposal?` (`itemKey`, `type`, `content`, `time?`, `clientData?`: the event proposed), `status` (`clear`, `check`, `unmapped`, `unit-missing`, `kept-aside`), `reason?`, `requestKey?`, `askOneByOne?`, `specimenImplied?`, `extraction` (`engine`, `engineVersion`, `kbVersion`, `backend`) |
 | `proposed-document` (4.26.0) | `received` | the contact | `about`, `candidateId`, `replaces?`, `proposal` (at least one of `documentKind`, a `documentKinds` key, and `time` with `timePrecision`: `day`, `month`, `year`), `anchor?` (where the date is printed), `status` (`clear`, `check`), `extraction?` (§ A document's date and kind) |
 | `answer` | `sent` | the person's app | `inReplyTo`, `about`, `action` (`confirm`, `correct`, `not-mine`, `skip`, `choose`, `request-item`, `duplicate`), `candidateIds?`, `option?`, `time?`, `timePrecision?` (`day`, `month`, `year`, `unknown`), `basis?` (`profile-match`, `existing-value`, `not-pending`), `written?` (`[{ candidateId, eventId }]`), `applied?` (`time`, `kind`: on a proposed document, 4.26.0), `note?` (plain text, at most 1000 characters, 4.26.0: § Her note) |
 
@@ -228,6 +242,26 @@ looks like an empty day.
   her monitor's): that day + (its asked column − 1). The first row of any other page is never pre-filled. A known
   limit: days at the end of a row with no value proposed (only a date or a stamp) are not counted, so the day is then
   early. Every row with a value is asked, also one whose cycle continues from the row above.
+- **The printed day and month (4.69.0).** When the asked box has a written date the contact read, the question carries it in
+  `context.printedDate`, `{ dayOfMonth, month }` (1 to 31, 1 to 12), never a year: a chart prints none, and the contact infers
+  none. Absent (never `null`) when the box has no written date, or the contact could not read it whole, or does not trust it.
+  Her app may pre-fill the day from it, the year being hers, and every app computes the year the same way: the first date with
+  that day and month on or after the day she gave for the row above's asked box (when that row has a `confirm` that counts),
+  else the latest such date not after today, her device's day; nothing is pre-filled when that day does not exist in the year
+  found (a 29.02, or a misread 31.02). A pre-filled day is never an answer: she saves it, or changes it. Where both apply,
+  this day wins over the day that follows the row above; a disagreement between them is hers to settle, on her document. On
+  a handed-back question, the printed day and month may be pre-filled, never the day that was not kept.
+- **A written date that disagrees (4.69.0).** When her day gives a box a day whose day and month are not the box's written
+  date, the contact says which box, what was read and the day given, in the item she sees next: on a kept row, the box's
+  `not-read` carries `mismatch`, `{ printedDate: { dayOfMonth, month }, day }` (`day`: the day her answer gives the box,
+  `YYYY-MM-DD`); on a row whose day is handed back (below), the rewritten question carries `context.mismatches`, a list of
+  such entries, each with the box's `column`. A box that would fall after today, or a row handed back because two rows
+  overlap, carries none: an absent `context.mismatches` on a handed-back question says nothing of why. `mismatch` is part
+  of what a `not-read` box's `candidateId` derives from (R5): a box whose `mismatch` appears, changes or goes is another
+  candidate, which replaces the box's earlier one at once (one candidate per record, below). `context.mismatches` speaks of
+  the `confirm` the rewrite voided: her app shows it only while no answer on the question is later than the question's
+  `modified`, and the contact never rewrites the question to clear it. Her app shows both with the box's crop; it never
+  computes them. An app before 4.69.0 ignores both (R8).
 - **Never a date for the whole document.** On a document with a `which-row-date`, the contact asks no `which-date`, and writes no
   value with `proposal.time` before her `confirm` of its row; her app takes a value's day from `proposal.time` only (§ Writing a value). A document's
   own date never dates a value.
@@ -237,14 +271,15 @@ looks like an empty day.
   (R10); after that she shares the document again.
 - **A day handed back (4.66.0).** A `confirm` the contact cannot keep (boxes of the row whose written date contradicts
   it or that fall after today: more than one, or more than 10 % of the row's boxes with a value; two rows that overlap
-  or run backwards): the contact rewrites the row's question in place, with the same content, so her answer is void
+  or run backwards): the contact rewrites the row's question in place, with the same content (4.69.0: but for
+  `context.mismatches`, set to the boxes whose written date disagrees with that day, or left out when none does), so her answer is void
   (R3: the question was modified after the answer) and the question waits again; the row's values stay, or go back to,
   undated (the same `candidateId`s as before its day). The contact rewrites only after reading her latest answer on the
   question; every earlier answer on it is void too, a `skip` and a kept `confirm` included; it checks that the question's
   `modified` is later than that answer's `created`. Never on a row with a written value: its question is not
   rewritten. Her app tells a handed-back question from one never answered by her latest `confirm` on it, now void, and
   may say which day was not kept. One box of a kept row whose own day is in doubt (its written date, or after today)
-  stays `not-read`. Before 4.66.0 the contact wrote such a row's boxes as `not-read`; a reader meeting that shape (an
+  stays `not-read` (4.69.0: with `mismatch` when its written date disagrees). Before 4.66.0 the contact wrote such a row's boxes as `not-read`; a reader meeting that shape (an
   answered question, the row's boxes all `not-read`, no value dated) shows the day as not kept.
 - **She changes the day.** Until a value of the row is in a `written`, a later `confirm` replaces the earlier: the contact
   proposes the row again (other days, so other `candidateId`s) and deletes the row's earlier candidates that are not
@@ -334,12 +369,13 @@ shown, not answerable.
 | `is-this-yours` | none | none | `identity?`, `anchor?` | `confirm` (+ `basis?`), `not-mine`, `skip` |
 | `which-document-kind` (4.26.0) | MUST: a `proposed-document` | MUST: 2 to 8 `documentKinds` keys | none | `choose` (+ `option`), `skip` |
 | `which-document-date` (4.26.0) | MUST: a `proposed-document` | none | `dates?` | `confirm` (+ `timePrecision`, `time` unless `unknown`), `skip` |
-| `which-row-date` (4.36.0) | none | none | MUST: `grid` and `anchor`, only | `confirm` (+ `time`, `timePrecision: day`), `skip` |
+| `which-row-date` (4.36.0) | none | none | MUST: `grid` and `anchor`; MAY: `printedDate`, and `mismatches` once handed back (4.69.0); nothing else | `confirm` (+ `time`, `timePrecision: day`), `skip` |
 | `which-column-date` (4.39.0) | none | none | MUST: `column` and `anchor`, only | `confirm` (+ `time`, `timePrecision: day`), `skip` |
 | `which-page-date` (4.49.0) | none | none | MUST: `anchor`, only | `confirm` (+ `time`, `timePrecision: day`), `skip` |
 
 - `context.identity` appears on `is-this-yours` only, `context.anchor` on `is-this-yours`, `which-row-date`, `which-column-date`
-  and `which-page-date` (4.49.0) only, `context.grid` on `which-row-date` only (4.36.0), `context.column` on `which-column-date` only (4.39.0), `context.dates` on
+  and `which-page-date` (4.49.0) only, `context.grid`, `context.printedDate` and `context.mismatches` on `which-row-date` only
+  (4.36.0, 4.69.0), `context.column` on `which-column-date` only (4.39.0), `context.dates` on
   `which-date` and `which-document-date` only. The
   anchor of `is-this-yours` points at where the identity block is printed, for her app's anchored view of her own copy of the document;
   a date points at where it is printed with its own `context.dates[].anchor` (4.47.0).
@@ -458,7 +494,10 @@ The schema cannot express conditions between fields, so writers check them befor
 | `question` `which-page-date` (4.49.0) | carry `context.anchor` with `attachmentId` and `page`, and no other context; be the only one of its document for that attachment and page; be on a document with no `which-date`, `which-row-date` or `which-column-date` question |
 | `proposed-value` on a document with a `which-page-date` question (4.49.0) | carry `anchor` (`attachmentId`, `page`), never `grid` or `column`; when it has a `proposal`, `proposal.time` at 12:00 UTC with `hdsTimePrecision: day`; on an asked page, be written only after her `confirm`, with her day |
 | `proposed-value` on a document with a `which-row-date` question, `not-read` apart | carry `grid` and `anchor`; `proposal.time` (12:00 UTC, `hdsTimePrecision: day`) only once the question of its attachment, page and `grid.row` has her `confirm` that counts, and then the day of the answer the row was dated with (her latest `confirm` that counts; once a value of the row is in a `written`, the day those values carry) plus the value's `grid.column` minus the question's; otherwise no `proposal.time` and no `hdsTimePrecision` (an undated value, 4.66.0) |
-| `question` `which-row-date` rewritten in place (4.66.0) | keep its content unchanged, and be rewritten only to hand back a `confirm` the contact cannot keep (§ A dated grid) |
+| `question` `which-row-date` rewritten in place (4.66.0) | keep its content unchanged but for `context.mismatches` (4.69.0), and be rewritten only to hand back a `confirm` the contact cannot keep (§ A dated grid) |
+| `question` `which-row-date` with `context.printedDate` (4.69.0) | carry the day and month written in the box of `context.grid`, as read, both; no year |
+| `context.mismatches` (4.69.0), `mismatch` (4.69.0) | be on a `which-row-date` handed back, or on a `not-read` box of a row her day dated, respectively; each entry names a box of that row whose written date (`printedDate`) is not the day and month of `day`, the day the `confirm` it speaks of gives it; at most one entry per `column`; a `not-read` box with `mismatch` has a `candidateId` derived from it too (R5) |
+| `task-status` with `progress` (4.69.0) | have `status: reading`; `grid-found` carries `total`, `rows-read` carries `done` and `total`, `done` below `total` |
 | `proposed-value` on a document with a `which-column-date` question | carry `column`, never `grid`; when it has a `proposal`, `proposal.time` at 12:00 UTC with `hdsTimePrecision: day` |
 | `answer` to a `which-row-date`, `which-column-date` or `which-page-date` question with `confirm` | carry `time` at 12:00 UTC and `timePrecision: day` |
 | `proposed-value` with reason `not-read` (4.36.0) | have `status: unmapped`, carry `grid` and `anchor` with its `bbox`, and no `printed.value`, `proposal` or `requestKey` |
@@ -481,7 +520,7 @@ cores do not validate `hds`, so every writer validates against it.
 
 | `hds.kind` | Direction | `hds` fields |
 |---|---|---|
-| `task-status` | contact → person | `about`, `status` (`received`, `reading`, `on-hold` (4.33.0), `awaiting-answers`, `done`, `error`), `attempt` (from 1, a label), `counts?` (`proposed`, `questions`, `keptAside`, `dropped`, `notRead` (4.36.0)), `errorCode?` (with `error`, MUST), `holdCode?` (with `on-hold` only, 4.60.0) |
+| `task-status` | contact → person | `about`, `status` (`received`, `reading`, `on-hold` (4.33.0), `awaiting-answers`, `done`, `error`), `attempt` (from 1, a label), `counts?` (`proposed`, `questions`, `keptAside`, `dropped`, `notRead` (4.36.0)), `errorCode?` (with `error`, MUST), `holdCode?` (with `on-hold` only, 4.60.0), `progress?` (`step`, `done?`, `total?`: with `reading` only, 4.69.0, § The flow) |
 | `notice` | contact → person | `code`, `about?` (a document event id) |
 | `question` | contact → person | `eventId` (the question event), `about` |
 | `proposed-values` | contact → person | `about`, `count` (from 1): a wake-up, her app lists the `received` child by `about` and never trusts `count`; also sent for a `proposed-document` (4.26.0), counted in `count` (the fixed words are not rendered, R12) |
@@ -523,6 +562,10 @@ the first `ready` of a relationship. An app that does not know the code shows th
 | `no-attachment` | The shared document has no attachment, or none of a type the contact reads. Not retried. |
 | `write-failed` | The contact could not write its items on the person's account. |
 | `reading-failed` | The document has an attachment of a type the contact reads, but fetching or reading it failed. The contact retries on its own: a later `task-status` (another `attempt`) supersedes the error (R4), and the person has nothing to do. The error stands once the contact stops retrying. A contact still retrying posts a status within 24 h of the error: past that, the error is final for her notes (§ Her note). |
+| `not-accepted` | The contact does not accept this document: it is one the contact is set never to read (4.69.0). Nothing of it is read, nothing is proposed. Not retried. A share of it again is checked again: while the contact still does not accept it, it posts `error` / `not-accepted` again (no `received`, no `reading`), at most twice per 24 h per document. It says neither which rule nor why (R6). Not `no-attachment` (the file is there, of a type it reads), not the notice `kind-not-read` (a kind of document it recognises and does not read). A contact before 4.69.0 sends `no-attachment` instead. |
+
+A share of the document again after an `error` starts its work again (4.69.0): the contact reads it anew, its attempts
+counted from 1, whatever the error, `not-accepted` apart (above).
 
 | `task-status.holdCode` (4.60.0, with `on-hold` only) | Meaning |
 |---|---|
@@ -555,7 +598,7 @@ this type outside the relationship's two children.
   her), and is refused once the document is `not-mine`.
 - A proposed value, a proposed document or a question that has an answer is never updated (R5 says when a re-read
   writes a new one). One exception (4.66.0): a `which-row-date` whose `confirm` the contact cannot keep is rewritten in
-  place, unchanged, to void that answer (§ A dated grid, a day handed back).
+  place, unchanged but for `context.mismatches` (4.69.0), to void that answer (§ A dated grid, a day handed back).
 - An answer covers `inReplyTo`, each of its `candidateIds`, and the question's `candidateId`. It is void when any event
   it covers was modified after the answer was created (that event's `modified` is later than the answer's
   `created`). Just before writing, her app re-reads what an answer covers and does not write if one changed since it
@@ -612,14 +655,17 @@ record and the proposal: the same on every re-read while the proposal is the sam
 written again in place; a candidate found in an answer's `written` is never proposed again (this is why her answers
 stay on `sent`). An answer counts once per `candidateId`, until a `written` entry settles it (§ Answers). The record
 includes the column of a report printing one value column per day: two columns of one row are two candidates, even
-with equal values on one day. In a dated grid it is the box and the item (4.36.0). The contact knows a candidate is written from
+with equal values on one day. In a dated grid it is the box and the item (4.36.0); a `not-read` box's `candidateId` also
+derives from its `mismatch` (4.69.0), so a box whose `mismatch` appears, changes or goes is a new candidate, never an
+update of one she may have answered. The contact knows a candidate is written from
 `answer.written`; her app knows it from the value's `sourceKey` (§ Writing a value). A `proposed-document`'s
 `candidateId` derives from the document, its attachment and the proposal, the same way.
 
 **R6. Never over CMC.** No alert, no chat message of the contact and no alert `title` or `body` carries a value, a
 printed line, a name, a birth date, a date or a time of the document, an item key, a document kind, a stream id, free
 text from a model or her `note`. They
-carry kinds, event ids, codes and counts. What the document prints is only on the person's account: in
+carry kinds, event ids, codes and counts (4.69.0: a reading's `progress` is a step code and counts; that a dated grid
+of so many rows was found is said, as `grid-not-located` says one was not). What the document prints is only on the person's account: in
 `proposed-value.printed`, `question.context`, and the values her app writes.
 
 **R7. Some lines never become items.** Identity fields, a practitioner's name, administrative and other non-clinical
@@ -653,6 +699,8 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 | `timePrecision`, `proposal.clientData.hdsTimePrecision` | absent |
 | `proposal.clientData.hdsInterpretation` | absent |
 | `notice.code`, `task-status.errorCode` | a generic text |
+| `task-status.progress` (4.69.0) | ignored: the plain `reading`; a `step` it does not know, the same |
+| `context.printedDate`, `context.mismatches`, `mismatch` (4.69.0) | ignored: an app before 4.69.0 pre-fills nothing from the box and says nothing of a written date |
 | `task-status.holdCode` (4.60.0) | absent: the generic on-hold text; on a status other than `on-hold`, ignored; a code it does not know (`monthly-limit` before 4.67.0): the generic on-hold text |
 | an option code (`question.options`) | not selectable |
 | `proposed-document.proposal.documentKind` | the proposal is not confirmable |

@@ -4110,6 +4110,76 @@
                       "maxItems": 4
                     }
                   }
+                },
+                "printedDate": {
+                  "description": "which-row-date only (4.69.0): the day and month written in the asked box (context.grid), as read, never a year. Absent (never null) when the box has no written date, or the contact could not read it whole, or does not trust it. Her app may pre-fill them; the year is hers. See documentation/CONVERSATION.md.",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "dayOfMonth",
+                    "month"
+                  ],
+                  "properties": {
+                    "dayOfMonth": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 31
+                    },
+                    "month": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12
+                    }
+                  }
+                },
+                "mismatches": {
+                  "description": "which-row-date handed back only (4.69.0): the boxes of the row whose written date is not the day her latest confirm gives them. See documentation/CONVERSATION.md.",
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 99,
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "required": [
+                      "column",
+                      "printedDate",
+                      "day"
+                    ],
+                    "properties": {
+                      "column": {
+                        "description": "The box's printed column number, on the question's row.",
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 99
+                      },
+                      "printedDate": {
+                        "description": "The day and month written in the box, as read.",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "dayOfMonth",
+                          "month"
+                        ],
+                        "properties": {
+                          "dayOfMonth": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 31
+                          },
+                          "month": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 12
+                          }
+                        }
+                      },
+                      "day": {
+                        "description": "The day her answer gives the box.",
+                        "type": "string",
+                        "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+                      }
+                    }
+                  }
                 }
               }
             }
@@ -4295,6 +4365,43 @@
                   "type": "integer",
                   "minimum": 1,
                   "maximum": 99
+                }
+              }
+            },
+            "mismatch": {
+              "description": "A not-read box of a dated row only (4.69.0): its written date disagrees with the day her answer gives it, so the box is not proposed. Part of what the box's candidateId derives from. See documentation/CONVERSATION.md.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "printedDate",
+                "day"
+              ],
+              "properties": {
+                "printedDate": {
+                  "description": "The day and month written in the box, as read.",
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "dayOfMonth",
+                    "month"
+                  ],
+                  "properties": {
+                    "dayOfMonth": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 31
+                    },
+                    "month": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 12
+                    }
+                  }
+                },
+                "day": {
+                  "description": "The day her answer gives the box.",
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
                 }
               }
             },
@@ -6473,7 +6580,7 @@
       }
     },
     "correction/entry-v1": {
-      "description": "A professional's correction of one entry of the person's record: a contact holding a CMC relationship (an instructor, a clinician) says that an entry should have been different (change), should exist (add) or should not exist (remove), with an optional comment. The entry itself is never changed by the contact: she applies a correction with her own app if she wants. Written by the contact on its own corr- child of entry-corrections, never updated (superseded by a new one naming it in replaces, withdrawn by trashing it). event.time is the corrected entry's time (for add, the moment the missing entry is about), so a timeline places it next to the entry; readers join it to the entry by entryId, never by time. Every event id in content is mirrored in clientData.related.<eventId> (documentation/PROVENANCE.md). Conditions the schema cannot express (which fields go with which kind, the item checks) are in documentation/CORRECTIONS.md.",
+      "description": "A professional's correction of one entry of the person's record: a contact holding a CMC relationship (an instructor, a clinician) says that an entry should have been different (change), should exist (add) or should not exist (remove), with an optional comment, or remarks on an entry without correcting it (annotate, 4.69.0: the comment alone). The entry itself is never changed by the contact: she applies a correction with her own app if she wants (an annotate is never applied: shown beside the entry as a remark from the role, never as a correction). Written by the contact on its own corr- child of entry-corrections, never updated (superseded by a new one naming it in replaces, withdrawn by trashing it). event.time is the corrected entry's time (for add, the moment the missing entry is about), so a timeline places it next to the entry; readers join it to the entry by entryId, never by time. Every event id in content is mirrored in clientData.related.<eventId> (documentation/PROVENANCE.md). Conditions the schema cannot express (which fields go with which kind, the item checks) are in documentation/CORRECTIONS.md.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -6483,12 +6590,13 @@
       ],
       "properties": {
         "kind": {
-          "description": "change: the entry entryId should have been corrected. add: there is no entry, one should exist (corrected). remove: the entry entryId should not exist.",
+          "description": "change: the entry entryId should have been corrected. add: there is no entry, one should exist (corrected). remove: the entry entryId should not exist. annotate (4.69.0): a remark on the entry entryId, in comment; the entry stays as it is, nothing is corrected or applied.",
           "type": "string",
           "enum": [
             "change",
             "add",
-            "remove"
+            "remove",
+            "annotate"
           ]
         },
         "authorRole": {
@@ -6513,13 +6621,13 @@
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
         "entryId": {
-          "description": "With change and remove: the id of the corrected event. Mirrored in clientData.related.<entryId>.",
+          "description": "With change, remove and annotate: the id of the corrected (or remarked) event. Mirrored in clientData.related.<entryId>.",
           "type": "string",
           "maxLength": 64,
           "pattern": "^[a-zA-Z0-9_-]+$"
         },
         "entryModified": {
-          "description": "With change and remove: the entry's modified (Unix seconds) as the writer saw it, so a reader tells that the entry changed since.",
+          "description": "With change, remove and annotate: the entry's modified (Unix seconds) as the writer saw it, so a reader tells that the entry changed since.",
           "type": "number"
         },
         "corrected": {
@@ -6606,7 +6714,7 @@
           }
         },
         "comment": {
-          "description": "The author's explanation, shown to every reader of the correction. Markdown when the event's clientData.hdsTextFormat is text/markdown (PROVENANCE.md), else plain text.",
+          "description": "The author's explanation, shown to every reader of the correction; with annotate (4.69.0), required: the remark itself. Markdown when the event's clientData.hdsTextFormat is text/markdown (PROVENANCE.md), else plain text.",
           "type": "string",
           "minLength": 1,
           "maxLength": 4000

@@ -354,7 +354,7 @@ Written by the sender on its own `<scope>:collectors:<peerSlug>` stream; the plu
 
 | `hds.kind` | Direction | `hds` fields | Meaning |
 |---|---|---|---|
-| `task-status` | contact → person | `about`, `status`, `attempt`, `counts?`, `errorCode?` | The state of the contact's work on one document. |
+| `task-status` | contact → person | `about`, `status`, `attempt`, `counts?`, `errorCode?`, `holdCode?` (4.60.0), `progress?` (4.69.0) | The state of the contact's work on one document. |
 | `notice` | contact → person | `code`, `about?` | A message the person's app renders from its code. |
 | `question` | contact → person | `eventId`, `about` | A question event was written on her `received` child. |
 | `proposed-values` | contact → person | `about`, `count` | `count` proposed-value events for that document were written on her `received` child. |
@@ -367,7 +367,8 @@ Written by the sender on its own `<scope>:collectors:<peerSlug>` stream; the plu
 - `status` is one of `received`, `reading`, `on-hold` (4.33.0), `awaiting-answers`, `done`, `error`; the state of a document
   is its latest `task-status` by alert `time`, `attempt` (from 1) only labelling it and breaking a tie: a contact that restarts may
   not know the last attempt. `counts` holds `proposed`, `questions`, `keptAside`, `dropped`, `notRead` (4.36.0), integers only.
-  `errorCode` is a code, MUST with `error`. `notice.code` and `errorCode` are codes, bare for HDS's and `x-<vendor>-`
+  `errorCode` is a code, MUST with `error`. `progress` (4.69.0, with `reading` only) is `{ step, done?, total? }`, a code
+  and counts (CONVERSATION.md § The flow). `notice.code` and `errorCode` are codes, bare for HDS's and `x-<vendor>-`
   for a third party's (CONVERSATION.md § Notice and error codes).
 - `proposed-values` is a wake-up only: the person's app lists the `received` child by `about` and never trusts
   `count` (which only says how many the batch held).
@@ -388,10 +389,13 @@ inside the relationship (CONVERSATION.md R11). A duplicate (two devices) shows o
 
 | `hds.kind` | Duplicate key |
 |---|---|
-| `task-status` | `(kind, about, attempt, status)`; the state is still the latest by `time` |
+| `task-status` | `(kind, about, attempt, status, progress.step, progress.done)` (the last two absent without `progress`, 4.69.0); the state is still the latest by `time` |
 | `notice` | `(kind, code, about)` |
 | `question`, `answer` | `(kind, eventId)` |
 | `proposed-values` | `(kind, about)`: a wake-up, the items are listed from the child |
+
+Of two alerts with one key, the latest by `time` is kept (4.69.0): a document shared again after an `error` is read
+again from `attempt` 1, and its new `received` must not fold into the first one's.
 
 A pointer whose event is gone shows as no longer available. The sender's own copy (no `from`) is its record of what
 it sent, deleted with the rest (CONVERSATION.md R10).
