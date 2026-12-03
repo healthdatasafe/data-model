@@ -359,8 +359,9 @@ Written by the sender on its own `<scope>:collectors:<peerSlug>` stream; the plu
 | `question` | contact → person | `eventId`, `about` | A question event was written on her `received` child. |
 | `proposed-values` | contact → person | `about`, `count` | `count` proposed-value events for that document were written on her `received` child. |
 | `answer` | person → contact | `eventId`, `inReplyTo`, `about` | Her answer event was written on her `sent` child. |
+| `service-state` (4.75.0) | contact → person | `state`, `version`, `reason?`, `what?`, `scope?`, `until?` | What the contact can be asked in this relationship now, about no document (CONVERSATION.md § What the contact can be asked now). |
 
-- `about` is always the event id of a document shared in the relationship; `eventId` and `inReplyTo` are event ids
+- `about` (a `service-state` has none) is always the event id of a document shared in the relationship; `eventId` and `inReplyTo` are event ids
   on the person's account. Every id matches `^[a-zA-Z0-9_-]+$`, at most 64 characters. The `hds` block is closed per
   kind and published as `json-schemas/hds-conversation-alert.json`; every writer validates against it (the cores do
   not validate `hds`).
@@ -383,6 +384,7 @@ Written by the sender on its own `<scope>:collectors:<peerSlug>` stream; the plu
 | `question` | Question / Question | Your contact asks you a question. / Votre contact vous pose une question. |
 | `proposed-values` | Proposed values / Valeurs proposées | Your contact proposes values read from a document. Please check them. / Votre contact propose des valeurs lues dans un document. Merci de les vérifier. |
 | `answer` | Answer / Réponse | The person answered. / La personne a répondu. |
+| `service-state` | Service update / État du service | Your contact updated what it can do now. / Votre contact a mis à jour ce qu'il peut faire en ce moment. |
 
 **Reading.** A reader keeps only alerts carrying `content.from` (stamped on delivery) and resolves each pointer only
 inside the relationship (CONVERSATION.md R11). A duplicate (two devices) shows once, keyed per kind:
@@ -393,6 +395,7 @@ inside the relationship (CONVERSATION.md R11). A duplicate (two devices) shows o
 | `notice` | `(kind, code, about)` |
 | `question`, `answer` | `(kind, eventId)` |
 | `proposed-values` | `(kind, about)`: a wake-up, the items are listed from the child |
+| `service-state` | `(kind, version)`: the state is the one with the highest `version` |
 
 Of two alerts with one key, the latest by `time` is kept (4.69.0): a document shared again after an `error` is read
 again from `attempt` 1, and its new `received` must not fold into the first one's.
