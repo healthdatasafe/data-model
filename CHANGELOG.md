@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.74.1] - 2026-12-03
+
+Patch: notes only. No key, event type, code, unit or label changes.
+
+- TSI `devNotes`: why LOINC 30567-2 stays with IU/L, and which code the index form would take (B-2026-12-03-15).
+- MEDICATION.md § Which row: the route spellings as datasets-service maps them (B-2026-12-03-13).
+
 ## [4.74.0] - 2026-12-03
 
 ### Added: a second unit on seven lab items (B-2026-11-19-2, A-8)
