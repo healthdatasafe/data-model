@@ -131,6 +131,9 @@ makes a document readable by a SMART on FHIR app as one `DocumentReference` whos
 - **Files:** the facade serves `Binary/<eventId>.<fileId>` by streaming the Pryv attachment with its own exchanged
   token, under the same grant as the DocumentReference. The Pryv `readToken` (a credential, on the account's host)
   never reaches an app. In an export file the `url` is relative (`Binary/…`) and the file is not embedded.
+  On an event that carries `clientData.hdsChartPrep` (whatever its `v`): the first attachment only; the other files are
+  derived from it and are neither a `content[]` nor served as `Binary`
+  ([DOCUMENTS.md](DOCUMENTS.md#a-chart-photo-prepared-on-the-device-4760)).
 - **Not rendered:** `encounterId` (no Encounter resource), `pages`, and whether another document supersedes this one
   (a reader would need a second query; the stored `status` is rendered as it is). `uniqueId` is not rendered yet; it
   maps to `masterIdentifier` as it is, once the renderer has a release that reads it (plan 115).
@@ -490,6 +493,75 @@ writes it as a placeholder, stored as one: the "held for review" state above, on
   document". The flag is what tells a 4.26.0 reader otherwise.
 - **Not retroactive.** A document added before 4.26.0 carries no flag: its date and kind are hers, and nothing is ever
   proposed onto it.
+
+### A chart photo prepared on the device (4.76.0)
+
+An app may check the photo of a paper chart on the device before it is sent, and add a straightened copy of it. It is one
+`file/xds-v1` event with the content of its kind, up to three attachments, and `clientData.hdsChartPrep` to name them.
+
+| Role | File name | Type | What it is |
+|---|---|---|---|
+| `original` | `chart.jpg` | image/jpeg | The photo as the app uploads it: upright, encoded again, no camera metadata. Always the first attachment |
+| `reprocessed` | `chart-reprocessed.jpg` | image/jpeg | The same photo, turned and straightened |
+| `payload` | `chart-prep.json` | application/json | Where the lines of the printed grid are in the pictures. One JSON object, at most 64 kB |
+
+```json
+{
+  "streamIds": ["my-app-charts"],
+  "type": "file/xds-v1",
+  "clientData": {
+    "hdsChartPrep": {
+      "v": 1,
+      "lib": "hds-chart-prep@0.1.0",
+      "files": { "original": "chart.jpg", "reprocessed": "chart-reprocessed.jpg", "payload": "chart-prep.json" },
+      "check": { "status": "ok", "codes": [] }
+    }
+  }
+}
+```
+
+- **The original is the first attachment and the only one a reader must understand.** A reader that does not know the key
+  shows and reads the first attachment. The two others are made from it: they are not pages, and never replace it. A
+  position in the document (`hdsSourceAnchor`) is in the original.
+- **A role is one attachment, by its name.** It counts only when exactly one attachment of the event has the name `files`
+  gives and the type above; otherwise it is as if that file was never sent. Without the key, with a `v` it does not
+  know, with a key the schema refuses, or when `files.original` does not name the first attachment, a reader uses the
+  original only.
+- **Written in two steps, by the app that creates the event.** It creates the event with the original, and `files` names
+  it alone. In the same run and with the same access, it adds the other files to the event it has just created and
+  writes the whole `hdsChartPrep` again with their names (`events.update` merges `clientData` by key). In between, or
+  when the second step fails, the event is an ordinary document. No other program adds these files and none adds them
+  later: an importer still attaches files only in the create that writes the event (§ `file/xds-v1`, "A document already
+  held"), and an event found by a lookup is never completed. A copy of the event on another account is a new event,
+  written the same way. A `reprocessed` picture comes with a `payload`; a `payload` may come alone.
+- **The names are fixed in `v` 1**, and the schema accepts no other. An app that keeps her file's name keeps it in
+  `content.title`. A program that picks one picture of a document to read never takes `chart-reprocessed.jpg`, named in
+  `files` or not, unless it uses this key.
+- **`check`** says how the check on the device ended. `status` is what the app did, in the model's words, not the
+  library's: its `ok`, `warn` and `block` give `ok`, `advice` and `blocked`; `not-run` when the library did not run or
+  did not finish (its `unchecked` included), always with `why`. `codes`: the library's codes about the picture, at most
+  8, the blocking ones first. `sentAnyway: true`, with `blocked` only, when she was asked for a new photo and sent this
+  one; a `blocked` without it: the app did not ask her.
+- **A hint, never trusted.** The files and the key come from a device. A program that uses the payload checks it against
+  the original, and reads the original when anything differs.
+- **About the picture and the check, a rule for every writer.** The payload is one JSON object of at most 64 kB with its
+  own `v`, `kind` and `lib`. It may hold the library and template, sizes and hashes of the two pictures, the turn
+  applied, how many columns and rows were found and how well, and coordinates of printed lines. Neither it nor the key
+  holds anything of what is written or stuck on the chart. A value read from the chart (a sticker's colour, a mark) is a
+  value on her account, written as one, never a field here. The key holds no free text and no measurement of her device;
+  `not-run` and `why` say only that no check was made on it.
+- **Removing.** The reprocessed picture and the payload are made from the original and can be removed at any time,
+  together, by her app, which writes `files` without them in the same step. The original is never removed alone:
+  removing it is deleting the event. A reader meets a name without its file as a role never sent.
+- **Visible** to every reader of the event, as the photo is. One event: the same streams, grants and deletion for the
+  three files.
+- **FHIR.** On an event that carries the key, whatever its `v`, only the first attachment is a `DocumentReference.content`
+  and a `Binary`; the other files are neither (FHIR-MAPPING.md § DocumentReference). Until hds-fhir-js and the facade
+  do so, no writer puts a second file on an event on `documents` or below.
+
+The key is closed (schema `json-schemas/hds-chart-prep.json`, source `src/schemas/clientDataKeys.js`, tests `[CHP-*]`).
+The payload's own format is not defined here: it belongs to the library `hds-chart-prep`, whose validators define it,
+versioned by the payload's `v`, `kind` and `lib`. A reader ignores a payload it does not know.
 
 ## Sharing one document: the `document-shares` root (3.37.0)
 
