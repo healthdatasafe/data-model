@@ -890,7 +890,7 @@ document:
 | `encounterId`, `pages` | not rendered (no Encounter resource is served; a page count has no element) |
 | `uniqueId` | not rendered yet: `masterIdentifier` with MHD's fixed `type`, in a later hds-fhir-js release (plan 115) |
 | event `time` | `date`, as an instant: the document's date on the timeline, what a `date` search filters (`created` is `Provenance.recorded`); no `date` (0..1) when `hdsTimePrecision` is `unknown` (4.19.0, PARTIAL-DATES.md), nor while `clientData.hdsDocumentPending` holds `time` (4.26.0, DOCUMENTS.md § A document waiting for its date and kind) |
-| `attachments[]` (Pryv) | one `content[]` per file: `attachment.contentType`, `size`, `title` (file name), `url` = `Binary/<eventId>.<fileId>` (absolute on the facade, relative in an export file); never the Pryv `readToken`; no `hash` (FHIR's is SHA-1, Pryv's integrity is sha256) |
+| `attachments[]` (Pryv) | one `content[]` per file: `attachment.contentType`, `size`, `title` (file name), `url` = `Binary/<eventId>.<fileId>` (absolute on the facade, relative in an export file); never the Pryv `readToken`; no `hash` (FHIR's is SHA-1, Pryv's integrity is sha256). On an event that carries `clientData.hdsChartPrep` (whatever its `v`): the first attachment only; the other files are derived from it and are neither a `content[]` nor served as `Binary` ([DOCUMENTS.md](DOCUMENTS.md#a-chart-photo-prepared-on-the-device)). |
 
 The category key is `clinical-note` for every document: US Core's category value set has that one code, and a grant on
 `DocumentReference|clinical-note` is a grant on `documents`, the whole of it, filing streams included, as DOCUMENTS.md says of the root.

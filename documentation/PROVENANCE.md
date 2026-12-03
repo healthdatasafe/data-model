@@ -36,6 +36,7 @@ conventions below are contracts between HDS apps, documented here so every write
 | `clientData.hdsEntryCorrections` (stream clientData, 4.43.0) | A corrections child's relationship; visible to every reader of the `entry-corrections` root | [CORRECTIONS.md](CORRECTIONS.md#where-it-lives-the-entry-corrections-root) |
 | `clientData.hdsTextFormat` (4.43.0) | The event's text is markdown (`text/markdown`), else plain | this page, [below](#clientdatahdstextformat--markdown-text) |
 | `clientData.hdsCuration` (4.59.0) | A third party curated the value's current version: activity, role, reason, when; the value replaced is in the event history. 4.63.0: `confirm`, her account delegate confirmed it before it was written. 4.64.0: `confirm` with `appliedBy: person`, a contact checked it and she applied it | this page, [below](#clientdatahdscuration--a-third-party-curated-a-value-4590) |
+| `clientData.hdsChartPrep` (on a chart photo) | Which attachment is the original, the reprocessed picture and the payload, and how the check on the device ended | [DOCUMENTS.md](DOCUMENTS.md#a-chart-photo-prepared-on-the-device) |
 
 A reader ignores any `clientData` key it does not know. A new key is `hds`-prefixed and documented here (or in
 its domain document, and indexed here) before an app ships it. `related` and `sourceKey` predate the prefix

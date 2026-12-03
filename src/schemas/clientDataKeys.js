@@ -1,8 +1,10 @@
 // JSON Schemas of the documented `clientData` keys that have a closed shape (documentation/PROVENANCE.md).
 // Most keys are conventions defined in prose; these have a closed shape, so it is pinned here, tested
-// (tests/hdsReader.test.js, tests/conversation.test.js, tests/curation.test.js, tests/fileSourceKeys.test.js) and published as json-schemas/hds-source-anchor.json,
+// (tests/hdsReader.test.js, tests/conversation.test.js, tests/curation.test.js, tests/fileSourceKeys.test.js,
+// tests/chartPrep.test.js) and published as json-schemas/hds-source-anchor.json,
 // hds-extraction.json, hds-document-pending.json, hds-document-values.json and hds-printed-in.json (4.26.0), and
-// hds-source-grid.json (4.51.0), hds-curation.json (4.59.0), hds-file-source-keys.json (4.68.0).
+// hds-source-grid.json (4.51.0), hds-curation.json (4.59.0), hds-file-source-keys.json (4.68.0),
+// hds-chart-prep.json.
 // The eventType `message/hds-reader-v1` inlines the same shapes (no `$ref` in event type schemas, AGENTS.md), and a
 // test pins each copy to the schema below.
 // Portable subset: compiles under draft-04 (the cores) and draft-07, so no const, not, if/then/else or $ref. Compile
@@ -24,12 +26,14 @@ const hdsDocumentValues = documentValuesSchema();
 const hdsPrintedIn = printedInSchema();
 const hdsCuration = curationSchema();
 const hdsFileSourceKeys = fileSourceKeysSchema();
+const hdsChartPrep = chartPrepSchema();
 
 module.exports = {
   hdsSourceAnchor,
   hdsSourceGrid,
   hdsCuration,
   hdsFileSourceKeys,
+  hdsChartPrep,
   hdsExtraction,
   hdsDocumentPending,
   hdsDocumentValues,
@@ -295,6 +299,83 @@ function fileSourceKeysSchema () {
   };
 }
 
+// On a chart photo (file/xds-v1) prepared on the device: which attachment has which role, and how the check on the device
+// ended (DOCUMENTS.md § A chart photo prepared on the device). The payload file's own format is the library's, not here.
+function chartPrepSchema () {
+  const fileName = (description, name) => ({ description, type: 'string', enum: [name] });
+  return {
+    $id: 'https://model.datasafe.dev/json-schemas/hds-chart-prep.json',
+    title: 'HDS clientData.hdsChartPrep',
+    description: 'On a chart photo (file/xds-v1) prepared on the device before its upload: the file name of each role, and how the check on the device ended. About the picture and the check: nothing of what is written or stuck on the chart, no free text, no measurement of the device. A reader that does not know v, or that this schema refuses, ignores the key and reads the first attachment. See documentation/DOCUMENTS.md.',
+    type: 'object',
+    additionalProperties: false,
+    required: ['v', 'lib', 'files'],
+    properties: {
+      v: {
+        description: 'The version of this shape and of its file names. A reader that does not know it ignores the key.',
+        type: 'integer',
+        enum: [1]
+      },
+      lib: {
+        description: 'The library the app carries for this check, <name>@<version>; also when the check did not run. Never parsed for more than that; never a URL, a device name or a user name.',
+        type: 'string',
+        maxLength: 80,
+        pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*@[0-9][0-9A-Za-z.+-]*$'
+      },
+      files: {
+        description: 'The file name of each role; the names are fixed in v 1. A role counts only when exactly one attachment of the event has that name and the expected type. A reprocessed picture comes with a payload.',
+        type: 'object',
+        additionalProperties: false,
+        required: ['original'],
+        properties: {
+          original: fileName('The picture as the app uploads it (image/jpeg), the first attachment.', 'chart.jpg'),
+          reprocessed: fileName('The same picture turned and straightened (image/jpeg). Absent when there is none, or not yet.', 'chart-reprocessed.jpg'),
+          payload: fileName('Where the printed grid is in the pictures (application/json, at most 64 kB). Absent when no grid was found, or not yet.', 'chart-prep.json')
+        },
+        dependencies: { reprocessed: ['payload'] }
+      },
+      check: {
+        description: 'How the check on the device ended.',
+        type: 'object',
+        additionalProperties: false,
+        required: ['status'],
+        properties: {
+          status: {
+            description: 'What the app did, not the library\'s word. ok: nothing to say. advice: something could be better. blocked: the check asked for a new photo. not-run: the check did not run, or did not finish (why).',
+            type: 'string',
+            enum: ['ok', 'advice', 'blocked', 'not-run']
+          },
+          codes: {
+            description: 'The library\'s codes for what it saw of the picture (blur, light, a cut side), the blocking ones first. A reader ignores one it does not know.',
+            type: 'array',
+            maxItems: 8,
+            uniqueItems: true,
+            items: { type: 'string', maxLength: 40, pattern: '^[a-z][a-z0-9]*(-[a-z0-9]+)*$' }
+          },
+          sentAnyway: {
+            description: 'With blocked only: true when she was asked for a new photo and sent this one. Absent otherwise.',
+            type: 'boolean',
+            enum: [true]
+          },
+          why: {
+            description: 'With not-run, always and only: why the check did not run or finish.',
+            type: 'string',
+            enum: ['unsupported', 'failed', 'timeout']
+          }
+        },
+        dependencies: {
+          sentAnyway: { properties: { status: { enum: ['blocked'] } } },
+          why: { properties: { status: { enum: ['not-run'] } } }
+        },
+        anyOf: [
+          { properties: { status: { enum: ['ok', 'advice', 'blocked'] } } },
+          { required: ['why'] }
+        ]
+      }
+    }
+  };
+}
+
 function toBePublished () {
   return [
     { title: 'Json Schema clientData.hdsSourceAnchor', path: './json-schemas/', filename: 'hds-source-anchor.json', type: 'json', content: hdsSourceAnchor },
@@ -304,6 +385,7 @@ function toBePublished () {
     { title: 'Json Schema clientData.hdsPrintedIn', path: './json-schemas/', filename: 'hds-printed-in.json', type: 'json', content: hdsPrintedIn },
     { title: 'Json Schema clientData.hdsSourceGrid', path: './json-schemas/', filename: 'hds-source-grid.json', type: 'json', content: hdsSourceGrid },
     { title: 'Json Schema clientData.hdsCuration', path: './json-schemas/', filename: 'hds-curation.json', type: 'json', content: hdsCuration },
-    { title: 'Json Schema clientData.hdsFileSourceKeys', path: './json-schemas/', filename: 'hds-file-source-keys.json', type: 'json', content: hdsFileSourceKeys }
+    { title: 'Json Schema clientData.hdsFileSourceKeys', path: './json-schemas/', filename: 'hds-file-source-keys.json', type: 'json', content: hdsFileSourceKeys },
+    { title: 'Json Schema clientData.hdsChartPrep', path: './json-schemas/', filename: 'hds-chart-prep.json', type: 'json', content: hdsChartPrep }
   ];
 }
