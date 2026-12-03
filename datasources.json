@@ -118,7 +118,7 @@
       "en": "Procedures"
     },
     "description": {
-      "en": "Search clinical procedures (SNOMED-CT, ICD-10-PCS, CPT) from datasets service"
+      "en": "Search clinical procedures (SNOMED-CT) from datasets service"
     },
     "endpoint": "datasets://procedure",
     "queryParam": "search",
@@ -140,7 +140,7 @@
       "en": "Treatments"
     },
     "description": {
-      "en": "Search clinical treatment regimens (SNOMED-CT, ICD-10-PCS, CPT) from datasets service"
+      "en": "Search clinical treatment regimens (SNOMED-CT) from datasets service"
     },
     "endpoint": "datasets://treatment",
     "queryParam": "search",

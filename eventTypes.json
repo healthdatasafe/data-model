@@ -5458,7 +5458,7 @@
               }
             },
             "codes": {
-              "description": "Coding identifiers across systems (SNOMED-CT, ICD-10-PCS, CPT, …).",
+              "description": "Coding identifiers (SNOMED-CT today).",
               "type": "array",
               "items": {
                 "type": "object",
@@ -5579,7 +5579,7 @@
               }
             },
             "codes": {
-              "description": "Coding identifiers across systems (SNOMED-CT, ICD-10-PCS, CPT, …).",
+              "description": "Coding identifiers (SNOMED-CT today).",
               "type": "array",
               "items": {
                 "type": "object",

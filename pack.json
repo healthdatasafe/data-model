@@ -1,6 +1,6 @@
 {
-  "version": "4.73.2",
-  "publicationDate": "2026-12-03T07:20:04.692Z",
+  "version": "4.74.0",
+  "publicationDate": "2026-12-03T17:46:49.970Z",
   "streams": [
     {
       "id": "activity",
@@ -6427,12 +6427,12 @@
             {
               "value": "mass/lb",
               "label": {
-                "en": "Lbs",
-                "fr": "Livres",
+                "en": "lb",
+                "fr": "lb",
                 "de": "lb",
-                "es": "Libras",
-                "it": "Libbre",
-                "pt-BR": "Libras"
+                "es": "lb",
+                "it": "lb",
+                "pt-BR": "lb"
               }
             }
           ]
@@ -6983,12 +6983,12 @@
             {
               "value": "length/ft",
               "label": {
-                "en": "Feet",
-                "fr": "Pieds",
-                "de": "Fuss",
-                "es": "Pies",
-                "it": "Piedi",
-                "pt-BR": "Pés"
+                "en": "ft",
+                "fr": "ft",
+                "de": "ft",
+                "es": "ft",
+                "it": "ft",
+                "pt-BR": "ft"
               }
             }
           ]
@@ -14542,26 +14542,86 @@
         "pt-BR": "O magnésio dentro das suas hemácias."
       },
       "streamId": "body-blood-rbc-magnesium",
-      "eventType": "concentration/mg-dl",
       "type": "number",
       "repeatable": "any",
+      "variations": {
+        "eventType": {
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Einheit",
+            "es": "Unidad",
+            "it": "Unità",
+            "pt-BR": "Unidade"
+          },
+          "options": [
+            {
+              "value": "concentration/mg-dl",
+              "label": {
+                "en": "mg/dL",
+                "fr": "mg/dL",
+                "de": "mg/dL",
+                "es": "mg/dL",
+                "it": "mg/dL",
+                "pt-BR": "mg/dL"
+              },
+              "loinc": "26746-8"
+            },
+            {
+              "value": "concentration/mmol-l",
+              "label": {
+                "en": "mmol/L",
+                "fr": "mmol/L",
+                "de": "mmol/L",
+                "es": "mmol/L",
+                "it": "mmol/L",
+                "pt-BR": "mmol/L"
+              },
+              "loinc": "2597-3"
+            }
+          ]
+        }
+      },
+      "unitConversions": {
+        "factors": [
+          {
+            "from": "concentration/mg-dl",
+            "to": "concentration/mmol-l",
+            "factor": 0.4114,
+            "molarMass": 24.305,
+            "source": "Molar mass of magnesium, Mg, 24.305 g/mol (PubChem CID 5462224; IUPAC standard atomic weights)"
+          }
+        ]
+      },
       "references": {
         "loinc": [
-          "26746-8"
+          "26746-8",
+          "2597-3"
         ]
       },
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
         "code": {
-          "system": "http://loinc.org",
-          "code": "26746-8",
-          "display": "Magnesium [Mass/volume] in Red Blood Cells"
+          "from": "eventType",
+          "codings": {
+            "concentration/mg-dl": {
+              "system": "http://loinc.org",
+              "code": "26746-8",
+              "display": "Magnesium [Mass/volume] in Red Blood Cells"
+            },
+            "concentration/mmol-l": {
+              "system": "http://loinc.org",
+              "code": "2597-3",
+              "display": "Magnesium [Moles/volume] in Red Blood Cells"
+            }
+          }
         },
         "value": {
           "kind": "quantity",
           "units": {
-            "concentration/mg-dl": "mg/dL"
+            "concentration/mg-dl": "mg/dL",
+            "concentration/mmol-l": "mmol/L"
           }
         },
         "profiles": {
@@ -14589,29 +14649,89 @@
         "pt-BR": "Um oligoelemento de que a tireoide e as células precisam."
       },
       "streamId": "body-blood-serum-selenium",
-      "eventType": "concentration/ug-l",
       "type": "number",
       "repeatable": "any",
+      "variations": {
+        "eventType": {
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Einheit",
+            "es": "Unidad",
+            "it": "Unità",
+            "pt-BR": "Unidade"
+          },
+          "options": [
+            {
+              "value": "concentration/ug-l",
+              "label": {
+                "en": "μg/L",
+                "fr": "μg/L",
+                "de": "μg/L",
+                "es": "μg/L",
+                "it": "μg/L",
+                "pt-BR": "μg/L"
+              },
+              "loinc": "5724-0"
+            },
+            {
+              "value": "concentration/umol-l",
+              "label": {
+                "en": "μmol/L",
+                "fr": "μmol/L",
+                "de": "μmol/L",
+                "es": "μmol/L",
+                "it": "μmol/L",
+                "pt-BR": "μmol/L"
+              },
+              "loinc": "25521-6"
+            }
+          ]
+        }
+      },
+      "unitConversions": {
+        "factors": [
+          {
+            "from": "concentration/ug-l",
+            "to": "concentration/umol-l",
+            "factor": 0.01266,
+            "molarMass": 78.971,
+            "source": "Molar mass of selenium, Se, 78.971 g/mol (PubChem CID 6326970; IUPAC standard atomic weights)"
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "166759002"
         ],
         "loinc": [
-          "5724-0"
+          "5724-0",
+          "25521-6"
         ]
       },
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
         "code": {
-          "system": "http://loinc.org",
-          "code": "5724-0",
-          "display": "Selenium [Mass/volume] in Serum or Plasma"
+          "from": "eventType",
+          "codings": {
+            "concentration/ug-l": {
+              "system": "http://loinc.org",
+              "code": "5724-0",
+              "display": "Selenium [Mass/volume] in Serum or Plasma"
+            },
+            "concentration/umol-l": {
+              "system": "http://loinc.org",
+              "code": "25521-6",
+              "display": "Selenium [Moles/volume] in Serum or Plasma"
+            }
+          }
         },
         "value": {
           "kind": "quantity",
           "units": {
-            "concentration/ug-l": "ug/L"
+            "concentration/ug-l": "ug/L",
+            "concentration/umol-l": "umol/L"
           }
         },
         "profiles": {
@@ -15191,29 +15311,90 @@
         "pt-BR": "A vitamina B6 no seu sangue."
       },
       "streamId": "body-blood-serum-vitamin-b6",
-      "eventType": "concentration/ug-l",
       "type": "number",
       "repeatable": "any",
+      "variations": {
+        "eventType": {
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Einheit",
+            "es": "Unidad",
+            "it": "Unità",
+            "pt-BR": "Unidade"
+          },
+          "options": [
+            {
+              "value": "concentration/ug-l",
+              "label": {
+                "en": "μg/L",
+                "fr": "μg/L",
+                "de": "μg/L",
+                "es": "μg/L",
+                "it": "μg/L",
+                "pt-BR": "μg/L"
+              },
+              "loinc": "30552-4"
+            },
+            {
+              "value": "concentration/nmol-l",
+              "label": {
+                "en": "nmol/L",
+                "fr": "nmol/L",
+                "de": "nmol/L",
+                "es": "nmol/L",
+                "it": "nmol/L",
+                "pt-BR": "nmol/L"
+              },
+              "loinc": "62236-5"
+            }
+          ]
+        }
+      },
+      "unitConversions": {
+        "factors": [
+          {
+            "from": "concentration/ug-l",
+            "to": "concentration/nmol-l",
+            "factor": 4.046,
+            "molarMass": 247.14,
+            "source": "Molar mass of pyridoxal 5'-phosphate, C8H10NO6P, 247.14 g/mol (PubChem CID 1051)"
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "11829003"
         ],
         "loinc": [
-          "30552-4"
+          "30552-4",
+          "62236-5"
         ]
       },
+      "devNotes": "The analyte is pyridoxal 5'-phosphate (LOINC 30552-4, 62236-5), and the factor uses its molar mass. A result printed as pyridoxine, pyridoxal or pyridoxic acid is another analyte: lab-result/coded-v1.",
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
         "code": {
-          "system": "http://loinc.org",
-          "code": "30552-4",
-          "display": "Pyridoxal phosphate [Mass/volume] in Serum or Plasma"
+          "from": "eventType",
+          "codings": {
+            "concentration/ug-l": {
+              "system": "http://loinc.org",
+              "code": "30552-4",
+              "display": "Pyridoxal phosphate [Mass/volume] in Serum or Plasma"
+            },
+            "concentration/nmol-l": {
+              "system": "http://loinc.org",
+              "code": "62236-5",
+              "display": "Pyridoxal phosphate [Moles/volume] in Serum or Plasma"
+            }
+          }
         },
         "value": {
           "kind": "quantity",
           "units": {
-            "concentration/ug-l": "ug/L"
+            "concentration/ug-l": "ug/L",
+            "concentration/nmol-l": "nmol/L"
           }
         },
         "profiles": {
@@ -15241,29 +15422,89 @@
         "pt-BR": "A vitamina C no seu sangue."
       },
       "streamId": "body-blood-serum-vitamin-c",
-      "eventType": "concentration/mg-dl",
       "type": "number",
       "repeatable": "any",
+      "variations": {
+        "eventType": {
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Einheit",
+            "es": "Unidad",
+            "it": "Unità",
+            "pt-BR": "Unidade"
+          },
+          "options": [
+            {
+              "value": "concentration/mg-dl",
+              "label": {
+                "en": "mg/dL",
+                "fr": "mg/dL",
+                "de": "mg/dL",
+                "es": "mg/dL",
+                "it": "mg/dL",
+                "pt-BR": "mg/dL"
+              },
+              "loinc": "1903-4"
+            },
+            {
+              "value": "concentration/umol-l",
+              "label": {
+                "en": "μmol/L",
+                "fr": "μmol/L",
+                "de": "μmol/L",
+                "es": "μmol/L",
+                "it": "μmol/L",
+                "pt-BR": "μmol/L"
+              },
+              "loinc": "14622-5"
+            }
+          ]
+        }
+      },
+      "unitConversions": {
+        "factors": [
+          {
+            "from": "concentration/mg-dl",
+            "to": "concentration/umol-l",
+            "factor": 56.78,
+            "molarMass": 176.12,
+            "source": "Molar mass of ascorbic acid, C6H8O6, 176.12 g/mol (PubChem CID 54670067)"
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "270988001"
         ],
         "loinc": [
-          "1903-4"
+          "1903-4",
+          "14622-5"
         ]
       },
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
         "code": {
-          "system": "http://loinc.org",
-          "code": "1903-4",
-          "display": "Ascorbate [Mass/volume] in Serum or Plasma"
+          "from": "eventType",
+          "codings": {
+            "concentration/mg-dl": {
+              "system": "http://loinc.org",
+              "code": "1903-4",
+              "display": "Ascorbate [Mass/volume] in Serum or Plasma"
+            },
+            "concentration/umol-l": {
+              "system": "http://loinc.org",
+              "code": "14622-5",
+              "display": "Ascorbate [Moles/volume] in Serum or Plasma"
+            }
+          }
         },
         "value": {
           "kind": "quantity",
           "units": {
-            "concentration/mg-dl": "mg/dL"
+            "concentration/mg-dl": "mg/dL",
+            "concentration/umol-l": "umol/L"
           }
         },
         "profiles": {
@@ -15291,29 +15532,89 @@
         "pt-BR": "Um aminoácido ligado aos seus níveis de vitaminas do complexo B."
       },
       "streamId": "body-blood-serum-homocysteine",
-      "eventType": "concentration/umol-l",
       "type": "number",
       "repeatable": "any",
+      "variations": {
+        "eventType": {
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Einheit",
+            "es": "Unidad",
+            "it": "Unità",
+            "pt-BR": "Unidade"
+          },
+          "options": [
+            {
+              "value": "concentration/umol-l",
+              "label": {
+                "en": "μmol/L",
+                "fr": "μmol/L",
+                "de": "μmol/L",
+                "es": "μmol/L",
+                "it": "μmol/L",
+                "pt-BR": "μmol/L"
+              },
+              "loinc": "13965-9"
+            },
+            {
+              "value": "concentration/mg-l",
+              "label": {
+                "en": "mg/L",
+                "fr": "mg/L",
+                "de": "mg/L",
+                "es": "mg/L",
+                "it": "mg/L",
+                "pt-BR": "mg/L"
+              },
+              "loinc": "2428-1"
+            }
+          ]
+        }
+      },
+      "unitConversions": {
+        "factors": [
+          {
+            "from": "concentration/umol-l",
+            "to": "concentration/mg-l",
+            "factor": 0.1352,
+            "molarMass": 135.19,
+            "source": "Molar mass of homocysteine, C4H9NO2S, 135.19 g/mol (PubChem CID 778)"
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "104733005"
         ],
         "loinc": [
-          "13965-9"
+          "13965-9",
+          "2428-1"
         ]
       },
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
         "code": {
-          "system": "http://loinc.org",
-          "code": "13965-9",
-          "display": "Homocysteine [Moles/volume] in Serum or Plasma"
+          "from": "eventType",
+          "codings": {
+            "concentration/umol-l": {
+              "system": "http://loinc.org",
+              "code": "13965-9",
+              "display": "Homocysteine [Moles/volume] in Serum or Plasma"
+            },
+            "concentration/mg-l": {
+              "system": "http://loinc.org",
+              "code": "2428-1",
+              "display": "Homocysteine [Mass/volume] in Serum or Plasma"
+            }
+          }
         },
         "value": {
           "kind": "quantity",
           "units": {
-            "concentration/umol-l": "umol/L"
+            "concentration/umol-l": "umol/L",
+            "concentration/mg-l": "mg/L"
           }
         },
         "profiles": {
@@ -16678,6 +16979,7 @@
           "30567-2"
         ]
       },
+      "devNotes": "Unit assumed IU/L (modern immunoassay, e.g. Immulite TSI); the request left it unspecified. Older bioassays report a stimulation index (% of basal), which is not this item's number: if that form is needed, add it as a variations.eventType rather than changing this one.",
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
@@ -17940,29 +18242,89 @@
         "pt-BR": "Um hormônio da hipófise que manda as suprarrenais produzirem cortisol."
       },
       "streamId": "body-blood-serum-acth",
-      "eventType": "concentration/pg-ml",
       "type": "number",
       "repeatable": "any",
+      "variations": {
+        "eventType": {
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Einheit",
+            "es": "Unidad",
+            "it": "Unità",
+            "pt-BR": "Unidade"
+          },
+          "options": [
+            {
+              "value": "concentration/pg-ml",
+              "label": {
+                "en": "pg/mL",
+                "fr": "pg/mL",
+                "de": "pg/mL",
+                "es": "pg/mL",
+                "it": "pg/mL",
+                "pt-BR": "pg/mL"
+              },
+              "loinc": "2141-0"
+            },
+            {
+              "value": "concentration/pmol-l",
+              "label": {
+                "en": "pmol/L",
+                "fr": "pmol/L",
+                "de": "pmol/L",
+                "es": "pmol/L",
+                "it": "pmol/L",
+                "pt-BR": "pmol/L"
+              },
+              "loinc": "14674-6"
+            }
+          ]
+        }
+      },
+      "unitConversions": {
+        "factors": [
+          {
+            "from": "concentration/pg-ml",
+            "to": "concentration/pmol-l",
+            "factor": 0.2202,
+            "molarMass": 4541.1,
+            "source": "Molar mass of human corticotropin (ACTH 1-39; UniProt P01189, chain 138-176), C207H308N56O58S, 4541.1 g/mol, computed from its sequence with IUPAC standard atomic weights (PubChem CID 16132265)"
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "49466006"
         ],
         "loinc": [
-          "2141-0"
+          "2141-0",
+          "14674-6"
         ]
       },
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
         "code": {
-          "system": "http://loinc.org",
-          "code": "2141-0",
-          "display": "Corticotropin [Mass/volume] in Plasma"
+          "from": "eventType",
+          "codings": {
+            "concentration/pg-ml": {
+              "system": "http://loinc.org",
+              "code": "2141-0",
+              "display": "Corticotropin [Mass/volume] in Plasma"
+            },
+            "concentration/pmol-l": {
+              "system": "http://loinc.org",
+              "code": "14674-6",
+              "display": "Corticotropin [Moles/volume] in Plasma"
+            }
+          }
         },
         "value": {
           "kind": "quantity",
           "units": {
-            "concentration/pg-ml": "pg/mL"
+            "concentration/pg-ml": "pg/mL",
+            "concentration/pmol-l": "pmol/L"
           }
         },
         "profiles": {
@@ -17990,29 +18352,89 @@
         "pt-BR": "Um hormônio que controla o equilíbrio de sal e água."
       },
       "streamId": "body-blood-serum-aldosterone",
-      "eventType": "concentration/ng-dl",
       "type": "number",
       "repeatable": "any",
+      "variations": {
+        "eventType": {
+          "label": {
+            "en": "Unit",
+            "fr": "Unité",
+            "de": "Einheit",
+            "es": "Unidad",
+            "it": "Unità",
+            "pt-BR": "Unidade"
+          },
+          "options": [
+            {
+              "value": "concentration/ng-dl",
+              "label": {
+                "en": "ng/dL",
+                "fr": "ng/dL",
+                "de": "ng/dL",
+                "es": "ng/dL",
+                "it": "ng/dL",
+                "pt-BR": "ng/dL"
+              },
+              "loinc": "1763-2"
+            },
+            {
+              "value": "concentration/pmol-l",
+              "label": {
+                "en": "pmol/L",
+                "fr": "pmol/L",
+                "de": "pmol/L",
+                "es": "pmol/L",
+                "it": "pmol/L",
+                "pt-BR": "pmol/L"
+              },
+              "loinc": "14586-2"
+            }
+          ]
+        }
+      },
+      "unitConversions": {
+        "factors": [
+          {
+            "from": "concentration/ng-dl",
+            "to": "concentration/pmol-l",
+            "factor": 27.74,
+            "molarMass": 360.45,
+            "source": "Molar mass of aldosterone, C21H28O5, 360.45 g/mol (PubChem CID 5839)"
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "42379004"
         ],
         "loinc": [
-          "1763-2"
+          "1763-2",
+          "14586-2"
         ]
       },
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
         "code": {
-          "system": "http://loinc.org",
-          "code": "1763-2",
-          "display": "Aldosterone [Mass/volume] in Serum or Plasma"
+          "from": "eventType",
+          "codings": {
+            "concentration/ng-dl": {
+              "system": "http://loinc.org",
+              "code": "1763-2",
+              "display": "Aldosterone [Mass/volume] in Serum or Plasma"
+            },
+            "concentration/pmol-l": {
+              "system": "http://loinc.org",
+              "code": "14586-2",
+              "display": "Aldosterone [Moles/volume] in Serum or Plasma"
+            }
+          }
         },
         "value": {
           "kind": "quantity",
           "units": {
-            "concentration/ng-dl": "ng/dL"
+            "concentration/ng-dl": "ng/dL",
+            "concentration/pmol-l": "pmol/L"
           }
         },
         "profiles": {
@@ -18626,7 +19048,7 @@
     "family-children-count": {
       "version": "temporary",
       "label": {
-        "en": "Nb of children",
+        "en": "Number of children",
         "fr": "Nombre d'enfants",
         "de": "Anzahl Kinder",
         "es": "N.º de hijos",
@@ -35370,12 +35792,12 @@
         "pt-BR": "Dor pélvica"
       },
       "description": {
-        "en": "Pain in the pelvic area. (symptom-gastrointestinal-cramps is GI, not pelvic.)",
+        "en": "Pain in the pelvic area.",
         "fr": "Douleur dans la région pelvienne.",
-        "de": "Schmerzen im Beckenbereich. (symptom-gastrointestinal-cramps betrifft den Magen-Darm-Trakt, nicht das Becken.)",
-        "es": "Dolor en la zona pélvica. (symptom-gastrointestinal-cramps es digestivo, no pélvico.)",
-        "it": "Dolore nella zona pelvica. (symptom-gastrointestinal-cramps è gastrointestinale, non pelvico.)",
-        "pt-BR": "Dor na região pélvica. (symptom-gastrointestinal-cramps é gastrointestinal, não pélvico.)"
+        "de": "Schmerzen im Beckenbereich.",
+        "es": "Dolor en la zona pélvica.",
+        "it": "Dolore nella zona pelvica.",
+        "pt-BR": "Dor na região pélvica."
       },
       "streamId": "symptom-pain-pelvic",
       "eventType": "ratio/proportion",
@@ -35443,6 +35865,7 @@
           "30473006"
         ]
       },
+      "devNotes": "symptom-gastrointestinal-cramps is GI, not pelvic.",
       "fhir": {
         "resourceType": "Observation",
         "category": "symptom",
@@ -45473,7 +45896,7 @@
                 }
               },
               "codes": {
-                "description": "Coding identifiers across systems (SNOMED-CT, ICD-10-PCS, CPT, …).",
+                "description": "Coding identifiers (SNOMED-CT today).",
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -45594,7 +46017,7 @@
                 }
               },
               "codes": {
-                "description": "Coding identifiers across systems (SNOMED-CT, ICD-10-PCS, CPT, …).",
+                "description": "Coding identifiers (SNOMED-CT today).",
                 "type": "array",
                 "items": {
                   "type": "object",
@@ -55421,7 +55844,7 @@
         "en": "Procedures"
       },
       "description": {
-        "en": "Search clinical procedures (SNOMED-CT, ICD-10-PCS, CPT) from datasets service"
+        "en": "Search clinical procedures (SNOMED-CT) from datasets service"
       },
       "endpoint": "datasets://procedure",
       "queryParam": "search",
@@ -55443,7 +55866,7 @@
         "en": "Treatments"
       },
       "description": {
-        "en": "Search clinical treatment regimens (SNOMED-CT, ICD-10-PCS, CPT) from datasets service"
+        "en": "Search clinical treatment regimens (SNOMED-CT) from datasets service"
       },
       "endpoint": "datasets://treatment",
       "queryParam": "search",
