@@ -1191,6 +1191,14 @@ describe('[CNV] conversation', () => {
       // 4.73.1: the rule is scoped to what her app confirms by itself; a `skip` without `basis` is not forbidden
       assert.ok(!text.includes('The three `basis` values above are the only answers her app gives by itself.'), '4.73.0 wording read as forbidding every skip');
       assert.ok(!text.includes('no `which-row-date` answered without her act'), 'a skip is an answer: the Normative line says confirmed');
+      // 4.73.2: the four "she answered `skip`" places read with R3's `skip` without `basis`
+      for (const s of [
+        'until she answers it (R10). A `skip` her app sends without `basis`, where R3 allows it, answers it the same way (4.73.2).',
+        'A `skip` her app sends without `basis` on the row\'s question, where R3 allows it, sets the row aside the same way (4.73.2). It is on the question only: an undated value still gets no answer (above).',
+        'A contact reads such a `skip` as any other. Never on an undated value of a dated grid (4.73.2): its row\'s question takes the `skip` (§ A dated grid).',
+        'A `skip` her app sends without `basis` on the column\'s question, where R3 allows it, counts as a `skip` she answered (4.73.2).',
+        'A `skip` her app sends without `basis` on the page\'s question, where R3 allows it, counts as a `skip` she answered (4.73.2).'
+      ]) assert.ok(text.includes(s), s);
     });
   });
 
