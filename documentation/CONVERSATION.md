@@ -207,10 +207,10 @@ looks like an empty day.
   `source.annotations.frequency` ([MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md)) has no frequency read in its box: everything
   in the box is proposed, so the contact writes no `not-read` for it, and her app says so on that value (the frequency is
   not on the chart), never that the box was not read.
-- **What she does with it.** `skip`, once she has seen it (a `request-item` from an older app is read as a `skip`). A `skip` her app
-  sends without `basis`, where R3 allows it, has the same effect (4.73.2). A value she types
+- **What she does with it.** `skip`, once she has seen it (a `request-item` from an older app is read as a `skip`). A value she types
   in from it is an entry of her own (no `hdsExtraction`, no engine `sourceKey`); it is not a `correct`, since nothing was proposed.
-  It does not hold up the work, and stays after `done` like a kept-aside line, until she answers it (R10).
+  It does not hold up the work, and stays after `done` like a kept-aside line, until she answers it (R10). A `skip` her app
+  sends without `basis`, where R3 allows it, answers it the same way (4.73.2).
 - **`counts.notRead`**: the proposed values with reason `not-read`, in neither `proposed` nor `keptAside`. `counts` are those of the
   reading: `proposed` counts the values read, dated or not (an undated value counts in `proposed`, never in `notRead`;
   `proposed` does not change when a row is dated, the records are the same). Her app counts the items.
@@ -292,7 +292,7 @@ looks like an empty day.
   `done` waits for every other. While the question exists, a later `confirm` counts as a first answer: the contact
   proposes the row with its days. At `done` the question is deleted, answered or skipped, and so are the undated values
   (R10); after that she shares the document again. A `skip` her app sends without `basis` on the row's question, where
-  R3 allows it, sets the row aside the same way (4.73.2); it is on the question only, an undated value still gets no
+  R3 allows it, sets the row aside the same way (4.73.2). It is on the question only: an undated value still gets no
   answer (above).
 - **A day handed back (4.66.0).** A `confirm` the contact cannot keep (boxes of the row whose written date contradicts
   it or that fall after today: more than one, or more than 10 % of the row's boxes with a value; two rows that overlap
@@ -691,7 +691,8 @@ this type outside the relationship's two children.
     account, bound to that person, for a check): on an open `is-this-yours`, which is not the professional's to answer,
     and on what is still open when the check ends (handed over, or ended by her app when left open), before the copy is
     unshared. No other action is ever sent by itself without one of the three `basis` values. A contact reads such a
-    `skip` as any other.
+    `skip` as any other. Never on an undated value of a dated grid (4.73.2): its row's question takes the `skip` (§ A
+    dated grid).
 
 **R4. The state of the work is the latest `task-status`** of the document by alert `time`; `attempt` labels it and
 breaks a tie, never orders it (the contact deletes its alert copies, R10, so after a restart it may not know the last
