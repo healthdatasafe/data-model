@@ -1,5 +1,23 @@
 # Changelog
 
+## [4.75.0] - 2026-12-03
+
+### Added: the conversation alert kind `service-state` (plan 128 phase Q2, D102, D103)
+
+Minor: additive. One new `notification/alert-cmc` kind in `json-schemas/hds-conversation-alert.json`; no event type, stream,
+item or stored value changes. `usage/ai-v1` and `budget/ai-v1` unchanged.
+
+- **`service-state`** (contact to person, about no document): `state` (`available`, `limited`, `paused`), `version`,
+  `reason?` (a `holdCode`), `what?` (`chart`, `picture`), `scope?` (`person`, `relationship`, `system`), `until?`. What the
+  contact can be asked now, said before she shares, and its lift. Never a number of hers or anyone's. The highest `version`
+  wins; how long it is trusted, who is told and how often: CONVERSATION.md § What the contact can be asked now.
+- AI-USAGE.md § What she sees: how her app works out a pause and her month from the managed store.
+- **Consumers:** an app before 4.75.0 skips the kind (R8) and shows nothing for it. A writer with an older closed copy of the
+  schema refuses it: release order data-model, hds-lib, lib-bridge-js, the apps, then the contact that posts it.
+- Fable review of the diff (go with changes, all applied; `busy` refused by the writer's MUST, in prose, checked by
+  hds-lib: `not` and lookaround are outside the portable subset).
+- Tests `[CNV-SVC-1]` to `[CNV-SVC-4]`.
+
 ## [4.74.1] - 2026-12-03
 
 Patch: notes only. No key, event type, code, unit or label changes.

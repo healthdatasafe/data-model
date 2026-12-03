@@ -157,9 +157,13 @@ const VALID_ALERTS = [
   { kind: 'task-status', about: DOC, status: 'on-hold', attempt: 1, holdCode: 'daily-limit' },
   { kind: 'question', eventId: 'ckq3w8n1x0011', about: DOC },
   { kind: 'proposed-values', about: DOC, count: 12 },
+  { kind: 'service-state', state: 'limited', reason: 'daily-limit', what: ['picture'], scope: 'system', until: 1773360000, version: 1773316800123 },
+  { kind: 'service-state', state: 'limited', what: ['chart'], scope: 'relationship', version: 2 },
+  { kind: 'service-state', state: 'paused', reason: 'paused', scope: 'person', version: 3 },
+  { kind: 'service-state', state: 'available', version: 4 },
   { kind: 'answer', eventId: 'ckq3w8n1x0030', inReplyTo: 'ckq3w8n1x0012', about: DOC }
 ];
-const ALERT_KINDS = ['task-status', 'notice', 'question', 'proposed-values', 'answer'];
+const ALERT_KINDS = ['task-status', 'notice', 'question', 'proposed-values', 'answer', 'service-state'];
 
 describe('[CNV] conversation', () => {
   describe('[CNV-STR] the conversation-items root', () => {
@@ -436,6 +440,7 @@ describe('[CNV] conversation', () => {
           assert.strictEqual(b.properties.kind.enum.length, 1);
         }
         assert.ok(!PORTABLE.test(JSON.stringify(s)), 'no if/then/else/const/not/$ref (the cores compile draft-04)');
+        assert.ok(!/\(\?[=!<]/.test(JSON.stringify(s)), 'no lookaround in a pattern (not every regex engine has it)');
       }
       assert.deepStrictEqual(schema.oneOf.map((b) => b.properties.kind.enum[0]), KINDS);
       assert.deepStrictEqual(ALERT.oneOf.map((b) => b.properties.kind.enum[0]), ALERT_KINDS);
@@ -479,7 +484,8 @@ describe('[CNV] conversation', () => {
         notice: [['kind', 'code'], ['kind', 'code', 'about']],
         question: [['kind', 'eventId', 'about'], ['kind', 'eventId', 'about']],
         'proposed-values': [['kind', 'about', 'count'], ['kind', 'about', 'count']],
-        answer: [['kind', 'eventId', 'inReplyTo', 'about'], ['kind', 'eventId', 'inReplyTo', 'about']]
+        answer: [['kind', 'eventId', 'inReplyTo', 'about'], ['kind', 'eventId', 'inReplyTo', 'about']],
+        'service-state': [['kind', 'state', 'version'], ['kind', 'state', 'reason', 'what', 'scope', 'until', 'version']]
       };
       for (const [k, [required, props]] of Object.entries(ALERT_SHAPES)) {
         assert.deepStrictEqual(branch(ALERT, k).required, required, 'alert ' + k + ' required');
@@ -1048,6 +1054,68 @@ describe('[CNV] conversation', () => {
       const validate = new AjvDraft04({ strict: false, logger: false }).compile(ALERT);
       assert.ok(validate({ kind: 'task-status', about: DOC, status: 'on-hold', attempt: 1, holdCode: 'monthly-limit' }), JSON.stringify(validate.errors));
       assert.match(branch(ALERT, 'task-status').properties.holdCode.description, /monthly-limit/);
+    });
+  });
+
+  describe('[CNV-SVC] what the contact can be asked now: service-state (4.75.0)', () => {
+    const conv = () => fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+    const LIMITED = { kind: 'service-state', state: 'limited', reason: 'daily-limit', what: ['picture'], scope: 'system', until: 1773360000, version: 1773316800123 };
+
+    it('[CNV-SVC-1] the enums are exactly these, the reason is the hold codes\' shape, and the copy of the schema is exported', () => {
+      const p = branch(ALERT, 'service-state').properties;
+      assert.deepStrictEqual(p.state.enum, ['available', 'limited', 'paused'], 'no limited-soon, no unknown');
+      assert.deepStrictEqual(p.what.items.enum, ['chart', 'picture']);
+      assert.deepStrictEqual(p.scope.enum, ['person', 'relationship', 'system']);
+      assert.strictEqual(p.reason.pattern, branch(ALERT, 'task-status').properties.holdCode.pattern);
+      assert.strictEqual(p.version.maximum, Number.MAX_SAFE_INTEGER);
+      assert.deepStrictEqual([p.state.enum, p.what.items.enum, p.scope.enum], [alertSchemas.SERVICE_STATES, alertSchemas.SERVICE_WHATS, alertSchemas.SERVICE_SCOPES]);
+    });
+
+    for (const [flavour, make] of FLAVOURS) {
+      it(`[CNV-SVC-2] closed: no document, no number but the version and the time, no free text, ${flavour}`, () => {
+        const validate = make().compile(ALERT);
+        assert.ok(validate(LIMITED), JSON.stringify(validate.errors));
+        for (const extra of [{ about: DOC }, { eventId: DOC }, { used: 3 }, { cap: 800 }, { left: 3 }, { gauge: { unit: 'calls', period: 'day', used: 3, cap: 800 } }, { percent: 80 }, { count: 1 }, { code: 'ready' }, { account: 'x' }, { asOf: 1773316800 }, { v: 1 }]) {
+          assert.ok(!validate({ ...LIMITED, ...extra }), JSON.stringify(extra));
+        }
+        for (const bad of [
+          { state: 'limited-soon' }, { state: 'unknown' }, { state: 'busy' }, { what: [] }, { what: ['all'] }, { what: ['pdf'] }, { what: 'picture' }, { what: ['picture', 'picture'] },
+          { scope: 'application' }, { scope: 'everyone' }, { reason: 'Daily limit reached' }, { version: 2 ** 53 }, { until: '2026-03-13' }, { until: 1.5 }, { until: -1 }, { version: 0 }, { version: 1.5 }, { version: 'a' }
+        ]) assert.ok(!validate({ ...LIMITED, ...bad }), JSON.stringify(bad));
+        assert.ok(!validate({ kind: 'service-state', state: 'available' }), 'without version');
+        assert.ok(!validate({ kind: 'service-state', version: 1 }), 'without state');
+        assert.ok(validate({ kind: 'service-state', state: 'available', version: 1 }), JSON.stringify(validate.errors));
+        assert.ok(validate({ ...LIMITED, reason: 'x-acme-scanner-queue' }) && validate({ ...LIMITED, reason: 'busy-hours' }), 'a hold code of a third party');
+      });
+    }
+
+    it('[CNV-SVC-3] the documented rules: version wins, no number, trust, who is told, two per 24 h, not rendered, the fallbacks', () => {
+      const text = conv();
+      for (const s of [
+        'A contact says `available` only when it knows it, never from silence, and only to a relationship it told `limited` or `paused`.',
+        'Her app keeps the received `service-state` with the highest `version`, whatever the alerts\' order and `time`',
+        '**Never a number.** No count, limit, share or remaining amount, hers or anyone\'s, and no "soon" (R6).',
+        '`available`: 10 minutes after the alert\'s `time`. `limited`: until `until`, else 25 h. `paused`: 25 h. Past it her app knows nothing: it offers everything, and claims nothing.',
+        'At most 2 per relationship per 24 h: one `limited` or `paused`, posted only when the relationship got no `service-state` in the last 24 h, and its lift.',
+        'An earlier one says nothing more of what she may ask, also once that state is no longer trusted',
+        'a lift at or after the `until` it gave needs no alert: her app already knows',
+        'Not a line of the conversation, not a notification (R12), not counted as unread',
+        'A document with a text layer is never named: her app offers it in every state.',
+        '| an alert kind (`service-state` before 4.75.0) | skipped: her app shows nothing for it |',
+        '| `service-state.state` (4.75.0) | not known: everything is offered, nothing is claimed; the alert still counts by its `version` |'
+      ]) assert.ok(text.includes(s), s);
+    });
+
+    it('[CNV-SVC-4] the writer MUSTs the schema cannot say hold for every example here and in the pages', () => {
+      const ex = [...VALID_ALERTS, ...[...jsonBlocks('CONVERSATION.md'), ...jsonBlocks('CUSTOM-FIELDS-AND-SYSTEM.md')].map((a) => a.hds).filter((h) => h != null)].filter((h) => h.kind === 'service-state');
+      assert.ok(ex.length >= 5);
+      for (const h of ex) {
+        if (h.state === 'available') assert.deepStrictEqual(Object.keys(h).sort(), ['kind', 'state', 'version']);
+        if (h.state !== 'limited') assert.deepStrictEqual([h.what, h.until], [undefined, undefined], h.state);
+        assert.notStrictEqual(h.reason, 'busy');
+        if (h.reason === 'paused') assert.strictEqual(h.state, 'paused');
+        if (['daily-limit', 'monthly-limit'].includes(h.reason)) assert.strictEqual(h.state, 'limited');
+      }
     });
   });
 

@@ -72,6 +72,14 @@ She reads both streams with her own token, by naming them (`events.get` with `st
 the platform's writes in her audit log (method and access id, never the content). Her apps hold at most what the user
 policy gives (read). A contact's grant (a partner) sees nothing of the store.
 
+**Her state from the store (4.75.0).** Her app may work out, before she shares anything, what the service would hold: the
+latest `budget/ai-v1` of the service with `active: false` is `paused`; with `monthlyCapCalls`, the sum of each writer's
+latest `monthToDate.calls` of the month at or over it is `monthly-limit`, until the 1st of the next month (UTC); a chart
+needs more calls than a page, so it may wait before that. Otherwise the store says nothing of the service's other limits (a
+day's calls, a pause of everyone's): a contact that reads documents says those in the conversation, with the alert
+`service-state` (CONVERSATION.md § What the contact can be asked now), which carries no number. Her own count and allowance
+are shown to her only: never to a contact, and nothing here or there tells her anyone else's.
+
 ## Compatibility
 
 New optional fields and new values of `device`, `reason`, `setBy` and the registered codes are minor releases. A reader
