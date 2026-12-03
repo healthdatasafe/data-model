@@ -256,8 +256,10 @@ from the code alone would not match the row and would not group with events ente
 
 **Which row.** An ATC code has one row per route and DDD in the seed. Take the row whose `admRoute` matches the printed
 route (the loader's route map: `O` oral, `P` parenteral, `R` rectal, `SL` sublingual, `TD` transdermal, `V` vaginal,
-`N` nasal, `Inhal` inhalation, `Instill` ophthalmic, `Implant` subcutaneous); when no route is printed or none
-matches, the service's first row for that code.
+`N` nasal, `Inhal` and the `Inhal.*` forms (`Inhal.aerosol`, `Inhal.powder`, `Inhal.solution`) inhalation, `implant`
+and `s.c. implant` subcutaneous; the other spellings, such as `Instill.solution` or `intravesical`, have no route).
+An injection (i.v., i.m. or s.c.) is `P`; the implant rows are only for an implant. When several rows match, take the
+first of them; when no route is printed or none matches, the service's first row for that code.
 
 The code entry is the one datasets-service returns, with the short system name, not a URI (as
 [CONDITION.md](CONDITION.md#codeshdsid-when-a-writer-codes-without-datasets-service) describes for SNOMED CT):
