@@ -1,5 +1,32 @@
 # Changelog
 
+## [4.74.0] - 2026-12-03
+
+### Added: a second unit on seven lab items (B-2026-11-19-2, A-8)
+
+Minor: additive. No key, existing event type or stored value changes; the unit each item had stays the first option and
+the default. As in 4.30.0, the seven items now name their event types in `variations.eventType` instead of a top-level
+`eventType`.
+
+- selenium μmol/L, vitamin B6 nmol/L, vitamin C μmol/L, homocysteine mg/L, aldosterone pmol/L, ACTH pmol/L, red-cell
+  magnesium mmol/L, each with its own LOINC code, conversion factor and UCUM unit. Stored events
+  keep resolving: the `streamId:eventType` pair of option 1 is the old one. Locale drafts for the unit labels (de, es,
+  it, pt-BR).
+- **Consumers:** the seven items no longer carry a top-level `eventType`, so a writer picks the option (hds-lib
+  `eventTemplate()` needs an explicit choice), and `labSeriesKey` gives `<itemKey>|<eventType>` for them. Results already
+  stored as `lab-result/coded-v1` under `25521-6`, `62236-5`, `14622-5`, `2428-1`, `14586-2`, `14674-6` or `2597-3` are
+  now owned by an item and can move to it (BLOOD-CHEMISTRY.md § Moving a result to its item).
+- Fable review of the diff (go with changes, all applied).
+- Tests: the third slice in `[UCNV-VAR-1]` and `[UCNV-VAR-4]`, `[UCNV-FAC-5C]`.
+
+### Changed (labels, descriptions, documentation)
+
+- Weight and height unit labels `lb` and `ft` (were Lbs / Livres, Feet / Pieds; all locales); "Number of children" (was
+  "Nb of children"); the pelvic pain description no longer names another item (devNotes).
+- TSI: the assumed unit is in `devNotes`, no longer a YAML comment. Procedure and treatment datasources and `codes`
+  descriptions no longer name ICD-10-PCS and CPT, which datasets-service does not serve (B-2026-11-19-3).
+- CONDITION, SKIN, MEDICATION, LIFESTYLE, BLOOD-CHEMISTRY: lines that no longer matched the model (B-2026-11-19-6).
+
 ## [4.73.2] - 2026-12-03
 
 ### Fixed: four lines about her `skip` no longer read against R3's `skip` without `basis` (plan 128)

@@ -801,7 +801,7 @@ symptom-pain-pelvic-severity:
     en: Pelvic pain
     fr: Douleur pelvienne
   description:
-    en: Pain in the pelvic area. (symptom-gastrointestinal-cramps is GI, not pelvic.)
+    en: Pain in the pelvic area.
     fr: Douleur dans la région pelvienne.
   streamId: symptom-pain-pelvic
   eventType: ratio/proportion
@@ -810,6 +810,7 @@ symptom-pain-pelvic-severity:
   repeatable: unlimited
   references:
     snomed: ["30473006"]
+  devNotes: "symptom-gastrointestinal-cramps is GI, not pelvic."
   fhir:
     resourceType: Observation
     category: symptom

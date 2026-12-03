@@ -1,6 +1,6 @@
 treatment:
   label: Treatments
-  description: Search clinical treatment regimens (SNOMED-CT, ICD-10-PCS, CPT) from datasets service
+  description: Search clinical treatment regimens (SNOMED-CT) from datasets service
   endpoint: datasets://treatment
   queryParam: search
   minQueryLength: 3

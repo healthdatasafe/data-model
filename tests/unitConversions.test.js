@@ -69,6 +69,17 @@ const SLICE_2 = {
   'body-blood-serum-pth': ['pg-ml', 'pmol-l']
 };
 
+// The third slice (4.74.0, B-2026-11-19-2 A-8), same rule: the unit the item had stays first.
+const SLICE_3 = {
+  'body-blood-rbc-magnesium': ['mg-dl', 'mmol-l'],
+  'body-blood-serum-selenium': ['ug-l', 'umol-l'],
+  'body-blood-serum-vitamin-b6': ['ug-l', 'nmol-l'],
+  'body-blood-serum-vitamin-c': ['mg-dl', 'umol-l'],
+  'body-blood-serum-homocysteine': ['umol-l', 'mg-l'],
+  'body-blood-serum-acth': ['pg-ml', 'pmol-l'],
+  'body-blood-serum-aldosterone': ['ng-dl', 'pmol-l']
+};
+
 // Units appended after the first two (3.30.0): total testosterone printed in ng/mL (µg/L), C-peptide in pmol/L
 // (UK), ceruloplasmin in g/L (Europe).
 const APPENDED = {
@@ -151,7 +162,7 @@ describe('[UCNV] lab units: SI variations and conversion factors (site-agents#20
 
   describe('[UCNV-VAR] variations', () => {
     it('[UCNV-VAR-1] each slice item offers [its previous unit, the SI unit], in that order', () => {
-      for (const [key, [was, si]] of Object.entries({ ...SLICE, ...SLICE_2 })) {
+      for (const [key, [was, si]] of Object.entries({ ...SLICE, ...SLICE_2, ...SLICE_3 })) {
         const item = itemsById[key];
         assert.ok(item, key);
         assert.strictEqual(item.eventType, undefined, `${key} declares variations, not eventType`);
@@ -161,7 +172,7 @@ describe('[UCNV] lab units: SI variations and conversion factors (site-agents#20
 
     it('[UCNV-VAR-4] every slice item publishes a factor or a not-convertible mark for each pair (AMH: no factor yet)', () => {
       const pending = ['body-blood-serum-amh']; // BLOOD-CHEMISTRY.md § Sources: no citable primary source yet
-      for (const [key, item] of Object.keys({ ...SLICE, ...SLICE_2 }).filter((k) => !pending.includes(k)).map((k) => [k, itemsById[k]])) {
+      for (const [key, item] of Object.keys({ ...SLICE, ...SLICE_2, ...SLICE_3 }).filter((k) => !pending.includes(k)).map((k) => [k, itemsById[k]])) {
         const types = eventTypesOf(item);
         for (let i = 0; i < types.length; i++) {
           for (let j = i + 1; j < types.length; j++) {
@@ -269,6 +280,24 @@ describe('[UCNV] lab units: SI variations and conversion factors (site-agents#20
         const [was, to] = SLICE[key];
         const got = conventional * factorFor(itemsById[key], C(was), C(to));
         assert.ok(Math.abs(got / si - 1) < 0.005, `${key}: ${conventional} → ${got}, expected about ${si}`);
+      }
+    });
+
+    it('[UCNV-FAC-5C] anchor values of the third slice (4.74.0)', () => {
+      const anchors = [
+        ['body-blood-serum-selenium', 100, 1.27],
+        ['body-blood-serum-vitamin-b6', 10, 40.5],
+        ['body-blood-serum-vitamin-c', 1, 56.8],
+        ['body-blood-serum-homocysteine', 15, 2.03],
+        ['body-blood-serum-acth', 50, 11.0],
+        ['body-blood-serum-aldosterone', 10, 277],
+        ['body-blood-rbc-magnesium', 5, 2.06]
+      ];
+      assert.deepStrictEqual(anchors.map(([k]) => k).sort(), Object.keys(SLICE_3).sort());
+      for (const [key, value, expected] of anchors) {
+        const [was, to] = SLICE_3[key];
+        const got = value * factorFor(itemsById[key], C(was), C(to));
+        assert.ok(Math.abs(got / expected - 1) < 0.005, `${key}: ${value} gives ${got}`);
       }
     });
 
