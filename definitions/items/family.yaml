@@ -1,7 +1,7 @@
 family-children-count:
   version: temporary
   label:
-    en: Nb of children
+    en: Number of children
     fr: Nombre d'enfants
   description:
     en: Number of children at this date.

@@ -133,8 +133,9 @@ The whole code entry is the one datasets-service returns:
 ```
 
 (endometriosis, in the condition seed). `system` is the short name, as datasets-service writes it in `condition/`,
-`finding/`, `treatment/`, `procedure/` and `medication/coded-v1`, not the FHIR URI (`lab-result/coded-v1` is
-different: URI systems, BLOOD-CHEMISTRY.md). The same rule applies to `treatment/coded-v1` and `procedure/coded-v1`
+`finding/`, `treatment/`, `procedure/`, `allergy/` and `medication/coded-v1` and in `medication/prescription-v1`, not
+the FHIR URI (`lab-result/coded-v1`, `immunization/coded-v1` and `genetic-variant/coded-v1` are different: URI systems,
+BLOOD-CHEMISTRY.md, IMMUNIZATION.md, GENETICS.md). The same rule applies to `treatment/coded-v1` and `procedure/coded-v1`
 (`TREATMENT-PROCEDURE.md`).
 
 **A concept in no seed.** datasets-service returns conditions, findings, treatments and procedures from the seeds only,

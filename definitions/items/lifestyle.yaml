@@ -1,8 +1,8 @@
 # Lifestyle items — tobacco, alcohol and diet.
 #
 # Scope, coded-option tables and the AUDIT-C scoring rule live in
-# documentation/LIFESTYLE.md. Per-option SNOMED codes are documented there
-# because `references` is item-level in this model; options carry no codes.
+# documentation/LIFESTYLE.md. `references` is item-level in this model:
+# the smoking item's option codes are in its `fhir` block, the others' in that document.
 
 lifestyle-tobacco-smoking:
   version: v1

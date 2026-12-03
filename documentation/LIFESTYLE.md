@@ -38,8 +38,9 @@ code to this table.
 
 ## Option-level codes
 
-`references` is item-level in this model — options carry no codes — so the per-option mapping lives here.
-A consumer exporting to FHIR reads this table.
+`references` is item-level in this model: the smoking item's option codes are in its `fhir` block, and the per-option
+mapping of the others lives here.
+A consumer exporting to FHIR reads the `fhir` block where there is one, else this table.
 
 ### Tobacco — `lifestyle/use-status-v1`
 

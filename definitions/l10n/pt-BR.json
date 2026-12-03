@@ -1483,8 +1483,8 @@
       "status": "draft"
     },
     "body-weight/variations/eventType/options[value=\"mass/lb\"]/label": {
-      "en": "Lbs",
-      "text": "Libras",
+      "en": "lb",
+      "text": "lb",
       "status": "draft"
     },
     "body-blood-pressure/label": {
@@ -1623,8 +1623,8 @@
       "status": "draft"
     },
     "body-height/variations/eventType/options[value=\"length/ft\"]/label": {
-      "en": "Feet",
-      "text": "Pés",
+      "en": "ft",
+      "text": "ft",
       "status": "draft"
     },
     "body-semen-concentration/label": {
@@ -3242,6 +3242,21 @@
       "text": "O magnésio dentro das suas hemácias.",
       "status": "draft"
     },
+    "body-blood-rbc-magnesium/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Unidade",
+      "status": "draft"
+    },
+    "body-blood-rbc-magnesium/variations/eventType/options[value=\"concentration/mg-dl\"]/label": {
+      "en": "mg/dL",
+      "text": "mg/dL",
+      "status": "draft"
+    },
+    "body-blood-rbc-magnesium/variations/eventType/options[value=\"concentration/mmol-l\"]/label": {
+      "en": "mmol/L",
+      "text": "mmol/L",
+      "status": "draft"
+    },
     "body-blood-serum-selenium/label": {
       "en": "Selenium",
       "text": "Selênio",
@@ -3250,6 +3265,21 @@
     "body-blood-serum-selenium/description": {
       "en": "A trace mineral your thyroid and cells need.",
       "text": "Um oligoelemento de que a tireoide e as células precisam.",
+      "status": "draft"
+    },
+    "body-blood-serum-selenium/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Unidade",
+      "status": "draft"
+    },
+    "body-blood-serum-selenium/variations/eventType/options[value=\"concentration/ug-l\"]/label": {
+      "en": "μg/L",
+      "text": "μg/L",
+      "status": "draft"
+    },
+    "body-blood-serum-selenium/variations/eventType/options[value=\"concentration/umol-l\"]/label": {
+      "en": "μmol/L",
+      "text": "μmol/L",
       "status": "draft"
     },
     "body-blood-serum-vitamin-a/label": {
@@ -3387,6 +3417,21 @@
       "text": "A vitamina B6 no seu sangue.",
       "status": "draft"
     },
+    "body-blood-serum-vitamin-b6/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Unidade",
+      "status": "draft"
+    },
+    "body-blood-serum-vitamin-b6/variations/eventType/options[value=\"concentration/ug-l\"]/label": {
+      "en": "μg/L",
+      "text": "μg/L",
+      "status": "draft"
+    },
+    "body-blood-serum-vitamin-b6/variations/eventType/options[value=\"concentration/nmol-l\"]/label": {
+      "en": "nmol/L",
+      "text": "nmol/L",
+      "status": "draft"
+    },
     "body-blood-serum-vitamin-c/label": {
       "en": "Vitamin C",
       "text": "Vitamina C",
@@ -3397,6 +3442,21 @@
       "text": "A vitamina C no seu sangue.",
       "status": "draft"
     },
+    "body-blood-serum-vitamin-c/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Unidade",
+      "status": "draft"
+    },
+    "body-blood-serum-vitamin-c/variations/eventType/options[value=\"concentration/mg-dl\"]/label": {
+      "en": "mg/dL",
+      "text": "mg/dL",
+      "status": "draft"
+    },
+    "body-blood-serum-vitamin-c/variations/eventType/options[value=\"concentration/umol-l\"]/label": {
+      "en": "μmol/L",
+      "text": "μmol/L",
+      "status": "draft"
+    },
     "body-blood-serum-homocysteine/label": {
       "en": "Homocysteine",
       "text": "Homocisteína",
@@ -3405,6 +3465,21 @@
     "body-blood-serum-homocysteine/description": {
       "en": "An amino acid linked to your B-vitamin levels.",
       "text": "Um aminoácido ligado aos seus níveis de vitaminas do complexo B.",
+      "status": "draft"
+    },
+    "body-blood-serum-homocysteine/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Unidade",
+      "status": "draft"
+    },
+    "body-blood-serum-homocysteine/variations/eventType/options[value=\"concentration/umol-l\"]/label": {
+      "en": "μmol/L",
+      "text": "μmol/L",
+      "status": "draft"
+    },
+    "body-blood-serum-homocysteine/variations/eventType/options[value=\"concentration/mg-l\"]/label": {
+      "en": "mg/L",
+      "text": "mg/L",
       "status": "draft"
     },
     "body-blood-serum-cholesterol-total/label": {
@@ -3992,6 +4067,21 @@
       "text": "Um hormônio da hipófise que manda as suprarrenais produzirem cortisol.",
       "status": "draft"
     },
+    "body-blood-serum-acth/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Unidade",
+      "status": "draft"
+    },
+    "body-blood-serum-acth/variations/eventType/options[value=\"concentration/pg-ml\"]/label": {
+      "en": "pg/mL",
+      "text": "pg/mL",
+      "status": "draft"
+    },
+    "body-blood-serum-acth/variations/eventType/options[value=\"concentration/pmol-l\"]/label": {
+      "en": "pmol/L",
+      "text": "pmol/L",
+      "status": "draft"
+    },
     "body-blood-serum-aldosterone/label": {
       "en": "Aldosterone",
       "text": "Aldosterona",
@@ -4000,6 +4090,21 @@
     "body-blood-serum-aldosterone/description": {
       "en": "A hormone that controls your salt and water balance.",
       "text": "Um hormônio que controla o equilíbrio de sal e água.",
+      "status": "draft"
+    },
+    "body-blood-serum-aldosterone/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Unidade",
+      "status": "draft"
+    },
+    "body-blood-serum-aldosterone/variations/eventType/options[value=\"concentration/ng-dl\"]/label": {
+      "en": "ng/dL",
+      "text": "ng/dL",
+      "status": "draft"
+    },
+    "body-blood-serum-aldosterone/variations/eventType/options[value=\"concentration/pmol-l\"]/label": {
+      "en": "pmol/L",
+      "text": "pmol/L",
       "status": "draft"
     },
     "body-blood-coded/label": {
@@ -4188,7 +4293,7 @@
       "status": "draft"
     },
     "family-children-count/label": {
-      "en": "Nb of children",
+      "en": "Number of children",
       "text": "Nº de filhos",
       "status": "draft"
     },
@@ -7508,8 +7613,8 @@
       "status": "draft"
     },
     "symptom-pain-pelvic-severity/description": {
-      "en": "Pain in the pelvic area. (symptom-gastrointestinal-cramps is GI, not pelvic.)",
-      "text": "Dor na região pélvica. (symptom-gastrointestinal-cramps é gastrointestinal, não pélvico.)",
+      "en": "Pain in the pelvic area.",
+      "text": "Dor na região pélvica.",
       "status": "draft"
     },
     "symptom-pain-pelvic-severity/options[value=0]/label": {

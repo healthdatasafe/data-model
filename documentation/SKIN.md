@@ -42,7 +42,7 @@ Skin quality tracking is common in menstrual/fertility apps because skin changes
 | Pruritus (Itching) | 418363000 | finding | Self-reportable |
 | Rash | 271807003 | finding | General skin eruption |
 
-**No SNOMED concept for "glowing skin"** or other positive observations — SNOMED is clinical, not wellness-focused.
+**No SNOMED concept for "glowing skin"** (`body-skin-glowing` carries 225544001 *Skin appearance normal*, which is not the same) or other positive observations — SNOMED is clinical, not wellness-focused.
 
 ---
 
@@ -155,7 +155,7 @@ No severity for now: only Apple HealthKit provides it, and most sources are bina
 | `body-skin-acne` | `acne` | 11381005 | Acne | — | Breaking out |
 | `body-skin-dry` | `drySkin` | 52475004 | Dry | Dry | Dry |
 | `body-skin-oily` | — | 42273000 | Oily | Oily | Oily |
-| `body-skin-glowing` | — | — | Good | Glowing | Glowing |
+| `body-skin-glowing` | — | 225544001 (*Skin appearance normal*) | Good | Glowing | Glowing |
 
 All Mira values confirmed from real prod API (2026-03-17). "Normal" = no event.
 

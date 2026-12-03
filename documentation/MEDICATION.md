@@ -244,8 +244,9 @@ S:<system>/k:<sourceKey>/C:<code>[/X<key>:<value>]*
 ```
 
 - **ATC** (`src/loaders/atc-who.ts`, the committed WHO seed `datasets/WHO-ATC/WHO ATC-DDD 2024-07-31.json`): system
-  `ATC`, source key `WHO`, and the extras `admRoute` (the WHO route code: `O`, `P`, `R`, `SL`, `TD`, `V`, `N`,
-  `Inhal`, `Instill`, `Implant`) and `dosageValue` (the DDD), in that order, each only when the seed row has one. So
+  `ATC`, source key `WHO`, and the extras `admRoute` (the route as the seed row writes it: `O`, `P`,
+  `R`, `SL`, `TD`, `V`, `N`, `Inhal.solution`, `Inhal.powder`, `Inhal.aerosol`, `implant`, …) and `dosageValue` (the
+  DDD), in that order, each only when the seed row has one. So
   `S:ATC/k:WHO/C:N02BE01` is the form of a row with neither, and the oral row of a code with a DDD reads
   `S:ATC/k:WHO/C:N02BE01/XadmRoute:O/XdosageValue:<DDD>`.
 - **RxNorm** (`src/loaders/rxnorm.ts`): `S:RxNorm/k:NLM/C:<rxcui>`, no extras.
