@@ -4708,7 +4708,10 @@ body-blood-serum-tsi:
   devNotes: >-
     Unit assumed IU/L (modern immunoassay, e.g. Immulite TSI); the request left it unspecified. Older bioassays report
     a stimulation index (% of basal), which is not this item's number: if that form is needed, add it as a
-    variations.eventType rather than changing this one.
+    variations.eventType rather than changing this one. LOINC 30567-2 stays: its property is arbitrary concentration
+    (ACnc, "Units/volume"), which IU/L is; its example unit {Index_val} is only an example. LOINC has no other
+    units-per-volume TSI code for serum (3014-8 is mass, 32214-9 moles); the % of basal form is 30166-3 (actual/normal).
+    A 30567-2 result in another unit (an index, a %) is not this item's number.
   fhir:
     resourceType: Observation
     category: laboratory

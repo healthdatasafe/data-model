@@ -11,7 +11,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
 4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
-the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -26,6 +26,7 @@ applied to the rest of the conversation.
 | She sends a document or a picture | the existing document share: a `document-shares` child, `document-shared` / `document-unshared` alerts ([DOCUMENTS.md](DOCUMENTS.md#sharing-one-document-the-document-shares-root-3370)) |
 | The contact reports the state of its work | alert `task-status` |
 | The contact tells her something | alert `notice`: a code her app renders |
+| The contact says up front that it is limited, and when it no longer is (4.75.0) | alert `service-state`, about no document (§ What the contact can be asked now) |
 | The contact asks a question, with what she needs to answer it | a `question` event on the `received` child + alert `question` |
 | The contact proposes values read from a document | `proposed-value` events on the `received` child + one alert `proposed-values` per batch |
 | The contact proposes a document's date and kind (4.26.0) | a `proposed-document` event on the `received` child + alert `proposed-values` |
@@ -43,7 +44,7 @@ token. The contact never holds a grant on a clinical stream, and no clinical str
 | Item | none, anywhere in the subtree |
 | Stream key | `clientData.hdsConversationItems` on each child ([PROVENANCE.md](PROVENANCE.md)) |
 | EventType | `message/hds-conversation-v1` (§ below) |
-| Alerts | `task-status`, `notice`, `question`, `proposed-values`, `answer` ([CUSTOM-FIELDS-AND-SYSTEM.md](CUSTOM-FIELDS-AND-SYSTEM.md#a-conversation-notificationalert-cmc-kinds-4220)) |
+| Alerts | `task-status`, `notice`, `question`, `proposed-values`, `answer`, `service-state` (4.75.0) ([CUSTOM-FIELDS-AND-SYSTEM.md](CUSTOM-FIELDS-AND-SYSTEM.md#a-conversation-notificationalert-cmc-kinds-4220)) |
 
 **Why a marked root.** Proposed values hold what a document prints, and an `is-this-yours` question holds the name
 and birth date it prints: a `*` grant (an assistant connected through MCP, a full export) must not read them, and a
@@ -531,6 +532,7 @@ The schema cannot express conditions between fields, so writers check them befor
 | `question` `which-row-date` with `context.printedDate` (4.69.0) | carry the day and month written in the box of `context.grid`, as read, both; no year |
 | `context.mismatches` (4.69.0), `mismatch` (4.69.0) | be on a `which-row-date` handed back, or on a `not-read` box of a row her day dated, respectively; each entry names a box of that row whose written date (`printedDate`) is not the day and month of `day`, the day the `confirm` it speaks of gives it; at most one entry per `column`; a `not-read` box with `mismatch` has a `candidateId` derived from it too (R5) |
 | `task-status` with `progress` (4.69.0) | have `status: reading`; `grid-found` carries `total`, `rows-read` carries `done` and `total`, `done` below `total` |
+| `service-state` (4.75.0) | `available`: none of `reason`, `what`, `scope`, `until`; `what` and `until` with `limited` only; `until` later than the time it is posted; `reason` never `busy`, `paused` with `paused` only, `daily-limit` and `monthly-limit` with `limited` only; a `version` higher than every one it posted in the relationship |
 | `proposed-value` on a document with a `which-column-date` question | carry `column`, never `grid`; when it has a `proposal`, `proposal.time` at 12:00 UTC with `hdsTimePrecision: day` |
 | `answer` to a `which-row-date`, `which-column-date` or `which-page-date` question with `confirm` | carry `time` at 12:00 UTC and `timePrecision: day` |
 | `proposed-value` with reason `not-read` (4.36.0) | have `status: unmapped`, carry `grid` and `anchor` with its `bbox`, and no `printed.value`, `proposal` or `requestKey` |
@@ -545,7 +547,7 @@ The schema cannot express conditions between fields, so writers check them befor
 
 ## Alerts
 
-Five `notification/alert-cmc` kinds, defined in
+Six `notification/alert-cmc` kinds, defined in
 [CUSTOM-FIELDS-AND-SYSTEM.md](CUSTOM-FIELDS-AND-SYSTEM.md#a-conversation-notificationalert-cmc-kinds-4220) with their
 fixed titles and bodies. Their `hds` block is published as a JSON Schema,
 `json-schemas/hds-conversation-alert.json` (source `src/schemas/conversationAlert.js`, draft-04 and draft-07): the
@@ -558,6 +560,51 @@ cores do not validate `hds`, so every writer validates against it.
 | `question` | contact → person | `eventId` (the question event), `about` |
 | `proposed-values` | contact → person | `about`, `count` (from 1): a wake-up, her app lists the `received` child by `about` and never trusts `count`; also sent for a `proposed-document` (4.26.0), counted in `count` (the fixed words are not rendered, R12) |
 | `answer` | person → contact | `eventId` (the answer event), `inReplyTo`, `about` |
+| `service-state` (4.75.0) | contact → person | `state` (`available`, `limited`, `paused`), `version`, `reason?` (a `holdCode`), `what?` (`chart`, `picture`), `scope?` (`person`, `relationship`, `system`), `until?`: about no document, § What the contact can be asked now |
+
+### What the contact can be asked now: `service-state` (4.75.0)
+
+A contact whose reading is limited may say so **before** she shares anything, so that her app does not offer what would
+only wait, and say when it no longer is. It is about the relationship, never about a document, and it replaces no
+`task-status`: a document that waits has its own `on-hold`, and goes on by itself. It is optional, and never an order: the
+contact enforces its limits itself, whatever her app offers.
+
+- **`state`.** `limited`: what `what` names would wait if she shared it now. `paused`: the contact's reading is paused, for a
+  reason of its own. `available`: neither holds. A contact says `available` only when it knows it, never from silence, and
+  only to a relationship it told `limited` or `paused`. Close to a limit is not `limited`: a contact never says "soon", and a
+  limit that ends close to it is a lift like any other. A contact that does not know (its provider is out) says nothing.
+- **`what`**, with `limited` only: `picture`, a page with no text layer (a scan, a photo), charts included; `chart`, a dated
+  grid alone (a contact reads one whole or not at all, so one may wait while a single page is read). Absent: `picture`.
+  A document with a text layer is never named: her app offers it in every state.
+- **`reason`**, with `limited` and `paused` only: a `holdCode` (§ Notice and error codes), never `busy` (a service that is
+  briefly out is not a limit). Absent: not said.
+- **`scope`**, with `limited` and `paused` only: whose limit. `person`: her account's. `relationship`: this relationship's.
+  `system`: everyone's, as a state only. Her app may word it ("the service", "your month"); it never changes what is offered. A
+  contact may leave it out; one that serves few people leaves `system` out (it would hint at the others' use).
+- **`until`**, with `limited` only, Unix seconds: the limit does not lift by itself before it (the next day, the next calendar
+  month, UTC). Her app shows it as a day at most, never as a promise for a document that waits.
+- **`version`**: each `service-state` a contact posts in a relationship, a repeat included, carries a higher one than every
+  earlier one, across its restarts (its clock in milliseconds, or the previous version + 1 when that is larger). Her app keeps the received `service-state` with the highest `version`, whatever
+  the alerts' order and `time`, and never compares it with any other source's.
+- **Never a number.** No count, limit, share or remaining amount, hers or anyone's, and no "soon" (R6).
+
+**How long it is trusted.** `available`: 10 minutes after the alert's `time`. `limited`: until `until`, else 25 h. `paused`:
+25 h. Past it her app knows nothing: it offers everything, and claims nothing. An `on-hold` with a `holdCode`, about a
+document of the relationship, whose alert `time` is later than that of the `service-state` with the highest `version`, counts
+on its own, as before 4.75.0. An earlier one says nothing more of what she may ask, also once that state is no longer trusted;
+it stays that document's status (R4).
+
+**Who is told, and how often.** A contact tells only a relationship that has a document waiting, or a document shared or the
+relationship accepted in the last 30 days; the others learn it when they share. It tells the lift only to those it told; a
+lift at or after the `until` it gave needs no alert: her app already knows. At most 2 per relationship per 24 h: one
+`limited` or `paused`, posted only when the relationship got no `service-state` in the last 24 h, and its lift. A lasting
+state with no `until` is posted again 24 h to 25 h after its post, unchanged. A contact that cannot post (the limit above, an older schema) says nothing: the document's
+`on-hold` says it.
+
+**Rendering.** Not a line of the conversation, not a notification (R12), not counted as unread: her app uses it where it would
+offer an action that asks the contact, withdraws that action, and says why in its place, with the words it has for the
+`holdCode`. An app that does not know the kind skips it and behaves as before (R8). Only in the relationship it was posted
+in: on a professional's account that holds the relationship, it is that professional's state, and says nothing of a person.
 
 ### Notice and error codes
 
@@ -609,7 +656,7 @@ counted from 1, whatever the error, `not-accepted` apart (above).
 | `paused` | The contact's reading is paused, for a reason of its own; it promises no time. |
 
 A `holdCode` names no service, provider, limit value, count or reset time (R6). Absent: the reason is not said, as before
-4.60.0. A reader ignores it on any other status. A document that waits for several reasons (pages held for different ones)
+4.60.0. (A `service-state` may say a reset time, `until`, 4.75.0.) A reader ignores it on any other status. A document that waits for several reasons (pages held for different ones)
 gives the longest: `paused`, then `monthly-limit`, then `daily-limit`, then `busy`. A document that needs more reading than a whole limit allows
 is never `daily-limit` or `monthly-limit`.
 
@@ -714,7 +761,8 @@ update of one she may have answered. The contact knows a candidate is written fr
 **R6. Never over CMC.** No alert, no chat message of the contact and no alert `title` or `body` carries a value, a
 printed line, a name, a birth date, a date or a time of the document, an item key, a document kind, a stream id, free
 text from a model or her `note`. They
-carry kinds, event ids, codes and counts (4.69.0: a reading's `progress` is a step code and counts; that a dated grid
+carry kinds, event ids, codes and counts (4.75.0: a `service-state` carries states, codes, a version and the time before
+which a limit of the contact does not lift, never a count of any kind; 4.69.0: a reading's `progress` is a step code and counts; that a dated grid
 of so many rows was found is said, as `grid-not-located` says one was not). What the document prints is only on the person's account: in
 `proposed-value.printed`, `question.context`, and the values her app writes.
 
@@ -751,11 +799,14 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 | `notice.code`, `task-status.errorCode` | a generic text |
 | `task-status.progress` (4.69.0) | ignored: the plain `reading`; a `step` it does not know, the same |
 | `context.printedDate`, `context.mismatches`, `mismatch` (4.69.0) | ignored: an app before 4.69.0 pre-fills nothing from the box and says nothing of a written date |
+| `service-state.state` (4.75.0) | not known: everything is offered, nothing is claimed; the alert still counts by its `version` |
+| `service-state.what`, `scope`, `reason`, `until` (4.75.0) | an entry or a value it does not know is ignored; `what` with no known entry: as if absent; `reason`: a generic text; any of them on a state it does not go with: ignored |
 | `task-status.holdCode` (4.60.0) | absent: the generic on-hold text; on a status other than `on-hold`, ignored; a code it does not know (`monthly-limit` before 4.67.0): the generic on-hold text |
 | an option code (`question.options`) | not selectable |
 | `proposed-document.proposal.documentKind` | the proposal is not confirmable |
 | `answer.note` | ignored by a contact that does not read notes (it may send `note-not-read`); never an action |
 | `answer.applied` | a field name it does not know is ignored; the answer still settles its proposed document |
+| an alert kind (`service-state` before 4.75.0) | skipped: her app shows nothing for it |
 | a kind (`proposed-document` before 4.26.0) | skipped: an older app shows nothing, and the contact does not wait for it |
 
 **R9. The proposal is checked before it is shown, and before it is written.**
@@ -798,7 +849,8 @@ document. Deleted means deleted (twice), not only trashed.
 - **On the contact's account**, the delivered copies of the conversation alerts and of her chat messages, and its own
   copies of what it sent, are deleted once the work they are about is `done`, at the latest 24 h after they arrived.
   The `ready` marker of a relationship (its id and the fact, § Notice and error codes) is kept until the relationship
-  ends.
+  ends. So is what a contact keeps to bound its `service-state` (4.75.0): the relationship's id or its hash, the last state's
+  codes and `version`, and when it was posted.
 - **After a revoke**, her app deletes both children (§ Where it lives); the contact deletes everything it still holds
   about the relationship.
 
@@ -964,7 +1016,7 @@ once per relationship per 24 h), and deletes what she typed within 24 h (R10).
    vouched app (R9).
 2. Read a shared document by its event id on `document-shared`; stop and delete on `document-unshared` and on revoke.
 3. Post `task-status` for every document it takes, `on-hold` when it cannot work on one now (§ The flow) (and,
-   optionally, the notice `ready` once per relationship, keeping its marker, R10).
+   optionally, the notice `ready` once per relationship, keeping its marker, R10; and `service-state`, 4.75.0).
 4. Write `proposed-value` and `question` events (and, optionally, one `proposed-document`) on the `received` child,
    validated against this type and following § What a writer MUST include (an anchor names its document:
    `anchor.eventId` = `about`), each followed by its alert, validated against `hds-conversation-alert.json`.
@@ -1229,6 +1281,16 @@ of [CUSTOM-FIELDS-AND-SYSTEM.md](CUSTOM-FIELDS-AND-SYSTEM.md#a-conversation-noti
   "body": { "en": "The person answered.", "fr": "La personne a répondu." },
   "code": "hds-answer",
   "hds": { "kind": "answer", "eventId": "ckq3w8n1x0030", "inReplyTo": "ckq3w8n1x0012", "about": "ckq3w8n1x0001" }
+}
+```
+
+```json
+{
+  "level": "info",
+  "title": { "en": "Service update", "fr": "État du service" },
+  "body": { "en": "Your contact updated what it can do now.", "fr": "Votre contact a mis à jour ce qu'il peut faire en ce moment." },
+  "code": "hds-service-state",
+  "hds": { "kind": "service-state", "state": "limited", "reason": "daily-limit", "what": ["picture"], "scope": "system", "until": 1773360000, "version": 1773316800123 }
 }
 ```
 
