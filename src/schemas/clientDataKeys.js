@@ -4,7 +4,7 @@
 // tests/chartPrep.test.js) and published as json-schemas/hds-source-anchor.json,
 // hds-extraction.json, hds-document-pending.json, hds-document-values.json and hds-printed-in.json (4.26.0), and
 // hds-source-grid.json (4.51.0), hds-curation.json (4.59.0), hds-file-source-keys.json (4.68.0),
-// hds-chart-prep.json.
+// hds-chart-prep.json (4.76.0).
 // The eventType `message/hds-reader-v1` inlines the same shapes (no `$ref` in event type schemas, AGENTS.md), and a
 // test pins each copy to the schema below.
 // Portable subset: compiles under draft-04 (the cores) and draft-07, so no const, not, if/then/else or $ref. Compile
@@ -299,7 +299,7 @@ function fileSourceKeysSchema () {
   };
 }
 
-// On a chart photo (file/xds-v1) prepared on the device: which attachment has which role, and how the check on the device
+// On a chart photo (file/xds-v1) prepared on the device, 4.76.0: which attachment has which role, and how the check on the device
 // ended (DOCUMENTS.md § A chart photo prepared on the device). The payload file's own format is the library's, not here.
 function chartPrepSchema () {
   const fileName = (description, name) => ({ description, type: 'string', enum: [name] });

@@ -4,7 +4,7 @@ const path = require('path');
 const Ajv = require('ajv');
 const AjvDraft04 = require('ajv-draft-04');
 
-// clientData.hdsChartPrep: the roles of a chart photo's attachments, and the check on the device. See
+// clientData.hdsChartPrep (4.76.0): the roles of a chart photo's attachments, and the check on the device. See
 // documentation/DOCUMENTS.md § A chart photo prepared on the device.
 
 const keys = require('../src/schemas/clientDataKeys');
@@ -33,7 +33,7 @@ const CHECK_CODES = ['decode-failed', 'decode-unsupported', 'decode-too-large', 
 const without = (o, k) => { const c = { ...o }; delete c[k]; return c; };
 const codes = (n, length = 4) => Array.from({ length: n }, (_, i) => ('a' + i).padEnd(length, 'x'));
 
-describe('[CHP] clientData.hdsChartPrep', () => {
+describe('[CHP] clientData.hdsChartPrep (4.76.0)', () => {
   for (const [flavour, make] of FLAVOURS) {
     describe(`[CHP-KEY] the schema, ${flavour}`, () => {
       let check;
@@ -141,7 +141,7 @@ describe('[CHP] clientData.hdsChartPrep', () => {
 
   it('[CHP-DOC-1] DOCUMENTS.md: the example validates and names the files of the table; the rules are stated; PROVENANCE.md indexes the key', () => {
     const text = fs.readFileSync(path.join(__dirname, '../documentation/DOCUMENTS.md'), 'utf-8');
-    const section = text.split('### A chart photo prepared on the device\n')[1].split('\n## ')[0];
+    const section = text.split('### A chart photo prepared on the device (4.76.0)\n')[1].split('\n## ')[0];
     const example = JSON.parse(section.match(/```json\n([\s\S]*?)\n```/)[1]);
     assert.strictEqual(example.type, 'file/xds-v1');
     const ajv = new Ajv({ strict: false });
@@ -170,7 +170,7 @@ describe('[CHP] clientData.hdsChartPrep', () => {
       assert.ok(fs.readFileSync(path.join(__dirname, '../documentation', f), 'utf-8').replace(/\s+/g, ' ').includes(only), f);
     }
     const prov = fs.readFileSync(path.join(__dirname, '../documentation/PROVENANCE.md'), 'utf-8');
-    assert.ok(prov.includes('| `clientData.hdsChartPrep` (on a chart photo) |'), 'index row');
-    assert.ok(prov.includes('(DOCUMENTS.md#a-chart-photo-prepared-on-the-device)'), 'link');
+    assert.ok(prov.includes('| `clientData.hdsChartPrep` (on a chart photo, 4.76.0) |'), 'index row');
+    assert.ok(prov.includes('(DOCUMENTS.md#a-chart-photo-prepared-on-the-device-4760)'), 'link');
   });
 });

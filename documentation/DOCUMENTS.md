@@ -133,7 +133,7 @@ makes a document readable by a SMART on FHIR app as one `DocumentReference` whos
   never reaches an app. In an export file the `url` is relative (`Binary/…`) and the file is not embedded.
   On an event that carries `clientData.hdsChartPrep` (whatever its `v`): the first attachment only; the other files are
   derived from it and are neither a `content[]` nor served as `Binary`
-  ([DOCUMENTS.md](DOCUMENTS.md#a-chart-photo-prepared-on-the-device)).
+  ([DOCUMENTS.md](DOCUMENTS.md#a-chart-photo-prepared-on-the-device-4760)).
 - **Not rendered:** `encounterId` (no Encounter resource), `pages`, and whether another document supersedes this one
   (a reader would need a second query; the stored `status` is rendered as it is). `uniqueId` is not rendered yet; it
   maps to `masterIdentifier` as it is, once the renderer has a release that reads it (plan 115).
@@ -494,7 +494,7 @@ writes it as a placeholder, stored as one: the "held for review" state above, on
 - **Not retroactive.** A document added before 4.26.0 carries no flag: its date and kind are hers, and nothing is ever
   proposed onto it.
 
-### A chart photo prepared on the device
+### A chart photo prepared on the device (4.76.0)
 
 An app may check the photo of a paper chart on the device before it is sent, and add a straightened copy of it. It is one
 `file/xds-v1` event with the content of its kind, up to three attachments, and `clientData.hdsChartPrep` to name them.
@@ -531,9 +531,9 @@ An app may check the photo of a paper chart on the device before it is sent, and
   it alone. In the same run and with the same access, it adds the other files to the event it has just created and
   writes the whole `hdsChartPrep` again with their names (`events.update` merges `clientData` by key). In between, or
   when the second step fails, the event is an ordinary document. No other program adds these files and none adds them
-  later: an importer still attaches files only in the create that writes the event (§ Document identity), and an event
-  found by a lookup is never completed. A copy of the event on another account is a new event, written the same way.
-  A `reprocessed` picture comes with a `payload`; a `payload` may come alone.
+  later: an importer still attaches files only in the create that writes the event (§ `file/xds-v1`, "A document already
+  held"), and an event found by a lookup is never completed. A copy of the event on another account is a new event,
+  written the same way. A `reprocessed` picture comes with a `payload`; a `payload` may come alone.
 - **The names are fixed in `v` 1**, and the schema accepts no other. An app that keeps her file's name keeps it in
   `content.title`. A program that picks one picture of a document to read never takes `chart-reprocessed.jpg`, named in
   `files` or not, unless it uses this key.

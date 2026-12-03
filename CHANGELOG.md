@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased]
+## [4.76.0] - 2026-12-03
 
 ### Added: a chart photo prepared on the device, `clientData.hdsChartPrep` (plan 149)
 
@@ -9,7 +9,7 @@ Minor: additive. No event type, item or stream change; an event without the key 
 - **`clientData.hdsChartPrep`** on a chart photo (`file/xds-v1`): the file names of the original, the reprocessed picture
   and the payload, and how the check on the device ended. Closed, published as `json-schemas/hds-chart-prep.json`.
 - DOCUMENTS.md § A chart photo prepared on the device; indexed in PROVENANCE.md. The payload's format is the library's.
-- FHIR: the original only (rule; hds-fhir-js and the facade follow, G2).
+- FHIR: the original only (rule; hds-fhir-js and the facade follow).
 - Tests: `[CHP-*]`.
 
 ## [4.75.0] - 2026-12-03
