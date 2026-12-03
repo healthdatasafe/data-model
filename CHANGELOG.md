@@ -1,5 +1,21 @@
 # Changelog
 
+## [4.73.2] - 2026-12-03
+
+### Fixed: four "she answered `skip`" lines no longer read against R3's `skip` without `basis` (plan 128)
+
+Patch: documentation only. No schema, item, stream or event type change; the wire is unchanged and contacts read the
+same things. No new rule.
+
+- **A `skip` her app sends without `basis` counts where the text said "she answered `skip`"** (CONVERSATION.md § A dated
+  grid, "What she does with it" and "A row set aside"; § A table read per column, "A column not dated"; § A document
+  dated per page, "A page not dated"). 4.73.1 allowed that `skip` in R3; these four lines still read as if every `skip`
+  were her own tap. Each now points at R3.
+- On a dated grid that `skip` is on the row's question only: an undated value still gets no answer from her app and is
+  deleted at `done`, as before.
+- Fable wording (provisional, D64) and Fable review of the diff.
+- Tests: `[CNV-C89-6]` asserts the four 4.73.2 sentences.
+
 ## [4.73.1] - 2026-12-02
 
 ### Fixed: R3's "No day without her act" no longer reads as forbidding a `skip` without `basis` (plan 128)

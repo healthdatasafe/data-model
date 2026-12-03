@@ -207,7 +207,8 @@ looks like an empty day.
   `source.annotations.frequency` ([MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md)) has no frequency read in its box: everything
   in the box is proposed, so the contact writes no `not-read` for it, and her app says so on that value (the frequency is
   not on the chart), never that the box was not read.
-- **What she does with it.** `skip`, once she has seen it (a `request-item` from an older app is read as a `skip`). A value she types
+- **What she does with it.** `skip`, once she has seen it (a `request-item` from an older app is read as a `skip`). A `skip` her app
+  sends without `basis`, where R3 allows it, has the same effect (4.73.2). A value she types
   in from it is an entry of her own (no `hdsExtraction`, no engine `sourceKey`); it is not a `correct`, since nothing was proposed.
   It does not hold up the work, and stays after `done` like a kept-aside line, until she answers it (R10).
 - **`counts.notRead`**: the proposed values with reason `not-read`, in neither `proposed` nor `keptAside`. `counts` are those of the
@@ -290,7 +291,9 @@ looks like an empty day.
 - **A row set aside** (she answered `skip`): its values stay undated, and the contact no longer waits for that question;
   `done` waits for every other. While the question exists, a later `confirm` counts as a first answer: the contact
   proposes the row with its days. At `done` the question is deleted, answered or skipped, and so are the undated values
-  (R10); after that she shares the document again.
+  (R10); after that she shares the document again. A `skip` her app sends without `basis` on the row's question, where
+  R3 allows it, sets the row aside the same way (4.73.2); it is on the question only, an undated value still gets no
+  answer (above).
 - **A day handed back (4.66.0).** A `confirm` the contact cannot keep (boxes of the row whose written date contradicts
   it or that fall after today: more than one, or more than 10 % of the row's boxes with a value; two rows that overlap
   or run backwards): the contact rewrites the row's question in place, with the same content (4.69.0: but for
@@ -333,7 +336,8 @@ misread a column's date the same way twice, and nothing on the page tells it; so
 - **A column not dated** (she answered `skip`, or her day is not the day read): the contact proposes none of its values, sends
   the notice `columns-not-read` once for the document, and no longer waits for that question; `done` waits for every other.
   While the question exists, a later `confirm` counts as a first answer. At `done` the question is deleted, answered or skipped
-  (R10).
+  (R10). A `skip` her app sends without `basis` on the column's question, where R3 allows it, counts as a `skip` she
+  answered (4.73.2).
 - **She changes the day.** Until a value of the column is in a `written`, a later `confirm` replaces the earlier: the contact
   deletes the column's earlier candidates that are not written and proposes it again if the new day is the day read. Once one is
   written, a later answer changes nothing.
@@ -365,7 +369,8 @@ contact reads page by page. A page with no day the contact holds certain is date
   takes a value's day from `proposal.time` only (§ Writing a value).
 - **A page not dated** (she answered `skip`): the contact proposes none of its values, sends the notice `pages-not-read`
   once for the document, and no longer waits for that question; `done` waits for every other. While the question exists, a
-  later `confirm` counts as a first answer. At `done` the question is deleted, answered or skipped (R10).
+  later `confirm` counts as a first answer. At `done` the question is deleted, answered or skipped (R10). A `skip` her app
+  sends without `basis` on the page's question, where R3 allows it, counts as a `skip` she answered (4.73.2).
 - **She changes the day.** Until a value of the page is in a `written`, a later `confirm` replaces the earlier: the contact
   deletes the page's candidates that are not written and proposes them again with the new day. Once one is written, a
   later answer changes nothing.
