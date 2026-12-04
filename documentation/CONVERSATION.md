@@ -11,7 +11,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
 4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
-the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -596,10 +596,19 @@ it stays that document's status (R4).
 
 **Who is told, and how often.** A contact tells only a relationship that has a document waiting, or a document shared or the
 relationship accepted in the last 30 days; the others learn it when they share. It tells the lift only to those it told; a
-lift at or after the `until` it gave needs no alert: her app already knows. At most 2 per relationship per 24 h: one
-`limited` or `paused`, posted only when the relationship got no `service-state` in the last 24 h, and its lift. A lasting
-state with no `until` is posted again 24 h to 25 h after its post, unchanged. A contact that cannot post (the limit above, an older schema) says nothing: the document's
-`on-hold` says it.
+lift at or after the `until` it gave needs no alert: her app already knows. **A tightening is always said; every other
+change is capped** (4.76.1). A tightening, posted whenever it holds and never capped: a `limited` or `paused` where her
+app holds none (it was told nothing, told `available`, or what it was told is no longer trusted, § How long it is
+trusted); one that withholds more than the one told (`limited` with `what` `chart` to one that names `picture`, or to
+`paused`); and a lasting state with no `until`, posted again 24 h to 25 h after its post, unchanged. Every other change
+counts as a loosening: a lift, a state that withholds less (`picture` or `paused` to `limited` with `chart` alone), or one
+that withholds as much with another `state`, `reason`, `scope` or `until`, a later `until` included (her app drops the
+limit at the `until` it was told, and a limit that still holds then is a tightening again). At most 2 loosenings per
+relationship in any 24 h (sliding), and one that is not a lift only as the first of the two, so that a lift is always
+left. The same state, still trusted, is not posted again, the repeat of one with no `until` apart. When the 2 are spent the contact posts no loosening: her app
+keeps the state it was told (the safe side) until it is no longer trusted, or until the lift, posted once fewer than 2
+loosenings fall in the last 24 h. A contact that cannot post (an older schema) says nothing: the document's `on-hold` says
+it.
 
 **Rendering.** Not a line of the conversation, not a notification (R12), not counted as unread: her app uses it where it would
 offer an action that asks the contact, withdraws that action, and says why in its place, with the words it has for the
@@ -850,7 +859,8 @@ document. Deleted means deleted (twice), not only trashed.
   copies of what it sent, are deleted once the work they are about is `done`, at the latest 24 h after they arrived.
   The `ready` marker of a relationship (its id and the fact, § Notice and error codes) is kept until the relationship
   ends. So is what a contact keeps to bound its `service-state` (4.75.0): the relationship's id or its hash, the last state's
-  codes and `version`, and when it was posted.
+  codes, `until` and `version`, when it was posted, and the times of the loosenings it posted in the last 24 h (4.76.1),
+  times only.
 - **After a revoke**, her app deletes both children (§ Where it lives); the contact deletes everything it still holds
   about the relationship.
 
