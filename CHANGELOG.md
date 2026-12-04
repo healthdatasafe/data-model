@@ -1,5 +1,18 @@
 # Changelog
 
+## [4.76.1] - 2026-12-04
+
+Patch: a writer's rule changes, in documentation only. No key, kind, field, value, event type or schema changes; readers
+are unaffected (the highest `version` still wins).
+
+- CONVERSATION.md § What the contact can be asked now, how often a contact posts `service-state` (plan 128 Q2): a
+  tightening (a limit where her app holds none, one that withholds more, a lasting state said again) is always posted;
+  every other change (a lift, a state that withholds less, or as much with other codes or another `until`) is a
+  loosening, capped at 2 per relationship in any 24 h, and when they are spent her app keeps the state told. Replaces
+  4.75.0's "one limit per 24 h, then its lift", which swallowed a second pause the same day.
+- R10: what a contact keeps to apply it adds the `until` told and the times of the loosenings of the last 24 h.
+- Fable review of the diff (go with changes, all applied).
+
 ## [4.76.0] - 2026-12-03
 
 ### Added: a chart photo prepared on the device, `clientData.hdsChartPrep` (plan 149)

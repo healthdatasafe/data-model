@@ -1089,14 +1089,16 @@ describe('[CNV] conversation', () => {
       });
     }
 
-    it('[CNV-SVC-3] the documented rules: version wins, no number, trust, who is told, two per 24 h, not rendered, the fallbacks', () => {
+    it('[CNV-SVC-3] the documented rules: version wins, no number, trust, who is told, tightening always said and loosening capped (4.76.1), not rendered, the fallbacks', () => {
       const text = conv();
       for (const s of [
         'A contact says `available` only when it knows it, never from silence, and only to a relationship it told `limited` or `paused`.',
         'Her app keeps the received `service-state` with the highest `version`, whatever the alerts\' order and `time`',
         '**Never a number.** No count, limit, share or remaining amount, hers or anyone\'s, and no "soon" (R6).',
         '`available`: 10 minutes after the alert\'s `time`. `limited`: until `until`, else 25 h. `paused`: 25 h. Past it her app knows nothing: it offers everything, and claims nothing.',
-        'At most 2 per relationship per 24 h: one `limited` or `paused`, posted only when the relationship got no `service-state` in the last 24 h, and its lift.',
+        '**A tightening is always said; every other change is capped** (4.76.1).',
+        'At most 2 loosenings per relationship in any 24 h (sliding), and one that is not a lift only as the first of the two, so that a lift is always left.',
+        'the times of the loosenings it posted in the last 24 h (4.76.1), times only.',
         'An earlier one says nothing more of what she may ask, also once that state is no longer trusted',
         'a lift at or after the `until` it gave needs no alert: her app already knows',
         'Not a line of the conversation, not a notification (R12), not counted as unread',
