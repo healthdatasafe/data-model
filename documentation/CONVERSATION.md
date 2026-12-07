@@ -11,7 +11,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
 4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
-the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -133,12 +133,13 @@ only). Every event carries `about` (the document's event id) and
 | `kind` | Child | Written by | Content |
 |---|---|---|---|
 | `question` | `received` | the contact | `about`, `code`, `candidateId?`, `options?` (codes), `context?` (`identity?`, `dates?`, `grid?`, `column?`, `anchor?`, `printedDate?` and `mismatches?` (4.69.0)) |
-| `proposed-value` | `received` | the contact | `about`, `candidateId`, `replaces?` (the candidateId it replaces), `printed` (`label`, `value` (absent only with reason `not-read`, 4.36.0), `unit?`, `refRange?`, `flag?`, `section?`, `samplingTime?`: the line as printed; `samplingTime` is the time printed over the value's column, normalised to `HH:MM`, display only), `anchor?` (`hdsSourceAnchor`, with `eventId` = `about`), `grid?` (`row`, `column`, 4.36.0: § A dated grid), `mismatch?` (on a `not-read` box, 4.69.0: § A dated grid), `column?` (`index`, 4.39.0: § A table read per column), `proposal?` (`itemKey`, `type`, `content`, `time?`, `clientData?`: the event proposed), `status` (`clear`, `check`, `unmapped`, `unit-missing`, `kept-aside`), `reason?`, `requestKey?`, `askOneByOne?`, `specimenImplied?`, `extraction` (`engine`, `engineVersion`, `kbVersion`, `backend`) |
+| `proposed-value` | `received` | the contact | `about`, `candidateId`, `replaces?` (the candidateId it replaces), `printed` (`label`, `value` (absent only with reason `not-read`, 4.36.0), `unit?`, `refRange?`, `flag?`, `section?`, `samplingTime?`: the line as printed; `samplingTime` is the time printed over the value's column, normalised to `HH:MM`, display only), `anchor?` (`hdsSourceAnchor`, with `eventId` = `about`), `grid?` (`row`, `column`, 4.36.0: § A dated grid), `mismatch?` (on a `not-read` box, 4.69.0: § A dated grid), `column?` (`index`, 4.39.0: § A table read per column), `proposal?` (`itemKey`, `type`, `content`, `time?`, `clientData?`: the event proposed), `status` (`clear`, `check`, `unmapped`, `unit-missing`, `kept-aside`, `ask` (4.77.0: § A value the document marks unsure)), `reason?`, `requestKey?`, `askOneByOne?`, `specimenImplied?`, `extraction` (`engine`, `engineVersion`, `kbVersion`, `backend`) |
 | `proposed-document` (4.26.0) | `received` | the contact | `about`, `candidateId`, `replaces?`, `proposal` (at least one of `documentKind`, a `documentKinds` key, and `time` with `timePrecision`: `day`, `month`, `year`), `anchor?` (where the date is printed), `status` (`clear`, `check`), `extraction?` (§ A document's date and kind) |
 | `answer` | `sent` | the person's app | `inReplyTo`, `about`, `action` (`confirm`, `correct`, `not-mine`, `skip`, `choose`, `request-item`, `duplicate`), `candidateIds?`, `option?`, `time?`, `timePrecision?` (`day`, `month`, `year`, `unknown`), `basis?` (`profile-match`, `existing-value`, `not-pending`), `written?` (`[{ candidateId, eventId }]`), `applied?` (`time`, `kind`: on a proposed document, 4.26.0), `note?` (plain text, at most 1000 characters, 4.26.0: § Her note) |
 
 `reason` is one of `no-item`, `unit-not-offered`, `no-coded-stream`, `timed-draw`, `implausible-value`,
-`ambiguous-label`, `qualitative-result`, `derived-index`, `not-read` (4.36.0, § A dated grid). `requestKey` is the key of the item request for a metric no
+`ambiguous-label`, `qualitative-result`, `derived-index`, `not-read` (4.36.0, § A dated grid), `marked-unsure` (4.77.0,
+with status `ask` only: why she is asked, § A value the document marks unsure). `requestKey` is the key of the item request for a metric no
 item holds yet, so a kept-aside value can be offered again once its item ships. `unmapped` and `kept-aside` are set
 when the line is read, never after an answer (`unmapped`: the contact cannot say which metric it is, or, with `not-read`, what is written there; `kept-aside`: it
 can, but no item holds it yet).
@@ -212,7 +213,7 @@ looks like an empty day.
   in from it is an entry of her own (no `hdsExtraction`, no engine `sourceKey`); it is not a `correct`, since nothing was proposed.
   It does not hold up the work, and stays after `done` like a kept-aside line, until she answers it (R10). A `skip` her app
   sends without `basis`, where R3 allows it, answers it the same way (4.73.2).
-- **`counts.notRead`**: the proposed values with reason `not-read`, in neither `proposed` nor `keptAside`. `counts` are those of the
+- **`counts.notRead`**: the proposed values with reason `not-read` (4.77.0: and each `ask` without `proposal`), in neither `proposed` nor `keptAside`. `counts` are those of the
   reading: `proposed` counts the values read, dated or not (an undated value counts in `proposed`, never in `notRead`;
   `proposed` does not change when a row is dated, the records are the same). Her app counts the items.
 - **Nothing is confirmed without its day (4.66.0; "nothing is proposed without its day" before).** The contact asks the
@@ -238,7 +239,7 @@ looks like an empty day.
   rows n − 1 and n are on the same attachment and page, and their `grid.row` values differ by one (a printed row with no
   question between them breaks it); row n − 1's question has a `confirm` that counts (not voided, R3); the last box of
   row n − 1 (the highest `grid.column` among its proposed values, whatever their state) has a part that was read, not a
-  `not-read` alone; and row n's last box (when row n has no proposed value, its asked box) would not fall after today,
+  `not-read` alone (an `ask` is a part that was read, 4.77.0: its place is not in doubt); and row n's last box (when row n has no proposed value, its asked box) would not fall after today,
   her device's day. A question that was handed back (below) is never pre-filled with the day that was not kept. The
   first asked row of the first page is pre-filled only from a first day her app was given (the day of column 1, hers or
   her monitor's): that day + (its asked column − 1). The first row of any other page is never pre-filled. A known
@@ -315,6 +316,39 @@ looks like an empty day.
   values carry, else it hands the day back.
 - **One candidate per record.** Before writing a candidate, the contact deletes the candidates of the same record under another
   `candidateId` that are not written, answered or not, and writes none for a record that has a `written` entry.
+
+### A value the document marks unsure (4.77.0)
+
+The document itself says that what is written is unsure: on a chart, the writer put a "?" in the box. The contact read
+something, and does not propose it as a value to confirm; it asks her about that one item.
+
+- **`ask`.** Status `ask`, reason `marked-unsure` (the writer marked it unsure; the doubt is the document's, not the
+  contact's). The contact vouches for nothing; she is asked about that one item. `marked-unsure` is on an `ask` only, and an
+  `ask` carries a `reason` always.
+- **What it carries.** `printed.value`, as written, the mark included ("10WL ?"); a text longer than `value` allows is never
+  cut: the box is `not-read`. On a dated grid, `grid` and `anchor` with its `bbox`, as every value of the grid. It MAY carry
+  `proposal`, the reading without the mark, when the contact has one single reading; none when it has not (its readings
+  disagree). No `requestKey`.
+- **A box is asked whole.** Every part of a box with an `ask` is an `ask` (the mark is the box's): a box is never part
+  `ask` and part `check` or `clear`, and has no `not-read` beside an `ask`. A box whose own place or reading is in doubt for
+  another reason (crossed out, overwritten, its date in doubt) stays `not-read`, a "?" in it or not.
+- **Never in a batch, never answered by her app.** Her app never answers an `ask` by itself (no `duplicate` with `basis`,
+  § R3), and never with another item: a `confirm` that covers an `ask` names candidates of one box only (the same
+  attachment, page and `grid`); outside a grid, exactly one. Her app shows the item beside its crop (`anchor`).
+- **With a `proposal`:** she may `confirm` it (her app writes the value as for any confirmed value; the mark is not
+  written: once confirmed, the value is hers), `correct` it, or `skip` it. It waits for her answer as a `check` does, so the
+  document stays `awaiting-answers` until she answers or skips it.
+- **Without a `proposal`:** no `confirm`, no `correct`. What she types in from it is an entry of her own (no
+  `hdsExtraction`, no engine `sourceKey`), then a `skip`, as for a `not-read` box (§ A dated grid). It does not hold up the
+  work.
+- **Otherwise as any proposed value:** its dating (an `ask` of a row with no day yet is undated, shown and not answered,
+  § A dated grid), one candidate per record, `replaces`, R3, R5 and R10 (a skipped or written `ask` is deleted at `done`).
+- **`counts`:** an `ask` with a `proposal` counts in `proposed`, one without in `notRead`. The alert schema is unchanged.
+- **Release order.** An app before 4.77.0 shows an `ask` as not confirmable (R8: an unknown `status`). An app MUST NOT offer
+  to confirm or correct it, nor include it in a row's, a day's or a batch's confirm, before any contact writes one: no
+  contact writes `ask` before HDS's apps that do not hold to this are released (hds-forms-js 0.87.0 or later, and the
+  hds-reader-ui release that fixes its value decisions; hds-forms-js 0.86.0 offers a day's confirm on it, which hds-lib
+  refuses, and hds-reader-ui 0.14.1 records that confirm as the operator's).
 
 ### A table read per column (4.39.0)
 
@@ -456,6 +490,7 @@ printed text.
 | The answer is to | `action` | With |
 |---|---|---|
 | a proposed value | `confirm`, `correct`, `skip`, `request-item` (a kept-aside or unmapped one, never `not-read`), `duplicate` | `candidateIds`; `written` with `confirm` and `correct`; `basis: existing-value` only on an automatic `duplicate` (§ R3) |
+| an `ask` (4.77.0) | `confirm` and `correct` (with a `proposal` only), `skip`; never `request-item`, never an automatic `duplicate` | as for a proposed value; a `confirm` covers the candidates of its box only (§ A value the document marks unsure) |
 | a `which-specimen`, `which-unit`, `which-analyte` or `is-fasting` question | `choose` | `option`, one of the question's `options`; `candidateIds` naming the question's `candidateId` |
 | a `which-date` question | `confirm` | `timePrecision`, and `time` unless `timePrecision` is `unknown`; `candidateIds` naming the question's `candidateId` when it has one |
 | an `is-this-yours` question | `confirm` or `not-mine` | `basis: profile-match` only on an automatic `confirm` (§ R3) |
@@ -536,13 +571,16 @@ The schema cannot express conditions between fields, so writers check them befor
 | `proposed-value` on a document with a `which-column-date` question | carry `column`, never `grid`; when it has a `proposal`, `proposal.time` at 12:00 UTC with `hdsTimePrecision: day` |
 | `answer` to a `which-row-date`, `which-column-date` or `which-page-date` question with `confirm` | carry `time` at 12:00 UTC and `timePrecision: day` |
 | `proposed-value` with reason `not-read` (4.36.0) | have `status: unmapped`, carry `grid` and `anchor` with its `bbox`, and no `printed.value`, `proposal` or `requestKey` |
+| `proposed-value` with `status: ask` (4.77.0) | carry `reason: marked-unsure` and `printed.value` as written, the mark included; on a dated grid, `grid` and `anchor` with its `bbox`; no `requestKey`; `proposal` only when the contact has one single reading; every part of its box `ask`, and no `not-read` in that box |
+| `proposed-value` with reason `marked-unsure` (4.77.0) | have `status: ask` |
+| `answer` with `confirm` or `correct` covering an `ask` (4.77.0) | answer an `ask` with a `proposal`; name candidates of that one box only (same attachment, page and `grid`), outside a grid exactly one; carry no `basis` |
 | `proposed-value` with any other reason, or none | carry `printed.value` |
 | `proposed-value` or `proposed-document` with `replaces` | name an item of the same kind and the same document on the same child, not written (no `written` entry, no answer with `applied`); for a proposed value, one the person answered a question about |
 | `proposed-value` or `proposed-document` with `anchor`, `question` with `context.anchor` (from 4.25.0) or a `context.dates[].anchor` (4.47.0) | carry `anchor.eventId` = `about` (PROVENANCE.md, a self-contained anchor) |
 | `proposed-document` | carry a `proposal.documentKind` that is a `documentKinds` key of the pack, not deprecated; `proposal.time` at 12:00 UTC at the start of its period; be the only unanswered one of its contact for the document; be written only while the document's `hdsDocumentPending` holds at least one proposed field |
 | `which-document-kind`, `which-document-date` question | be asked only while the document's `hdsDocumentPending` holds `kind`, `time` respectively |
 | `answer` with `note` | carry nothing of the note anywhere else (an alert, another field) |
-| `proposed-value` with `status: kept-aside` or `unmapped` | carry `reason` |
+| `proposed-value` with `status: kept-aside`, `unmapped` or `ask` | carry `reason` |
 | `proposal` with `time` | carry `clientData.hdsTimePrecision`; `unknown` only on a re-proposal after she answered `which-date` with `unknown` |
 
 ## Alerts
@@ -716,7 +754,7 @@ this type outside the relationship's two children.
     matched none of her names, her app may offer to save that name as an other name, for her to accept or change.
     Never automatically, and nothing of it reaches the contact.
 - **`basis: existing-value`** (also without a tap): only with `duplicate`, on proposed values her app would offer to
-  confirm (an open candidate, a confirmable `status`, a proposal R9 accepts from a vouched engine), each already in
+  confirm (an open candidate, a confirmable `status`, `clear` or `check`, never `ask` (4.77.0), a proposal R9 accepts from a vouched engine), each already in
   her record (§ A value she already has), and only while no `is-this-yours` of the document is open or answered
   `not-mine`. Her app answers it for any contact's proposed values, never for one contact only. Each comparison run
   writes one answer: `inReplyTo` the first matched candidate, `candidateIds` every matched one (as a batch answer
@@ -795,8 +833,8 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 | Field | Unknown value is read as |
 |---|---|
 | `task-status.status` | in progress: not settled, nothing is confirmable yet (`on-hold` before 4.33.0) |
-| `proposed-value.status` | shown, not confirmable |
-| `reason` | a generic "not saved" (`not-read` before 4.36.0) |
+| `proposed-value.status` | shown, not confirmable (`ask` before 4.77.0) |
+| `reason` | a generic "not saved" (`not-read` before 4.36.0); on an `ask` (4.77.0), a generic "check this against your document": still answerable under the rules of an `ask` (one item, beside its crop) |
 | `question.code` (bare or `x-`) | shown, not answerable |
 | `answer.action` | ignored by the contact, never a confirmation |
 | `answer.basis` | never a confirmation; the answer does not count. On a `duplicate` with `existing-value`, a contact that does not know it sees the value still open and never reaches `done`, and an older app shows it open: a contact reads `existing-value` before any app sends it. `not-pending` comes only from a 4.26.0 app, on a proposed document only a 4.26.0 contact writes, and `done` never waits for it |

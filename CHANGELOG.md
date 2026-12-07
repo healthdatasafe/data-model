@@ -1,5 +1,25 @@
 # Changelog
 
+## [4.77.0] - 2026-12-07
+
+### Added: a value the document marks unsure, status `ask` (plan 128 D110)
+
+Minor: additive. Two enum values in `message/hds-conversation-v1`, kind `proposed-value`; no other field, kind, event
+type, stream or item changes, and the alert schema is unchanged.
+
+- **`status: ask`** with **`reason: marked-unsure`**: the document itself marks what is written unsure (a "?" in a chart's
+  box). The contact read it and does not propose it as a value to confirm: she is asked about that one item, beside its
+  crop, never in a batch. It carries `printed.value` as written, the mark included, and a `proposal` (the reading without
+  the mark) only when the contact has one single reading. She answers with the existing actions: `confirm` and `correct`
+  (with a `proposal`), `skip`. CONVERSATION.md § A value the document marks unsure: the rules the schema cannot say (one
+  box per `confirm`, every part of the box `ask`, no `not-read` beside it, no automatic `duplicate`, `counts`).
+- **Consumers:** an app before 4.77.0 shows an `ask` as not confirmable (R8: an unknown `status`).
+- **Release order:** no contact writes `ask` before hds-forms-js 0.87.0 and the hds-reader-ui release that fixes its value
+  decisions are out. hds-forms-js 0.86.0 offers a day's confirm and a change on an `ask` (hds-lib 2.120.0 refuses both:
+  `status`), and hds-reader-ui 0.14.1 records that confirm as the operator's.
+- `message/hds-reader-v1` is unchanged: `proposed-value.status` is its `reading.status` plus `ask` (test `[CNV-SHAPE-4]`).
+- Tests: `[CNV-ASK-*]`, the documented fixtures, `[CNV-SHAPE-4]`.
+
 ## [4.76.1] - 2026-12-04
 
 Patch: a writer's rule changes, in documentation only. No key, kind, field, value, event type or schema changes; readers
