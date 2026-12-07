@@ -104,7 +104,10 @@ const VALID = {
     // a dated grid (4.36.0): the parts of one box, a null content, a box not read
     { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c14-a', printed: { label: '14', value: '10KL x2' }, anchor: BOX, grid: { row: 2, column: 14 }, proposal: { itemKey: 'body-vulva-mucus-inspect', type: 'vulva-mucus-inspect/9d-vector', content: { vectors: { stretchability: 1 }, source: { key: 'creighton', sourceData: '10KL', annotations: { frequency: 'X2' } } }, time: 1773316800, clientData: { hdsTimePrecision: 'day' } }, status: 'check', extraction: EXTRACTION },
     { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c14-b', printed: { label: '14', value: 'P' }, anchor: BOX, grid: { row: 2, column: 14 }, proposal: { itemKey: 'fertility-cycles-peak-day', type: 'activity/plain', content: null, time: 1773316800, clientData: { hdsTimePrecision: 'day' } }, status: 'check', extraction: EXTRACTION },
-    { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c15', printed: { label: '15' }, anchor: { ...BOX, bbox: [43.1, 22.4, 2.5, 12.9] }, grid: { row: 2, column: 15 }, status: 'unmapped', reason: 'not-read', extraction: EXTRACTION }
+    { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c15', printed: { label: '15' }, anchor: { ...BOX, bbox: [43.1, 22.4, 2.5, 12.9] }, grid: { row: 2, column: 15 }, status: 'unmapped', reason: 'not-read', extraction: EXTRACTION },
+    // a box the chart marks unsure (4.77.0): asked, with the reading without its mark; and with no single reading, no proposal
+    { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c18', printed: { label: '18', value: '10WL ?' }, anchor: { ...BOX, bbox: [50.9, 22.4, 2.5, 12.9] }, grid: { row: 2, column: 18 }, proposal: { itemKey: 'body-vulva-mucus-inspect', type: 'vulva-mucus-inspect/9d-vector', content: { vectors: { stretchability: 1 }, source: { key: 'creighton', sourceData: '10WL' } }, time: 1773662400, clientData: { hdsTimePrecision: 'day' } }, status: 'ask', reason: 'marked-unsure', extraction: EXTRACTION },
+    { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c19', printed: { label: '19', value: 'L ? AD' }, anchor: { ...BOX, bbox: [53.5, 22.4, 2.5, 12.9] }, grid: { row: 2, column: 19 }, status: 'ask', reason: 'marked-unsure', extraction: EXTRACTION }
   ],
   'proposed-document': [
     { kind: 'proposed-document', about: DOC, candidateId: 'd-5c2e9a14', proposal: { documentKind: 'laboratory-report', time: 1773316800, timePrecision: 'day' }, anchor: ANCHOR, status: 'clear', extraction: EXTRACTION },
@@ -516,11 +519,14 @@ describe('[CNV] conversation', () => {
     it('[CNV-SHAPE-4] the copies are the same definitions as their sources', () => {
       const pv = branch(schema, 'proposed-value').properties;
       const rd = branch(reader, 'reading').properties;
-      for (const f of ['candidateId', 'status', 'requestKey', 'askOneByOne', 'specimenImplied']) {
+      for (const f of ['candidateId', 'requestKey', 'askOneByOne', 'specimenImplied']) {
         assert.deepStrictEqual(strip(pv[f]), strip(rd[f]), 'proposed-value.' + f + ' = reader-v1 reading.' + f);
       }
-      // reason is reader-v1's plus not-read, proposal's content may be null (4.36.0)
-      assert.deepStrictEqual(pv.reason.enum, [...rd.reason.enum, 'not-read']);
+      // status is reader-v1's plus ask (4.77.0)
+      assert.deepStrictEqual({ ...strip(pv.status), enum: pv.status.enum.slice(0, -1) }, strip(rd.status), 'proposed-value.status = reader-v1 reading.status + ask');
+      assert.deepStrictEqual(pv.status.enum, [...rd.status.enum, 'ask']);
+      // reason is reader-v1's plus not-read, proposal's content may be null (4.36.0); plus marked-unsure (4.77.0)
+      assert.deepStrictEqual(pv.reason.enum, [...rd.reason.enum, 'not-read', 'marked-unsure']);
       const nonNull = strip(pv.proposal);
       assert.deepStrictEqual(nonNull.properties.content.type, ['number', 'object', 'null']);
       nonNull.properties.content.type.pop();
@@ -598,7 +604,8 @@ describe('[CNV] conversation', () => {
 
     it('[CNV-DOC-1] the CONVERSATION.md examples are valid events, related-mirrored, and the proposal is valid against its type and item', () => {
       const validate = new AjvDraft04({ strict: false, logger: false }).compile(schema);
-      assert.deepStrictEqual(docs.map((e) => e.content.kind), ['question', 'proposed-value', 'answer', 'answer', 'proposed-document', 'answer', 'question', 'proposed-value', 'proposed-value', 'proposed-value']);
+      assert.deepStrictEqual(docs.map((e) => e.content.kind), ['question', 'proposed-value', 'answer', 'answer', 'proposed-document', 'answer', 'question', 'proposed-value', 'proposed-value', 'proposed-value', 'proposed-value']);
+      assert.deepStrictEqual([docs[10].content.status, docs[10].content.reason], ['ask', 'marked-unsure'], 'an ask is documented (4.77.0)');
       assert.strictEqual(docs[3].content.basis, 'existing-value', 'the automatic duplicate is documented');
       assert.strictEqual(docs[1].content.anchor.eventId, docs[1].content.about, 'a self-contained anchor names its document');
       for (const e of docs) {
@@ -773,12 +780,33 @@ describe('[CNV] conversation', () => {
       assert.ok(messages.some((m) => (m.anchor ?? m.context?.anchor) !== undefined && (m.anchor ?? m.context?.anchor).eventId === undefined), 'a legacy anchor stays valid');
       for (const m of messages.filter((x) => x.kind === 'proposed-value')) {
         if (['kept-aside', 'unmapped'].includes(m.status)) assert.ok(m.reason, 'kept-aside / unmapped carries reason');
+        if (m.status === 'ask') {
+          assert.ok(m.reason === 'marked-unsure' && m.printed.value && m.requestKey === undefined, 'ask (4.77.0): its reason, what is written, no requestKey');
+          if (m.grid) assert.ok(m.anchor?.bbox, 'ask on a grid: its box');
+        }
+        if (m.reason === 'marked-unsure') assert.strictEqual(m.status, 'ask', 'marked-unsure only on an ask');
         if (m.reason === 'not-read') {
           assert.ok(m.status === 'unmapped' && m.anchor?.bbox && m.grid, 'not-read: unmapped, with its box');
           assert.deepStrictEqual([m.printed.value, m.proposal, m.requestKey], [undefined, undefined, undefined], 'not-read: nothing read');
         } else assert.ok(m.printed.value, 'a value read carries what is written');
         if (m.proposal?.time !== undefined) assert.ok(m.proposal.clientData?.hdsTimePrecision, 'a proposal with time carries hdsTimePrecision');
       }
+      // 4.77.0: a box is asked whole (same about, page and grid): all ask or none, no not-read beside an ask, and an ask
+      // without proposal alone in its box
+      const boxes = new Map();
+      for (const m of messages.filter((x) => x.kind === 'proposed-value' && x.grid)) {
+        const key = [m.about, m.anchor?.page ?? 1, m.grid.row, m.grid.column].join('|');
+        boxes.set(key, [...(boxes.get(key) ?? []), m]);
+      }
+      let asked = 0;
+      for (const [key, parts] of boxes) {
+        const asks = parts.filter((p) => p.status === 'ask');
+        if (asks.length === 0) continue;
+        asked += 1;
+        assert.strictEqual(asks.length, parts.length, key + ': every part of a box with an ask is an ask, no not-read beside it');
+        if (asks.some((p) => p.proposal === undefined)) assert.strictEqual(parts.length, 1, key + ': an ask without proposal is alone in its box');
+      }
+      assert.ok(asked >= 2, 'the fixtures hold asked boxes');
       for (const a of VALID_ALERTS.filter((x) => x.kind === 'task-status' && x.status === 'error')) assert.ok(a.errorCode);
     });
 
@@ -1284,6 +1312,49 @@ describe('[CNV] conversation', () => {
       assert.ok(text.includes('A picture too small to read is `picture-too-small` (4.70.0), not this notice.'));
       assert.ok(text.includes('Not a picture that is whole and too small (`picture-too-small`, 4.70.0).'));
       assert.doesNotMatch(row.replace(/4\.70\.0|R6/g, ''), /[0-9]/, 'no pixel count in the contract');
+    });
+  });
+
+  describe('[CNV-ASK] a value the document marks unsure (4.77.0)', () => {
+    const ASK = VALID['proposed-value'].find((v) => v.candidateId === 'c-r1c18');
+    const ASK_NO_PROPOSAL = VALID['proposed-value'].find((v) => v.candidateId === 'c-r1c19');
+
+    for (const [flavour, make] of FLAVOURS) {
+      it(`[CNV-ASK-1] ${flavour}: ask with and without a proposal; what is written, always`, () => {
+        const validate = make().compile(eventTypesById(TYPE));
+        const ok = (c) => assert.ok(validate(c), JSON.stringify(validate.errors));
+        const ko = (c, why) => assert.ok(!validate(c), why);
+        ok(ASK);
+        ok(ASK_NO_PROPOSAL);
+        const noValue = { ...ASK.printed };
+        delete noValue.value;
+        ko({ ...ASK, printed: noValue }, 'printed.value, as written');
+        ko({ ...ASK, status: 'asked' }, 'a closed status');
+        ko({ ...ASK, reason: 'question-mark' }, 'a closed reason');
+      });
+    }
+
+    it('[CNV-ASK-2] the rules the schema cannot say: never in a batch, one box per confirm, no not-read beside it, release order', () => {
+      const text = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+      for (const s of [
+        '### A value the document marks unsure (4.77.0)',
+        'a `confirm` that covers an `ask` names candidates of one box only (the same attachment, page and `grid`); outside a grid, exactly one.',
+        'Every part of a box with an `ask` is an `ask` (the mark is the box\'s): a box is never part `ask` and part `check` or `clear`, and has no `not-read` beside an `ask`.',
+        '**Without a `proposal`:** no `confirm`, no `correct`.',
+        'an `ask` with a `proposal` counts in `proposed`, one without in `notRead`. The alert schema is unchanged.',
+        'An `ask` without `proposal` is alone in its box: one per box, never beside an `ask` that carries one.',
+        '`askOneByOne` is implied on an `ask`, and ignored when written.',
+        '**An app that does not implement this section** never offers `confirm` or `correct` on an `ask`, nor includes it in a row\'s, a day\'s or a batch\'s confirm',
+        'It may `skip` it, which settles it',
+        '**Release order.** No contact writes `ask` before the apps that render it are released',
+        'a third party\'s app that embeds hds-forms-js below 0.87.0 only once it has moved to 0.87.0 or later.',
+        'A `not-read` one stays until she answers it (4.36.0), and so does an `ask` without `proposal` (4.77.0)',
+        '| `proposed-value.status` | shown, not confirmable (`ask` before 4.77.0) |',
+        '| `proposed-value` with reason `marked-unsure` (4.77.0) | have `status: ask` |',
+        'a confirmable `status`, `clear` or `check`, never `ask` (4.77.0)'
+      ]) assert.ok(text.includes(s), s);
+      const custom = fs.readFileSync(path.join(__dirname, '../documentation/CUSTOM-FIELDS-AND-SYSTEM.md'), 'utf-8').replace(/\s+/g, ' ');
+      assert.ok(custom.includes('`notRead` (4.36.0; 4.77.0: with each `ask` without `proposal`)'), 'counts.notRead, mirrored');
     });
   });
 
