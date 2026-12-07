@@ -1,6 +1,6 @@
 {
-  "version": "4.76.1",
-  "publicationDate": "2026-12-04T13:50:29.396Z",
+  "version": "4.77.0",
+  "publicationDate": "2026-12-07T14:19:53.675Z",
   "streams": [
     {
       "id": "activity",
@@ -48770,18 +48770,19 @@
                 }
               },
               "status": {
-                "description": "clear: proposed, may be confirmed in a batch; check: proposed, asked one by one; unmapped: read or seen, no event proposed (see reason); unit-missing: the line prints no unit; kept-aside: read; no item can hold it yet; kept for a later offer (see reason, requestKey). Set when the line is read, never after an answer.",
+                "description": "clear: proposed, may be confirmed in a batch; check: proposed, asked one by one; unmapped: read or seen, no event proposed (see reason); unit-missing: the line prints no unit; kept-aside: read; no item can hold it yet; kept for a later offer (see reason, requestKey); ask (4.77.0): read, and the document itself marks it unsure (see reason): she is asked about that one item, never in a batch, with the proposal when there is one. Set when the line is read, never after an answer.",
                 "type": "string",
                 "enum": [
                   "clear",
                   "check",
                   "unmapped",
                   "unit-missing",
-                  "kept-aside"
+                  "kept-aside",
+                  "ask"
                 ]
               },
               "reason": {
-                "description": "Why nothing is proposed: a closed reason code. A line that is not clinical, about a special category or about another person never becomes a proposed value (documentation/CONVERSATION.md).",
+                "description": "Why nothing is proposed, or (status ask) why she is asked: a closed reason code. A line that is not clinical, about a special category or about another person never becomes a proposed value (documentation/CONVERSATION.md).",
                 "type": "string",
                 "enum": [
                   "no-item",
@@ -48792,7 +48793,8 @@
                   "ambiguous-label",
                   "qualitative-result",
                   "derived-index",
-                  "not-read"
+                  "not-read",
+                  "marked-unsure"
                 ]
               },
               "requestKey": {
