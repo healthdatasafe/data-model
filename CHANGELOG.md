@@ -12,13 +12,20 @@ type, stream or item changes, and the alert schema is unchanged.
   crop, never in a batch. It carries `printed.value` as written, the mark included, and a `proposal` (the reading without
   the mark) only when the contact has one single reading. She answers with the existing actions: `confirm` and `correct`
   (with a `proposal`), `skip`. CONVERSATION.md § A value the document marks unsure: the rules the schema cannot say (one
-  box per `confirm`, every part of the box `ask`, no `not-read` beside it, no automatic `duplicate`, `counts`).
-- **Consumers:** an app before 4.77.0 shows an `ask` as not confirmable (R8: an unknown `status`).
-- **Release order:** no contact writes `ask` before hds-forms-js 0.87.0 and the hds-reader-ui release that fixes its value
-  decisions are out. hds-forms-js 0.86.0 offers a day's confirm and a change on an `ask` (hds-lib 2.120.0 refuses both:
-  `status`), and hds-reader-ui 0.14.1 records that confirm as the operator's.
+  box per `confirm`, every part of the box `ask`, no `not-read` beside it, an `ask` without `proposal` alone in its box,
+  no automatic `duplicate`, `askOneByOne` implied, `counts`), with an example.
+- `counts.notRead` counts each `ask` without `proposal` (CONVERSATION.md, CUSTOM-FIELDS-AND-SYSTEM.md); R10: such an
+  `ask` stays until she answers it, as a `not-read`.
+- **Consumers:** an app before 4.77.0 shows an `ask` as not confirmable (R8: an unknown `status`) and may `skip` it,
+  which settles it.
+- **Release order:** no contact writes `ask` before hds-forms-js 0.87.0 and the hds-reader-ui release that follows it are
+  out, nor for a third party's app embedding hds-forms-js below 0.87.0. Why (plan 128 D110 step 0, on released code):
+  hds-forms-js 0.86.0 puts an `ask` with a `proposal` in its box's `candidateIds` and offers that day's Confirm and Change
+  on it (hds-lib 2.120.0 refuses both, `status`: nothing is written); hds-reader-ui 0.14.1 records that Confirm as the
+  operator's decision (shown confirmed, exported `as-proposed`). The row and batch confirms already leave it out.
 - `message/hds-reader-v1` is unchanged: `proposed-value.status` is its `reading.status` plus `ask` (test `[CNV-SHAPE-4]`).
-- Tests: `[CNV-ASK-*]`, the documented fixtures, `[CNV-SHAPE-4]`.
+- Tests: `[CNV-ASK-*]`, `[CNV-DOC-1]` (the example), `[CNV-DOC-2]` (a box asked whole), `[CNV-SHAPE-4]`.
+- Fable review of the diff (go with changes, all applied).
 
 ## [4.76.1] - 2026-12-04
 

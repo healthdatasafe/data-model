@@ -367,7 +367,8 @@ Written by the sender on its own `<scope>:collectors:<peerSlug>` stream; the plu
   not validate `hds`).
 - `status` is one of `received`, `reading`, `on-hold` (4.33.0), `awaiting-answers`, `done`, `error`; the state of a document
   is its latest `task-status` by alert `time`, `attempt` (from 1) only labelling it and breaking a tie: a contact that restarts may
-  not know the last attempt. `counts` holds `proposed`, `questions`, `keptAside`, `dropped`, `notRead` (4.36.0), integers only.
+  not know the last attempt. `counts` holds `proposed`, `questions`, `keptAside`, `dropped`, `notRead` (4.36.0; 4.77.0: with each `ask` without
+  `proposal`), integers only.
   `errorCode` is a code, MUST with `error`. `progress` (4.69.0, with `reading` only) is `{ step, done?, total? }`, a code
   and counts (CONVERSATION.md § The flow). `notice.code` and `errorCode` are codes, bare for HDS's and `x-<vendor>-`
   for a third party's (CONVERSATION.md § Notice and error codes).

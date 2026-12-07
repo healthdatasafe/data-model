@@ -328,9 +328,10 @@ something, and does not propose it as a value to confirm; it asks her about that
 - **What it carries.** `printed.value`, as written, the mark included ("10WL ?"); a text longer than `value` allows is never
   cut: the box is `not-read`. On a dated grid, `grid` and `anchor` with its `bbox`, as every value of the grid. It MAY carry
   `proposal`, the reading without the mark, when the contact has one single reading; none when it has not (its readings
-  disagree). No `requestKey`.
+  disagree). No `requestKey`. `askOneByOne` is implied on an `ask`, and ignored when written.
 - **A box is asked whole.** Every part of a box with an `ask` is an `ask` (the mark is the box's): a box is never part
-  `ask` and part `check` or `clear`, and has no `not-read` beside an `ask`. A box whose own place or reading is in doubt for
+  `ask` and part `check` or `clear`, and has no `not-read` beside an `ask`. An `ask` without `proposal` is alone in its
+  box: one per box, never beside an `ask` that carries one. A box whose own place or reading is in doubt for
   another reason (crossed out, overwritten, its date in doubt) stays `not-read`, a "?" in it or not.
 - **Never in a batch, never answered by her app.** Her app never answers an `ask` by itself (no `duplicate` with `basis`,
   § R3), and never with another item: a `confirm` that covers an `ask` names candidates of one box only (the same
@@ -344,11 +345,12 @@ something, and does not propose it as a value to confirm; it asks her about that
 - **Otherwise as any proposed value:** its dating (an `ask` of a row with no day yet is undated, shown and not answered,
   § A dated grid), one candidate per record, `replaces`, R3, R5 and R10 (a skipped or written `ask` is deleted at `done`).
 - **`counts`:** an `ask` with a `proposal` counts in `proposed`, one without in `notRead`. The alert schema is unchanged.
-- **Release order.** An app before 4.77.0 shows an `ask` as not confirmable (R8: an unknown `status`). An app MUST NOT offer
-  to confirm or correct it, nor include it in a row's, a day's or a batch's confirm, before any contact writes one: no
-  contact writes `ask` before HDS's apps that do not hold to this are released (hds-forms-js 0.87.0 or later, and the
-  hds-reader-ui release that fixes its value decisions; hds-forms-js 0.86.0 offers a day's confirm on it, which hds-lib
-  refuses, and hds-reader-ui 0.14.1 records that confirm as the operator's).
+- **An app that does not implement this section** never offers `confirm` or `correct` on an `ask`, nor includes it in a
+  row's, a day's or a batch's confirm: an app before 4.77.0 shows it as not confirmable (R8: an unknown `status`). It may
+  `skip` it, which settles it (as an app before 4.66.0 may skip an undated value).
+- **Release order.** No contact writes `ask` before the apps that render it are released: HDS's (hds-forms-js 0.87.0 or
+  later, and the hds-reader-ui release that follows it), and a third party's app that embeds hds-forms-js below 0.87.0
+  only once it has moved to 0.87.0 or later.
 
 ### A table read per column (4.39.0)
 
@@ -571,7 +573,7 @@ The schema cannot express conditions between fields, so writers check them befor
 | `proposed-value` on a document with a `which-column-date` question | carry `column`, never `grid`; when it has a `proposal`, `proposal.time` at 12:00 UTC with `hdsTimePrecision: day` |
 | `answer` to a `which-row-date`, `which-column-date` or `which-page-date` question with `confirm` | carry `time` at 12:00 UTC and `timePrecision: day` |
 | `proposed-value` with reason `not-read` (4.36.0) | have `status: unmapped`, carry `grid` and `anchor` with its `bbox`, and no `printed.value`, `proposal` or `requestKey` |
-| `proposed-value` with `status: ask` (4.77.0) | carry `reason: marked-unsure` and `printed.value` as written, the mark included; on a dated grid, `grid` and `anchor` with its `bbox`; no `requestKey`; `proposal` only when the contact has one single reading; every part of its box `ask`, and no `not-read` in that box |
+| `proposed-value` with `status: ask` (4.77.0) | carry `reason: marked-unsure` and `printed.value` as written, the mark included; on a dated grid, `grid` and `anchor` with its `bbox`; no `requestKey`; `proposal` only when the contact has one single reading; every part of its box `ask`, and no `not-read` in that box; without `proposal`, be the only item of its box |
 | `proposed-value` with reason `marked-unsure` (4.77.0) | have `status: ask` |
 | `answer` with `confirm` or `correct` covering an `ask` (4.77.0) | answer an `ask` with a `proposal`; name candidates of that one box only (same attachment, page and `grid`), outside a grid exactly one; carry no `basis` |
 | `proposed-value` with any other reason, or none | carry `printed.value` |
@@ -880,7 +882,8 @@ document. Deleted means deleted (twice), not only trashed.
   `request-item`, those replaced (`replaces`), and the questions answered (a `which-row-date`, `which-column-date` or `which-page-date` answered or skipped). An `is-this-yours` question carrying
   `identity` is deleted on `not-mine`, on `document-unshared` and when the work is `done`, whatever else stays. A
   kept-aside value stays until she dismisses it or its item ships; offering it again means reading the document again
-  (it must still be shared). A `not-read` one stays until she answers it (4.36.0); an undated one (4.66.0, § A dated
+  (it must still be shared). A `not-read` one stays until she answers it (4.36.0), and so does an `ask` without
+  `proposal` (4.77.0); an undated one (4.66.0, § A dated
   grid) is deleted at `done` with its row's question, answered or not, since it can never be confirmed;
   the contact keeps reading her answers about it until it is gone. In a dated grid, the contact also deletes at once the
   candidates, not written, that it supersedes (§ A dated grid).
@@ -1273,6 +1276,29 @@ again with its day (as `c-91be04d7` above) once she confirmed the row's day:
     "grid": { "row": 2, "column": 14 },
     "proposal": { "itemKey": "fertility-cycles-peak-day", "type": "activity/plain", "content": null },
     "status": "check",
+    "extraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "bedrock:sonnet" }
+  },
+  "clientData": { "related": { "ckq3w8n1x0002": true } }
+}
+```
+
+A dated grid, a box the chart marks unsure (4.77.0, § A value the document marks unsure): asked, with the reading
+without its mark, once she confirmed the row's day:
+
+```json
+{
+  "streamIds": ["conv-k3x9q2m7a1b0"],
+  "type": "message/hds-conversation-v1",
+  "content": {
+    "kind": "proposed-value",
+    "about": "ckq3w8n1x0002",
+    "candidateId": "c-7e42c9b1",
+    "printed": { "label": "16", "value": "10WL ?" },
+    "anchor": { "eventId": "ckq3w8n1x0002", "attachmentId": "ckq3w8n1x0002a", "page": 1, "bbox": [45.7, 22.4, 2.5, 12.9] },
+    "grid": { "row": 2, "column": 16 },
+    "proposal": { "itemKey": "body-vulva-mucus-inspect", "type": "vulva-mucus-inspect/9d-vector", "content": { "vectors": { "stretchability": 1 }, "source": { "key": "creighton", "sourceData": "10WL" } }, "time": 1773489600, "clientData": { "hdsTimePrecision": "day" } },
+    "status": "ask",
+    "reason": "marked-unsure",
     "extraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "bedrock:sonnet" }
   },
   "clientData": { "related": { "ckq3w8n1x0002": true } }
