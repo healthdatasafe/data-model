@@ -384,8 +384,11 @@ fertility-cycles-chart-stamp:
     may hold a stamp and no code. A reader drawing a chart of `method` shows it in place of the stamp it
     would draw; it changes no other method's chart. Deleting the event brings the drawn stamp back.
     An app never stores a stamp it drew itself (a corrected code would keep the old stamp): only one the
-    person picked or an import read. `yellow` and `yellow-baby` are used on the instructor's
-    instruction only, so an app offers them only to a person who asked for them, and never proposes one.
+    person picked or an import read. A contact that read a paper chart may propose the stamp it saw on
+    the picture, for her to confirm (documentation/CONVERSATION.md "A dated grid", 4.78.0): never one
+    drawn from the code. `yellow` and `yellow-baby` are used on the instructor's instruction only, so an
+    app offers them only to a person who asked for them, and neither an app nor a contact ever proposes
+    one.
     The peak mark (`fertility-cycles-peak-day`) and the count days (derived) are not part of it.
     `type: imported` keeps it out of generic pickers and forms: a person enters it in a chart's own
     stamp control. Added in 4.32.0; see documentation/MENSTRUAL-CYCLE.md "Charted stamp".

@@ -312,8 +312,9 @@ does not know draws its own stamp, and shows the stored one as text.
 - **Never a stamp the app drew.** Only a stamp the person picked, or one an import read, is stored: a stored drawing would
   outlive a corrected code.
 - **Yellow is on the instructor's instruction.** An app offers `yellow` and `yellow-baby` only to a person who asked for
-  them (a preference of the app, not a model item), and never proposes a stamp. A stored yellow stamp is shown whatever
-  the preference.
+  them (a preference of the app, not a model item). An app never proposes a stamp it would draw from the code; a contact
+  that read a paper chart may propose the stamp it saw on the picture, for her to confirm, never `yellow` or `yellow-baby`
+  (4.78.0, [CONVERSATION.md](CONVERSATION.md) § A dated grid). A stored yellow stamp is shown whatever the preference.
 - **The peak and the count are not part of it.** A `P` on a stamp is `fertility-cycles-peak-day`; the 1, 2, 3 after it are
   derived.
 - **`type: imported`**: shown wherever data is read, left out of generic pickers and forms. A person enters it in a chart's

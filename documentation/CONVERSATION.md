@@ -11,7 +11,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
 4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
-the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`; 4.78.0 a box's stamp, proposed by a contact; the reason `stamp-differs`). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -139,7 +139,8 @@ only). Every event carries `about` (the document's event id) and
 
 `reason` is one of `no-item`, `unit-not-offered`, `no-coded-stream`, `timed-draw`, `implausible-value`,
 `ambiguous-label`, `qualitative-result`, `derived-index`, `not-read` (4.36.0, § A dated grid), `marked-unsure` (4.77.0,
-with status `ask` only: why she is asked, § A value the document marks unsure). `requestKey` is the key of the item request for a metric no
+with status `ask` only: why she is asked, § A value the document marks unsure), `stamp-differs` (4.78.0, with status `ask`
+only: a box whose stamp and writing differ, same section). `requestKey` is the key of the item request for a metric no
 item holds yet, so a kept-aside value can be offered again once its item ships. `unmapped` and `kept-aside` are set
 when the line is read, never after an answer (`unmapped`: the contact cannot say which metric it is, or, with `not-read`, what is written there; `kept-aside`: it
 can, but no item holds it yet).
@@ -195,7 +196,7 @@ looks like an empty day.
   every row of the printed grid counted, the empty ones too (from its lines, never from the rows read), and `column`, the box's
   printed column number (from the grid, never from a model). A contact that is not sure of a box's row and column (a grid it
   cannot find, a page cut above its first row) writes nothing from the document, no value, no `not-read`, no question, and sends
-  the notice `grid-not-located` (4.45.0: a contact reads a dated-grid document whole or not at all; `no-result-found` before). A box that holds an observation, a bleeding and a mark is three candidates, one per `itemKey`, with the same `grid` and `anchor`. The record of R5 is the attachment, the page, `grid` and the
+  the notice `grid-not-located` (4.45.0: a contact reads a dated-grid document whole or not at all; `no-result-found` before). A box that holds an observation, a bleeding and a mark is three candidates, one per `itemKey`, with the same `grid` and `anchor`, and its stamp, a fourth (4.78.0), `fertility-cycles-chart-stamp`, with the same `grid` and `anchor`: `printed.value` is the stamp's id; read from the picture, never drawn from the code; never `yellow` or `yellow-baby` (§ A box's stamp, below). The record of R5 is the attachment, the page, `grid` and the
   `itemKey`. Her app orders, groups and names boxes from `grid`, never from `bbox`. A grid value without `anchor` loses its box on
   her record (`hdsSourceGrid` needs the anchor, 4.51.0): a contact writes `anchor` on every grid value. `printed.label` is the column number too, and
   `printed.value` the part as written ("10KL x2"); a text longer than `value` allows is never cut: the part is `not-read`.
@@ -204,17 +205,40 @@ looks like an empty day.
   values stay undated, below). It carries `printed.label`, `grid` and
   `anchor` (with `bbox`), no `printed.value`, no `proposal`, no `requestKey`. One per box at most. A box read in part has its
   proposed values and one `not-read` with the same `grid`: her app says part of it was not read. A box with no writing, or
-  with only its date or its stamp, is none of them.
+  with only its date or its stamp, is none of them. Such a box, and a `not-read` box, may carry a stamp value (4.78.0, § A
+  box's stamp).
 - **A code without its frequency is not a `not-read`** (4.59.1). A Creighton observation proposed without
   `source.annotations.frequency` ([MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md)) has no frequency read in its box: everything
   in the box is proposed, so the contact writes no `not-read` for it, and her app says so on that value (the frequency is
   not on the chart), never that the box was not read.
+- **A box's stamp (4.78.0).** A contact that read a stamp-based paper chart (Creighton) may propose the stamp (sticker) it
+  saw in a box as one more part of that box: `proposal.itemKey` `fertility-cycles-chart-stamp`, `type`
+  `fertility/chart-stamp-v1`, `content` `{ method, stamp }` ([MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md) § Charted stamp),
+  `printed.value` the stamp's id, the box's `grid` and `anchor`, dated as the box's other parts. It is the stamp seen on
+  the picture, never one drawn from the box's code, and never `yellow` or `yellow-baby` (on the instructor's instruction
+  only). One per box. Status `check`, never `clear`: never confirmed with the written values; one act may confirm several
+  stamps only when each was shown with its box. Or `ask` with reason `stamp-differs` when it and the box's writing differ
+  (§ A value the document marks unsure). It may stand alone in its box, or beside a `not-read`: in a box with a
+  `not-read`, a stamp that differs from the part read is not proposed. A box asked `marked-unsure` carries none. A contact not sure of a stamp proposes none, and nothing says that a stamp
+  was seen and not proposed. `extraction.backend` names what read it, opaque as ever (`pixels`: read from the picture,
+  not by a model).
+  - **Her app never confirms a stamp it does not show.** A `confirm` or `correct` that covers a stamp comes only from an
+    act of hers that showed her that stamp (its colour) and the box's picture (its crop); never from a confirmation that
+    names only the written values (a row's or a day's confirm of the codes). `correct` writes the stamp she picks
+    (`hdsExtraction.corrected: true`); `skip` sets it aside. A stamp she confirmed is hers: it wins over the drawn one
+    (MENSTRUAL-CYCLE.md), also once she changes that day's code; an open stamp of a box whose code she corrected stays open.
+  - **Release order.** No contact writes a stamp before every app that renders this conversation, embedding hds-forms-js
+    or not, shows it and confirms it only as above. HDS's: hds-lib 2.122.0 or later (it refuses a `confirm` that covers
+    a stamp without the caller's `stampsShown`), hds-feminine-cycle-ui 0.23.0 or later (its `sameLayer` fix: a proposed
+    stamp alone never turns a day she already has into a differing one), hds-forms-js 0.88.0 or later, and hds-reader-ui
+    0.17.0 or later. A third party's app, its own chart check included, only once it does the
+    same. Before that, an app would confirm a stamp unseen with a row's codes.
 - **What she does with it.** `skip`, once she has seen it (a `request-item` from an older app is read as a `skip`). A value she types
   in from it is an entry of her own (no `hdsExtraction`, no engine `sourceKey`); it is not a `correct`, since nothing was proposed.
   It does not hold up the work, and stays after `done` like a kept-aside line, until she answers it (R10). A `skip` her app
   sends without `basis`, where R3 allows it, answers it the same way (4.73.2).
 - **`counts.notRead`**: the proposed values with reason `not-read` (4.77.0: and each `ask` without `proposal`), in neither `proposed` nor `keptAside`. `counts` are those of the
-  reading: `proposed` counts the values read, dated or not (an undated value counts in `proposed`, never in `notRead`;
+  reading: `proposed` counts the values read, dated or not, a stamp included (4.78.0) (an undated value counts in `proposed`, never in `notRead`;
   `proposed` does not change when a row is dated, the records are the same). Her app counts the items.
 - **Nothing is confirmed without its day (4.66.0; "nothing is proposed without its day" before).** The contact asks the
   day, `which-row-date`, one question per row, with `context.grid` and `context.anchor` naming one box of the row: its
@@ -239,12 +263,12 @@ looks like an empty day.
   rows n − 1 and n are on the same attachment and page, and their `grid.row` values differ by one (a printed row with no
   question between them breaks it); row n − 1's question has a `confirm` that counts (not voided, R3); the last box of
   row n − 1 (the highest `grid.column` among its proposed values, whatever their state) has a part that was read, not a
-  `not-read` alone (an `ask` is a part that was read, 4.77.0: its place is not in doubt); and row n's last box (when row n has no proposed value, its asked box) would not fall after today,
+  `not-read` alone (an `ask` is a part that was read, 4.77.0: its place is not in doubt; so is a stamp, 4.78.0); and row n's last box (when row n has no proposed value, its asked box) would not fall after today,
   her device's day. A question that was handed back (below) is never pre-filled with the day that was not kept. The
   first asked row of the first page is pre-filled only from a first day her app was given (the day of column 1, hers or
   her monitor's): that day + (its asked column − 1). The first row of any other page is never pre-filled. A known
-  limit: days at the end of a row with no value proposed (only a date or a stamp) are not counted, so the day is then
-  early. Every row with a value is asked, also one whose cycle continues from the row above.
+  limit: days at the end of a row with no value proposed (only a date, or a stamp the contact does not propose) are not
+  counted, so the day is then early. Every row with a value is asked, also one whose cycle continues from the row above.
 - **The printed day and month (4.69.0; 4.72.0: never a day her app would refuse; 4.73.0: the year never from today).** When the asked box has a written date the
   contact read, the question carries it in `context.printedDate`, `{ dayOfMonth, month }` (1 to 31, 1 to 12), never a year: a
   chart prints none, and the contact infers none. Absent (never `null`) when the box has no written date, or the contact could
@@ -320,16 +344,27 @@ looks like an empty day.
 ### A value the document marks unsure (4.77.0)
 
 The document itself says that what is written is unsure: on a chart, the writer put a "?" in the box. The contact read
-something, and does not propose it as a value to confirm; it asks her about that one item.
+something, and does not propose it as a value to confirm; it asks her about that one item. Since 4.78.0 the same `ask`
+also carries a box whose stamp and writing differ (`stamp-differs`, below): the rules of this section hold for both
+reasons, unless one is named.
 
 - **`ask`.** Status `ask`, reason `marked-unsure` (the writer marked it unsure; the doubt is the document's, not the
   contact's). The contact vouches for nothing; she is asked about that one item. `marked-unsure` is on an `ask` only, and an
   `ask` carries a `reason` always.
-- **What it carries.** `printed.value`, as written, the mark included ("10WL ?"); a text longer than `value` allows is never
-  cut: the box is `not-read`. On a dated grid, `grid` and `anchor` with its `bbox`, as every value of the grid. It MAY carry
+- **`stamp-differs` (4.78.0).** On a dated grid, the stamp the contact saw in a box (§ A dated grid, A box's stamp) and the
+  box's writing differ (a mucus code with a red stamp, a dry code with a green one): the contact proposes neither alone.
+  Every part of the box, the stamp included, is an `ask` with reason `stamp-differs` and its `proposal` (never the shape
+  without `proposal`); `printed.value` as for a `check` (the part as written; the stamp's id for the stamp). Her app shows
+  her both, the stamp and the writing, beside the crop; she confirms both, corrects one, or skips: a `confirm` names every
+  open part of the box; after a `correct` of one part, the others stay asked. `stamp-differs` is on an `ask` only, and
+  only in a box that holds a stamp part. A box marked unsure stays `marked-unsure` (its rules, above and below,
+  unchanged), with no stamp; a box with a `not-read` is never asked `stamp-differs`: in a box with a `not-read`, a stamp
+  that differs from the part read is not proposed.
+- **What it carries.** `printed.value`, as written, the mark included ("10WL ?"; with `stamp-differs`, as above); a text
+  longer than `value` allows is never cut: the box is `not-read`. On a dated grid, `grid` and `anchor` with its `bbox`, as every value of the grid. It MAY carry
   `proposal`, the reading without the mark, when the contact has one single reading; none when it has not (its readings
   disagree). No `requestKey`. `askOneByOne` is implied on an `ask`, and ignored when written.
-- **A box is asked whole.** Every part of a box with an `ask` is an `ask` (the mark is the box's): a box is never part
+- **A box is asked whole.** Every part of a box with an `ask` is an `ask`, with one reason (the mark, or the difference, is the box's): a box is never part
   `ask` and part `check` or `clear`, and has no `not-read` beside an `ask`. An `ask` without `proposal` is alone in its
   box: one per box, never beside an `ask` that carries one. A box whose own place or reading is in doubt for
   another reason (crossed out, overwritten, its date in doubt) stays `not-read`, a "?" in it or not.
@@ -350,7 +385,9 @@ something, and does not propose it as a value to confirm; it asks her about that
   `skip` it, which settles it (as an app before 4.66.0 may skip an undated value).
 - **Release order.** No contact writes `ask` before the apps that render it are released: HDS's (hds-forms-js 0.87.0 or
   later, and the hds-reader-ui release that follows it), and a third party's app that embeds hds-forms-js below 0.87.0
-  only once it has moved to 0.87.0 or later.
+  only once it has moved to 0.87.0 or later. `stamp-differs` (4.78.0) comes with a stamp, so it waits for the apps that
+  show stamps (§ A dated grid, A box's stamp: hds-forms-js 0.88.0 or later): an app between 0.87.0 and 0.88.0 would ask
+  the box as marked unsure.
 
 ### A table read per column (4.39.0)
 
@@ -493,6 +530,7 @@ printed text.
 |---|---|---|
 | a proposed value | `confirm`, `correct`, `skip`, `request-item` (a kept-aside or unmapped one, never `not-read`), `duplicate` | `candidateIds`; `written` with `confirm` and `correct`; `basis: existing-value` only on an automatic `duplicate` (§ R3) |
 | an `ask` (4.77.0) | `confirm` and `correct` (with a `proposal` only), `skip`; never `request-item`, never an automatic `duplicate` | as for a proposed value; a `confirm` covers the candidates of its box only (§ A value the document marks unsure) |
+| a box's stamp (4.78.0) | as a proposed value (or an `ask`, with `stamp-differs`); `confirm` and `correct` only from an act that showed her the stamp and the box's crop | as a proposed value; never in a confirm that names only written values (§ A dated grid, A box's stamp); with `stamp-differs`, a `confirm` names every open part of the box; after a `correct` of one part, the others stay asked |
 | a `which-specimen`, `which-unit`, `which-analyte` or `is-fasting` question | `choose` | `option`, one of the question's `options`; `candidateIds` naming the question's `candidateId` |
 | a `which-date` question | `confirm` | `timePrecision`, and `time` unless `timePrecision` is `unknown`; `candidateIds` naming the question's `candidateId` when it has one |
 | an `is-this-yours` question | `confirm` or `not-mine` | `basis: profile-match` only on an automatic `confirm` (§ R3) |
@@ -573,8 +611,10 @@ The schema cannot express conditions between fields, so writers check them befor
 | `proposed-value` on a document with a `which-column-date` question | carry `column`, never `grid`; when it has a `proposal`, `proposal.time` at 12:00 UTC with `hdsTimePrecision: day` |
 | `answer` to a `which-row-date`, `which-column-date` or `which-page-date` question with `confirm` | carry `time` at 12:00 UTC and `timePrecision: day` |
 | `proposed-value` with reason `not-read` (4.36.0) | have `status: unmapped`, carry `grid` and `anchor` with its `bbox`, and no `printed.value`, `proposal` or `requestKey` |
-| `proposed-value` with `status: ask` (4.77.0) | carry `reason: marked-unsure` and `printed.value` as written, the mark included; on a dated grid, `grid` and `anchor` with its `bbox`; no `requestKey`; `proposal` only when the contact has one single reading; every part of its box `ask`, and no `not-read` in that box; without `proposal`, be the only item of its box |
+| `proposed-value` with `status: ask` (4.77.0) | carry `reason: marked-unsure` (or `stamp-differs`, 4.78.0) and `printed.value` as written, the mark included; on a dated grid, `grid` and `anchor` with its `bbox`; no `requestKey`; `proposal` only when the contact has one single reading; every part of its box `ask`, with the same reason, and no `not-read` in that box; without `proposal`, be the only item of its box |
 | `proposed-value` with reason `marked-unsure` (4.77.0) | have `status: ask` |
+| `proposed-value` with reason `stamp-differs` (4.78.0) | have `status: ask`, `grid`, `anchor` with its `bbox`, and `proposal`; be in a box that holds one `fertility-cycles-chart-stamp` part, every part of it `ask` with reason `stamp-differs` |
+| `proposed-value` with `proposal.itemKey` `fertility-cycles-chart-stamp` (4.78.0) | be on a dated grid, with `grid` and `anchor` with its `bbox`; carry `printed.value` = `proposal.content.stamp`, a stamp seen on the picture, never drawn from the code, never `yellow` or `yellow-baby`; have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box; never be in a box asked `marked-unsure`; in a box with a `not-read`, never differ from the part read |
 | `answer` with `confirm` or `correct` covering an `ask` (4.77.0) | answer an `ask` with a `proposal`; name candidates of that one box only (same attachment, page and `grid`), outside a grid exactly one; carry no `basis` |
 | `proposed-value` with any other reason, or none | carry `printed.value` |
 | `proposed-value` or `proposed-document` with `replaces` | name an item of the same kind and the same document on the same child, not written (no `written` entry, no answer with `applied`); for a proposed value, one the person answered a question about |
@@ -836,7 +876,7 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 |---|---|
 | `task-status.status` | in progress: not settled, nothing is confirmable yet (`on-hold` before 4.33.0) |
 | `proposed-value.status` | shown, not confirmable (`ask` before 4.77.0) |
-| `reason` | a generic "not saved" (`not-read` before 4.36.0); on an `ask` (4.77.0), a generic "check this against your document": still answerable under the rules of an `ask` (one item, beside its crop) |
+| `reason` | a generic "not saved" (`not-read` before 4.36.0); on an `ask` (4.77.0), a generic "check this against your document" (`stamp-differs` before 4.78.0): still answerable under the rules of an `ask` (one item, beside its crop) |
 | `question.code` (bare or `x-`) | shown, not answerable |
 | `answer.action` | ignored by the contact, never a confirmation |
 | `answer.basis` | never a confirmation; the answer does not count. On a `duplicate` with `existing-value`, a contact that does not know it sees the value still open and never reaches `done`, and an older app shows it open: a contact reads `existing-value` before any app sends it. `not-pending` comes only from a 4.26.0 app, on a proposed document only a 4.26.0 contact writes, and `done` never waits for it |
@@ -1300,6 +1340,29 @@ without its mark, once she confirmed the row's day:
     "status": "ask",
     "reason": "marked-unsure",
     "extraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "bedrock:sonnet" }
+  },
+  "clientData": { "related": { "ckq3w8n1x0002": true } }
+}
+```
+
+A dated grid, a box's stamp that differs from its writing (4.78.0, § A dated grid, A box's stamp): a green stamp on a box
+written "0AD"; the box's observation is asked too, with the same reason, each with its `proposal`:
+
+```json
+{
+  "streamIds": ["conv-k3x9q2m7a1b0"],
+  "type": "message/hds-conversation-v1",
+  "content": {
+    "kind": "proposed-value",
+    "about": "ckq3w8n1x0002",
+    "candidateId": "c-3a91d0e4",
+    "printed": { "label": "17", "value": "green" },
+    "anchor": { "eventId": "ckq3w8n1x0002", "attachmentId": "ckq3w8n1x0002a", "page": 1, "bbox": [48.3, 22.4, 2.5, 12.9] },
+    "grid": { "row": 2, "column": 17 },
+    "proposal": { "itemKey": "fertility-cycles-chart-stamp", "type": "fertility/chart-stamp-v1", "content": { "method": "creighton", "stamp": "green" }, "time": 1773576000, "clientData": { "hdsTimePrecision": "day" } },
+    "status": "ask",
+    "reason": "stamp-differs",
+    "extraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "pixels" }
   },
   "clientData": { "related": { "ckq3w8n1x0002": true } }
 }
