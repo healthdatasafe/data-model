@@ -229,9 +229,9 @@ looks like an empty day.
     (MENSTRUAL-CYCLE.md), also once she changes that day's code; an open stamp of a box whose code she corrected stays open.
   - **Release order.** No contact writes a stamp before every app that renders this conversation, embedding hds-forms-js
     or not, shows it and confirms it only as above. HDS's: hds-lib 2.122.0 or later (it refuses a `confirm` that covers
-    a stamp without the caller's `stampsShown`), hds-feminine-cycle-ui with its `sameLayer` fix (a proposed stamp alone
-    never turns a day she already has into a differing one), hds-forms-js 0.88.0 or later, and the hds-reader-ui release
-    that follows them (version to be filled). A third party's app, its own chart check included, only once it does the
+    a stamp without the caller's `stampsShown`), hds-feminine-cycle-ui 0.23.0 or later (its `sameLayer` fix: a proposed
+    stamp alone never turns a day she already has into a differing one), hds-forms-js 0.88.0 or later, and hds-reader-ui
+    0.17.0 or later. A third party's app, its own chart check included, only once it does the
     same. Before that, an app would confirm a stamp unseen with a row's codes.
 - **What she does with it.** `skip`, once she has seen it (a `request-item` from an older app is read as a `skip`). A value she types
   in from it is an entry of her own (no `hdsExtraction`, no engine `sourceKey`); it is not a `correct`, since nothing was proposed.

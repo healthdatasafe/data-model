@@ -31,7 +31,7 @@ other field, status, kind, event type, stream or item changes, and the alert sch
 - **Release order:** no contact writes a stamp, nor `stamp-differs`, before every app that renders this conversation,
   embedding hds-forms-js or not (a partner's own chart check included), shows a stamp and confirms it only as the rule
   says: for HDS's, hds-lib 2.122.0 (refuses a confirm that covers a stamp without `stampsShown`), hds-feminine-cycle-ui
-  with its `sameLayer` fix, hds-forms-js 0.88.0 and the hds-reader-ui release that follows them. Why (plan 128 D97 step
+  0.23.0 (its `sameLayer` fix), hds-forms-js 0.88.0 and hds-reader-ui 0.17.0. Why (plan 128 D97 step
   0, on released code): hds-forms-js 0.87.1's row confirm writes a box's stamp with its codes without naming it, and its
   ask card labels any `ask` as marked "?"; hds-feminine-cycle-ui 0.22.0's `sameLayer` turns a day she already has into
   `differs` when only a proposed stamp is new.
