@@ -216,9 +216,10 @@ looks like an empty day.
   `fertility/chart-stamp-v1`, `content` `{ method, stamp }` ([MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md) § Charted stamp),
   `printed.value` the stamp's id, the box's `grid` and `anchor`, dated as the box's other parts. It is the stamp seen on
   the picture, never one drawn from the box's code, and never `yellow` or `yellow-baby` (on the instructor's instruction
-  only). One per box. Status `check`, never `clear` (never in a batch), or `ask` with reason `stamp-differs` when it and
-  the box's writing differ (§ A value the document marks unsure). It may stand alone in its box, or beside a `not-read`;
-  a box asked `marked-unsure` carries none. A contact not sure of a stamp proposes none, and nothing says that a stamp
+  only). One per box. Status `check`, never `clear`: never confirmed with the written values; one act may confirm several
+  stamps only when each was shown with its box. Or `ask` with reason `stamp-differs` when it and the box's writing differ
+  (§ A value the document marks unsure). It may stand alone in its box, or beside a `not-read`: in a box with a
+  `not-read`, a stamp that differs from the part read is not proposed. A box asked `marked-unsure` carries none. A contact not sure of a stamp proposes none, and nothing says that a stamp
   was seen and not proposed. `extraction.backend` names what read it, opaque as ever (`pixels`: read from the picture,
   not by a model).
   - **Her app never confirms a stamp it does not show.** A `confirm` or `correct` that covers a stamp comes only from an
@@ -226,9 +227,12 @@ looks like an empty day.
     names only the written values (a row's or a day's confirm of the codes). `correct` writes the stamp she picks
     (`hdsExtraction.corrected: true`); `skip` sets it aside. A stamp she confirmed is hers: it wins over the drawn one
     (MENSTRUAL-CYCLE.md), also once she changes that day's code; an open stamp of a box whose code she corrected stays open.
-  - **Release order.** No contact writes a stamp before the apps that show it are released: HDS's (hds-forms-js 0.88.0
-    or later, and the hds-reader-ui release that follows it), and a third party's app that embeds hds-forms-js below
-    0.88.0 only once it has moved to 0.88.0 or later. Before that, an app would confirm it unseen with a row's codes.
+  - **Release order.** No contact writes a stamp before every app that renders this conversation, embedding hds-forms-js
+    or not, shows it and confirms it only as above. HDS's: hds-lib 2.122.0 or later (it refuses a `confirm` that covers
+    a stamp without the caller's `stampsShown`), hds-feminine-cycle-ui with its `sameLayer` fix (a proposed stamp alone
+    never turns a day she already has into a differing one), hds-forms-js 0.88.0 or later, and the hds-reader-ui release
+    that follows them (version to be filled). A third party's app, its own chart check included, only once it does the
+    same. Before that, an app would confirm a stamp unseen with a row's codes.
 - **What she does with it.** `skip`, once she has seen it (a `request-item` from an older app is read as a `skip`). A value she types
   in from it is an entry of her own (no `hdsExtraction`, no engine `sourceKey`); it is not a `correct`, since nothing was proposed.
   It does not hold up the work, and stays after `done` like a kept-aside line, until she answers it (R10). A `skip` her app
@@ -351,9 +355,11 @@ reasons, unless one is named.
   box's writing differ (a mucus code with a red stamp, a dry code with a green one): the contact proposes neither alone.
   Every part of the box, the stamp included, is an `ask` with reason `stamp-differs` and its `proposal` (never the shape
   without `proposal`); `printed.value` as for a `check` (the part as written; the stamp's id for the stamp). Her app shows
-  her both, the stamp and the writing, beside the crop; she confirms both, corrects one, or skips. `stamp-differs` is on an
-  `ask` only, and only in a box that holds a stamp part. A box marked unsure stays `marked-unsure` (its rules, above and
-  below, unchanged), with no stamp; a box with a `not-read` is never asked `stamp-differs` (its stamp is not proposed).
+  her both, the stamp and the writing, beside the crop; she confirms both, corrects one, or skips: a `confirm` names every
+  open part of the box; after a `correct` of one part, the others stay asked. `stamp-differs` is on an `ask` only, and
+  only in a box that holds a stamp part. A box marked unsure stays `marked-unsure` (its rules, above and below,
+  unchanged), with no stamp; a box with a `not-read` is never asked `stamp-differs`: in a box with a `not-read`, a stamp
+  that differs from the part read is not proposed.
 - **What it carries.** `printed.value`, as written, the mark included ("10WL ?"; with `stamp-differs`, as above); a text
   longer than `value` allows is never cut: the box is `not-read`. On a dated grid, `grid` and `anchor` with its `bbox`, as every value of the grid. It MAY carry
   `proposal`, the reading without the mark, when the contact has one single reading; none when it has not (its readings
@@ -524,7 +530,7 @@ printed text.
 |---|---|---|
 | a proposed value | `confirm`, `correct`, `skip`, `request-item` (a kept-aside or unmapped one, never `not-read`), `duplicate` | `candidateIds`; `written` with `confirm` and `correct`; `basis: existing-value` only on an automatic `duplicate` (§ R3) |
 | an `ask` (4.77.0) | `confirm` and `correct` (with a `proposal` only), `skip`; never `request-item`, never an automatic `duplicate` | as for a proposed value; a `confirm` covers the candidates of its box only (§ A value the document marks unsure) |
-| a box's stamp (4.78.0) | as a proposed value (or an `ask`, with `stamp-differs`); `confirm` and `correct` only from an act that showed her the stamp and the box's crop | as a proposed value; never in a confirm that names only written values (§ A dated grid, A box's stamp) |
+| a box's stamp (4.78.0) | as a proposed value (or an `ask`, with `stamp-differs`); `confirm` and `correct` only from an act that showed her the stamp and the box's crop | as a proposed value; never in a confirm that names only written values (§ A dated grid, A box's stamp); with `stamp-differs`, a `confirm` names every open part of the box; after a `correct` of one part, the others stay asked |
 | a `which-specimen`, `which-unit`, `which-analyte` or `is-fasting` question | `choose` | `option`, one of the question's `options`; `candidateIds` naming the question's `candidateId` |
 | a `which-date` question | `confirm` | `timePrecision`, and `time` unless `timePrecision` is `unknown`; `candidateIds` naming the question's `candidateId` when it has one |
 | an `is-this-yours` question | `confirm` or `not-mine` | `basis: profile-match` only on an automatic `confirm` (§ R3) |
@@ -608,7 +614,7 @@ The schema cannot express conditions between fields, so writers check them befor
 | `proposed-value` with `status: ask` (4.77.0) | carry `reason: marked-unsure` (or `stamp-differs`, 4.78.0) and `printed.value` as written, the mark included; on a dated grid, `grid` and `anchor` with its `bbox`; no `requestKey`; `proposal` only when the contact has one single reading; every part of its box `ask`, with the same reason, and no `not-read` in that box; without `proposal`, be the only item of its box |
 | `proposed-value` with reason `marked-unsure` (4.77.0) | have `status: ask` |
 | `proposed-value` with reason `stamp-differs` (4.78.0) | have `status: ask`, `grid`, `anchor` with its `bbox`, and `proposal`; be in a box that holds one `fertility-cycles-chart-stamp` part, every part of it `ask` with reason `stamp-differs` |
-| `proposed-value` with `proposal.itemKey` `fertility-cycles-chart-stamp` (4.78.0) | be on a dated grid, with `grid` and `anchor` with its `bbox`; carry `printed.value` = `proposal.content.stamp`, a stamp seen on the picture, never drawn from the code, never `yellow` or `yellow-baby`; have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box; never be in a box asked `marked-unsure` |
+| `proposed-value` with `proposal.itemKey` `fertility-cycles-chart-stamp` (4.78.0) | be on a dated grid, with `grid` and `anchor` with its `bbox`; carry `printed.value` = `proposal.content.stamp`, a stamp seen on the picture, never drawn from the code, never `yellow` or `yellow-baby`; have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box; never be in a box asked `marked-unsure`; in a box with a `not-read`, never differ from the part read |
 | `answer` with `confirm` or `correct` covering an `ask` (4.77.0) | answer an `ask` with a `proposal`; name candidates of that one box only (same attachment, page and `grid`), outside a grid exactly one; carry no `basis` |
 | `proposed-value` with any other reason, or none | carry `printed.value` |
 | `proposed-value` or `proposed-document` with `replaces` | name an item of the same kind and the same document on the same child, not written (no `written` entry, no answer with `applied`); for a proposed value, one the person answered a question about |

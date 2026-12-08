@@ -9,22 +9,29 @@ other field, status, kind, event type, stream or item changes, and the alert sch
 
 - **A box's stamp.** A contact that read a stamp-based paper chart (Creighton) may propose the stamp it saw in a box as one
   more part of that box, on the existing item `fertility-cycles-chart-stamp` (4.32.0): `fertility/chart-stamp-v1`,
-  `{ method, stamp }`, the box's `grid` and `anchor`, `printed.value` the stamp's id, status `check` (never `clear`). Seen
-  on the picture, never drawn from the code; never `yellow` or `yellow-baby`; one per box; none in a box asked
-  `marked-unsure`. CONVERSATION.md § A dated grid, A box's stamp.
+  `{ method, stamp }`, the box's `grid` and `anchor`, `printed.value` the stamp's id, status `check`, never `clear`: never
+  confirmed with the written values; one act may confirm several stamps only when each was shown with its box. Seen on the
+  picture, never drawn from the code; never `yellow` or `yellow-baby`; one per box; none in a box asked `marked-unsure`.
+  CONVERSATION.md § A dated grid, A box's stamp.
 - **Her app never confirms a stamp it does not show** (its colour and the box's crop), and never in a confirmation that
   names only the written values (a row's or a day's confirm of the codes).
 - **`reason: stamp-differs`** (status `ask` only): the stamp and the box's writing differ, so the box is asked whole,
-  every part `ask` with this reason and its `proposal`, both shown to her. A box with a `not-read` is never asked so (its
-  stamp is not proposed). CONVERSATION.md § A value the document marks unsure, generalised to the two reasons.
+  every part `ask` with this reason and its `proposal`, both shown to her; a `confirm` names every open part of the box;
+  after a `correct` of one part, the others stay asked. A box with a `not-read` is never asked so: in a box with a
+  `not-read`, a stamp that differs from the part read is not proposed. CONVERSATION.md § A value the document marks
+  unsure, generalised to the two reasons.
 - `counts.proposed` counts a stamp; a stamp is a part that was read for a row's pre-filled day.
 - `fertility-cycles-chart-stamp` devNotes and MENSTRUAL-CYCLE.md § Charted stamp: a contact may propose the stamp it saw;
   an app never proposes one it would draw; neither ever proposes a yellow one. "An app never stores a stamp it drew
   itself" is unchanged.
-- **Consumers:** an app before 4.78.0 reads `stamp-differs` as an unknown `reason` on an `ask` (R8: a generic "check this
-  against your document", answerable under the rules of an `ask`).
-- **Release order:** no contact writes a stamp, nor `stamp-differs`, before hds-forms-js 0.88.0 and the hds-reader-ui
-  release that follows it are out, nor for a third party's app embedding hds-forms-js below 0.88.0. Why (plan 128 D97 step
+- **Consumers:** an app before 4.78.0 should read `stamp-differs` as an unknown `reason` on an `ask` (R8: a generic
+  "check this against your document", answerable under the rules of an `ask`). hds-forms-js 0.87.x does not follow that
+  fallback: it labels the box marked "?", and can write the stamp (its row confirm, its ask card's "Yes, as read"). Hence
+  the release order.
+- **Release order:** no contact writes a stamp, nor `stamp-differs`, before every app that renders this conversation,
+  embedding hds-forms-js or not (a partner's own chart check included), shows a stamp and confirms it only as the rule
+  says: for HDS's, hds-lib 2.122.0 (refuses a confirm that covers a stamp without `stampsShown`), hds-feminine-cycle-ui
+  with its `sameLayer` fix, hds-forms-js 0.88.0 and the hds-reader-ui release that follows them. Why (plan 128 D97 step
   0, on released code): hds-forms-js 0.87.1's row confirm writes a box's stamp with its codes without naming it, and its
   ask card labels any `ask` as marked "?"; hds-feminine-cycle-ui 0.22.0's `sameLayer` turns a day she already has into
   `differs` when only a proposed stamp is new.
