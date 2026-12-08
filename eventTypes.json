@@ -8332,7 +8332,7 @@
               }
             },
             "status": {
-              "description": "clear: proposed, may be confirmed in a batch; check: proposed, asked one by one; unmapped: read or seen, no event proposed (see reason); unit-missing: the line prints no unit; kept-aside: read; no item can hold it yet; kept for a later offer (see reason, requestKey); ask (4.77.0): read, and the document itself marks it unsure (see reason): she is asked about that one item, never in a batch, with the proposal when there is one. Set when the line is read, never after an answer.",
+              "description": "clear: proposed, may be confirmed in a batch; check: proposed, asked one by one; unmapped: read or seen, no event proposed (see reason); unit-missing: the line prints no unit; kept-aside: read; no item can hold it yet; kept for a later offer (see reason, requestKey); ask (4.77.0): read, and not proposed as a value to confirm with others (see reason: the document marks it unsure, or, 4.78.0, the box's stamp and its writing differ): she is asked about that one box, never in a batch, with the proposal when there is one. Set when the line is read, never after an answer.",
               "type": "string",
               "enum": [
                 "clear",
@@ -8356,7 +8356,8 @@
                 "qualitative-result",
                 "derived-index",
                 "not-read",
-                "marked-unsure"
+                "marked-unsure",
+                "stamp-differs"
               ]
             },
             "requestKey": {
