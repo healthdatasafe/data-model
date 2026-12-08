@@ -796,7 +796,6 @@ describe('[CNV] conversation', () => {
           const { stamp } = m.proposal.content;
           assert.ok(m.grid && m.anchor?.bbox, 'a stamp (4.78.0): on a dated grid, with its box');
           assert.strictEqual(m.printed.value, stamp, 'a stamp: printed.value is its id');
-          assert.ok(!['yellow', 'yellow-baby'].includes(stamp), 'a stamp: never yellow proposed');
           assert.ok(m.status === 'check' || (m.status === 'ask' && m.reason === 'stamp-differs'), 'a stamp: check, or ask with stamp-differs; never clear');
         }
         if (m.reason === 'not-read') {
@@ -1407,11 +1406,11 @@ describe('[CNV] conversation', () => {
       }
     });
 
-    it('[CNV-STAMP-3] the rules the schema cannot say: never confirmed unseen, never yellow, asked whole, release order', () => {
+    it('[CNV-STAMP-3] the rules the schema cannot say: never confirmed unseen, asked whole, release order', () => {
       const text = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
       for (const s of [
         '4.78.0 a box\'s stamp, proposed by a contact; the reason `stamp-differs`',
-        'and its stamp, a fourth (4.78.0), `fertility-cycles-chart-stamp`, with the same `grid` and `anchor`: `printed.value` is the stamp\'s id; read from the picture, never drawn from the code; never `yellow` or `yellow-baby`',
+        'and its stamp, a fourth (4.78.0), `fertility-cycles-chart-stamp`, with the same `grid` and `anchor`: `printed.value` is the stamp\'s id; read from the picture, never drawn from the code;',
         'Such a box, and a `not-read` box, may carry a stamp value (4.78.0, § A box\'s stamp).',
         '**A box\'s stamp (4.78.0).**',
         'One per box. Status `check`, never `clear`: never confirmed with the written values; one act may confirm several stamps only when each was shown with its box.',
@@ -1432,16 +1431,44 @@ describe('[CNV] conversation', () => {
         'a stamp included (4.78.0)',
         'so is a stamp, 4.78.0',
         '| `proposed-value` with reason `stamp-differs` (4.78.0) | have `status: ask`, `grid`, `anchor` with its `bbox`, and `proposal`;',
-        'never `yellow` or `yellow-baby`; have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box;',
+        'have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box;',
         '| a box\'s stamp (4.78.0) |',
         '(`stamp-differs` before 4.78.0)'
       ]) assert.ok(text.includes(s), s);
       const cycle = fs.readFileSync(path.join(__dirname, '../documentation/MENSTRUAL-CYCLE.md'), 'utf-8').replace(/\s+/g, ' ');
-      assert.ok(cycle.includes('An app never proposes a stamp it would draw from the code; a contact that read a paper chart may propose the stamp it saw on the picture, for her to confirm, never `yellow` or `yellow-baby`'), 'MENSTRUAL-CYCLE.md § Charted stamp');
+      assert.ok(cycle.includes('An app never proposes a stamp it would draw from the code; a contact that read a paper chart may propose the stamp it saw on the picture, for her to confirm'), 'MENSTRUAL-CYCLE.md § Charted stamp');
       const notes = itemsById['fertility-cycles-chart-stamp'].devNotes.replace(/\s+/g, ' ');
       assert.ok(notes.includes('A contact that read a paper chart may propose the stamp it saw on the picture, for her to confirm'), 'the item says a contact may propose one');
-      assert.ok(notes.includes('neither an app nor a contact ever proposes one.'), 'never a yellow proposed');
       assert.ok(notes.includes('never one drawn from the code'));
+    });
+
+    it('[CNV-STAMP-4] (4.79.0) a yellow stamp proposed as any other, only where the relationship has it on; corrected among all', () => {
+      const text = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+      for (const s of [
+        '4.79.0 a yellow stamp proposed as any other, per relationship',
+        '`yellow` or `yellow-baby` only where the relationship has them on (4.79.0, § A box\'s stamp, below)',
+        '`yellow` and `yellow-baby` as any other, in a relationship that has them on (4.79.0, below). One per box.',
+        '**`yellow` and `yellow-baby`, per relationship (4.79.0).**',
+        'a yellow stamp it saw is proposed and confirmed as any other (`check`, or `ask` with `stamp-differs`, which says when a yellow differs; the rules above, no wording of its own), and a method\'s rule never holds a stamp it sees clearly.',
+        'It proposes them only in a relationship where it turned them on: a setting of the contact for that relationship (a reading service may keep it per partner), off unless set, not on the wire.',
+        'Where they are off it proposes neither, as for a stamp it is not sure of: nothing says one was seen, and a stamp not proposed for this reason is logged as any stamp not proposed (no colour, no code of its own).',
+        'shows and confirms a yellow stamp as any other: HDS\'s, hds-lib 2.123.0 or later, hds-forms-js 0.89.0 or later and hds-reader-ui 0.18.0 or later; a third party\'s app only once it does the same.',
+        'hds-lib 2.122.x shows a yellow stamp, not confirmable (she may `skip` it).',
+        'Her app reads no setting: it shows whatever stamp is proposed.',
+        'When she corrects a proposed stamp (4.79.0), her app offers every stamp of the method, yellow included, whatever her preference',
+        'and a correction to yellow does not change her preference.',
+        'box\'s writing differ (a mucus code with a green stamp, a dry code with a red one)',
+        'A `yellow` or `yellow-baby` stamp (4.79.0) differs from the writing only where any stamp that is not red would (a bleeding code), never because the code would draw another stamp',
+        '`yellow` or `yellow-baby` only in a relationship where the contact turned them on (4.79.0); have `status: check`'
+      ]) assert.ok(text.includes(s), s);
+      assert.ok(!text.includes('never `yellow` or `yellow-baby`'), 'no longer "never yellow"');
+      const cycle = fs.readFileSync(path.join(__dirname, '../documentation/MENSTRUAL-CYCLE.md'), 'utf-8').replace(/\s+/g, ' ');
+      assert.ok(cycle.includes('a yellow one as any other, only in a relationship where the contact turned them on (4.79.0)'), 'MENSTRUAL-CYCLE.md: yellow per relationship');
+      assert.ok(cycle.includes('she corrects a proposed stamp among all the method\'s stamps, yellow included, whatever the preference (4.79.0); a correction to yellow does not change the preference.'), 'MENSTRUAL-CYCLE.md: corrected among all');
+      const notes = itemsById['fertility-cycles-chart-stamp'].devNotes.replace(/\s+/g, ' ');
+      assert.ok(notes.includes('A contact proposes them as any stamp it saw, only in a relationship where it turned them on (4.79.0)'), 'devNotes: yellow per relationship');
+      assert.ok(notes.includes('An app never stores a stamp it drew itself'), '[CYC-STAMP-3] unchanged');
+      assert.ok(!notes.includes('ever proposes one'), 'devNotes: no longer "never proposes one"');
     });
   });
 

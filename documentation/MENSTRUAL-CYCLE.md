@@ -311,10 +311,13 @@ does not know draws its own stamp, and shows the stored one as text.
   last. Deleting the event brings the drawn stamp back.
 - **Never a stamp the app drew.** Only a stamp the person picked, or one an import read, is stored: a stored drawing would
   outlive a corrected code.
-- **Yellow is on the instructor's instruction.** An app offers `yellow` and `yellow-baby` only to a person who asked for
-  them (a preference of the app, not a model item). An app never proposes a stamp it would draw from the code; a contact
-  that read a paper chart may propose the stamp it saw on the picture, for her to confirm, never `yellow` or `yellow-baby`
-  (4.78.0, [CONVERSATION.md](CONVERSATION.md) § A dated grid). A stored yellow stamp is shown whatever the preference.
+- **Yellow is on the instructor's instruction.** An app offers `yellow` and `yellow-baby` in its own stamp control only to a
+  person who asked for them (a preference of the app, not a model item). An app never proposes a stamp it would draw from
+  the code; a contact that read a paper chart may propose the stamp it saw on the picture, for her to confirm (4.78.0,
+  [CONVERSATION.md](CONVERSATION.md) § A dated grid): a yellow one as any other, only in a relationship where the contact
+  turned them on (4.79.0). Her app shows and confirms a proposed yellow stamp like any stamp, and she corrects a proposed
+  stamp among all the method's stamps, yellow included, whatever the preference (4.79.0); a correction to yellow does not
+  change the preference. A stored yellow stamp is shown whatever the preference.
 - **The peak and the count are not part of it.** A `P` on a stamp is `fertility-cycles-peak-day`; the 1, 2, 3 after it are
   derived.
 - **`type: imported`**: shown wherever data is read, left out of generic pickers and forms. A person enters it in a chart's

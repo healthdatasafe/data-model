@@ -1,5 +1,33 @@
 # Changelog
 
+## [4.79.0] - 2026-12-08
+
+### Changed: a yellow stamp is proposed as any other, per relationship (plan 128 D116)
+
+Minor: a writer may now emit what no 4.78.x text allows (a contact's `yellow` or `yellow-baby` stamp). No schema change: no
+field, enum value, status, kind, event type, stream or item changes, and the alert schema is unchanged. Reverses 4.78.0's
+"never `yellow` or `yellow-baby`".
+
+- **A yellow stamp, as any other.** The contact reports the chart as it is: a `yellow` or `yellow-baby` stamp it saw is
+  proposed and confirmed under the rules of any stamp (`check`, or `ask` with `stamp-differs`; shown before it is confirmed;
+  no wording of its own). A method's rule never holds a stamp the contact sees clearly. CONVERSATION.md § A dated grid, A
+  box's stamp.
+- **When a yellow differs** (§ A value the document marks unsure, `stamp-differs`): only where any stamp that is not red
+  would (a bleeding code), never because the code would draw another stamp. The examples of a differing box are corrected
+  (4.78.0 read "a dry code with a green one", which agrees): a mucus code with a green stamp, a dry code with a red one.
+- **Per relationship.** A contact proposes them only in a relationship where it turned them on: a setting of the contact for
+  that relationship (a reading service may keep it per partner), off unless set, not on the wire. Where they are off it
+  proposes neither and nothing says one was seen; a stamp not proposed for this reason is logged as any stamp not proposed
+  (no colour, no code of its own). Her app reads no setting.
+- **Release order.** A contact turns them on in a relationship only once every app that renders its conversation shows and
+  confirms a yellow stamp as any other: for HDS's, hds-lib 2.123.0, hds-forms-js 0.89.0 and hds-reader-ui 0.18.0 or later;
+  a third party's app only once it does the same. hds-lib 2.122.x shows a yellow stamp, not confirmable (she may `skip` it).
+- **Correcting a stamp (4.79.0).** When she corrects a proposed stamp, her app offers every stamp of the method, yellow
+  included, whatever her preference: the correction is what her chart shows, and a correction to yellow does not change her
+  preference. Her app's own stamp control still offers yellow only to a person who asked for it (MENSTRUAL-CYCLE.md §
+  Charted stamp; `fertility-cycles-chart-stamp` devNotes). "An app never stores a stamp it drew itself" is unchanged.
+- Tests: `[CNV-STAMP-3]` (no longer "never yellow"), `[CNV-STAMP-4]`.
+
 ## [4.78.0] - 2026-12-08
 
 ### Added: a box's stamp, proposed by a contact; the reason `stamp-differs` (plan 128 D97, D111)

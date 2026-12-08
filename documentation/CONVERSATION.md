@@ -11,7 +11,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
 4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
-the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`; 4.78.0 a box's stamp, proposed by a contact; the reason `stamp-differs`). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`; 4.78.0 a box's stamp, proposed by a contact; the reason `stamp-differs`; 4.79.0 a yellow stamp proposed as any other, per relationship). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -196,7 +196,7 @@ looks like an empty day.
   every row of the printed grid counted, the empty ones too (from its lines, never from the rows read), and `column`, the box's
   printed column number (from the grid, never from a model). A contact that is not sure of a box's row and column (a grid it
   cannot find, a page cut above its first row) writes nothing from the document, no value, no `not-read`, no question, and sends
-  the notice `grid-not-located` (4.45.0: a contact reads a dated-grid document whole or not at all; `no-result-found` before). A box that holds an observation, a bleeding and a mark is three candidates, one per `itemKey`, with the same `grid` and `anchor`, and its stamp, a fourth (4.78.0), `fertility-cycles-chart-stamp`, with the same `grid` and `anchor`: `printed.value` is the stamp's id; read from the picture, never drawn from the code; never `yellow` or `yellow-baby` (§ A box's stamp, below). The record of R5 is the attachment, the page, `grid` and the
+  the notice `grid-not-located` (4.45.0: a contact reads a dated-grid document whole or not at all; `no-result-found` before). A box that holds an observation, a bleeding and a mark is three candidates, one per `itemKey`, with the same `grid` and `anchor`, and its stamp, a fourth (4.78.0), `fertility-cycles-chart-stamp`, with the same `grid` and `anchor`: `printed.value` is the stamp's id; read from the picture, never drawn from the code; `yellow` or `yellow-baby` only where the relationship has them on (4.79.0, § A box's stamp, below). The record of R5 is the attachment, the page, `grid` and the
   `itemKey`. Her app orders, groups and names boxes from `grid`, never from `bbox`. A grid value without `anchor` loses its box on
   her record (`hdsSourceGrid` needs the anchor, 4.51.0): a contact writes `anchor` on every grid value. `printed.label` is the column number too, and
   `printed.value` the part as written ("10KL x2"); a text longer than `value` allows is never cut: the part is `not-read`.
@@ -215,8 +215,8 @@ looks like an empty day.
   saw in a box as one more part of that box: `proposal.itemKey` `fertility-cycles-chart-stamp`, `type`
   `fertility/chart-stamp-v1`, `content` `{ method, stamp }` ([MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md) § Charted stamp),
   `printed.value` the stamp's id, the box's `grid` and `anchor`, dated as the box's other parts. It is the stamp seen on
-  the picture, never one drawn from the box's code, and never `yellow` or `yellow-baby` (on the instructor's instruction
-  only). One per box. Status `check`, never `clear`: never confirmed with the written values; one act may confirm several
+  the picture, never one drawn from the box's code; `yellow` and `yellow-baby` as any other, in a relationship that has them
+  on (4.79.0, below). One per box. Status `check`, never `clear`: never confirmed with the written values; one act may confirm several
   stamps only when each was shown with its box. Or `ask` with reason `stamp-differs` when it and the box's writing differ
   (§ A value the document marks unsure). It may stand alone in its box, or beside a `not-read`: in a box with a
   `not-read`, a stamp that differs from the part read is not proposed. A box asked `marked-unsure` carries none. A contact not sure of a stamp proposes none, and nothing says that a stamp
@@ -233,6 +233,18 @@ looks like an empty day.
     stamp alone never turns a day she already has into a differing one), hds-forms-js 0.88.0 or later, and hds-reader-ui
     0.17.0 or later. A third party's app, its own chart check included, only once it does the
     same. Before that, an app would confirm a stamp unseen with a row's codes.
+  - **`yellow` and `yellow-baby`, per relationship (4.79.0).** The contact reports the chart as it is: a yellow stamp it
+    saw is proposed and confirmed as any other (`check`, or `ask` with `stamp-differs`, which says when a yellow differs; the
+    rules above, no wording of its own), and a method's rule never holds a stamp it sees clearly. It proposes them only in
+    a relationship where it turned them on: a setting of the contact for that relationship (a reading service may keep it
+    per partner), off unless set, not on the wire. Where they are off it proposes neither, as for a stamp it is not sure
+    of: nothing says one was seen, and a stamp not proposed for this reason is logged as any stamp not proposed (no colour,
+    no code of its own). It turns them on only once every app that renders that relationship's conversation shows and
+    confirms a yellow stamp as any other: HDS's, hds-lib 2.123.0 or later, hds-forms-js 0.89.0 or later and hds-reader-ui
+    0.18.0 or later; a third party's app only once it does the same. hds-lib 2.122.x shows a yellow stamp, not confirmable
+    (she may `skip` it). Her app reads no setting: it shows whatever stamp is proposed. When she corrects a proposed stamp
+    (4.79.0), her app offers every stamp of the method, yellow included, whatever her preference (MENSTRUAL-CYCLE.md §
+    Charted stamp): the correction is what her chart shows, and a correction to yellow does not change her preference.
 - **What she does with it.** `skip`, once she has seen it (a `request-item` from an older app is read as a `skip`). A value she types
   in from it is an entry of her own (no `hdsExtraction`, no engine `sourceKey`); it is not a `correct`, since nothing was proposed.
   It does not hold up the work, and stays after `done` like a kept-aside line, until she answers it (R10). A `skip` her app
@@ -352,7 +364,10 @@ reasons, unless one is named.
   contact's). The contact vouches for nothing; she is asked about that one item. `marked-unsure` is on an `ask` only, and an
   `ask` carries a `reason` always.
 - **`stamp-differs` (4.78.0).** On a dated grid, the stamp the contact saw in a box (§ A dated grid, A box's stamp) and the
-  box's writing differ (a mucus code with a red stamp, a dry code with a green one): the contact proposes neither alone.
+  box's writing differ (a mucus code with a green stamp, a dry code with a red one): the contact proposes neither alone.
+  A `yellow` or `yellow-baby` stamp (4.79.0) differs from the writing only where any stamp that is not red would (a
+  bleeding code), never because the code would draw another stamp: a yellow is given on the instructor's instruction,
+  whatever the code.
   Every part of the box, the stamp included, is an `ask` with reason `stamp-differs` and its `proposal` (never the shape
   without `proposal`); `printed.value` as for a `check` (the part as written; the stamp's id for the stamp). Her app shows
   her both, the stamp and the writing, beside the crop; she confirms both, corrects one, or skips: a `confirm` names every
@@ -614,7 +629,7 @@ The schema cannot express conditions between fields, so writers check them befor
 | `proposed-value` with `status: ask` (4.77.0) | carry `reason: marked-unsure` (or `stamp-differs`, 4.78.0) and `printed.value` as written, the mark included; on a dated grid, `grid` and `anchor` with its `bbox`; no `requestKey`; `proposal` only when the contact has one single reading; every part of its box `ask`, with the same reason, and no `not-read` in that box; without `proposal`, be the only item of its box |
 | `proposed-value` with reason `marked-unsure` (4.77.0) | have `status: ask` |
 | `proposed-value` with reason `stamp-differs` (4.78.0) | have `status: ask`, `grid`, `anchor` with its `bbox`, and `proposal`; be in a box that holds one `fertility-cycles-chart-stamp` part, every part of it `ask` with reason `stamp-differs` |
-| `proposed-value` with `proposal.itemKey` `fertility-cycles-chart-stamp` (4.78.0) | be on a dated grid, with `grid` and `anchor` with its `bbox`; carry `printed.value` = `proposal.content.stamp`, a stamp seen on the picture, never drawn from the code, never `yellow` or `yellow-baby`; have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box; never be in a box asked `marked-unsure`; in a box with a `not-read`, never differ from the part read |
+| `proposed-value` with `proposal.itemKey` `fertility-cycles-chart-stamp` (4.78.0) | be on a dated grid, with `grid` and `anchor` with its `bbox`; carry `printed.value` = `proposal.content.stamp`, a stamp seen on the picture, never drawn from the code; `yellow` or `yellow-baby` only in a relationship where the contact turned them on (4.79.0); have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box; never be in a box asked `marked-unsure`; in a box with a `not-read`, never differ from the part read |
 | `answer` with `confirm` or `correct` covering an `ask` (4.77.0) | answer an `ask` with a `proposal`; name candidates of that one box only (same attachment, page and `grid`), outside a grid exactly one; carry no `basis` |
 | `proposed-value` with any other reason, or none | carry `printed.value` |
 | `proposed-value` or `proposed-document` with `replaces` | name an item of the same kind and the same document on the same child, not written (no `written` entry, no answer with `applied`); for a proposed value, one the person answered a question about |
