@@ -107,7 +107,11 @@ const VALID = {
     { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c15', printed: { label: '15' }, anchor: { ...BOX, bbox: [43.1, 22.4, 2.5, 12.9] }, grid: { row: 2, column: 15 }, status: 'unmapped', reason: 'not-read', extraction: EXTRACTION },
     // a box the chart marks unsure (4.77.0): asked, with the reading without its mark; and with no single reading, no proposal
     { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c18', printed: { label: '18', value: '10WL ?' }, anchor: { ...BOX, bbox: [50.9, 22.4, 2.5, 12.9] }, grid: { row: 2, column: 18 }, proposal: { itemKey: 'body-vulva-mucus-inspect', type: 'vulva-mucus-inspect/9d-vector', content: { vectors: { stretchability: 1 }, source: { key: 'creighton', sourceData: '10WL' } }, time: 1773662400, clientData: { hdsTimePrecision: 'day' } }, status: 'ask', reason: 'marked-unsure', extraction: EXTRACTION },
-    { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c19', printed: { label: '19', value: 'L ? AD' }, anchor: { ...BOX, bbox: [53.5, 22.4, 2.5, 12.9] }, grid: { row: 2, column: 19 }, status: 'ask', reason: 'marked-unsure', extraction: EXTRACTION }
+    { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c19', printed: { label: '19', value: 'L ? AD' }, anchor: { ...BOX, bbox: [53.5, 22.4, 2.5, 12.9] }, grid: { row: 2, column: 19 }, status: 'ask', reason: 'marked-unsure', extraction: EXTRACTION },
+    // a box's stamp (4.78.0): a fourth part of its box, seen on the picture; and a box whose stamp and writing differ, asked whole
+    { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c14-s', printed: { label: '14', value: 'green' }, anchor: BOX, grid: { row: 2, column: 14 }, proposal: { itemKey: 'fertility-cycles-chart-stamp', type: 'fertility/chart-stamp-v1', content: { method: 'creighton', stamp: 'green' }, time: 1773316800, clientData: { hdsTimePrecision: 'day' } }, status: 'check', extraction: { ...EXTRACTION, backend: 'pixels' } },
+    { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c20-a', printed: { label: '20', value: '10KL' }, anchor: { ...BOX, bbox: [56.1, 22.4, 2.5, 12.9] }, grid: { row: 2, column: 20 }, proposal: { itemKey: 'body-vulva-mucus-inspect', type: 'vulva-mucus-inspect/9d-vector', content: { vectors: { stretchability: 1 }, source: { key: 'creighton', sourceData: '10KL' } }, time: 1773835200, clientData: { hdsTimePrecision: 'day' } }, status: 'ask', reason: 'stamp-differs', extraction: EXTRACTION },
+    { kind: 'proposed-value', about: GRID, candidateId: 'c-r1c20-s', printed: { label: '20', value: 'red' }, anchor: { ...BOX, bbox: [56.1, 22.4, 2.5, 12.9] }, grid: { row: 2, column: 20 }, proposal: { itemKey: 'fertility-cycles-chart-stamp', type: 'fertility/chart-stamp-v1', content: { method: 'creighton', stamp: 'red' }, time: 1773835200, clientData: { hdsTimePrecision: 'day' } }, status: 'ask', reason: 'stamp-differs', extraction: { ...EXTRACTION, backend: 'pixels' } }
   ],
   'proposed-document': [
     { kind: 'proposed-document', about: DOC, candidateId: 'd-5c2e9a14', proposal: { documentKind: 'laboratory-report', time: 1773316800, timePrecision: 'day' }, anchor: ANCHOR, status: 'clear', extraction: EXTRACTION },
@@ -525,8 +529,9 @@ describe('[CNV] conversation', () => {
       // status is reader-v1's plus ask (4.77.0)
       assert.deepStrictEqual({ ...strip(pv.status), enum: pv.status.enum.slice(0, -1) }, strip(rd.status), 'proposed-value.status = reader-v1 reading.status + ask');
       assert.deepStrictEqual(pv.status.enum, [...rd.status.enum, 'ask']);
-      // reason is reader-v1's plus not-read, proposal's content may be null (4.36.0); plus marked-unsure (4.77.0)
-      assert.deepStrictEqual(pv.reason.enum, [...rd.reason.enum, 'not-read', 'marked-unsure']);
+      // reason is reader-v1's plus not-read, proposal's content may be null (4.36.0); plus marked-unsure (4.77.0) and
+      // stamp-differs (4.78.0)
+      assert.deepStrictEqual(pv.reason.enum, [...rd.reason.enum, 'not-read', 'marked-unsure', 'stamp-differs']);
       const nonNull = strip(pv.proposal);
       assert.deepStrictEqual(nonNull.properties.content.type, ['number', 'object', 'null']);
       nonNull.properties.content.type.pop();
@@ -604,8 +609,9 @@ describe('[CNV] conversation', () => {
 
     it('[CNV-DOC-1] the CONVERSATION.md examples are valid events, related-mirrored, and the proposal is valid against its type and item', () => {
       const validate = new AjvDraft04({ strict: false, logger: false }).compile(schema);
-      assert.deepStrictEqual(docs.map((e) => e.content.kind), ['question', 'proposed-value', 'answer', 'answer', 'proposed-document', 'answer', 'question', 'proposed-value', 'proposed-value', 'proposed-value', 'proposed-value']);
+      assert.deepStrictEqual(docs.map((e) => e.content.kind), ['question', 'proposed-value', 'answer', 'answer', 'proposed-document', 'answer', 'question', 'proposed-value', 'proposed-value', 'proposed-value', 'proposed-value', 'proposed-value']);
       assert.deepStrictEqual([docs[10].content.status, docs[10].content.reason], ['ask', 'marked-unsure'], 'an ask is documented (4.77.0)');
+      assert.deepStrictEqual([docs[11].content.status, docs[11].content.reason, docs[11].content.proposal.itemKey], ['ask', 'stamp-differs', 'fertility-cycles-chart-stamp'], 'a stamp that differs is documented (4.78.0)');
       assert.strictEqual(docs[3].content.basis, 'existing-value', 'the automatic duplicate is documented');
       assert.strictEqual(docs[1].content.anchor.eventId, docs[1].content.about, 'a self-contained anchor names its document');
       for (const e of docs) {
@@ -781,10 +787,18 @@ describe('[CNV] conversation', () => {
       for (const m of messages.filter((x) => x.kind === 'proposed-value')) {
         if (['kept-aside', 'unmapped'].includes(m.status)) assert.ok(m.reason, 'kept-aside / unmapped carries reason');
         if (m.status === 'ask') {
-          assert.ok(m.reason === 'marked-unsure' && m.printed.value && m.requestKey === undefined, 'ask (4.77.0): its reason, what is written, no requestKey');
+          assert.ok(['marked-unsure', 'stamp-differs'].includes(m.reason) && m.printed.value && m.requestKey === undefined, 'ask (4.77.0): its reason, what is written, no requestKey');
           if (m.grid) assert.ok(m.anchor?.bbox, 'ask on a grid: its box');
         }
         if (m.reason === 'marked-unsure') assert.strictEqual(m.status, 'ask', 'marked-unsure only on an ask');
+        if (m.reason === 'stamp-differs') assert.ok(m.status === 'ask' && m.grid && m.anchor?.bbox && m.proposal, 'stamp-differs (4.78.0): an ask on a grid, with its box and its proposal');
+        if (m.proposal?.itemKey === 'fertility-cycles-chart-stamp') {
+          const { stamp } = m.proposal.content;
+          assert.ok(m.grid && m.anchor?.bbox, 'a stamp (4.78.0): on a dated grid, with its box');
+          assert.strictEqual(m.printed.value, stamp, 'a stamp: printed.value is its id');
+          assert.ok(!['yellow', 'yellow-baby'].includes(stamp), 'a stamp: never yellow proposed');
+          assert.ok(m.status === 'check' || (m.status === 'ask' && m.reason === 'stamp-differs'), 'a stamp: check, or ask with stamp-differs; never clear');
+        }
         if (m.reason === 'not-read') {
           assert.ok(m.status === 'unmapped' && m.anchor?.bbox && m.grid, 'not-read: unmapped, with its box');
           assert.deepStrictEqual([m.printed.value, m.proposal, m.requestKey], [undefined, undefined, undefined], 'not-read: nothing read');
@@ -799,14 +813,23 @@ describe('[CNV] conversation', () => {
         boxes.set(key, [...(boxes.get(key) ?? []), m]);
       }
       let asked = 0;
+      let stamped = 0;
       for (const [key, parts] of boxes) {
+        // 4.78.0: one stamp per box at most
+        const stamps = parts.filter((p) => p.proposal?.itemKey === 'fertility-cycles-chart-stamp');
+        assert.ok(stamps.length <= 1, key + ': one stamp per box');
+        stamped += stamps.length;
         const asks = parts.filter((p) => p.status === 'ask');
         if (asks.length === 0) continue;
         asked += 1;
         assert.strictEqual(asks.length, parts.length, key + ': every part of a box with an ask is an ask, no not-read beside it');
+        assert.strictEqual(new Set(asks.map((p) => p.reason)).size, 1, key + ': a box is asked with one reason');
         if (asks.some((p) => p.proposal === undefined)) assert.strictEqual(parts.length, 1, key + ': an ask without proposal is alone in its box');
+        if (asks[0].reason === 'stamp-differs') assert.strictEqual(stamps.length, 1, key + ': stamp-differs in a box that holds a stamp');
+        if (asks[0].reason === 'marked-unsure') assert.strictEqual(stamps.length, 0, key + ': a box marked unsure carries no stamp');
       }
-      assert.ok(asked >= 2, 'the fixtures hold asked boxes');
+      assert.ok(asked >= 3, 'the fixtures hold asked boxes');
+      assert.ok(stamped >= 3, 'the fixtures hold stamps');
       for (const a of VALID_ALERTS.filter((x) => x.kind === 'task-status' && x.status === 'error')) assert.ok(a.errorCode);
     });
 
@@ -1339,7 +1362,7 @@ describe('[CNV] conversation', () => {
       for (const s of [
         '### A value the document marks unsure (4.77.0)',
         'a `confirm` that covers an `ask` names candidates of one box only (the same attachment, page and `grid`); outside a grid, exactly one.',
-        'Every part of a box with an `ask` is an `ask` (the mark is the box\'s): a box is never part `ask` and part `check` or `clear`, and has no `not-read` beside an `ask`.',
+        'Every part of a box with an `ask` is an `ask`, with one reason (the mark, or the difference, is the box\'s): a box is never part `ask` and part `check` or `clear`, and has no `not-read` beside an `ask`.',
         '**Without a `proposal`:** no `confirm`, no `correct`.',
         'an `ask` with a `proposal` counts in `proposed`, one without in `notRead`. The alert schema is unchanged.',
         'An `ask` without `proposal` is alone in its box: one per box, never beside an `ask` that carries one.',
@@ -1355,6 +1378,64 @@ describe('[CNV] conversation', () => {
       ]) assert.ok(text.includes(s), s);
       const custom = fs.readFileSync(path.join(__dirname, '../documentation/CUSTOM-FIELDS-AND-SYSTEM.md'), 'utf-8').replace(/\s+/g, ' ');
       assert.ok(custom.includes('`notRead` (4.36.0; 4.77.0: with each `ask` without `proposal`)'), 'counts.notRead, mirrored');
+    });
+  });
+
+  describe('[CNV-STAMP] a box\'s stamp, and the reason stamp-differs (4.78.0)', () => {
+    const STAMP = VALID['proposed-value'].find((v) => v.candidateId === 'c-r1c14-s');
+    const DIFFERS = VALID['proposed-value'].find((v) => v.candidateId === 'c-r1c20-s');
+    const DIFFERS_CODE = VALID['proposed-value'].find((v) => v.candidateId === 'c-r1c20-a');
+
+    for (const [flavour, make] of FLAVOURS) {
+      it(`[CNV-STAMP-1] ${flavour}: a stamp check, a box asked stamp-differs; the reason stays closed`, () => {
+        const validate = make().compile(eventTypesById(TYPE));
+        const ok = (c) => assert.ok(validate(c), JSON.stringify(validate.errors));
+        const ko = (c, why) => assert.ok(!validate(c), why);
+        ok(STAMP);
+        ok(DIFFERS);
+        ok(DIFFERS_CODE);
+        ko({ ...DIFFERS, reason: 'stamp-different' }, 'a closed reason');
+        ko({ ...DIFFERS, status: 'differs' }, 'a closed status: no status of its own for a stamp');
+      });
+    }
+
+    it('[CNV-STAMP-2] the proposals are what her app would store, on the stamp item', () => {
+      const validateStamp = new Ajv({ strict: false }).compile(eventTypesById('fertility/chart-stamp-v1'));
+      for (const m of [STAMP, DIFFERS]) {
+        assert.ok(validateStamp(m.proposal.content), JSON.stringify(validateStamp.errors));
+        assert.strictEqual(itemsById[m.proposal.itemKey].eventType, m.proposal.type);
+      }
+    });
+
+    it('[CNV-STAMP-3] the rules the schema cannot say: never confirmed unseen, never yellow, asked whole, release order', () => {
+      const text = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+      for (const s of [
+        '4.78.0 a box\'s stamp, proposed by a contact; the reason `stamp-differs`',
+        'and its stamp, a fourth (4.78.0), `fertility-cycles-chart-stamp`, with the same `grid` and `anchor`: `printed.value` is the stamp\'s id; read from the picture, never drawn from the code; never `yellow` or `yellow-baby`',
+        'Such a box, and a `not-read` box, may carry a stamp value (4.78.0, § A box\'s stamp).',
+        '**A box\'s stamp (4.78.0).**',
+        'One per box. Status `check`, never `clear` (never in a batch), or `ask` with reason `stamp-differs`',
+        'a box asked `marked-unsure` carries none.',
+        '**Her app never confirms a stamp it does not show.** A `confirm` or `correct` that covers a stamp comes only from an act of hers that showed her that stamp (its colour) and the box\'s picture (its crop); never from a confirmation that names only the written values',
+        'No contact writes a stamp before the apps that show it are released: HDS\'s (hds-forms-js 0.88.0 or later, and the hds-reader-ui release that follows it)',
+        '**`stamp-differs` (4.78.0).**',
+        'Every part of the box, the stamp included, is an `ask` with reason `stamp-differs` and its `proposal` (never the shape without `proposal`)',
+        'a box with a `not-read` is never asked `stamp-differs` (its stamp is not proposed).',
+        'Every part of a box with an `ask` is an `ask`, with one reason',
+        '`stamp-differs` (4.78.0) comes with a stamp, so it waits for the apps that show stamps',
+        'a stamp included (4.78.0)',
+        'so is a stamp, 4.78.0',
+        '| `proposed-value` with reason `stamp-differs` (4.78.0) | have `status: ask`, `grid`, `anchor` with its `bbox`, and `proposal`;',
+        'never `yellow` or `yellow-baby`; have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box; never be in a box asked `marked-unsure` |',
+        '| a box\'s stamp (4.78.0) |',
+        '(`stamp-differs` before 4.78.0)'
+      ]) assert.ok(text.includes(s), s);
+      const cycle = fs.readFileSync(path.join(__dirname, '../documentation/MENSTRUAL-CYCLE.md'), 'utf-8').replace(/\s+/g, ' ');
+      assert.ok(cycle.includes('An app never proposes a stamp it would draw from the code; a contact that read a paper chart may propose the stamp it saw on the picture, for her to confirm, never `yellow` or `yellow-baby`'), 'MENSTRUAL-CYCLE.md § Charted stamp');
+      const notes = itemsById['fertility-cycles-chart-stamp'].devNotes.replace(/\s+/g, ' ');
+      assert.ok(notes.includes('A contact that read a paper chart may propose the stamp it saw on the picture, for her to confirm'), 'the item says a contact may propose one');
+      assert.ok(notes.includes('neither an app nor a contact ever proposes one.'), 'never a yellow proposed');
+      assert.ok(notes.includes('never one drawn from the code'));
     });
   });
 
