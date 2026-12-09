@@ -615,6 +615,11 @@
       "text": "Status da conexão com o Apple Health",
       "status": "draft"
     },
+    "[id=\"sync-status\"]/children[id=\"sync-status-ehr-patient-access\"]/label": {
+      "en": "Patient portal connection status",
+      "text": "Status da conexão com o portal do paciente",
+      "status": "draft"
+    },
     "[id=\"treatment\"]/label": {
       "en": "Treatment",
       "text": "Tratamento",

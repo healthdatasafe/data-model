@@ -19,7 +19,14 @@ sync-status                     Connected services          ← item `sync-statu
   sync-status-ryb               Read Your Body connection status  role: context
   sync-status-cyclefeminin      cyclefeminin connection status    role: context
   sync-status-healthkit         Apple Health connection status    role: context
+  sync-status-ehr-patient-access  Patient portal connection status  role: context
 ```
+
+`sync-status-ehr-patient-access` is the leaf of bridge-ehr-patient-access (catalogue id
+`bridge-ehr-patient-access`): one connector that imports from a patient portal (SMART on FHIR), whichever health
+system the person connects. The leaf names the connector, not a vendor or a health system, so it does not change when a
+health system is added, and it says nothing about which one she uses. A person may connect several portals: the leaf
+carries one status for the connector, the worst of her connections (`needs-reauth`, then `error`, then `active`).
 
 One leaf per connector in the app catalogue. The leaves are **D3 context streams**
 (see [`TREATMENT-PROCEDURE.md`](TREATMENT-PROCEDURE.md)): no item is registered on them, and an event
