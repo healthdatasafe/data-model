@@ -1,5 +1,34 @@
 # Changelog
 
+## [4.83.0] - 2026-12-09
+
+### Changed: `condition/coded-v1` codes no longer require `hdsId` (plan 133)
+
+Minor: a writer may now emit what 4.82.0 refuses (a condition code without `hdsId`). Every event written before stays
+valid. One schema edit; no item, stream, key or eventType name changes.
+
+- **`condition/coded-v1`:** `hdsId` leaves `required` of `condition.codes[].items` (now `code`, `system`); the property
+  stays, described "datasets-service id; absent when an importer copied a source coding". The eventType and `condition`
+  descriptions say the identity is a datasets-service selection or the source codings an importer copied, and the
+  `condition-coded` item's `devNotes` state the rule. Nothing else in the schema changes (no `minItems`, no
+  `additionalProperties`, systems stay short labels).
+- **Sibling coded types unchanged:** `treatment/`, `procedure/`, `finding/`, `allergy/` and `medication/coded-v1`
+  codes still require `hdsId`.
+- **CONDITION.md § `codes[].hdsId`: who writes it, who may omit it** (normative): a writer selecting from
+  datasets-service always writes `hdsId`; only an importer copying a source coding (the event carries
+  `clientData.sourceKey`) may omit it, and then omits it on every code and writes no top-level `condition.hdsId`; it
+  never constructs one; systems stay short labels; readers identify a condition by `system` + `code`, `hdsId` being a
+  hint. **FHIR-MAPPING.md § Import, Datasource codes** says the same for `condition-coded`.
+- **Why:** EHR Conditions coded in SNOMED CT or WHO ICD-10 outside the datasets-service seed could not be imported
+  (about 1,000 on one Oracle account). The lab and vaccine coded types already carry an optional `hdsId` an importer
+  never writes. An exact-code lookup in datasets-service may come later and fill `hdsId` through the importer's
+  re-derivation.
+- **Compatibility:** a writer validating with a pack up to 4.82.0 (hds-mcp-js `create`, `update`, `import_batch`,
+  hds-lib `schemaCheck`) rejects an event without `hdsId` until it re-pins to 4.83.0. The cores do not validate HDS event
+  types, so storage accepts such events either way. No reader needs `codes[].hdsId` (hds-lib `eventToShortText`,
+  hds-forms-js `DatasetSearch`, hds-fhir-js render and the facade use the label or `system` + `code`).
+- Tests: `[COND-HDSID-1]` to `[COND-HDSID-5]`.
+
 ## [4.82.0] - 2026-12-09
 
 ### Changed: a stamp beside a `not-read`, proposed as seen (plan 128 D116)

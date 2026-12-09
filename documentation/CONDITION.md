@@ -17,9 +17,9 @@ gets the person's diagnoses; a code filter, not a stream filter, narrows it furt
 
 ## The construct
 
-`condition-coded` records **what the patient has** — an established diagnosis. Its coded identity comes
-from datasets-service and carries `label`, `description` and a `codes` array spanning SNOMED CT, ICD-10
-and others, plus an optional free-text `notes`.
+`condition-coded` records **what the patient has** — an established diagnosis. Its coded identity is a
+datasets-service selection, or the source codings an importer copied (§ Encoding, 4.83.0), and carries `label`,
+`description` and a `codes` array spanning SNOMED CT, ICD-10 and others, plus an optional free-text `notes`.
 
 It partitions against its siblings this way:
 
@@ -118,9 +118,39 @@ of the four `*-coded` items and is why they are `type: datasource-search` rather
 Verify any SNOMED CT concept seeded into datasets-service against `reference/snomed-db` before it ships —
 several plausible-looking concepts in adjacent domains have turned out inactive.
 
+### `codes[].hdsId`: who writes it, who may omit it (4.83.0)
+
+Until 4.82.0 the schema required `hdsId` on every code. Since 4.83.0 it is optional on `condition/coded-v1` only; the
+sibling coded types (`finding/`, `treatment/`, `procedure/`, `allergy/` and `medication/coded-v1`) still require it.
+The schema cannot say who may leave it out, so this rule is normative:
+
+- **A writer selecting from datasets-service always writes `hdsId`**, on every code, as datasets-service returns it
+  (a form, a picker, an app or an AI writer searching the dataset).
+- **Only an importer copying a source coding may omit it**: an importer that writes the codings a source record
+  carries (a FHIR `Condition.code`, FHIR-MAPPING.md § Import, Datasource codes) and that datasets-service does not
+  resolve. Such an event carries `clientData.sourceKey` (PROVENANCE.md). It then omits `hdsId` **on every code** and
+  writes **no top-level `condition.hdsId`**.
+- **Never construct one** for a copied coding: an importer that cannot get the `hdsId` from datasets-service leaves
+  it out rather than building `S:<system>/k:<key>/C:<code>` itself (neither a seed key nor the `IHTSDO` fallback
+  below), since it cannot tell an inactive or edition-specific code from a valid one.
+- **Systems stay short labels** (`SNOMED-CT`, `ICD-10`), as datasets-service writes them, never the FHIR URI. An
+  importer maps a FHIR system to its label through `fhirMapping.systems`; a coding whose system has none is dropped.
+- **Readers identify a condition by `system` + `code`.** `hdsId`, when present, is a hint (it names the dataset the
+  concept came from); a reader that groups, deduplicates or matches conditions does it on `system` + `code`, so an
+  imported endometriosis and an entered one are the same condition.
+
+```json
+{ "label": { "en": "Endometriosis" }, "codes": [{ "system": "SNOMED-CT", "code": "129103003" }] }
+```
+
+(an imported condition, as hds-fhir-js `fromFhir` returns it.) **Compatibility:** every event written before 4.83.0
+stays valid. A writer validating with a pack up to 4.82.0 rejects an event without `hdsId`; the cores do not validate
+HDS event types, so storage accepts it either way.
+
 ### `codes[].hdsId` when a writer codes without datasets-service
 
-An importer that codes a diagnosis itself (a curated table, not a datasets-service search) still writes the `hdsId`
+An importer that codes a diagnosis itself (a curated table, not a datasets-service search, and not a copied source
+coding, above) still writes the `hdsId`
 datasets-service returns, so its events group with entered ones. Build it as datasets-service's `buildHDSId` does:
 `S:<system>/k:<sourceKey>/C:<code>`, with `system` `SNOMED-CT` and the code the SNOMED CT concept id. The `sourceKey`
 is the seed that holds the concept: `SNOMED-CT-HDS` for the condition and finding seeds, `SNOMED-CT-STORMM` for the

@@ -1825,14 +1825,14 @@
       }
     },
     "condition/coded-v1": {
-      "description": "Coded clinical diagnosis / condition. 'condition' is the coded identity from datasets-service. Records what the patient HAS (an established diagnosis), distinct from symptoms, procedures and treatments.",
+      "description": "Coded clinical diagnosis / condition. 'condition' is the coded identity: a datasets-service selection, or the source codings an importer copied. Records what the patient HAS (an established diagnosis), distinct from symptoms, procedures and treatments.",
       "type": "object",
       "required": [
         "condition"
       ],
       "properties": {
         "condition": {
-          "description": "Coded condition identity, populated from datasets-service selection.",
+          "description": "Coded condition identity: a datasets-service selection (each code with its hdsId), or the source codings an importer copied (no hdsId).",
           "type": "object",
           "required": [
             "label",
@@ -1864,8 +1864,7 @@
                 "type": "object",
                 "required": [
                   "code",
-                  "system",
-                  "hdsId"
+                  "system"
                 ],
                 "properties": {
                   "code": {
@@ -1883,6 +1882,7 @@
                     }
                   },
                   "hdsId": {
+                    "description": "datasets-service id; absent when an importer copied a source coding",
                     "type": "string"
                   }
                 }
