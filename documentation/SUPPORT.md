@@ -141,6 +141,15 @@ member reply discloses the member's account identity to the person; the service-
 `sentBy`. The console still attributes a team line by `hdsSupport.agent`, never by `sentBy`, and a direct member reply
 has no `hdsSupport` stamp. The HDS cores run rc.96 on prod (members still refused there) and rc.97 on demo.
 
+**From open-pryv.io 2.0.0-rc.99 (which bundles event types 1.6.0) the group decides what `sentBy` discloses**
+(the group account's `memberAttribution` setting): the member's account as above, a pseudonym only
+(`sentBy: { pseudonym }`, `mp_` plus 22 characters, stable for one member across the group's patients, unrelated
+between groups), or nothing (no `sentBy` on the person's copy). The group's own copy always names the member's account
+and adds `disclosure` (`pseudonym` or `none`) when less was forwarded. So a reader of the person's copy must not assume
+`sentBy.username`; the console's attribution by `hdsSupport.agent` is unchanged. The setting defaults to `member`
+(the account, as under rc.97), so a group that sets nothing still discloses the member's account to the person. Demo
+runs rc.101 as of 2026-12-09; read a core's version from its `/reg/service/info`, not from this note.
+
 ## Not here
 
 Message text (in `message/chat-cmc`, on the threads), presence (in the support service's memory), the notification

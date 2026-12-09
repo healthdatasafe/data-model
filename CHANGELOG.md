@@ -1,5 +1,39 @@
 # Changelog
 
+## [4.81.0] - 2026-12-09
+
+### Changed: `eventTypes-legacy.json` mirror refreshed to pryv/data-types 1.6.0
+
+Minor: one event type's optional property changes shape (accepts a pseudonym-only `sentBy`, constrains two new keys). No
+item, stream or HDS eventType change.
+
+- **`eventTypes-legacy.json` mirrors pryv/data-types 1.6.0** (366 → 366 types). Byte-faithful copy of the published
+  document (`pryv.github.io/event-types/flat.json`, byte-identical to `api.pryv.com/event-types/flat.json` after its
+  redirect), fetched and re-fetched 2026-12-09: sha256 `9132e8de9154dc74e8c85cad2634a0f8620737fda551969ad094163533494cdc`,
+  185,516 bytes, `last-modified` 8 Dec 2026 16:18:45 GMT, etag `"6b182de5-2d4ac"`. **Source commit:** pryv/data-types
+  `4793e3521534f400ce62250da041504af1948251` (2026-12-03, branch `publish/transfer-free`, "Merge master (1.6.0: chat-cmc
+  sentBy pseudonym and disclosure) into the transfer-free catalogue"). `master`'s `5f385ff` (1.6.0) and `df1ae06`
+  differ: they still carry the account-transfer fields the published catalogue leaves out.
+- **Changed:** `message/chat-cmc` `sentBy` (platform-set, a group member's reply) no longer requires `username` /
+  `host`: it holds the member's account, or on the receiving account a `pseudonym` only (`^mp_[A-Za-z0-9_-]{22}$`,
+  stable per member within one group), or is absent, as the group's `memberAttribution` setting decides. On the group
+  account it always names the account and adds `disclosure` (`pseudonym` / `none`) when less was forwarded; `dependencies`
+  and an `allOf` of `anyOf` pin those shapes. The type's description says so. `required` unchanged (`content`), no
+  `additionalProperties`, so every content the platform wrote under 1.5.0 (`sentBy: { username, host }`, or none) is
+  valid now. Strictly, a 1.5.0 `sentBy` carrying a stray `disclosure` or `pseudonym` key was unconstrained and can now be
+  rejected; `sentBy` is platform-set and a client value is discarded on create, so no such content exists. The group
+  setting defaults to `member` (the account, as under 1.5.0). No HDS code reads `content.sentBy` (git grep over apps,
+  libs, services, bridges); hds-support's console attributes by `hdsSupport.agent`.
+- No addition or removal, `extras`, `classes` and `sets` unchanged. No `$ref`, no key shared with `eventTypes-hds.json`,
+  still 14 `*-cmc` types; `KNOWN_DRAFT07_INCOMPATIBLE` unchanged.
+- Test `[ETLM-CMC-6]` also accepts a pseudonym-only `sentBy` and the group-side `disclosure` forms, and refuses a
+  `sentBy` with `username` alone, a `disclosure: pseudonym` without a pseudonym, and a malformed pseudonym, under both
+  validator flavours.
+- Fable review: ship with edits (the 1.5.0-compatibility wording, the refused shapes pinned, the test's version comment,
+  the `memberAttribution` default in SUPPORT.md), all applied.
+- SUPPORT.md § Which member wrote a line: from open-pryv.io 2.0.0-rc.99 the group decides what `sentBy` discloses
+  (account, pseudonym or nothing), so a reader of the person's copy must not assume `sentBy.username`.
+
 ## [4.80.0] - 2026-12-09
 
 ### Added: `sync-status-ehr-patient-access`, the EHR bridge's connection status leaf (plan 133)
