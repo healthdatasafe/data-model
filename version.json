@@ -1,9 +1,9 @@
 {
-  "commit": "eb99cc1b97efeef00d2033688d59282445d5fe57",
-  "commitShort": "eb99cc1",
+  "commit": "7bc34e297f7cefe5a3911b09ba431d3a1149557b",
+  "commitShort": "7bc34e2",
   "branch": "main",
-  "buildDate": "2026-12-09T14:06:33Z",
-  "publicationDate": "2026-12-09T14:06:03.602Z",
+  "buildDate": "2026-12-09T14:15:49Z",
+  "publicationDate": "2026-12-09T14:15:39.649Z",
   "files": [
     {
       "title": "Pack items & streams",
@@ -198,7 +198,7 @@
       "file": "converters/mood/l10n-pt-BR.json"
     }
   ],
-  "version": "4.80.0",
+  "version": "4.81.0",
   "license": "CC-BY-4.0",
-  "attribution": "HDS Data Model 4.80.0, © Health Data Safe, https://model.datasafe.dev, CC BY 4.0. Third-party code systems excluded: see https://model.datasafe.dev/LICENSE.txt"
+  "attribution": "HDS Data Model 4.81.0, © Health Data Safe, https://model.datasafe.dev, CC BY 4.0. Third-party code systems excluded: see https://model.datasafe.dev/LICENSE.txt"
 }
