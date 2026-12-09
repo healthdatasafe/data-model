@@ -10,7 +10,7 @@ const HDS_PATH = path.join(__dirname, '../definitions/eventTypes/eventTypes-hds.
 
 // The CMC event types are owned by pryv/data-types and hardcoded as ET_* constants in @pryv/cmc.
 // The ten below are the ones HDS code writes today (hds-lib-js, doctor-dashboard, hds-webapp,
-// bridge-mira, bridge-redcap), so the mirror must keep carrying them. Dictionary 1.5.0 carries 14
+// bridge-mira, bridge-redcap), so the mirror must keep carrying them. Dictionary 1.6.0 carries 14
 // `*-cmc` types; `notification/ack-cmc`, `consent/member-access-cmc`, `consent/member-revoke-cmc`
 // and `consent/relationship-cmc` are platform-written and left out. No `*-cmc` type may ever be copied into eventTypes-hds.json
 // ([ETLM-CMC-2]): src/eventTypes.js throws on a duplicate key across the two files.
@@ -225,6 +225,9 @@ describe('[ETLM] eventTypes-legacy.json upstream mirror', () => {
       // (hds-support-js messages.ts, hds-lib Contact.chatEventInfos), and the user's own outgoing
       // line never carries one. A `from` or `sentBy` made required, or a closed schema, would
       // change that contract (data-types 1.5.0 added both as platform-set properties).
+      // Since 1.6.0 `sentBy` need not name an account: on the receiving side it may carry only a
+      // `pseudonym` (the group's memberAttribution setting), so a reader must not assume
+      // `sentBy.username`.
       const schema = legacy.types['message/chat-cmc'];
       assert.ok(schema, 'message/chat-cmc should exist');
       assert.deepStrictEqual(schema.required, ['content']);
@@ -238,11 +241,21 @@ describe('[ETLM] eventTypes-legacy.json upstream mirror', () => {
       const lines = [
         { content: 'Hello' },
         { content: 'Hello', from: { username: 'support', host: 'demo.datasafe.dev' } },
-        { content: 'Hello', from: { username: 'support', host: 'demo.datasafe.dev' }, sentBy: { username: 'agent', host: 'demo.datasafe.dev' } }
+        { content: 'Hello', from: { username: 'support', host: 'demo.datasafe.dev' }, sentBy: { username: 'agent', host: 'demo.datasafe.dev' } },
+        { content: 'Hello', from: { username: 'support', host: 'demo.datasafe.dev' }, sentBy: { pseudonym: 'mp_abcdefghijklmnopqrstuv' } },
+        { content: 'Hello', sentBy: { username: 'agent', host: 'demo.datasafe.dev', pseudonym: 'mp_abcdefghijklmnopqrstuv', disclosure: 'pseudonym' } },
+        { content: 'Hello', sentBy: { username: 'agent', host: 'demo.datasafe.dev', disclosure: 'none' } }
       ];
       for (const validate of validators) {
         for (const line of lines) {
           assert.ok(validate(line), 'a chat line no longer validates against message/chat-cmc: ' + JSON.stringify(validate.errors));
+        }
+        for (const sentBy of [
+          { username: 'agent' },
+          { username: 'agent', host: 'demo.datasafe.dev', disclosure: 'pseudonym' },
+          { pseudonym: 'mp_short' }
+        ]) {
+          assert.ok(!validate({ content: 'Hello', sentBy }), 'message/chat-cmc should refuse sentBy ' + JSON.stringify(sentBy));
         }
       }
     });
