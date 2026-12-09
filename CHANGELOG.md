@@ -1,5 +1,32 @@
 # Changelog
 
+## [4.81.1] - 2026-12-09
+
+Documentation only; pack content unchanged. Records the APP-DESCRIPTION.md change of #167 (2026-12-01), which shipped
+without a CHANGELOG entry.
+
+### Documentation
+- **APP-DESCRIPTION.md § The requester's profile: `hdsProfile = { apiEndpoint }`** (2026-12-01, plan 147, #167): a
+  CMC requester, a group account or a user account, can show its own name and picture from its account profile. Its
+  invites carry `requesterMeta.hdsProfile`, the endpoint of one `shared` access on its account, `read` on
+  `profile-display-name` and `profile-avatar` only (never `profile`), long-lived and reused by every invite. The
+  person's app reads it from the offer before consent, and at accept mirrors it as `content.hdsProfile` on her
+  `consent/accept-cmc` event, only when it passes the binding check: an `https:` endpoint on the counterparty's host or
+  `<username>.` + that host, whose `access-info` names the counterparty's username, type `shared`, and exactly those two `read` permissions. The
+  name is a `contact/display-name` event; the picture a `picture/attached` or `picture/base64` raster (png, jpeg,
+  webp, at most 512 KB; SVG and `picture/url` refused), drawn round as an account picture, never in an app-icon frame,
+  always beside the counterparty `username@host` and the not-listed note. Order for a CMC requester's name and
+  picture: a vouched entry, then the profile, then `requesterMeta.displayName` / the mirrored `requesterName`, then
+  the counterparty username. Opt-in; only invites sent after the requester opted in carry it. The endpoint is a bearer
+  secret in every invite and on every accept event: whoever holds either reads the name and picture, live, until the
+  access is deleted. § The pointer, § The requester behind a relationship and the "must mirror" list in § CMC app
+  codes cross-reference it. hds-lib 2.96.0 implements it.
+- **APP-DESCRIPTION.md § The rule, tier `declared`** (2026-12-01, #167): a plain access request (`/auth`) carrying
+  `requesterDisplay.name` (open-pryv.io 2.0.0-rc.94+), with no catalogue entry, no registration and no readable
+  manifest, is headed by the declared name with a fixed "not verified" note and the raw id beside it; its declared
+  purpose only inside an attributed frame; its `logoUri` only when the core lists its host in `access:logoHosts` (none
+  on HDS).
+
 ## [4.81.0] - 2026-12-09
 
 ### Changed: `eventTypes-legacy.json` mirror refreshed to pryv/data-types 1.6.0
