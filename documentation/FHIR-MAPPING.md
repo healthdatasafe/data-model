@@ -2390,6 +2390,10 @@ fragment to merge into the parent item's event at the same time (the blood-press
 eventType
 also requires each code's `hdsId` (and may carry a `description`), which FHIR does not carry: the importer completes
 the selection from datasets-service, and rejects the resource when datasets-service does not know a code.
+**Except `condition-coded` (4.83.0):** `condition/coded-v1` does not require `hdsId`, so an importer writes the
+copied codings as they are, `{ system: <label>, code }` with no `hdsId` on any code and no top-level `hdsId`, and never
+builds one; the event carries `clientData.sourceKey`. Readers match conditions by `system` + `code` (CONDITION.md §
+`codes[].hdsId`: who writes it, who may omit it). A writer validating with a pack up to 4.82.0 rejects such an event.
 
 **Patient.** A Patient imports into the profile items, one content per contributing item whose element it carries
 (hds-fhir-js `patientFromFhir`). The name is the `official` one, else `usual`, else one without `use` (names with a
