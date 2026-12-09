@@ -1,5 +1,20 @@
 # Changelog
 
+## [4.80.0] - 2026-12-09
+
+### Added: `sync-status-ehr-patient-access`, the EHR bridge's connection status leaf (plan 133)
+
+Minor: one new stream, no item, eventType, field or enum change.
+
+- **`sync-status-ehr-patient-access`** ("Patient portal connection status"), a `role: context` leaf under
+  `sync-status`, for bridge-ehr-patient-access (catalogue id `bridge-ehr-patient-access`, so the leaf is the catalogue
+  id minus `bridge-`, as every other leaf): its `sync-status/connector-v1` event resolves to the `sync-status` item
+  through the walk-up. One leaf for the connector, whichever health system the person connects: the name says what she
+  connected (her patient portal), not a vendor. With several portals connected, the leaf carries the worst of their
+  statuses. Labels: en, fr; de, es, it, pt-BR as drafts.
+- SYNC-STATUS.md: the tree lists the leaf. Tests: `[SYNC-STR-2]`, `[SYNC-STR-3]`, `[SYNC-PACK-1]` include it.
+- Consumers: none needs a code release; the bridge and the catalogue entry read the leaf from the published pack.
+
 ## [4.79.0] - 2026-12-08
 
 ### Changed: a yellow stamp is proposed as any other, per relationship (plan 128 D116)

@@ -38,3 +38,9 @@ children:
       en: "Apple Health connection status"
       fr: "État de la connexion Apple Santé"
     role: context
+  - id: sync-status-ehr-patient-access
+    name: Patient portal connection status
+    label:
+      en: "Patient portal connection status"
+      fr: "État de la connexion au portail patient"
+    role: context
