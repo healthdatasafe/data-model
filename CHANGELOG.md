@@ -13,8 +13,9 @@ type, schema, French text or translation changes.
   "Date of Birth", "Display Name", the app-stream names ("Chat messages", "Sync status", "System in / out"), about 90 in
   all. Proper nouns and acronyms keep their capitals (Health Data Safe, Apple Health, Read Your Body, LH, OPK, HIIT,
   FEMM). The consent screen, hds-webapp, doctor-dashboard and the MCP showed the two styles side by side.
-- **Plural root names, as their siblings** ("Vaccinations", "Allergies and intolerances") and their French labels:
-  `condition` "Condition" → "Conditions", `procedure` → "Procedures", `treatment` → "Treatments", `finding` → "Findings".
+- **Plural root names, as their siblings** ("Vaccinations", "Allergies and intolerances"; the French labels were already
+  plural): `condition` "Condition" → "Conditions", `procedure` → "Procedures", `treatment` → "Treatments", `finding` →
+  "Findings".
 - Stream `name` follows its label (the build requires `label.en == name`). `name` is only the name a stream is created
   with: **existing accounts keep their old stream names**; everything resolves streams by id and shows labels from the
   pack, so this is cosmetic there.
