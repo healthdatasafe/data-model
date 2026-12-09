@@ -82,12 +82,14 @@ describe('[COND-HDSID] condition codes without hdsId', () => {
     assert.deepStrictEqual(eventTypesById('condition/coded-v1').properties.condition.required, ['label', 'codes']);
   });
 
-  it('[COND-HDSID-5] treatment, procedure, finding and allergy codes still require hdsId', () => {
+  it('[COND-HDSID-5] treatment, procedure, finding, allergy and medication codes still require hdsId', () => {
     const siblings = {
       'treatment/coded-v1': 'regimen',
       'procedure/coded-v1': 'procedure',
       'finding/coded-v1': 'finding',
-      'allergy/coded-v1': 'allergen'
+      'allergy/coded-v1': 'allergen',
+      'medication/coded-v1': 'drug',
+      'medication/prescription-v1': 'drug'
     };
     for (const [type, field] of Object.entries(siblings)) {
       const fieldSchema = eventTypesById(type).properties[field];

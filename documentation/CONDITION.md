@@ -150,8 +150,7 @@ HDS event types, so storage accepts it either way.
 ### `codes[].hdsId` when a writer codes without datasets-service
 
 An importer that codes a diagnosis itself (a curated table, not a datasets-service search, and not a copied source
-coding, above) still writes the `hdsId`
-datasets-service returns, so its events group with entered ones. Build it as datasets-service's `buildHDSId` does:
+coding, above) still writes the `hdsId` datasets-service returns, so its events group with entered ones. Build it as datasets-service's `buildHDSId` does:
 `S:<system>/k:<sourceKey>/C:<code>`, with `system` `SNOMED-CT` and the code the SNOMED CT concept id. The `sourceKey`
 is the seed that holds the concept: `SNOMED-CT-HDS` for the condition and finding seeds, `SNOMED-CT-STORMM` for the
 treatment and procedure seeds. Never the writer's own name: `sourceKey` names the dataset, not who wrote the event.
@@ -170,7 +169,8 @@ BLOOD-CHEMISTRY.md, IMMUNIZATION.md, GENETICS.md). The same rule applies to `tre
 
 **A concept in no seed.** datasets-service returns conditions, findings, treatments and procedures from the seeds only,
 so no `hdsId` exists for such a concept. Prefer adding it to the seed first (verified in `reference/snomed-db`). Where a
-writer cannot wait, the fallback is `k:IHTSDO` with `source.key` `IHTSDO`, the International Edition key datasets-service
-uses for drugs. It is a known split: once the concept joins a seed, newly entered events carry the seed's key and the
+writer that coded the concept itself (verified active in `reference/snomed-db`) cannot wait, the fallback is `k:IHTSDO`
+with `source.key` `IHTSDO`, the International Edition key datasets-service uses for drugs. Never an importer copying a
+source coding: it omits `hdsId` (above). It is a known split: once the concept joins a seed, newly entered events carry the seed's key and the
 earlier ones keep `IHTSDO`, so a reader that groups by `hdsId` sees two entries. Group SNOMED CT codes by `system` +
 `code` when that matters.

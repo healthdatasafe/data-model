@@ -12,8 +12,10 @@ valid. One schema edit; no item, stream, key or eventType name changes.
   descriptions say the identity is a datasets-service selection or the source codings an importer copied, and the
   `condition-coded` item's `devNotes` state the rule. Nothing else in the schema changes (no `minItems`, no
   `additionalProperties`, systems stay short labels).
-- **Sibling coded types unchanged:** `treatment/`, `procedure/`, `finding/`, `allergy/` and `medication/coded-v1`
-  codes still require `hdsId`.
+- **Sibling coded types unchanged:** the codes of `treatment/`, `procedure/`, `finding/`, `allergy/`,
+  `medication/coded-v1` and `medication/prescription-v1` still require `hdsId`. CONDITION.md § A concept in no seed: the `k:IHTSDO`
+  fallback is for a writer that coded the concept itself (verified active), never for an importer copying a source
+  coding.
 - **CONDITION.md § `codes[].hdsId`: who writes it, who may omit it** (normative): a writer selecting from
   datasets-service always writes `hdsId`; only an importer copying a source coding (the event carries
   `clientData.sourceKey`) may omit it, and then omits it on every code and writes no top-level `condition.hdsId`; it
