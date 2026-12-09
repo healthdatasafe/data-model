@@ -11,7 +11,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
 4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
-the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`; 4.78.0 a box's stamp, proposed by a contact; the reason `stamp-differs`; 4.79.0 a yellow stamp proposed as any other, per relationship). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`; 4.78.0 a box's stamp, proposed by a contact; the reason `stamp-differs`; 4.79.0 a yellow stamp proposed as any other, per relationship; 4.82.0 a stamp beside a `not-read`, proposed as seen). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -219,7 +219,10 @@ looks like an empty day.
   on (4.79.0, below). One per box. Status `check`, never `clear`: never confirmed with the written values; one act may confirm several
   stamps only when each was shown with its box. Or `ask` with reason `stamp-differs` when it and the box's writing differ
   (§ A value the document marks unsure). It may stand alone in its box, or beside a `not-read`: in a box with a
-  `not-read`, a stamp that differs from the part read is not proposed. A box asked `marked-unsure` carries none. A contact not sure of a stamp proposes none, and nothing says that a stamp
+  `not-read`, the stamp is proposed as seen, `check`, also when it differs from the part read (4.82.0; before, such a
+  stamp was not proposed). The parts read keep their status, the box keeps its `not-read` for the part not read, and
+  nothing in it is asked: a difference with a partial reading is no reason to hold the stamp. Her `confirm` of that
+  stamp answers the stamp only: the `not-read` stays open (What she does with it, below). A box asked `marked-unsure` carries none. A contact not sure of a stamp proposes none, and nothing says that a stamp
   was seen and not proposed. `extraction.backend` names what read it, opaque as ever (`pixels`: read from the picture,
   not by a model).
   - **Her app never confirms a stamp it does not show.** A `confirm` or `correct` that covers a stamp comes only from an
@@ -374,7 +377,7 @@ reasons, unless one is named.
   open part of the box; after a `correct` of one part, the others stay asked. `stamp-differs` is on an `ask` only, and
   only in a box that holds a stamp part. A box marked unsure stays `marked-unsure` (its rules, above and below,
   unchanged), with no stamp; a box with a `not-read` is never asked `stamp-differs`: in a box with a `not-read`, a stamp
-  that differs from the part read is not proposed.
+  that differs from the part read is proposed as seen, `check` (4.82.0, § A dated grid, A box's stamp).
 - **What it carries.** `printed.value`, as written, the mark included ("10WL ?"; with `stamp-differs`, as above); a text
   longer than `value` allows is never cut: the box is `not-read`. On a dated grid, `grid` and `anchor` with its `bbox`, as every value of the grid. It MAY carry
   `proposal`, the reading without the mark, when the contact has one single reading; none when it has not (its readings
@@ -629,7 +632,7 @@ The schema cannot express conditions between fields, so writers check them befor
 | `proposed-value` with `status: ask` (4.77.0) | carry `reason: marked-unsure` (or `stamp-differs`, 4.78.0) and `printed.value` as written, the mark included; on a dated grid, `grid` and `anchor` with its `bbox`; no `requestKey`; `proposal` only when the contact has one single reading; every part of its box `ask`, with the same reason, and no `not-read` in that box; without `proposal`, be the only item of its box |
 | `proposed-value` with reason `marked-unsure` (4.77.0) | have `status: ask` |
 | `proposed-value` with reason `stamp-differs` (4.78.0) | have `status: ask`, `grid`, `anchor` with its `bbox`, and `proposal`; be in a box that holds one `fertility-cycles-chart-stamp` part, every part of it `ask` with reason `stamp-differs` |
-| `proposed-value` with `proposal.itemKey` `fertility-cycles-chart-stamp` (4.78.0) | be on a dated grid, with `grid` and `anchor` with its `bbox`; carry `printed.value` = `proposal.content.stamp`, a stamp seen on the picture, never drawn from the code; `yellow` or `yellow-baby` only in a relationship where the contact turned them on (4.79.0); have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box; never be in a box asked `marked-unsure`; in a box with a `not-read`, never differ from the part read |
+| `proposed-value` with `proposal.itemKey` `fertility-cycles-chart-stamp` (4.78.0) | be on a dated grid, with `grid` and `anchor` with its `bbox`; carry `printed.value` = `proposal.content.stamp`, a stamp seen on the picture, never drawn from the code; `yellow` or `yellow-baby` only in a relationship where the contact turned them on (4.79.0); have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box; never be in a box asked `marked-unsure`; in a box with a `not-read`, have `status: check`, whether or not it agrees with the part read (4.82.0) |
 | `answer` with `confirm` or `correct` covering an `ask` (4.77.0) | answer an `ask` with a `proposal`; name candidates of that one box only (same attachment, page and `grid`), outside a grid exactly one; carry no `basis` |
 | `proposed-value` with any other reason, or none | carry `printed.value` |
 | `proposed-value` or `proposed-document` with `replaces` | name an item of the same kind and the same document on the same child, not written (no `written` entry, no answer with `applied`); for a proposed value, one the person answered a question about |

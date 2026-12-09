@@ -1414,7 +1414,7 @@ describe('[CNV] conversation', () => {
         'Such a box, and a `not-read` box, may carry a stamp value (4.78.0, § A box\'s stamp).',
         '**A box\'s stamp (4.78.0).**',
         'One per box. Status `check`, never `clear`: never confirmed with the written values; one act may confirm several stamps only when each was shown with its box.',
-        'It may stand alone in its box, or beside a `not-read`: in a box with a `not-read`, a stamp that differs from the part read is not proposed.',
+        'It may stand alone in its box, or beside a `not-read`: in a box with a `not-read`, the stamp is proposed as seen, `check`, also when it differs from the part read (4.82.0;',
         'A box asked `marked-unsure` carries none.',
         '**Her app never confirms a stamp it does not show.** A `confirm` or `correct` that covers a stamp comes only from an act of hers that showed her that stamp (its colour) and the box\'s picture (its crop); never from a confirmation that names only the written values',
         'No contact writes a stamp before every app that renders this conversation, embedding hds-forms-js or not, shows it and confirms it only as above.',
@@ -1423,9 +1423,9 @@ describe('[CNV] conversation', () => {
         '**`stamp-differs` (4.78.0).**',
         'Every part of the box, the stamp included, is an `ask` with reason `stamp-differs` and its `proposal` (never the shape without `proposal`)',
         'a `confirm` names every open part of the box; after a `correct` of one part, the others stay asked.',
-        'a box with a `not-read` is never asked `stamp-differs`: in a box with a `not-read`, a stamp that differs from the part read is not proposed.',
+        'a box with a `not-read` is never asked `stamp-differs`: in a box with a `not-read`, a stamp that differs from the part read is proposed as seen, `check` (4.82.0',
         'with `stamp-differs`, a `confirm` names every open part of the box; after a `correct` of one part, the others stay asked |',
-        'never be in a box asked `marked-unsure`; in a box with a `not-read`, never differ from the part read |',
+        'never be in a box asked `marked-unsure`; in a box with a `not-read`, have `status: check`, whether or not it agrees with the part read (4.82.0) |',
         'Every part of a box with an `ask` is an `ask`, with one reason',
         '`stamp-differs` (4.78.0) comes with a stamp, so it waits for the apps that show stamps',
         'a stamp included (4.78.0)',
@@ -1469,6 +1469,18 @@ describe('[CNV] conversation', () => {
       assert.ok(notes.includes('A contact proposes them as any stamp it saw, only in a relationship where it turned them on (4.79.0)'), 'devNotes: yellow per relationship');
       assert.ok(notes.includes('An app never stores a stamp it drew itself'), '[CYC-STAMP-3] unchanged');
       assert.ok(!notes.includes('ever proposes one'), 'devNotes: no longer "never proposes one"');
+    });
+
+    it('[CNV-STAMP-5] (4.82.0) a stamp beside a not-read, proposed as seen whether or not it agrees with the part read', () => {
+      const text = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+      for (const s of [
+        '4.82.0 a stamp beside a `not-read`, proposed as seen',
+        'The parts read keep their status, the box keeps its `not-read` for the part not read, and nothing in it is asked: a difference with a partial reading is no reason to hold the stamp.',
+        'Her `confirm` of that stamp answers the stamp only: the `not-read` stays open',
+        'a box with a `not-read` is never asked `stamp-differs`'
+      ]) assert.ok(text.includes(s), s);
+      assert.ok(!text.includes('differs from the part read is not proposed'), 'no longer "is not proposed"');
+      assert.ok(!text.includes('never differ from the part read'), 'the MUST table no longer says "never differ"');
     });
   });
 

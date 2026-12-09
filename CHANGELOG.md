@@ -1,5 +1,28 @@
 # Changelog
 
+## [4.82.0] - 2026-12-09
+
+### Changed: a stamp beside a `not-read`, proposed as seen (plan 128 D116)
+
+Minor: a writer may now emit what no 4.81.x text allows (a `check` stamp that differs from the part read, beside a
+`not-read`). No schema change: no field, enum value, status, kind, event type, stream or item changes, and the alert
+schema is unchanged. Reverses 4.78.0's "in a box with a `not-read`, a stamp that differs from the part read is not
+proposed".
+
+- **A stamp beside a `not-read`** (CONVERSATION.md § A dated grid, A box's stamp): in a box read in part, the stamp the
+  contact saw is proposed as seen, `check`, also when it differs from the part read; the parts read keep their status,
+  and the box keeps its `not-read` for the part not read. Such a box is still never asked `stamp-differs` (an `ask` never
+  sits beside a `not-read`, 4.77.0). Why: the difference is with a partial reading, which is no reason to hold a stamp
+  seen clearly; the same stamp was already proposed when it agreed (D116: the method's rules never hold a clear reading
+  on their own). Her `confirm` of the stamp answers the stamp only: the `not-read` stays open.
+- **The MUST table:** a stamp in a box with a `not-read` has `status: check`, whether or not it agrees with the part read.
+- **Consumers:** nothing changes on the wire: a stamp `check` beside a `not-read` is a shape 4.78.0 already allows (a
+  stamp that agrees), and no rule has an app compare a stamp with the writing (hds-lib, hds-forms-js,
+  hds-feminine-cycle-ui and hds-reader-ui do not). Her app shows it, with its colour and the box's crop, and
+  confirms it only as any stamp. No release order of its own: the one of 4.78.0 (and 4.79.0 for a yellow) holds.
+- Tests: `[CNV-STAMP-3]`, `[CNV-STAMP-5]`.
+- Fable review of the diff (go with changes, all applied).
+
 ## [4.81.1] - 2026-12-09
 
 Documentation only; pack content unchanged. Records the APP-DESCRIPTION.md change of #167 (2026-12-01), which shipped
