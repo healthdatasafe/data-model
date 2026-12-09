@@ -2859,6 +2859,20 @@
         },
         "role": "context",
         "parentId": "sync-status"
+      },
+      {
+        "id": "sync-status-ehr-patient-access",
+        "name": "Patient portal connection status",
+        "label": {
+          "en": "Patient portal connection status",
+          "fr": "État de la connexion au portail patient",
+          "de": "Verbindungsstatus Patientenportal",
+          "es": "Estado de la conexión con el portal del paciente",
+          "it": "Stato della connessione al portale del paziente",
+          "pt-BR": "Status da conexão com o portal do paciente"
+        },
+        "role": "context",
+        "parentId": "sync-status"
       }
     ]
   },
