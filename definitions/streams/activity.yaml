@@ -1,7 +1,7 @@
 id: activity
-name: Physical Activity
+name: Physical activity
 label:
-  en: "Physical Activity"
+  en: "Physical activity"
   fr: "Activité physique"
 parentId: null
 children:
@@ -24,8 +24,8 @@ children:
   - id: activity-hiking
     name: Hiking
   - id: activity-steps
-    name: Daily Steps
+    name: Daily steps
   - id: activity-distance-walking-running
-    name: Daily Walking and Running Distance
+    name: Daily walking and running distance
   - id: activity-duration-active
-    name: Daily Active Time
+    name: Daily active time

@@ -120,7 +120,7 @@ symptom-respiratory-cough-severity:
 symptom-respiratory-dyspnea:
   version: v1
   label:
-    en: Shortness of Breath
+    en: Shortness of breath
     fr: Essoufflement
   description:
     en: "Difficulty breathing or shortness of breath. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-dyspnea-severity when a severity is known."
@@ -147,7 +147,7 @@ symptom-respiratory-dyspnea:
 symptom-respiratory-dyspnea-severity:
   version: v1
   label:
-    en: Shortness of Breath
+    en: Shortness of breath
     fr: Essoufflement
   description:
     en: Difficulty breathing or shortness of breath.
@@ -240,7 +240,7 @@ symptom-respiratory-wheezing-severity:
 symptom-respiratory-nasal-congestion:
   version: v1
   label:
-    en: Nasal Congestion
+    en: Nasal congestion
     fr: Congestion nasale
   description:
     en: "Blocked or stuffy nose. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-nasal-congestion-severity when a severity is known."
@@ -267,7 +267,7 @@ symptom-respiratory-nasal-congestion:
 symptom-respiratory-nasal-congestion-severity:
   version: v1
   label:
-    en: Nasal Congestion
+    en: Nasal congestion
     fr: Congestion nasale
   description:
     en: Blocked or stuffy nose.
@@ -300,7 +300,7 @@ symptom-respiratory-nasal-congestion-severity:
 symptom-respiratory-sore-throat:
   version: v1
   label:
-    en: Sore Throat
+    en: Sore throat
     fr: Mal de gorge
   description:
     en: "Throat pain or irritation. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-sore-throat-severity when a severity is known."
@@ -329,7 +329,7 @@ symptom-respiratory-sore-throat:
 symptom-respiratory-sore-throat-severity:
   version: v1
   label:
-    en: Sore Throat
+    en: Sore throat
     fr: Mal de gorge
   description:
     en: Throat pain or irritation.
@@ -364,7 +364,7 @@ symptom-respiratory-sore-throat-severity:
 symptom-respiratory-rhinorrhea:
   version: v1
   label:
-    en: Runny Nose
+    en: Runny nose
     fr: Écoulement nasal
   description:
     en: "Runny nose or nasal discharge. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-rhinorrhea-severity when a severity is known."
@@ -391,7 +391,7 @@ symptom-respiratory-rhinorrhea:
 symptom-respiratory-rhinorrhea-severity:
   version: v1
   label:
-    en: Runny Nose
+    en: Runny nose
     fr: Écoulement nasal
   description:
     en: Runny nose or nasal discharge.
@@ -486,7 +486,7 @@ symptom-cardiac-palpitations-severity:
 symptom-cardiac-skipped-beat:
   version: v1
   label:
-    en: Skipped Heartbeat
+    en: Skipped heartbeat
     fr: Battements manqués
   description:
     en: "Sensation of a skipped or missed heartbeat. Presence marker for sources that record occurrence only (no grade); use symptom-cardiac-skipped-beat-severity when a severity is known."
@@ -513,7 +513,7 @@ symptom-cardiac-skipped-beat:
 symptom-cardiac-skipped-beat-severity:
   version: v1
   label:
-    en: Skipped Heartbeat
+    en: Skipped heartbeat
     fr: Battements manqués
   description:
     en: Sensation of a skipped or missed heartbeat.
@@ -608,7 +608,7 @@ symptom-thermoregulation-chills-severity:
 symptom-thermoregulation-hot-flashes:
   version: v1
   label:
-    en: Hot Flashes
+    en: Hot flashes
     fr: Bouffées de chaleur
   description:
     en: "Sudden feeling of heat. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-hot-flashes-severity when a severity is known."
@@ -637,7 +637,7 @@ symptom-thermoregulation-hot-flashes:
 symptom-thermoregulation-hot-flashes-severity:
   version: v1
   label:
-    en: Hot Flashes
+    en: Hot flashes
     fr: Bouffées de chaleur
   description:
     en: Sudden feeling of heat.
@@ -672,7 +672,7 @@ symptom-thermoregulation-hot-flashes-severity:
 symptom-thermoregulation-night-sweats:
   version: v1
   label:
-    en: Night Sweats
+    en: Night sweats
     fr: Sueurs nocturnes
   description:
     en: "Excessive sweating during sleep. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-night-sweats-severity when a severity is known."
@@ -699,7 +699,7 @@ symptom-thermoregulation-night-sweats:
 symptom-thermoregulation-night-sweats-severity:
   version: v1
   label:
-    en: Night Sweats
+    en: Night sweats
     fr: Sueurs nocturnes
   description:
     en: Excessive sweating during sleep.
@@ -732,7 +732,7 @@ symptom-thermoregulation-night-sweats-severity:
 symptom-thermoregulation-excessive-sweating:
   version: v1
   label:
-    en: Excessive Sweating
+    en: Excessive sweating
     fr: Transpiration excessive
   description:
     en: "Excessive sweating (hyperhidrosis). Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-excessive-sweating-severity when a severity is known."
@@ -759,7 +759,7 @@ symptom-thermoregulation-excessive-sweating:
 symptom-thermoregulation-excessive-sweating-severity:
   version: v1
   label:
-    en: Excessive Sweating
+    en: Excessive sweating
     fr: Transpiration excessive
   description:
     en: Excessive sweating (hyperhidrosis).
@@ -792,7 +792,7 @@ symptom-thermoregulation-excessive-sweating-severity:
 symptom-thermoregulation-cold-extremities:
   version: v1
   label:
-    en: Cold Extremities
+    en: Cold extremities
     fr: Extrémités froides
   description:
     en: "Cold hands or feet. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-cold-extremities-severity when a severity is known."
@@ -822,7 +822,7 @@ symptom-thermoregulation-cold-extremities:
 symptom-thermoregulation-cold-extremities-severity:
   version: v1
   label:
-    en: Cold Extremities
+    en: Cold extremities
     fr: Extrémités froides
   description:
     en: Cold hands or feet.
@@ -860,7 +860,7 @@ symptom-thermoregulation-cold-extremities-severity:
 symptom-vision-blurred-vision:
   version: v1
   label:
-    en: Blurred Vision
+    en: Blurred vision
     fr: Vision floue
   description:
     en: "Blurred or unclear vision. Presence marker for sources that record occurrence only (no grade); use symptom-vision-blurred-vision-severity when a severity is known."
@@ -889,7 +889,7 @@ symptom-vision-blurred-vision:
 symptom-vision-blurred-vision-severity:
   version: v1
   label:
-    en: Blurred Vision
+    en: Blurred vision
     fr: Vision floue
   description:
     en: Blurred or unclear vision.
@@ -924,7 +924,7 @@ symptom-vision-blurred-vision-severity:
 symptom-vision-visual-disturbance:
   version: v1
   label:
-    en: Visual Disturbance
+    en: Visual disturbance
     fr: Troubles visuels
   description:
     en: "Visual disturbance (spots, flashes, changes). Presence marker for sources that record occurrence only (no grade); use symptom-vision-visual-disturbance-severity when a severity is known."
@@ -951,7 +951,7 @@ symptom-vision-visual-disturbance:
 symptom-vision-visual-disturbance-severity:
   version: v1
   label:
-    en: Visual Disturbance
+    en: Visual disturbance
     fr: Troubles visuels
   description:
     en: Visual disturbance (spots, flashes, changes).
@@ -984,7 +984,7 @@ symptom-vision-visual-disturbance-severity:
 symptom-vision-hearing-difficulty:
   version: v1
   label:
-    en: Hearing Difficulty
+    en: Hearing difficulty
     fr: Difficulté auditive
   description:
     en: "Difficulty hearing or change in hearing. Presence marker for sources that record occurrence only (no grade); use symptom-vision-hearing-difficulty-severity when a severity is known."
@@ -1011,7 +1011,7 @@ symptom-vision-hearing-difficulty:
 symptom-vision-hearing-difficulty-severity:
   version: v1
   label:
-    en: Hearing Difficulty
+    en: Hearing difficulty
     fr: Difficulté auditive
   description:
     en: Difficulty hearing or change in hearing.
@@ -1046,7 +1046,7 @@ symptom-vision-hearing-difficulty-severity:
 symptom-hydration-excessive-thirst:
   version: v1
   label:
-    en: Excessive Thirst
+    en: Excessive thirst
     fr: Soif excessive
   description:
     en: "Excessive thirst (polydipsia). Presence marker for sources that record occurrence only (no grade); use symptom-hydration-excessive-thirst-severity when a severity is known."
@@ -1073,7 +1073,7 @@ symptom-hydration-excessive-thirst:
 symptom-hydration-excessive-thirst-severity:
   version: v1
   label:
-    en: Excessive Thirst
+    en: Excessive thirst
     fr: Soif excessive
   description:
     en: Excessive thirst (polydipsia).
@@ -1106,7 +1106,7 @@ symptom-hydration-excessive-thirst-severity:
 symptom-hydration-frequent-urination:
   version: v1
   label:
-    en: Frequent Urination
+    en: Frequent urination
     fr: Mictions fréquentes
   description:
     en: "Increased frequency of urination. Presence marker for sources that record occurrence only (no grade); use symptom-hydration-frequent-urination-severity when a severity is known."
@@ -1133,7 +1133,7 @@ symptom-hydration-frequent-urination:
 symptom-hydration-frequent-urination-severity:
   version: v1
   label:
-    en: Frequent Urination
+    en: Frequent urination
     fr: Mictions fréquentes
   description:
     en: Increased frequency of urination.
@@ -1228,7 +1228,7 @@ symptom-bleeding-nosebleed-severity:
 symptom-bleeding-bleeding-gums:
   version: v1
   label:
-    en: Bleeding Gums
+    en: Bleeding gums
     fr: Saignement des gencives
   description:
     en: "Bleeding from the gums. Presence marker for sources that record occurrence only (no grade); use symptom-bleeding-bleeding-gums-severity when a severity is known."
@@ -1255,7 +1255,7 @@ symptom-bleeding-bleeding-gums:
 symptom-bleeding-bleeding-gums-severity:
   version: v1
   label:
-    en: Bleeding Gums
+    en: Bleeding gums
     fr: Saignement des gencives
   description:
     en: Bleeding from the gums.
@@ -1288,7 +1288,7 @@ symptom-bleeding-bleeding-gums-severity:
 symptom-bleeding-easy-bruising:
   version: v1
   label:
-    en: Easy Bruising
+    en: Easy bruising
     fr: Ecchymoses faciles
   description:
     en: "Bruising easily or without clear cause. Presence marker for sources that record occurrence only (no grade); use symptom-bleeding-easy-bruising-severity when a severity is known."
@@ -1315,7 +1315,7 @@ symptom-bleeding-easy-bruising:
 symptom-bleeding-easy-bruising-severity:
   version: v1
   label:
-    en: Easy Bruising
+    en: Easy bruising
     fr: Ecchymoses faciles
   description:
     en: Bruising easily or without clear cause.
@@ -1350,7 +1350,7 @@ symptom-bleeding-easy-bruising-severity:
 symptom-neurological-paresthesia:
   version: v1
   label:
-    en: Tingling / Numbness
+    en: Tingling / numbness
     fr: Fourmillements / engourdissements
   description:
     en: "Tingling or numbness (paresthesia). Presence marker for sources that record occurrence only (no grade); use symptom-neurological-paresthesia-severity when a severity is known."
@@ -1379,7 +1379,7 @@ symptom-neurological-paresthesia:
 symptom-neurological-paresthesia-severity:
   version: v1
   label:
-    en: Tingling / Numbness
+    en: Tingling / numbness
     fr: Fourmillements / engourdissements
   description:
     en: Tingling or numbness (paresthesia).
@@ -1474,7 +1474,7 @@ symptom-neurological-tremor-severity:
 symptom-neurological-restless-legs:
   version: v1
   label:
-    en: Restless Legs
+    en: Restless legs
     fr: Jambes sans repos
   description:
     en: "Urge to move the legs, especially at rest. Presence marker for sources that record occurrence only (no grade); use symptom-neurological-restless-legs-severity when a severity is known."
@@ -1501,7 +1501,7 @@ symptom-neurological-restless-legs:
 symptom-neurological-restless-legs-severity:
   version: v1
   label:
-    en: Restless Legs
+    en: Restless legs
     fr: Jambes sans repos
   description:
     en: Urge to move the legs, especially at rest.
@@ -1534,7 +1534,7 @@ symptom-neurological-restless-legs-severity:
 symptom-neurological-twitching:
   version: v1
   label:
-    en: Muscle Twitching
+    en: Muscle twitching
     fr: Spasmes musculaires
   description:
     en: "Muscle twitching or spasms. Presence marker for sources that record occurrence only (no grade); use symptom-neurological-twitching-severity when a severity is known."
@@ -1561,7 +1561,7 @@ symptom-neurological-twitching:
 symptom-neurological-twitching-severity:
   version: v1
   label:
-    en: Muscle Twitching
+    en: Muscle twitching
     fr: Spasmes musculaires
   description:
     en: Muscle twitching or spasms.

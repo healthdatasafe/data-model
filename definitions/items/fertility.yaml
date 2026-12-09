@@ -10,7 +10,7 @@ fertility-cycles-charted-count:
 fertility-cycles-average-length:
   version: v1
   label:
-    en: Average Cycle Length
+    en: Average cycle length
     fr: Durée moyenne du cycle
   description:
     en: Your average menstrual cycle length.
@@ -35,7 +35,7 @@ fertility-cycles-average-length:
 fertility-cycles-average-period:
   version: v1
   label:
-    en: Average Period Length
+    en: Average period length
     fr: Durée moyenne des règles
   description:
     en: Your average period length.
@@ -93,7 +93,7 @@ fertility-cycles-average-peak-day:
 fertility-cycles-average-luteal-phase:
   version: v1
   label:
-    en: Average Luteal Phase Length
+    en: Average luteal phase length
     fr: Durée moyenne de la phase lutéale
   description:
     en: Your typical luteal-phase length, as you recall it on average.
@@ -107,7 +107,7 @@ fertility-cycles-average-luteal-phase:
   fhir:
     resourceType: Observation
     category: fertility
-    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: fertility-cycles-average-luteal-phase, display: Average Luteal Phase Length }
+    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: fertility-cycles-average-luteal-phase, display: Average luteal phase length }
     value:
       kind: quantity
       units:
@@ -161,7 +161,7 @@ fertility-cycles-regularity:
 fertility-cycles-ovulation:
   version: v1
   label:
-    en: Ovulation Day
+    en: Ovulation day
     fr: Jour d'ovulation
   description:
     en: The day you ovulated.
@@ -191,7 +191,7 @@ fertility-cycles-ovulation:
 fertility-cycles-start:
   version: v1
   label:
-    en: New Cycle
+    en: New cycle
     fr: Nouveau cycle
   duration:
     mandatory: false
@@ -256,7 +256,7 @@ fertility-cycles-period-end:
 fertility-cycles-fertile-window:
   version: v1
   label:
-    en: Fertile Window
+    en: Fertile window
     fr: Fenêtre fertile
   description:
     en: Your fertile window for this cycle.
@@ -278,7 +278,7 @@ fertility-cycles-fertile-window:
   fhir:
     resourceType: Observation
     category: fertility
-    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: fertility-cycles-fertile-window, display: Fertile Window }
+    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: fertility-cycles-fertile-window, display: Fertile window }
     effective: { from: span }
     profiles: {}
 fertility-cycles-peak-day:
@@ -410,7 +410,7 @@ fertility-miscarriages-count:
 fertility-ttc-tta:
   version: v1
   label:
-    en: Trying to conceive / Avoiding pregnancy
+    en: Trying to conceive / avoiding pregnancy
     fr: Essai de conception / Évitement de grossesse
   description:
     en: Your current intention about becoming pregnant.

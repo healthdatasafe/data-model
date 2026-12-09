@@ -460,7 +460,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       assert.strictEqual(mucus.value.components.sensation.display, 'Vulvar sensation');
       assert.deepStrictEqual(itemsById['body-vulva-mucus-inspect'].references.snomed, ['364286003']);
       // its count: a quantity in {#}, the HDS item coding, on the same stream (one consent row)
-      assert.deepStrictEqual(block('body-vulva-mucus-inspect-count'), { resourceType: 'Observation', category: 'fertility', code: { system: ITEM, code: 'body-vulva-mucus-inspect-count', display: 'Cervical Fluid observation count' }, value: { kind: 'quantity', units: { 'count/generic': '{#}' } }, profiles: {} });
+      assert.deepStrictEqual(block('body-vulva-mucus-inspect-count'), { resourceType: 'Observation', category: 'fertility', code: { system: ITEM, code: 'body-vulva-mucus-inspect-count', display: 'Cervical fluid observation count' }, value: { kind: 'quantity', units: { 'count/generic': '{#}' } }, profiles: {} });
       // the cervix: 364279006, SNOMED CT firm / soft and closed / open, HDS codes for height, tilt and the medium answers
       const cervix = block('body-vulva-cervix-position');
       assert.deepStrictEqual([cervix.code, cervix.value.kind], [{ system: SCT, code: '364279006', display: 'Uterine cervix feature' }, 'coded-components']);

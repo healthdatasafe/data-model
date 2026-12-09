@@ -3,7 +3,7 @@
 body-vulva-mucus-inspect:
   version: v2
   label:
-    en: Cervical Fluid Inspect
+    en: Cervical fluid inspect
     fr: Observation de la glaire cervicale
   description:
     en: Your cervical fluid observation for today.
@@ -45,7 +45,7 @@ body-vulva-mucus-inspect:
 body-vulva-mucus-inspect-count:
   version: v1
   label:
-    en: Cervical Fluid observation count
+    en: Cervical fluid observation count
     fr: Nombre d'observations de glaire
   description:
     en: How many times you checked your cervical fluid today.
@@ -62,7 +62,7 @@ body-vulva-mucus-inspect-count:
   fhir:
     resourceType: Observation
     category: fertility
-    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: body-vulva-mucus-inspect-count, display: Cervical Fluid observation count }
+    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: body-vulva-mucus-inspect-count, display: Cervical fluid observation count }
     value:
       kind: quantity
       units:
@@ -128,7 +128,7 @@ body-vulva-wetness-wiping:
   # folding `WipingID` into the vector) and `reference/sample-datasets`
   # (`src/datasets/full-model.ts`), which already writes other deprecated items.
   label:
-    en: Vulva Wetness when wiping
+    en: Vulva wetness when wiping
     fr: Sensation d'humidité vulvaire à l'essuyage
   description:
     en: Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.
@@ -273,7 +273,7 @@ body-vulva-bleeding-clots:
 body-vulva-bleeding-postpartum:
   version: v1
   label:
-    en: Postpartum Bleeding
+    en: Postpartum bleeding
     fr: Saignement du post-partum
   description:
     en: Vaginal bleeding after childbirth.
@@ -296,7 +296,7 @@ body-vulva-bleeding-postpartum:
 body-vulva-bleeding-miscarriage:
   version: v1
   label:
-    en: Miscarriage Bleeding
+    en: Miscarriage bleeding
     fr: Saignement de fausse couche
   description:
     en: Vaginal bleeding associated with pregnancy loss.
@@ -310,7 +310,7 @@ body-vulva-bleeding-miscarriage:
   fhir:
     resourceType: Observation
     category: fertility
-    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: body-vulva-bleeding-miscarriage, display: Miscarriage Bleeding }
+    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: body-vulva-bleeding-miscarriage, display: Miscarriage bleeding }
     profiles: {}
 
 ## Menstrual Cup
@@ -318,7 +318,7 @@ body-vulva-bleeding-miscarriage:
 body-vulva-menstrual-cup:
   version: v1
   label:
-    en: Menstrual Cup
+    en: Menstrual cup
     fr: Coupe menstruelle
   description:
     en: Cup fill level when emptied.
@@ -345,7 +345,7 @@ body-vulva-menstrual-cup:
   fhir:
     resourceType: Observation
     category: fertility
-    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: body-vulva-menstrual-cup, display: Menstrual Cup }
+    code: { system: https://hds.ngo/fhir/CodeSystem/item, code: body-vulva-menstrual-cup, display: Menstrual cup }
     value:
       kind: coded
       options:

@@ -17,22 +17,22 @@ children:
     # FHIR-MAPPING.md § SMART scopes): fertility charting is offered unticked in a SMART consent.
     children:
       - id: fertility-cycles-start
-        name: New Cycle
+        name: New cycle
         consentOptIn: true
       - id: fertility-cycles-period
         name: Period
         consentOptIn: true
       - id: fertility-cycles-fertile-window
-        name: Fertile Window
+        name: Fertile window
         consentOptIn: true
       - id: fertility-cycles-ovulation
-        name: Ovulation Day
+        name: Ovulation day
         consentOptIn: true
       - id: fertility-cycles-peak-day
-        name: Peak Day
+        name: Peak day
         consentOptIn: true
       - id: fertility-cycles-lh-peak-day
-        name: LH Peak Day
+        name: LH peak day
         consentOptIn: true
       - id: fertility-cycles-coverline
         name: Coverline
@@ -45,16 +45,16 @@ children:
           fr: "Nombre estimé de cycles observés"
       # The recalled summaries (plan 133, phase 2): opt-in as every fertility row.
       - id: fertility-cycles-average-length
-        name: Average Cycle Length
+        name: Average cycle length
         consentOptIn: true
       - id: fertility-cycles-average-period
-        name: Average Period Length
+        name: Average period length
         consentOptIn: true
       - id: fertility-cycles-average-peak-day
-        name: Average Peak Day
+        name: Average peak day
         consentOptIn: true
       - id: fertility-cycles-average-luteal-phase
-        name: Average Luteal Phase Length
+        name: Average luteal phase length
         consentOptIn: true
       - id: fertility-cycles-regularity
         name: Cycle regularity
@@ -65,12 +65,12 @@ children:
       en: "Trainings"
       fr: "Formations"
   - id: fertility-ttc-tta
-    name: Trying to conceive / Avoiding pregnancy
+    name: Trying to conceive / avoiding pregnancy
   - id: fertility-ttc-duration
     name: Time trying to conceive
     consentOptIn: true
   - id: fertility-sexual-activity
-    name: Sexual Activity
+    name: Sexual activity
     consentOptIn: true
   - id: fertility-genital-contact
     name: Non-intercourse genital contact
@@ -78,10 +78,10 @@ children:
   - id: fertility-tracking-method
     name: Fertility-tracking method
   - id: fertility-test-opk
-    name: Ovulation Test (OPK)
+    name: Ovulation test (OPK)
     consentOptIn: true
   - id: fertility-test-pregnancy
-    name: Pregnancy Test
+    name: Pregnancy test
     consentOptIn: true
   - id: fertility-pregnancies
     name: Pregnancies

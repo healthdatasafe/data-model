@@ -29,7 +29,7 @@ chat:
   suffix: chat
   eventType: message/hds-chat-v1
   label:
-    en: Chat Messages
+    en: Chat messages
     fr: Messages
   description:
     en: Chat messages with this connection
@@ -40,7 +40,7 @@ system-out:
   suffix: system-out
   eventType: message/system-alert
   label:
-    en: System Out (alerts to user)
+    en: System out (alerts to user)
     fr: Système sortant (alertes vers l'utilisateur)
   description:
     en: Structured alerts written by requesters and read by the user. Account-level fixture (provisioned once by the user's client app).
@@ -51,7 +51,7 @@ system-in:
   suffix: system-in
   eventType: message/system-ack
   label:
-    en: System In (acknowledgements to requester)
+    en: System in (acknowledgements to requester)
     fr: Système entrant (accusés de réception vers le demandeur)
   description:
     en: Acknowledgements written by the user and read by requesters, paired with their alert via ackId. Account-level fixture.
@@ -65,7 +65,7 @@ webapp-settings:
   suffix: webapp-settings
   eventType: settings/hds-react-timeline
   label:
-    en: Webapp Settings
+    en: Webapp settings
     fr: Paramètres de l'application
   description:
     en: User-scoped settings for HDS client apps. Holds one event per feature (distinguished by eventType, e.g. settings/hds-react-timeline, settings/hds-webapp-diary, settings/hds-webapp-read). Single recurring event per type, updated in place.
@@ -90,7 +90,7 @@ sync:
   suffix: sync
   eventType: sync-status/bridge
   label:
-    en: Sync Status
+    en: Sync status
     fr: État de synchronisation
   description:
     en: How far this application has synced, so it can resume from there and a viewer can show when it last ran. Single recurring event, updated in place.

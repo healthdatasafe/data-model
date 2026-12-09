@@ -94,7 +94,7 @@ profile-avatar:
 profile-display-name:
   version: v1
   label:
-    en: Display Name
+    en: Display name
     fr: Nom d'affichage
   description:
     en: The name you prefer to be shown as.
@@ -105,7 +105,7 @@ profile-display-name:
   repeatable: once
 profile-date-of-birth:
   label:
-    en: Date of Birth
+    en: Date of birth
     fr: Date de naissance
   description:
     en: Your date of birth.

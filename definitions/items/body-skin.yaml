@@ -24,7 +24,7 @@ body-skin-acne:
 body-skin-dry:
   version: v1
   label:
-    en: Dry Skin
+    en: Dry skin
     fr: Peau sèche
   description:
     en: Dry skin.
@@ -39,7 +39,7 @@ body-skin-dry:
 body-skin-oily:
   version: v1
   label:
-    en: Oily Skin
+    en: Oily skin
     fr: Peau grasse
   description:
     en: Oily or greasy skin.
@@ -54,7 +54,7 @@ body-skin-oily:
 body-skin-glowing:
   version: v1
   label:
-    en: Glowing Skin
+    en: Glowing skin
     fr: Peau éclatante
   description:
     en: Good or glowing skin quality.

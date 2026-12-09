@@ -1,7 +1,7 @@
 id: treatment
-name: Treatment
+name: Treatments
 label:
-  en: "Treatment"
+  en: "Treatments"
   fr: "Traitements"
 parentId: null
 children:

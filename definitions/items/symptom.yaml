@@ -677,7 +677,7 @@ symptom-pain-sore-breasts:
 symptom-pain-sore-breasts-severity:
   version: v1
   label:
-    en: Sore Breasts
+    en: Sore breasts
     fr: Seins douloureux
   description:
     en: Breast pain or tenderness.
@@ -860,7 +860,7 @@ symptom-pain-muscle:
 symptom-pain-muscle-severity:
   version: v1
   label:
-    en: Muscle / Joint Pain
+    en: Muscle / joint pain
     fr: Douleurs musculaires / articulaires
   description:
     en: Muscle aches or joint pain (myalgia, arthralgia).
@@ -977,7 +977,7 @@ symptom-dermatological-hair-loss:
 symptom-dermatological-hair-loss-severity:
   version: v1
   label:
-    en: Hair Loss
+    en: Hair loss
     fr: Perte de cheveux
   description:
     en: Noticeable hair loss or thinning.
@@ -1036,7 +1036,7 @@ symptom-dermatological-hair-growth:
 symptom-dermatological-hair-growth-severity:
   version: v1
   label:
-    en: Excess Hair Growth
+    en: Excess hair growth
     fr: Pilosité excessive
   description:
     en: Unusual body or facial hair growth (hirsutism).
@@ -1074,7 +1074,7 @@ symptom-dermatological-hair-growth-severity:
 symptom-dermatological-hair-oily:
   version: v1
   label:
-    en: Oily Hair
+    en: Oily hair
     fr: Cheveux gras
   description:
     en: "Oily hair or scalp. Presence marker for sources that record occurrence only (no grade); use symptom-dermatological-hair-oily-severity when a severity is known."
@@ -1101,7 +1101,7 @@ symptom-dermatological-hair-oily:
 symptom-dermatological-hair-oily-severity:
   version: v1
   label:
-    en: Oily Hair
+    en: Oily hair
     fr: Cheveux gras
   description:
     en: Oily hair or scalp.
@@ -1158,7 +1158,7 @@ symptom-cognitive-focus-difficulty:
 symptom-cognitive-focus-difficulty-severity:
   version: v1
   label:
-    en: Difficulty Concentrating
+    en: Difficulty concentrating
     fr: Difficulté à se concentrer
   description:
     en: Trouble focusing or concentrating on tasks.
@@ -1276,7 +1276,7 @@ symptom-metabolic-water-retention:
 symptom-metabolic-water-retention-severity:
   version: v1
   label:
-    en: Water Retention
+    en: Water retention
     fr: Rétention d'eau
   description:
     en: Fluid retention, swelling, or edema.
