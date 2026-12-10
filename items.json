@@ -2332,7 +2332,7 @@
   "body-skin-dry": {
     "version": "v1",
     "label": {
-      "en": "Dry Skin",
+      "en": "Dry skin",
       "fr": "Peau sèche",
       "de": "Trockene Haut",
       "es": "Piel seca",
@@ -2360,7 +2360,7 @@
   "body-skin-oily": {
     "version": "v1",
     "label": {
-      "en": "Oily Skin",
+      "en": "Oily skin",
       "fr": "Peau grasse",
       "de": "Fettige Haut",
       "es": "Piel grasa",
@@ -2388,7 +2388,7 @@
   "body-skin-glowing": {
     "version": "v1",
     "label": {
-      "en": "Glowing Skin",
+      "en": "Glowing skin",
       "fr": "Peau éclatante",
       "de": "Strahlende Haut",
       "es": "Piel luminosa",
@@ -2416,7 +2416,7 @@
   "body-vulva-mucus-inspect": {
     "version": "v2",
     "label": {
-      "en": "Cervical Fluid Inspect",
+      "en": "Cervical fluid inspect",
       "fr": "Observation de la glaire cervicale",
       "de": "Beobachtung des Zervixschleims",
       "es": "Observación del moco cervical",
@@ -2510,7 +2510,7 @@
   "body-vulva-mucus-inspect-count": {
     "version": "v1",
     "label": {
-      "en": "Cervical Fluid observation count",
+      "en": "Cervical fluid observation count",
       "fr": "Nombre d'observations de glaire",
       "de": "Anzahl Beobachtungen des Zervixschleims",
       "es": "Número de observaciones del moco cervical",
@@ -2536,7 +2536,7 @@
       "code": {
         "system": "https://hds.ngo/fhir/CodeSystem/item",
         "code": "body-vulva-mucus-inspect-count",
-        "display": "Cervical Fluid observation count"
+        "display": "Cervical fluid observation count"
       },
       "value": {
         "kind": "quantity",
@@ -2621,7 +2621,7 @@
     "version": "v1",
     "deprecated": true,
     "label": {
-      "en": "Vulva Wetness when wiping",
+      "en": "Vulva wetness when wiping",
       "fr": "Sensation d'humidité vulvaire à l'essuyage",
       "de": "Feuchtigkeit der Vulva beim Abwischen",
       "es": "Humedad vulvar al limpiarse",
@@ -2931,7 +2931,7 @@
   "body-vulva-bleeding-postpartum": {
     "version": "v1",
     "label": {
-      "en": "Postpartum Bleeding",
+      "en": "Postpartum bleeding",
       "fr": "Saignement du post-partum",
       "de": "Blutung nach der Geburt",
       "es": "Sangrado posparto",
@@ -2970,7 +2970,7 @@
   "body-vulva-bleeding-miscarriage": {
     "version": "v1",
     "label": {
-      "en": "Miscarriage Bleeding",
+      "en": "Miscarriage bleeding",
       "fr": "Saignement de fausse couche",
       "de": "Blutung bei Fehlgeburt",
       "es": "Sangrado por aborto espontáneo",
@@ -2995,7 +2995,7 @@
       "code": {
         "system": "https://hds.ngo/fhir/CodeSystem/item",
         "code": "body-vulva-bleeding-miscarriage",
-        "display": "Miscarriage Bleeding"
+        "display": "Miscarriage bleeding"
       },
       "profiles": {}
     }
@@ -3003,7 +3003,7 @@
   "body-vulva-menstrual-cup": {
     "version": "v1",
     "label": {
-      "en": "Menstrual Cup",
+      "en": "Menstrual cup",
       "fr": "Coupe menstruelle",
       "de": "Menstruationstasse",
       "es": "Copa menstrual",
@@ -3063,7 +3063,7 @@
       "code": {
         "system": "https://hds.ngo/fhir/CodeSystem/item",
         "code": "body-vulva-menstrual-cup",
-        "display": "Menstrual Cup"
+        "display": "Menstrual cup"
       },
       "value": {
         "kind": "coded",
@@ -3639,7 +3639,7 @@
   "body-temperature-basal": {
     "version": "v1",
     "label": {
-      "en": "Basal Body Temperature",
+      "en": "Basal body temperature",
       "fr": "Température basale",
       "de": "Basaltemperatur",
       "es": "Temperatura basal",
@@ -16120,7 +16120,7 @@
   "fertility-cycles-average-length": {
     "version": "v1",
     "label": {
-      "en": "Average Cycle Length",
+      "en": "Average cycle length",
       "fr": "Durée moyenne du cycle",
       "de": "Durchschnittliche Zykluslänge",
       "es": "Duración media del ciclo",
@@ -16164,7 +16164,7 @@
   "fertility-cycles-average-period": {
     "version": "v1",
     "label": {
-      "en": "Average Period Length",
+      "en": "Average period length",
       "fr": "Durée moyenne des règles",
       "de": "Durchschnittliche Periodendauer",
       "es": "Duración media de la regla",
@@ -16248,7 +16248,7 @@
   "fertility-cycles-average-luteal-phase": {
     "version": "v1",
     "label": {
-      "en": "Average Luteal Phase Length",
+      "en": "Average luteal phase length",
       "fr": "Durée moyenne de la phase lutéale",
       "de": "Durchschnittliche Länge der Lutealphase",
       "es": "Duración media de la fase lútea",
@@ -16273,7 +16273,7 @@
       "code": {
         "system": "https://hds.ngo/fhir/CodeSystem/item",
         "code": "fertility-cycles-average-luteal-phase",
-        "display": "Average Luteal Phase Length"
+        "display": "Average luteal phase length"
       },
       "value": {
         "kind": "quantity",
@@ -16381,7 +16381,7 @@
   "fertility-cycles-ovulation": {
     "version": "v1",
     "label": {
-      "en": "Ovulation Day",
+      "en": "Ovulation day",
       "fr": "Jour d'ovulation",
       "de": "Tag des Eisprungs",
       "es": "Día de ovulación",
@@ -16427,7 +16427,7 @@
   "fertility-cycles-start": {
     "version": "v1",
     "label": {
-      "en": "New Cycle",
+      "en": "New cycle",
       "fr": "Nouveau cycle",
       "de": "Neuer Zyklus",
       "es": "Nuevo ciclo",
@@ -16519,7 +16519,7 @@
   "fertility-cycles-fertile-window": {
     "version": "v1",
     "label": {
-      "en": "Fertile Window",
+      "en": "Fertile window",
       "fr": "Fenêtre fertile",
       "de": "Fruchtbares Fenster",
       "es": "Ventana fértil",
@@ -16550,7 +16550,7 @@
       "code": {
         "system": "https://hds.ngo/fhir/CodeSystem/item",
         "code": "fertility-cycles-fertile-window",
-        "display": "Fertile Window"
+        "display": "Fertile window"
       },
       "effective": {
         "from": "span"
@@ -16691,7 +16691,7 @@
   "fertility-ttc-tta": {
     "version": "v1",
     "label": {
-      "en": "Trying to conceive / Avoiding pregnancy",
+      "en": "Trying to conceive / avoiding pregnancy",
       "fr": "Essai de conception / Évitement de grossesse",
       "de": "Schwangerschaft anstreben / vermeiden",
       "es": "Buscando un embarazo / Evitando un embarazo",
@@ -19122,7 +19122,7 @@
   "medication-intake-basic": {
     "version": "v5",
     "label": {
-      "en": "Medication Intake Basic",
+      "en": "Medication intake basic",
       "fr": "Prise de médicament (simple)",
       "de": "Medikamenteneinnahme (einfach)",
       "es": "Toma de medicamento (básica)",
@@ -19708,7 +19708,7 @@
   "medication-intake-coded": {
     "version": "v1",
     "label": {
-      "en": "Medication Intake (coded)",
+      "en": "Medication intake (coded)",
       "fr": "Prise de médicament (codée)",
       "de": "Medikamenteneinnahme (codiert)",
       "es": "Toma de medicamento (codificada)",
@@ -19833,7 +19833,7 @@
   "medication-prescription-coded": {
     "version": "v1",
     "label": {
-      "en": "Medication Prescription (coded)",
+      "en": "Medication prescription (coded)",
       "fr": "Prescription de médicament (codée)",
       "de": "Medikamentenverordnung (codiert)",
       "es": "Prescripción de medicamento (codificada)",
@@ -19954,7 +19954,7 @@
   "medication-prescription-basic": {
     "version": "v2",
     "label": {
-      "en": "Medication Prescription Basic",
+      "en": "Medication prescription basic",
       "fr": "Prescription de médicament (simple)",
       "de": "Medikamentenverordnung (einfach)",
       "es": "Prescripción de medicamento (básica)",
@@ -21091,7 +21091,7 @@
   "profile-display-name": {
     "version": "v1",
     "label": {
-      "en": "Display Name",
+      "en": "Display name",
       "fr": "Nom d'affichage",
       "de": "Anzeigename",
       "es": "Nombre visible",
@@ -21113,7 +21113,7 @@
   },
   "profile-date-of-birth": {
     "label": {
-      "en": "Date of Birth",
+      "en": "Date of birth",
       "fr": "Date de naissance",
       "de": "Geburtsdatum",
       "es": "Fecha de nacimiento",
@@ -21731,7 +21731,7 @@
   "symptom-respiratory-dyspnea": {
     "version": "v1",
     "label": {
-      "en": "Shortness of Breath",
+      "en": "Shortness of breath",
       "fr": "Essoufflement",
       "de": "Atemnot",
       "es": "Falta de aire",
@@ -21787,7 +21787,7 @@
   "symptom-respiratory-dyspnea-severity": {
     "version": "v1",
     "label": {
-      "en": "Shortness of Breath",
+      "en": "Shortness of breath",
       "fr": "Essoufflement",
       "de": "Atemnot",
       "es": "Falta de aire",
@@ -22297,7 +22297,7 @@
   "symptom-respiratory-nasal-congestion": {
     "version": "v1",
     "label": {
-      "en": "Nasal Congestion",
+      "en": "Nasal congestion",
       "fr": "Congestion nasale",
       "de": "Verstopfte Nase",
       "es": "Congestión nasal",
@@ -22353,7 +22353,7 @@
   "symptom-respiratory-nasal-congestion-severity": {
     "version": "v1",
     "label": {
-      "en": "Nasal Congestion",
+      "en": "Nasal congestion",
       "fr": "Congestion nasale",
       "de": "Verstopfte Nase",
       "es": "Congestión nasal",
@@ -22580,7 +22580,7 @@
   "symptom-respiratory-sore-throat": {
     "version": "v1",
     "label": {
-      "en": "Sore Throat",
+      "en": "Sore throat",
       "fr": "Mal de gorge",
       "de": "Halsschmerzen",
       "es": "Dolor de garganta",
@@ -22643,7 +22643,7 @@
   "symptom-respiratory-sore-throat-severity": {
     "version": "v1",
     "label": {
-      "en": "Sore Throat",
+      "en": "Sore throat",
       "fr": "Mal de gorge",
       "de": "Halsschmerzen",
       "es": "Dolor de garganta",
@@ -22877,7 +22877,7 @@
   "symptom-respiratory-rhinorrhea": {
     "version": "v1",
     "label": {
-      "en": "Runny Nose",
+      "en": "Runny nose",
       "fr": "Écoulement nasal",
       "de": "Laufende Nase",
       "es": "Secreción nasal",
@@ -22933,7 +22933,7 @@
   "symptom-respiratory-rhinorrhea-severity": {
     "version": "v1",
     "label": {
-      "en": "Runny Nose",
+      "en": "Runny nose",
       "fr": "Écoulement nasal",
       "de": "Laufende Nase",
       "es": "Secreción nasal",
@@ -23443,7 +23443,7 @@
   "symptom-cardiac-skipped-beat": {
     "version": "v1",
     "label": {
-      "en": "Skipped Heartbeat",
+      "en": "Skipped heartbeat",
       "fr": "Battements manqués",
       "de": "Herzstolpern",
       "es": "Latidos omitidos",
@@ -23499,7 +23499,7 @@
   "symptom-cardiac-skipped-beat-severity": {
     "version": "v1",
     "label": {
-      "en": "Skipped Heartbeat",
+      "en": "Skipped heartbeat",
       "fr": "Battements manqués",
       "de": "Herzstolpern",
       "es": "Latidos omitidos",
@@ -24009,7 +24009,7 @@
   "symptom-thermoregulation-hot-flashes": {
     "version": "v1",
     "label": {
-      "en": "Hot Flashes",
+      "en": "Hot flashes",
       "fr": "Bouffées de chaleur",
       "de": "Hitzewallungen",
       "es": "Sofocos",
@@ -24077,7 +24077,7 @@
   "symptom-thermoregulation-hot-flashes-severity": {
     "version": "v1",
     "label": {
-      "en": "Hot Flashes",
+      "en": "Hot flashes",
       "fr": "Bouffées de chaleur",
       "de": "Hitzewallungen",
       "es": "Sofocos",
@@ -24316,7 +24316,7 @@
   "symptom-thermoregulation-night-sweats": {
     "version": "v1",
     "label": {
-      "en": "Night Sweats",
+      "en": "Night sweats",
       "fr": "Sueurs nocturnes",
       "de": "Nachtschweiss",
       "es": "Sudores nocturnos",
@@ -24372,7 +24372,7 @@
   "symptom-thermoregulation-night-sweats-severity": {
     "version": "v1",
     "label": {
-      "en": "Night Sweats",
+      "en": "Night sweats",
       "fr": "Sueurs nocturnes",
       "de": "Nachtschweiss",
       "es": "Sudores nocturnos",
@@ -24599,7 +24599,7 @@
   "symptom-thermoregulation-excessive-sweating": {
     "version": "v1",
     "label": {
-      "en": "Excessive Sweating",
+      "en": "Excessive sweating",
       "fr": "Transpiration excessive",
       "de": "Übermässiges Schwitzen",
       "es": "Sudoración excesiva",
@@ -24655,7 +24655,7 @@
   "symptom-thermoregulation-excessive-sweating-severity": {
     "version": "v1",
     "label": {
-      "en": "Excessive Sweating",
+      "en": "Excessive sweating",
       "fr": "Transpiration excessive",
       "de": "Übermässiges Schwitzen",
       "es": "Sudoración excesiva",
@@ -24882,7 +24882,7 @@
   "symptom-thermoregulation-cold-extremities": {
     "version": "v1",
     "label": {
-      "en": "Cold Extremities",
+      "en": "Cold extremities",
       "fr": "Extrémités froides",
       "de": "Kalte Hände oder Füsse",
       "es": "Extremidades frías",
@@ -24950,7 +24950,7 @@
   "symptom-thermoregulation-cold-extremities-severity": {
     "version": "v1",
     "label": {
-      "en": "Cold Extremities",
+      "en": "Cold extremities",
       "fr": "Extrémités froides",
       "de": "Kalte Hände oder Füsse",
       "es": "Extremidades frías",
@@ -25189,7 +25189,7 @@
   "symptom-vision-blurred-vision": {
     "version": "v1",
     "label": {
-      "en": "Blurred Vision",
+      "en": "Blurred vision",
       "fr": "Vision floue",
       "de": "Verschwommenes Sehen",
       "es": "Visión borrosa",
@@ -25252,7 +25252,7 @@
   "symptom-vision-blurred-vision-severity": {
     "version": "v1",
     "label": {
-      "en": "Blurred Vision",
+      "en": "Blurred vision",
       "fr": "Vision floue",
       "de": "Verschwommenes Sehen",
       "es": "Visión borrosa",
@@ -25486,7 +25486,7 @@
   "symptom-vision-visual-disturbance": {
     "version": "v1",
     "label": {
-      "en": "Visual Disturbance",
+      "en": "Visual disturbance",
       "fr": "Troubles visuels",
       "de": "Sehstörung",
       "es": "Alteraciones visuales",
@@ -25542,7 +25542,7 @@
   "symptom-vision-visual-disturbance-severity": {
     "version": "v1",
     "label": {
-      "en": "Visual Disturbance",
+      "en": "Visual disturbance",
       "fr": "Troubles visuels",
       "de": "Sehstörung",
       "es": "Alteraciones visuales",
@@ -25769,7 +25769,7 @@
   "symptom-vision-hearing-difficulty": {
     "version": "v1",
     "label": {
-      "en": "Hearing Difficulty",
+      "en": "Hearing difficulty",
       "fr": "Difficulté auditive",
       "de": "Hörprobleme",
       "es": "Dificultad auditiva",
@@ -25825,7 +25825,7 @@
   "symptom-vision-hearing-difficulty-severity": {
     "version": "v1",
     "label": {
-      "en": "Hearing Difficulty",
+      "en": "Hearing difficulty",
       "fr": "Difficulté auditive",
       "de": "Hörprobleme",
       "es": "Dificultad auditiva",
@@ -26052,7 +26052,7 @@
   "symptom-hydration-excessive-thirst": {
     "version": "v1",
     "label": {
-      "en": "Excessive Thirst",
+      "en": "Excessive thirst",
       "fr": "Soif excessive",
       "de": "Übermässiger Durst",
       "es": "Sed excesiva",
@@ -26108,7 +26108,7 @@
   "symptom-hydration-excessive-thirst-severity": {
     "version": "v1",
     "label": {
-      "en": "Excessive Thirst",
+      "en": "Excessive thirst",
       "fr": "Soif excessive",
       "de": "Übermässiger Durst",
       "es": "Sed excesiva",
@@ -26335,7 +26335,7 @@
   "symptom-hydration-frequent-urination": {
     "version": "v1",
     "label": {
-      "en": "Frequent Urination",
+      "en": "Frequent urination",
       "fr": "Mictions fréquentes",
       "de": "Häufiges Wasserlassen",
       "es": "Micción frecuente",
@@ -26391,7 +26391,7 @@
   "symptom-hydration-frequent-urination-severity": {
     "version": "v1",
     "label": {
-      "en": "Frequent Urination",
+      "en": "Frequent urination",
       "fr": "Mictions fréquentes",
       "de": "Häufiges Wasserlassen",
       "es": "Micción frecuente",
@@ -26901,7 +26901,7 @@
   "symptom-bleeding-bleeding-gums": {
     "version": "v1",
     "label": {
-      "en": "Bleeding Gums",
+      "en": "Bleeding gums",
       "fr": "Saignement des gencives",
       "de": "Zahnfleischbluten",
       "es": "Sangrado de encías",
@@ -26957,7 +26957,7 @@
   "symptom-bleeding-bleeding-gums-severity": {
     "version": "v1",
     "label": {
-      "en": "Bleeding Gums",
+      "en": "Bleeding gums",
       "fr": "Saignement des gencives",
       "de": "Zahnfleischbluten",
       "es": "Sangrado de encías",
@@ -27184,7 +27184,7 @@
   "symptom-bleeding-easy-bruising": {
     "version": "v1",
     "label": {
-      "en": "Easy Bruising",
+      "en": "Easy bruising",
       "fr": "Ecchymoses faciles",
       "de": "Neigung zu Blutergüssen",
       "es": "Moretones con facilidad",
@@ -27240,7 +27240,7 @@
   "symptom-bleeding-easy-bruising-severity": {
     "version": "v1",
     "label": {
-      "en": "Easy Bruising",
+      "en": "Easy bruising",
       "fr": "Ecchymoses faciles",
       "de": "Neigung zu Blutergüssen",
       "es": "Moretones con facilidad",
@@ -27467,7 +27467,7 @@
   "symptom-neurological-paresthesia": {
     "version": "v1",
     "label": {
-      "en": "Tingling / Numbness",
+      "en": "Tingling / numbness",
       "fr": "Fourmillements / engourdissements",
       "de": "Kribbeln / Taubheitsgefühl",
       "es": "Hormigueo / Entumecimiento",
@@ -27530,7 +27530,7 @@
   "symptom-neurological-paresthesia-severity": {
     "version": "v1",
     "label": {
-      "en": "Tingling / Numbness",
+      "en": "Tingling / numbness",
       "fr": "Fourmillements / engourdissements",
       "de": "Kribbeln / Taubheitsgefühl",
       "es": "Hormigueo / Entumecimiento",
@@ -28047,7 +28047,7 @@
   "symptom-neurological-restless-legs": {
     "version": "v1",
     "label": {
-      "en": "Restless Legs",
+      "en": "Restless legs",
       "fr": "Jambes sans repos",
       "de": "Unruhige Beine",
       "es": "Piernas inquietas",
@@ -28103,7 +28103,7 @@
   "symptom-neurological-restless-legs-severity": {
     "version": "v1",
     "label": {
-      "en": "Restless Legs",
+      "en": "Restless legs",
       "fr": "Jambes sans repos",
       "de": "Unruhige Beine",
       "es": "Piernas inquietas",
@@ -28330,7 +28330,7 @@
   "symptom-neurological-twitching": {
     "version": "v1",
     "label": {
-      "en": "Muscle Twitching",
+      "en": "Muscle twitching",
       "fr": "Spasmes musculaires",
       "de": "Muskelzucken",
       "es": "Contracciones musculares involuntarias",
@@ -28386,7 +28386,7 @@
   "symptom-neurological-twitching-severity": {
     "version": "v1",
     "label": {
-      "en": "Muscle Twitching",
+      "en": "Muscle twitching",
       "fr": "Spasmes musculaires",
       "de": "Muskelzucken",
       "es": "Contracciones musculares involuntarias",
@@ -32244,7 +32244,7 @@
   "symptom-pain-sore-breasts-severity": {
     "version": "v1",
     "label": {
-      "en": "Sore Breasts",
+      "en": "Sore breasts",
       "fr": "Seins douloureux",
       "de": "Schmerzende Brüste",
       "es": "Dolor en los pechos",
@@ -33112,7 +33112,7 @@
   "symptom-pain-muscle-severity": {
     "version": "v1",
     "label": {
-      "en": "Muscle / Joint Pain",
+      "en": "Muscle / joint pain",
       "fr": "Douleurs musculaires / articulaires",
       "de": "Muskel- / Gelenkschmerzen",
       "es": "Dolor muscular / articular",
@@ -33670,7 +33670,7 @@
   "symptom-dermatological-hair-loss-severity": {
     "version": "v1",
     "label": {
-      "en": "Hair Loss",
+      "en": "Hair loss",
       "fr": "Perte de cheveux",
       "de": "Haarausfall",
       "es": "Caída del cabello",
@@ -33955,7 +33955,7 @@
   "symptom-dermatological-hair-growth-severity": {
     "version": "v1",
     "label": {
-      "en": "Excess Hair Growth",
+      "en": "Excess hair growth",
       "fr": "Pilosité excessive",
       "de": "Übermässiger Haarwuchs",
       "es": "Exceso de vello",
@@ -34194,7 +34194,7 @@
   "symptom-dermatological-hair-oily": {
     "version": "v1",
     "label": {
-      "en": "Oily Hair",
+      "en": "Oily hair",
       "fr": "Cheveux gras",
       "de": "Fettiges Haar",
       "es": "Cabello graso",
@@ -34250,7 +34250,7 @@
   "symptom-dermatological-hair-oily-severity": {
     "version": "v1",
     "label": {
-      "en": "Oily Hair",
+      "en": "Oily hair",
       "fr": "Cheveux gras",
       "de": "Fettiges Haar",
       "es": "Cabello graso",
@@ -34523,7 +34523,7 @@
   "symptom-cognitive-focus-difficulty-severity": {
     "version": "v1",
     "label": {
-      "en": "Difficulty Concentrating",
+      "en": "Difficulty concentrating",
       "fr": "Difficulté à se concentrer",
       "de": "Konzentrationsschwierigkeiten",
       "es": "Dificultad para concentrarse",
@@ -35083,7 +35083,7 @@
   "symptom-metabolic-water-retention-severity": {
     "version": "v1",
     "label": {
-      "en": "Water Retention",
+      "en": "Water retention",
       "fr": "Rétention d'eau",
       "de": "Wassereinlagerungen",
       "es": "Retención de líquidos",
@@ -36347,7 +36347,7 @@
   "wellbeing-sex-drive": {
     "version": "v1",
     "label": {
-      "en": "Sex Drive",
+      "en": "Sex drive",
       "fr": "Libido",
       "de": "Libido",
       "es": "Deseo sexual",

@@ -24,7 +24,7 @@
     "suffix": "chat",
     "eventType": "message/hds-chat-v1",
     "label": {
-      "en": "Chat Messages",
+      "en": "Chat messages",
       "fr": "Messages",
       "de": "Chat-Nachrichten",
       "es": "Mensajes de chat",
@@ -45,7 +45,7 @@
     "suffix": "system-out",
     "eventType": "message/system-alert",
     "label": {
-      "en": "System Out (alerts to user)",
+      "en": "System out (alerts to user)",
       "fr": "Système sortant (alertes vers l'utilisateur)",
       "de": "System ausgehend (Meldungen an Sie)",
       "es": "Salida del sistema (alertas al usuario)",
@@ -66,7 +66,7 @@
     "suffix": "system-in",
     "eventType": "message/system-ack",
     "label": {
-      "en": "System In (acknowledgements to requester)",
+      "en": "System in (acknowledgements to requester)",
       "fr": "Système entrant (accusés de réception vers le demandeur)",
       "de": "System eingehend (Empfangsbestätigungen an die anfragende Stelle)",
       "es": "Entrada del sistema (acuses de recibo al solicitante)",
@@ -87,7 +87,7 @@
     "suffix": "webapp-settings",
     "eventType": "settings/hds-react-timeline",
     "label": {
-      "en": "Webapp Settings",
+      "en": "Webapp settings",
       "fr": "Paramètres de l'application",
       "de": "Webapp-Einstellungen",
       "es": "Ajustes de la aplicación web",
@@ -108,7 +108,7 @@
     "suffix": "sync",
     "eventType": "sync-status/bridge",
     "label": {
-      "en": "Sync Status",
+      "en": "Sync status",
       "fr": "État de synchronisation",
       "de": "Synchronisationsstatus",
       "es": "Estado de sincronización",
