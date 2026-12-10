@@ -149,8 +149,8 @@
         {
           "value": "L",
           "label": {
-            "en": "L — Low: dry or damp, no mucus seen (1–2)",
-            "fr": "L — Bas : sec ou humide, pas de glaire visible (1–2)"
+            "en": "L — Low: no mucus, or scant, thick, opaque mucus (1–2)",
+            "fr": "L — Bas : pas de glaire, ou glaire rare, épaisse, opaque (1–2)"
           },
           "vector": {
             "sensation": 0.125,
@@ -163,8 +163,8 @@
         {
           "value": "H",
           "label": {
-            "en": "H — High: moist or wet, mucus not yet clear and slippery (3–6)",
-            "fr": "H — Haut : humide ou mouillé, glaire pas encore claire et glissante (3–6)"
+            "en": "H — High: thinner, cloudy mucus, slight stretch, damp (3–6)",
+            "fr": "H — Haut : glaire plus fine, trouble, peu étirable, humide (3–6)"
           },
           "vector": {
             "sensation": 0.475,
@@ -183,8 +183,8 @@
         {
           "value": "P",
           "label": {
-            "en": "P — Peak: slippery, clear, stretchy (7–8)",
-            "fr": "P — Pic : glissant, clair, étirable (7–8)"
+            "en": "P — Peak: clear, slippery, stretchy, watery mucus (7–8)",
+            "fr": "P — Pic : glaire claire, glissante, étirable, aqueuse (7–8)"
           },
           "vector": {
             "sensation": 0.95,

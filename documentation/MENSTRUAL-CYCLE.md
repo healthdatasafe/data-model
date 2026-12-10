@@ -289,14 +289,19 @@ recorded; they do not derive fertile or infertile days from them.
 and shows **Low, High or Peak** (the Clearblue Fertility Monitor, the device the Marquette Method is taught with; any
 monitor or app that shows the same three levels writes it). `select` on `fertility/monitor-reading-v1`, a string
 `low` | `high` | `peak`, one event per tested day, `time` anywhere on the calendar day, no duration, on
-`fertility-monitor` → `fertility-monitor-reading`. `high` follows the estrogen rise, `peak` the LH surge.
+`fertility-monitor` → `fertility-monitor-reading`. On the Clearblue monitor High follows the estrogen (E3G) rise and
+Peak the LH surge, but the display is also programmed (Peak two days, then High, then Low) and may be entered by hand:
+a reading is not evidence of a hormone event that day.
 
 - **The device's display, kept as shown.** A writer never derives it from hormone values, and a reader derives no
   fertile or infertile day from it.
 - **Not the LH peak day.** A monitor shows Peak on several days of a cycle; `fertility-cycles-lh-peak-day` is one mark
-  per cycle, placed by the person or her app. A `peak` reading never writes that mark by itself. It is not the mucus
-  Peak Day either, nor a mucus level (the `marquette` mucus options `L` / `H` / `P`, below).
-- **Not a test strip, not a quantity.** An LH strip is `fertility-test-opk`; a hormone value is
+  per cycle, placed by the person or her app. A `peak` reading never writes that mark by itself. A cycle can hold
+  several separate Peak runs (monitor reset protocols) or start at Peak: readers assume neither one run per cycle nor a
+  Low before a High. It is not the mucus Peak Day either, nor a mucus level (the `marquette` mucus options `L` / `H` /
+  `P`, below).
+- **Not a test strip, not a quantity.** A single-use test, digital sticks showing high / peak included, is
+  `fertility-test-opk` (0.5 / 1); the daily status of a monitor that follows the cycle is this item. A hormone value is
   `body-urine-hormones-lh` / `-e3g`. A device that gives both the value and a level writes both.
 - **A missed test is not a reading.** When the monitor asked for a test and none was done, no event is written; an
   import keeps the mark in its raw record. A value `missed` would count as a reading in every reader that lists or
@@ -307,13 +312,17 @@ monitor or app that shows the same three levels writes it). `select` on `fertili
 | HDS | HL7 FHIR | Apple HealthKit `HKCategoryValueOvulationTestResult` |
 |---|---|---|
 | `low` | `Observation`, `valueCodeableConcept` (a local code) | `negative` (export) |
-| `high` | same | `estrogenSurge` (export and import) |
-| `peak` | same | `luteinizingHormoneSurge` (export; on import a positive LH test is `fertility-test-opk`) |
+| `high` | same | `estrogenSurge` (export) |
+| `peak` | same | `luteinizingHormoneSurge` (export) |
 | the monitor | `Observation.device` (from `clientData.hdsInstrument`) | `HKDevice` |
 
-HealthKit `indeterminate` has no value here. No LOINC or SNOMED CT concept was found for the reading (LOINC on
-tx.fhir.org, SNOMED CT in snomed-db, 2026-10-28), so the item asserts none and has no `fhir` block (a coded block must
-map every option).
+HealthKit is export only, nearest-match (a monitor repeats Peak and shows High after it by programme, not from a new
+surge). Import is unchanged: every HealthKit ovulation test result, `estrogenSurge` included, is `fertility-test-opk`
+(HealthKit does not say whether a monitor produced it), so the round trip changes item; `indeterminate` has no value
+here. No LOINC or SNOMED CT concept was found for the reading (LOINC on tx.fhir.org, SNOMED CT in snomed-db,
+2026-10-28, for the earlier monitor item), so the item asserts none and has no `fhir` block yet (deferred: local codes
+as on `fertility-test-opk` would do, and the stream then needs `consentOptIn: true`). A fourth level would be a new
+value of the enum; a post-ovulation confirmation (PdG) is another item, never a value here.
 
 **Why a string, and why not Cycle Intelligence's key.** Cycle Intelligence carries its own overlay item
 `fertility-monitor-lh-marquette` (`ratio/generic` 0 / 1 / 2 on `fertility-monitor` → `fertility-monitor-lh-marquette`,
@@ -333,6 +342,10 @@ options, `L`, `H`, `P`, so a chart kept on the levels is stored as charted (`sou
 
 - **Vectors: the centroid of the scale values the level stands for** (the mean, dimension by dimension, of 1–2, of 3–6,
   of 7–8), pinned by test `[CNVV9]`. A level converted to the 1 to 8 scale therefore lands inside its own group.
+- **Labels: the app's own legend** (its CSV export, 2026-12-10: "Low (1-2): thick, scant, opaque, or none", "High
+  (3-6): thinner, cloudy, slight stretch, damp", "Peak (7-8): clear, slippery, stretchy, watery, egg-white"). The app's
+  Low also covers scant, thick, opaque mucus; the L centroid carries no mucus volume, a difference below any conversion
+  threshold.
 - **`produce: false`**: a conversion *to* `marquette` keeps answering 1 to 8. The centroids are not a partition of the
   space (the 3 of the scale is nearer the Low centroid than the High one), so producing levels by distance would
   disagree with the app's grouping. A reader that shows 1 to 8 data as levels uses the grouping, not the engine.

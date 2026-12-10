@@ -18399,18 +18399,18 @@
       "status": "draft"
     },
     "methods[8]/components[0]/options[value=\"L\"]/label": {
-      "en": "L — Low: dry or damp, no mucus seen (1–2)",
-      "text": "L — Niedrig: trocken oder leicht feucht, kein Schleim sichtbar (1–2)",
+      "en": "L — Low: no mucus, or scant, thick, opaque mucus (1–2)",
+      "text": "L — Niedrig: kein Schleim, oder wenig, dicker, trüber Schleim (1–2)",
       "status": "draft"
     },
     "methods[8]/components[0]/options[value=\"H\"]/label": {
-      "en": "H — High: moist or wet, mucus not yet clear and slippery (3–6)",
-      "text": "H — Hoch: feucht oder nass, Schleim noch nicht klar und glitschig (3–6)",
+      "en": "H — High: thinner, cloudy mucus, slight stretch, damp (3–6)",
+      "text": "H — Hoch: dünnerer, trüber Schleim, leicht dehnbar, feucht (3–6)",
       "status": "draft"
     },
     "methods[8]/components[0]/options[value=\"P\"]/label": {
-      "en": "P — Peak: slippery, clear, stretchy (7–8)",
-      "text": "P — Höchst: glitschig, klar, dehnbar (7–8)",
+      "en": "P — Peak: clear, slippery, stretchy, watery mucus (7–8)",
+      "text": "P — Höchst: klarer, glitschiger, dehnbarer, wässriger Schleim (7–8)",
       "status": "draft"
     },
     "methods[9]/name": {

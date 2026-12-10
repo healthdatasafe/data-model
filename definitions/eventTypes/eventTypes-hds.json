@@ -158,7 +158,7 @@
       ]
     },
     "fertility/monitor-reading-v1": {
-      "description": "The daily reading a home fertility monitor shows from a urine test of estrogen (E3G) and LH: low, high (estrogen rise) or peak (LH surge). The device's own display, as shown; not a hormone quantity and not a statement of fertility.",
+      "description": "The daily fertility level a home fertility monitor displays: low, high or peak. The device's own display, as shown; not a hormone quantity and not a statement of fertility.",
       "type": "string",
       "enum": [
         "low",

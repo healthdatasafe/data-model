@@ -1045,9 +1045,15 @@ fertility-monitor-reading:
   devNotes: |-
     The daily reading of a home fertility monitor that tests urine for estrogen (E3G) and LH and shows
     Low, High or Peak (the Clearblue Fertility Monitor; any monitor or app showing the same three levels
-    writes it). `high` follows the estrogen rise, `peak` the LH surge. One event per tested day, `time`
-    anywhere on that calendar day, no duration. The device's display, kept as shown: a writer never
-    derives it from hormone values, and a reader derives no fertile or infertile day from it.
+    writes it). On the Clearblue monitor High follows the estrogen (E3G) rise and Peak the LH surge,
+    but the display is also programmed (Peak two days, then High, then Low) and may be entered by
+    hand: a reading is not evidence of a hormone event that day. A cycle can hold several separate
+    Peak runs (monitor reset protocols) or start at Peak; readers assume neither one run per cycle nor
+    a Low before a High. One event per tested day, `time` anywhere on that calendar day, no duration.
+    The device's display, kept as shown: a writer never derives it from hormone values, and a reader
+    derives no fertile or infertile day from it. A single-use test, digital sticks showing high / peak
+    included, is `fertility-test-opk` (0.5 / 1); the daily status of a monitor that follows the cycle
+    is this item.
     Not the same thing as: a hormone quantity (`body-urine-hormones-lh`, `-e3g`), an LH strip result
     (`fertility-test-opk`), the LH peak day (`fertility-cycles-lh-peak-day`: one mark per cycle; a
     monitor shows Peak on several days, so a `peak` reading never writes that mark by itself), the
@@ -1057,13 +1063,18 @@ fertility-monitor-reading:
     written (FHIR would carry it as `dataAbsentReason`, not as a value); an import keeps it in its raw
     record. The device is not in the value: `clientData.hdsInstrument` (brand, model) names it, and
     `fertility-tracking-method` says which monitor the person uses.
-    HealthKit `HKCategoryValueOvulationTestResult`: `negative` = low, `estrogenSurge` = high,
-    `luteinizingHormoneSurge` = peak on export; on import `estrogenSurge` lands here (a test strip's
-    negative / positive stays `fertility-test-opk`), `indeterminate` has no value here. FHIR: an
-    Observation with a locally coded value and the device as `Observation.device`; no LOINC or SNOMED
-    CT concept for the reading (searched 2026-10-28, not asserted), so no fhir block.
+    HealthKit `HKCategoryValueOvulationTestResult`, export only: low = `negative`, high =
+    `estrogenSurge`, peak = `luteinizingHormoneSurge`. Import is unchanged: every HealthKit ovulation
+    test result, `estrogenSurge` included, is `fertility-test-opk` (HealthKit does not say whether a
+    monitor produced it), so the round trip changes item. The export is nearest-match: a monitor
+    repeats Peak and shows High after it by programme, not from a new surge. FHIR: an Observation with
+    a locally coded value and the device as `Observation.device`; no LOINC or SNOMED CT concept for the
+    reading (searched 2026-10-28 for the earlier monitor item, not asserted). No fhir block yet
+    (deferred; local codes as on `fertility-test-opk` would do, and the stream then needs
+    `consentOptIn: true`).
     A string enum, not `ratio/generic` 0 / 1 / 2: the levels are categories of two hormones, not a
-    proportion. Cycle Intelligence's overlay item `fertility-monitor-lh-marquette` (`ratio/generic`,
+    proportion. A fourth level would be a new value of this enum (a minor release; a reader shows a value
+    it does not know as unknown, never fails on it); a post-ovulation confirmation (PdG) is another item, never a value here. Cycle Intelligence's overlay item `fertility-monitor-lh-marquette` (`ratio/generic`,
     its own stream under `fertility-monitor`, demo accounts) is another key and stream, so its model
     still loads; see documentation/MENSTRUAL-CYCLE.md "Fertility monitor reading".
 fertility-test-opk:
