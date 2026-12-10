@@ -184,16 +184,28 @@ ships.
   `profile-avatar` only, never on `profile` itself (the root also holds the account's name, birth date and sex). One
   per account, reused by every invite, long-lived; deleting it withdraws the picture from every invite and
   relationship. A group's admin mints it once, and the group's app keeps the endpoint in its configuration.
+- **Who mints it:** the personal token, or an access that passes nothing on to the shares it creates. An access
+  with forced streams (accesses migrated from v1 tag permissions) gives its share a server-set
+  `{ "feature": "forcedStreams", "streams" }` entry (open-pryv.io 2.0.0-rc.102 and later), and the share then reads
+  only events also in those streams: none of the profile events in practice. An app access carrying `secretSharing`,
+  `webhooks` or `accessCreation` at `forbidden` passes those on too. Either way the share fails the binding below and
+  every reader refuses it. The minter sees these entries in its own `access-info` before minting. A refused share
+  cannot be repaired by `accesses.update` (the core keeps forced streams); delete it and mint again, since its name
+  is taken until it is deleted. hds-lib's `ensureProfileShare` does all of this and throws when the minter passes
+  entries on.
 - **Carrier:** `requesterMeta.hdsProfile` in the invite, beside `hdsApp`. The offer is copied verbatim, so the
   person's app reads it from the offer through the capability, **before consent**. At accept it mirrors it as
   `content.hdsProfile` on her `consent/accept-cmc` event, so her apps read it **afterwards**. Only invites sent
   after the requester opted in carry it; relationships accepted before it are not updated.
 - **Binding:** before any request, the endpoint must be `https:` and its host must be the counterparty's host or
   `<username>.` + that host; anything else is ignored with no call. Then `access-info` must name the counterparty's
-  username, type `shared`, and permissions exactly `read` on `profile-display-name` and `profile-avatar`; otherwise
-  the endpoint is ignored and not mirrored. The counterparty is the requester the capability read reveals before
-  consent, and `clientData.cmc.counterparty` afterwards. A group member writes `requesterMeta` for the group, so an
-  endpoint that names another account, or a wider access, is never used.
+  username, type `shared`, and permissions exactly `read` on `profile-display-name` and `profile-avatar`, with no
+  feature entry (`forcedStreams` or any other); otherwise the endpoint is ignored and not mirrored. The entries the
+  core adds to every access do not count: `:_system:account` at `none`, and `read` on the access's own
+  `:_audit:access-<id>` stream (present only when audit is on and `selfAudit` is not forbidden). The counterparty is
+  the requester the capability read reveals before consent, and `clientData.cmc.counterparty` afterwards. A group
+  member writes `requesterMeta` for the group, so an endpoint that names another account, or a wider access, is
+  never used.
 - **Reading:** `events.get` on the two streams (not on `profile`, which the access cannot see), the most recent
   event of each. The name is a `contact/display-name` event, cleaned as `requesterName` is (control and format
   characters, 100 code points); an empty result is no name. The picture is a `picture/attached` event (first
