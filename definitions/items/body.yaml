@@ -100,7 +100,7 @@ body-blood-pressure:
 body-temperature-basal:
   version: v1
   label:
-    en: Basal Body Temperature
+    en: Basal body temperature
     fr: Température basale
   description:
     en: Your resting temperature, taken on waking before any activity.

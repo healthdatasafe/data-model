@@ -1,5 +1,31 @@
 # Changelog
 
+## [4.84.0] - 2026-12-10
+
+### Changed: English labels and stream names in sentence case; "Conditions", "Procedures", "Treatments", "Findings" (B-2026-12-09-17)
+
+Minor (labels alone would be a patch, AGENTS.md; stream `name` and FHIR `code.display` change too). No key, id, event
+type, schema, French text or translation changes.
+
+- **Sentence case** for every English item label, stream label and stream `name` that capitalised a non-first word:
+  "Menstrual Cup" → "Menstrual cup", "Average Cycle Length" → "Average cycle length", "Ovulation Day", "New Cycle",
+  "Fertile Window", "Basal Body Temperature", "Physical Activity", the symptom rows ("Hot Flashes", "Sore Throat", …),
+  "Date of Birth", "Display Name", the app-stream names ("Chat messages", "Sync status", "System in / out"), about 90 in
+  all. Proper nouns and acronyms keep their capitals (Health Data Safe, Apple Health, Read Your Body, LH, OPK, HIIT,
+  FEMM). The consent screen, hds-webapp, doctor-dashboard and the MCP showed the two styles side by side.
+- **Plural root names, as their siblings** ("Vaccinations", "Allergies and intolerances"; the French labels were already
+  plural): `condition` "Condition" → "Conditions", `procedure` → "Procedures", `treatment` → "Treatments", `finding` →
+  "Findings".
+- Stream `name` follows its label (the build requires `label.en == name`). `name` is only the name a stream is created
+  with: **existing accounts keep their old stream names**; everything resolves streams by id and shows labels from the
+  pack, so this is cosmetic there.
+- Item FHIR `code.display` copies follow their label (5 items). The `en` source recorded in `definitions/l10n/{de,es,it,
+  pt-BR}.json` follows (all changed entries are drafts; translations untouched).
+- Kept on purpose: "mucus Peak Day" in the average-peak-day description (term of art, [CYC-AVG-PEAK]).
+- Consumers' tests that pin an old English label against the live pack (hds-lib `hdsModel.test.js`: "Date of Birth",
+  "Vulva Mucus Stretch") are updated with this release.
+- Reviewed by a Fable subagent before publish (verdict: publish; its plural and versioning notes applied).
+
 ## [4.83.0] - 2026-12-09
 
 ### Changed: `condition/coded-v1` codes no longer require `hdsId` (plan 133)

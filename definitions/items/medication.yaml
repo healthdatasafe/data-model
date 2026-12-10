@@ -1,7 +1,7 @@
 medication-intake-basic:
   version: v5
   label:
-    en: Medication Intake Basic
+    en: Medication intake basic
     fr: Prise de médicament (simple)
   description:
     en: A medication you took, entered as free text.
@@ -174,7 +174,7 @@ medication-intake-basic:
 medication-intake-coded:
   version: v1
   label:
-    en: Medication Intake (coded)
+    en: Medication intake (coded)
     fr: Prise de médicament (codée)
   description:
     en: A medication you take or took.
@@ -203,7 +203,7 @@ medication-intake-coded:
 medication-prescription-coded:
   version: v1
   label:
-    en: Medication Prescription (coded)
+    en: Medication prescription (coded)
     fr: Prescription de médicament (codée)
   description:
     en: A medication your doctor prescribed, with dose and frequency.
@@ -230,7 +230,7 @@ medication-prescription-coded:
 medication-prescription-basic:
   version: v2
   label:
-    en: Medication Prescription Basic
+    en: Medication prescription basic
     fr: Prescription de médicament (simple)
   description:
     en: A medication your doctor prescribed, entered by its name, with dose and frequency.

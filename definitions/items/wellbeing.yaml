@@ -140,7 +140,7 @@ wellbeing-mood:
 wellbeing-sex-drive:
   version: v1
   label:
-    en: Sex Drive
+    en: Sex drive
     fr: Libido
   description:
     en: Your level of sexual desire.

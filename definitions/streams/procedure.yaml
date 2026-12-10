@@ -1,7 +1,7 @@
 id: procedure
-name: Procedure
+name: Procedures
 label:
-  en: "Procedure"
+  en: "Procedures"
   fr: "Actes médicaux"
 parentId: null
 children:

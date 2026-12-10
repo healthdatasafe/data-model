@@ -1,6 +1,6 @@
 id: finding
-name: Finding
+name: Findings
 label:
-  en: "Finding"
+  en: "Findings"
   fr: "Constatations cliniques"
 parentId: null

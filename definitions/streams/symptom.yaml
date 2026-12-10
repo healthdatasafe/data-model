@@ -38,13 +38,13 @@ children:
       - id: symptom-pain-migraine
         name: Migraine
       - id: symptom-pain-sore-breasts
-        name: Sore Breasts
+        name: Sore breasts
       - id: symptom-pain-backache
         name: Backache
       - id: symptom-pain-pelvic
         name: Pelvic pain
       - id: symptom-pain-muscle
-        name: Muscle / Joint Pain
+        name: Muscle / joint pain
   - id: symptom-neurological
     name: Neurological
     label:
@@ -54,13 +54,13 @@ children:
       - id: symptom-neurological-dizziness
         name: Dizziness
       - id: symptom-neurological-paresthesia
-        name: Tingling / Numbness
+        name: Tingling / numbness
       - id: symptom-neurological-tremor
         name: Tremor
       - id: symptom-neurological-restless-legs
-        name: Restless Legs
+        name: Restless legs
       - id: symptom-neurological-twitching
-        name: Muscle Twitching
+        name: Muscle twitching
   - id: symptom-cognitive
     name: Cognitive
     label:
@@ -68,7 +68,7 @@ children:
       fr: "Cognitifs"
     children:
       - id: symptom-cognitive-focus-difficulty
-        name: Difficulty Concentrating
+        name: Difficulty concentrating
   - id: symptom-dermatological
     name: Dermatological
     label:
@@ -76,11 +76,11 @@ children:
       fr: "Dermatologiques"
     children:
       - id: symptom-dermatological-hair-loss
-        name: Hair Loss
+        name: Hair loss
       - id: symptom-dermatological-hair-growth
-        name: Excess Hair Growth
+        name: Excess hair growth
       - id: symptom-dermatological-hair-oily
-        name: Oily Hair
+        name: Oily hair
       - id: symptom-dermatological-rash
         name: Rash
       - id: symptom-dermatological-hives
@@ -102,7 +102,7 @@ children:
       fr: "Métaboliques"
     children:
       - id: symptom-metabolic-water-retention
-        name: Water Retention
+        name: Water retention
   - id: symptom-general
     name: General
     label:
@@ -122,15 +122,15 @@ children:
       - id: symptom-respiratory-cough
         name: Cough
       - id: symptom-respiratory-dyspnea
-        name: Shortness of Breath
+        name: Shortness of breath
       - id: symptom-respiratory-wheezing
         name: Wheezing
       - id: symptom-respiratory-nasal-congestion
-        name: Nasal Congestion
+        name: Nasal congestion
       - id: symptom-respiratory-sore-throat
-        name: Sore Throat
+        name: Sore throat
       - id: symptom-respiratory-rhinorrhea
-        name: Runny Nose
+        name: Runny nose
   - id: symptom-cardiac
     name: Cardiac
     label:
@@ -140,7 +140,7 @@ children:
       - id: symptom-cardiac-palpitations
         name: Palpitations
       - id: symptom-cardiac-skipped-beat
-        name: Skipped Heartbeat
+        name: Skipped heartbeat
   - id: symptom-thermoregulation
     name: Thermoregulation
     label:
@@ -150,35 +150,35 @@ children:
       - id: symptom-thermoregulation-chills
         name: Chills
       - id: symptom-thermoregulation-hot-flashes
-        name: Hot Flashes
+        name: Hot flashes
       - id: symptom-thermoregulation-night-sweats
-        name: Night Sweats
+        name: Night sweats
       - id: symptom-thermoregulation-excessive-sweating
-        name: Excessive Sweating
+        name: Excessive sweating
       - id: symptom-thermoregulation-cold-extremities
-        name: Cold Extremities
+        name: Cold extremities
   - id: symptom-vision
-    name: Vision & Sensory
+    name: Vision & sensory
     label:
-      en: "Vision & Sensory"
+      en: "Vision & sensory"
       fr: "Vision et sens"
     children:
       - id: symptom-vision-blurred-vision
-        name: Blurred Vision
+        name: Blurred vision
       - id: symptom-vision-visual-disturbance
-        name: Visual Disturbance
+        name: Visual disturbance
       - id: symptom-vision-hearing-difficulty
-        name: Hearing Difficulty
+        name: Hearing difficulty
   - id: symptom-hydration
-    name: Hydration & Urinary
+    name: Hydration & urinary
     label:
-      en: "Hydration & Urinary"
+      en: "Hydration & urinary"
       fr: "Hydratation et voies urinaires"
     children:
       - id: symptom-hydration-excessive-thirst
-        name: Excessive Thirst
+        name: Excessive thirst
       - id: symptom-hydration-frequent-urination
-        name: Frequent Urination
+        name: Frequent urination
   - id: symptom-bleeding
     name: Bleeding
     label:
@@ -188,6 +188,6 @@ children:
       - id: symptom-bleeding-nosebleed
         name: Nosebleed
       - id: symptom-bleeding-bleeding-gums
-        name: Bleeding Gums
+        name: Bleeding gums
       - id: symptom-bleeding-easy-bruising
-        name: Easy Bruising
+        name: Easy bruising

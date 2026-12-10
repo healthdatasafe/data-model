@@ -15,11 +15,11 @@ children:
   - id: profile-ethnicity
     name: Ethnicity
   - id: profile-date-of-birth
-    name: Date of Birth
+    name: Date of birth
   - id: profile-avatar
     name: Avatar
   - id: profile-display-name
-    name: Display Name
+    name: Display name
   - id: profile-location
     name: Location
     label:

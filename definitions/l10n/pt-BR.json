@@ -1,7 +1,7 @@
 {
   "streamsTree.json": {
     "[id=\"activity\"]/label": {
-      "en": "Physical Activity",
+      "en": "Physical activity",
       "text": "Atividade física",
       "status": "draft"
     },
@@ -101,17 +101,17 @@
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-vulva\"]/children[id=\"body-vulva-wetness\"]/label": {
-      "en": "Vulva Wetness",
+      "en": "Vulva wetness",
       "text": "Umidade vulvar",
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-vulva\"]/children[id=\"body-vulva-wetness\"]/children[id=\"body-vulva-wetness-wiping\"]/label": {
-      "en": "Vulva Wetness when wiping",
+      "en": "Vulva wetness when wiping",
       "text": "Umidade vulvar ao se limpar",
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-vulva\"]/children[id=\"body-vulva-wetness\"]/children[id=\"body-vulva-wetness-feeling\"]/label": {
-      "en": "Vulva Wetness Feeling",
+      "en": "Vulva wetness feeling",
       "text": "Sensação de umidade vulvar",
       "status": "draft"
     },
@@ -126,7 +126,7 @@
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-vulva\"]/children[id=\"body-vulva-mucus\"]/children[id=\"body-vulva-mucus-stretch\"]/label": {
-      "en": "Vulva Mucus Stretch",
+      "en": "Vulva mucus stretch",
       "text": "Elasticidade do muco cervical",
       "status": "draft"
     },
@@ -151,7 +151,7 @@
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-urine\"]/children[id=\"body-urine-hormones\"]/label": {
-      "en": "Urine Hormones",
+      "en": "Urine hormones",
       "text": "Hormônios na urina",
       "status": "draft"
     },
@@ -191,7 +191,7 @@
       "status": "draft"
     },
     "[id=\"condition\"]/label": {
-      "en": "Condition",
+      "en": "Conditions",
       "text": "Condições",
       "status": "draft"
     },
@@ -316,7 +316,7 @@
       "status": "draft"
     },
     "[id=\"finding\"]/label": {
-      "en": "Finding",
+      "en": "Findings",
       "text": "Achados",
       "status": "draft"
     },
@@ -436,7 +436,7 @@
       "status": "draft"
     },
     "[id=\"procedure\"]/label": {
-      "en": "Procedure",
+      "en": "Procedures",
       "text": "Procedimentos",
       "status": "draft"
     },
@@ -571,12 +571,12 @@
       "status": "draft"
     },
     "[id=\"symptom\"]/children[id=\"symptom-vision\"]/label": {
-      "en": "Vision & Sensory",
+      "en": "Vision & sensory",
       "text": "Visão e sentidos",
       "status": "draft"
     },
     "[id=\"symptom\"]/children[id=\"symptom-hydration\"]/label": {
-      "en": "Hydration & Urinary",
+      "en": "Hydration & urinary",
       "text": "Hidratação e vias urinárias",
       "status": "draft"
     },
@@ -621,7 +621,7 @@
       "status": "draft"
     },
     "[id=\"treatment\"]/label": {
-      "en": "Treatment",
+      "en": "Treatments",
       "text": "Tratamento",
       "status": "draft"
     },
@@ -1203,7 +1203,7 @@
       "status": "draft"
     },
     "body-skin-dry/label": {
-      "en": "Dry Skin",
+      "en": "Dry skin",
       "text": "Pele seca",
       "status": "draft"
     },
@@ -1213,7 +1213,7 @@
       "status": "draft"
     },
     "body-skin-oily/label": {
-      "en": "Oily Skin",
+      "en": "Oily skin",
       "text": "Pele oleosa",
       "status": "draft"
     },
@@ -1223,7 +1223,7 @@
       "status": "draft"
     },
     "body-skin-glowing/label": {
-      "en": "Glowing Skin",
+      "en": "Glowing skin",
       "text": "Pele radiante",
       "status": "draft"
     },
@@ -1233,7 +1233,7 @@
       "status": "draft"
     },
     "body-vulva-mucus-inspect/label": {
-      "en": "Cervical Fluid Inspect",
+      "en": "Cervical fluid inspect",
       "text": "Observação do muco cervical",
       "status": "draft"
     },
@@ -1243,7 +1243,7 @@
       "status": "draft"
     },
     "body-vulva-mucus-inspect-count/label": {
-      "en": "Cervical Fluid observation count",
+      "en": "Cervical fluid observation count",
       "text": "Número de observações do muco cervical",
       "status": "draft"
     },
@@ -1253,7 +1253,7 @@
       "status": "draft"
     },
     "body-vulva-wetness-wiping/label": {
-      "en": "Vulva Wetness when wiping",
+      "en": "Vulva wetness when wiping",
       "text": "Umidade vulvar ao se limpar",
       "status": "draft"
     },
@@ -1333,7 +1333,7 @@
       "status": "draft"
     },
     "body-vulva-bleeding-postpartum/label": {
-      "en": "Postpartum Bleeding",
+      "en": "Postpartum bleeding",
       "text": "Sangramento pós-parto",
       "status": "draft"
     },
@@ -1343,7 +1343,7 @@
       "status": "draft"
     },
     "body-vulva-bleeding-miscarriage/label": {
-      "en": "Miscarriage Bleeding",
+      "en": "Miscarriage bleeding",
       "text": "Sangramento de aborto espontâneo",
       "status": "draft"
     },
@@ -1353,7 +1353,7 @@
       "status": "draft"
     },
     "body-vulva-menstrual-cup/label": {
-      "en": "Menstrual Cup",
+      "en": "Menstrual cup",
       "text": "Coletor menstrual",
       "status": "draft"
     },
@@ -1518,7 +1518,7 @@
       "status": "draft"
     },
     "body-temperature-basal/label": {
-      "en": "Basal Body Temperature",
+      "en": "Basal body temperature",
       "text": "Temperatura basal",
       "status": "draft"
     },
@@ -4308,7 +4308,7 @@
       "status": "draft"
     },
     "fertility-cycles-average-length/label": {
-      "en": "Average Cycle Length",
+      "en": "Average cycle length",
       "text": "Duração média do ciclo",
       "status": "draft"
     },
@@ -4318,7 +4318,7 @@
       "status": "draft"
     },
     "fertility-cycles-average-period/label": {
-      "en": "Average Period Length",
+      "en": "Average period length",
       "text": "Duração média da menstruação",
       "status": "draft"
     },
@@ -4338,7 +4338,7 @@
       "status": "draft"
     },
     "fertility-cycles-average-luteal-phase/label": {
-      "en": "Average Luteal Phase Length",
+      "en": "Average luteal phase length",
       "text": "Duração média da fase lútea",
       "status": "draft"
     },
@@ -4373,7 +4373,7 @@
       "status": "draft"
     },
     "fertility-cycles-ovulation/label": {
-      "en": "Ovulation Day",
+      "en": "Ovulation day",
       "text": "Dia da ovulação",
       "status": "draft"
     },
@@ -4383,7 +4383,7 @@
       "status": "draft"
     },
     "fertility-cycles-start/label": {
-      "en": "New Cycle",
+      "en": "New cycle",
       "text": "Novo ciclo",
       "status": "draft"
     },
@@ -4403,7 +4403,7 @@
       "status": "draft"
     },
     "fertility-cycles-fertile-window/label": {
-      "en": "Fertile Window",
+      "en": "Fertile window",
       "text": "Janela fértil",
       "status": "draft"
     },
@@ -4453,7 +4453,7 @@
       "status": "draft"
     },
     "fertility-ttc-tta/label": {
-      "en": "Trying to conceive / Avoiding pregnancy",
+      "en": "Trying to conceive / avoiding pregnancy",
       "text": "Tentando engravidar / Evitando a gravidez",
       "status": "draft"
     },
@@ -5148,7 +5148,7 @@
       "status": "draft"
     },
     "medication-intake-basic/label": {
-      "en": "Medication Intake Basic",
+      "en": "Medication intake basic",
       "text": "Tomada de medicamento (simples)",
       "status": "draft"
     },
@@ -5358,7 +5358,7 @@
       "status": "draft"
     },
     "medication-intake-coded/label": {
-      "en": "Medication Intake (coded)",
+      "en": "Medication intake (coded)",
       "text": "Tomada de medicamento (codificada)",
       "status": "draft"
     },
@@ -5368,7 +5368,7 @@
       "status": "draft"
     },
     "medication-prescription-coded/label": {
-      "en": "Medication Prescription (coded)",
+      "en": "Medication prescription (coded)",
       "text": "Prescrição de medicamento (codificada)",
       "status": "draft"
     },
@@ -5378,7 +5378,7 @@
       "status": "draft"
     },
     "medication-prescription-basic/label": {
-      "en": "Medication Prescription Basic",
+      "en": "Medication prescription basic",
       "text": "Prescrição de medicamento (simples)",
       "status": "draft"
     },
@@ -5813,7 +5813,7 @@
       "status": "draft"
     },
     "profile-display-name/label": {
-      "en": "Display Name",
+      "en": "Display name",
       "text": "Nome de exibição",
       "status": "draft"
     },
@@ -5823,7 +5823,7 @@
       "status": "draft"
     },
     "profile-date-of-birth/label": {
-      "en": "Date of Birth",
+      "en": "Date of birth",
       "text": "Data de nascimento",
       "status": "draft"
     },
@@ -5993,7 +5993,7 @@
       "status": "draft"
     },
     "symptom-respiratory-dyspnea/label": {
-      "en": "Shortness of Breath",
+      "en": "Shortness of breath",
       "text": "Falta de ar",
       "status": "draft"
     },
@@ -6003,7 +6003,7 @@
       "status": "draft"
     },
     "symptom-respiratory-dyspnea-severity/label": {
-      "en": "Shortness of Breath",
+      "en": "Shortness of breath",
       "text": "Falta de ar",
       "status": "draft"
     },
@@ -6083,7 +6083,7 @@
       "status": "draft"
     },
     "symptom-respiratory-nasal-congestion/label": {
-      "en": "Nasal Congestion",
+      "en": "Nasal congestion",
       "text": "Congestão nasal",
       "status": "draft"
     },
@@ -6093,7 +6093,7 @@
       "status": "draft"
     },
     "symptom-respiratory-nasal-congestion-severity/label": {
-      "en": "Nasal Congestion",
+      "en": "Nasal congestion",
       "text": "Congestão nasal",
       "status": "draft"
     },
@@ -6128,7 +6128,7 @@
       "status": "draft"
     },
     "symptom-respiratory-sore-throat/label": {
-      "en": "Sore Throat",
+      "en": "Sore throat",
       "text": "Dor de garganta",
       "status": "draft"
     },
@@ -6138,7 +6138,7 @@
       "status": "draft"
     },
     "symptom-respiratory-sore-throat-severity/label": {
-      "en": "Sore Throat",
+      "en": "Sore throat",
       "text": "Dor de garganta",
       "status": "draft"
     },
@@ -6173,7 +6173,7 @@
       "status": "draft"
     },
     "symptom-respiratory-rhinorrhea/label": {
-      "en": "Runny Nose",
+      "en": "Runny nose",
       "text": "Coriza",
       "status": "draft"
     },
@@ -6183,7 +6183,7 @@
       "status": "draft"
     },
     "symptom-respiratory-rhinorrhea-severity/label": {
-      "en": "Runny Nose",
+      "en": "Runny nose",
       "text": "Coriza",
       "status": "draft"
     },
@@ -6263,7 +6263,7 @@
       "status": "draft"
     },
     "symptom-cardiac-skipped-beat/label": {
-      "en": "Skipped Heartbeat",
+      "en": "Skipped heartbeat",
       "text": "Batimento cardíaco falhado",
       "status": "draft"
     },
@@ -6273,7 +6273,7 @@
       "status": "draft"
     },
     "symptom-cardiac-skipped-beat-severity/label": {
-      "en": "Skipped Heartbeat",
+      "en": "Skipped heartbeat",
       "text": "Batimento cardíaco falhado",
       "status": "draft"
     },
@@ -6353,7 +6353,7 @@
       "status": "draft"
     },
     "symptom-thermoregulation-hot-flashes/label": {
-      "en": "Hot Flashes",
+      "en": "Hot flashes",
       "text": "Ondas de calor",
       "status": "draft"
     },
@@ -6363,7 +6363,7 @@
       "status": "draft"
     },
     "symptom-thermoregulation-hot-flashes-severity/label": {
-      "en": "Hot Flashes",
+      "en": "Hot flashes",
       "text": "Ondas de calor",
       "status": "draft"
     },
@@ -6398,7 +6398,7 @@
       "status": "draft"
     },
     "symptom-thermoregulation-night-sweats/label": {
-      "en": "Night Sweats",
+      "en": "Night sweats",
       "text": "Suores noturnos",
       "status": "draft"
     },
@@ -6408,7 +6408,7 @@
       "status": "draft"
     },
     "symptom-thermoregulation-night-sweats-severity/label": {
-      "en": "Night Sweats",
+      "en": "Night sweats",
       "text": "Suores noturnos",
       "status": "draft"
     },
@@ -6443,7 +6443,7 @@
       "status": "draft"
     },
     "symptom-thermoregulation-excessive-sweating/label": {
-      "en": "Excessive Sweating",
+      "en": "Excessive sweating",
       "text": "Suor excessivo",
       "status": "draft"
     },
@@ -6453,7 +6453,7 @@
       "status": "draft"
     },
     "symptom-thermoregulation-excessive-sweating-severity/label": {
-      "en": "Excessive Sweating",
+      "en": "Excessive sweating",
       "text": "Suor excessivo",
       "status": "draft"
     },
@@ -6488,7 +6488,7 @@
       "status": "draft"
     },
     "symptom-thermoregulation-cold-extremities/label": {
-      "en": "Cold Extremities",
+      "en": "Cold extremities",
       "text": "Extremidades frias",
       "status": "draft"
     },
@@ -6498,7 +6498,7 @@
       "status": "draft"
     },
     "symptom-thermoregulation-cold-extremities-severity/label": {
-      "en": "Cold Extremities",
+      "en": "Cold extremities",
       "text": "Extremidades frias",
       "status": "draft"
     },
@@ -6533,7 +6533,7 @@
       "status": "draft"
     },
     "symptom-vision-blurred-vision/label": {
-      "en": "Blurred Vision",
+      "en": "Blurred vision",
       "text": "Visão embaçada",
       "status": "draft"
     },
@@ -6543,7 +6543,7 @@
       "status": "draft"
     },
     "symptom-vision-blurred-vision-severity/label": {
-      "en": "Blurred Vision",
+      "en": "Blurred vision",
       "text": "Visão embaçada",
       "status": "draft"
     },
@@ -6578,7 +6578,7 @@
       "status": "draft"
     },
     "symptom-vision-visual-disturbance/label": {
-      "en": "Visual Disturbance",
+      "en": "Visual disturbance",
       "text": "Alterações visuais",
       "status": "draft"
     },
@@ -6588,7 +6588,7 @@
       "status": "draft"
     },
     "symptom-vision-visual-disturbance-severity/label": {
-      "en": "Visual Disturbance",
+      "en": "Visual disturbance",
       "text": "Alterações visuais",
       "status": "draft"
     },
@@ -6623,7 +6623,7 @@
       "status": "draft"
     },
     "symptom-vision-hearing-difficulty/label": {
-      "en": "Hearing Difficulty",
+      "en": "Hearing difficulty",
       "text": "Dificuldade para ouvir",
       "status": "draft"
     },
@@ -6633,7 +6633,7 @@
       "status": "draft"
     },
     "symptom-vision-hearing-difficulty-severity/label": {
-      "en": "Hearing Difficulty",
+      "en": "Hearing difficulty",
       "text": "Dificuldade para ouvir",
       "status": "draft"
     },
@@ -6668,7 +6668,7 @@
       "status": "draft"
     },
     "symptom-hydration-excessive-thirst/label": {
-      "en": "Excessive Thirst",
+      "en": "Excessive thirst",
       "text": "Sede excessiva",
       "status": "draft"
     },
@@ -6678,7 +6678,7 @@
       "status": "draft"
     },
     "symptom-hydration-excessive-thirst-severity/label": {
-      "en": "Excessive Thirst",
+      "en": "Excessive thirst",
       "text": "Sede excessiva",
       "status": "draft"
     },
@@ -6713,7 +6713,7 @@
       "status": "draft"
     },
     "symptom-hydration-frequent-urination/label": {
-      "en": "Frequent Urination",
+      "en": "Frequent urination",
       "text": "Micção frequente",
       "status": "draft"
     },
@@ -6723,7 +6723,7 @@
       "status": "draft"
     },
     "symptom-hydration-frequent-urination-severity/label": {
-      "en": "Frequent Urination",
+      "en": "Frequent urination",
       "text": "Micção frequente",
       "status": "draft"
     },
@@ -6803,7 +6803,7 @@
       "status": "draft"
     },
     "symptom-bleeding-bleeding-gums/label": {
-      "en": "Bleeding Gums",
+      "en": "Bleeding gums",
       "text": "Sangramento nas gengivas",
       "status": "draft"
     },
@@ -6813,7 +6813,7 @@
       "status": "draft"
     },
     "symptom-bleeding-bleeding-gums-severity/label": {
-      "en": "Bleeding Gums",
+      "en": "Bleeding gums",
       "text": "Sangramento nas gengivas",
       "status": "draft"
     },
@@ -6848,7 +6848,7 @@
       "status": "draft"
     },
     "symptom-bleeding-easy-bruising/label": {
-      "en": "Easy Bruising",
+      "en": "Easy bruising",
       "text": "Tendência a hematomas",
       "status": "draft"
     },
@@ -6858,7 +6858,7 @@
       "status": "draft"
     },
     "symptom-bleeding-easy-bruising-severity/label": {
-      "en": "Easy Bruising",
+      "en": "Easy bruising",
       "text": "Tendência a hematomas",
       "status": "draft"
     },
@@ -6893,7 +6893,7 @@
       "status": "draft"
     },
     "symptom-neurological-paresthesia/label": {
-      "en": "Tingling / Numbness",
+      "en": "Tingling / numbness",
       "text": "Formigamento / dormência",
       "status": "draft"
     },
@@ -6903,7 +6903,7 @@
       "status": "draft"
     },
     "symptom-neurological-paresthesia-severity/label": {
-      "en": "Tingling / Numbness",
+      "en": "Tingling / numbness",
       "text": "Formigamento / dormência",
       "status": "draft"
     },
@@ -6983,7 +6983,7 @@
       "status": "draft"
     },
     "symptom-neurological-restless-legs/label": {
-      "en": "Restless Legs",
+      "en": "Restless legs",
       "text": "Pernas inquietas",
       "status": "draft"
     },
@@ -6993,7 +6993,7 @@
       "status": "draft"
     },
     "symptom-neurological-restless-legs-severity/label": {
-      "en": "Restless Legs",
+      "en": "Restless legs",
       "text": "Pernas inquietas",
       "status": "draft"
     },
@@ -7028,7 +7028,7 @@
       "status": "draft"
     },
     "symptom-neurological-twitching/label": {
-      "en": "Muscle Twitching",
+      "en": "Muscle twitching",
       "text": "Espasmos musculares",
       "status": "draft"
     },
@@ -7038,7 +7038,7 @@
       "status": "draft"
     },
     "symptom-neurological-twitching-severity/label": {
-      "en": "Muscle Twitching",
+      "en": "Muscle twitching",
       "text": "Espasmos musculares",
       "status": "draft"
     },
@@ -7533,7 +7533,7 @@
       "status": "draft"
     },
     "symptom-pain-sore-breasts-severity/label": {
-      "en": "Sore Breasts",
+      "en": "Sore breasts",
       "text": "Mamas doloridas",
       "status": "draft"
     },
@@ -7648,7 +7648,7 @@
       "status": "draft"
     },
     "symptom-pain-muscle-severity/label": {
-      "en": "Muscle / Joint Pain",
+      "en": "Muscle / joint pain",
       "text": "Dor muscular / articular",
       "status": "draft"
     },
@@ -7718,7 +7718,7 @@
       "status": "draft"
     },
     "symptom-dermatological-hair-loss-severity/label": {
-      "en": "Hair Loss",
+      "en": "Hair loss",
       "text": "Queda de cabelo",
       "status": "draft"
     },
@@ -7753,7 +7753,7 @@
       "status": "draft"
     },
     "symptom-dermatological-hair-growth-severity/label": {
-      "en": "Excess Hair Growth",
+      "en": "Excess hair growth",
       "text": "Crescimento excessivo de pelos",
       "status": "draft"
     },
@@ -7788,7 +7788,7 @@
       "status": "draft"
     },
     "symptom-dermatological-hair-oily/label": {
-      "en": "Oily Hair",
+      "en": "Oily hair",
       "text": "Cabelo oleoso",
       "status": "draft"
     },
@@ -7798,7 +7798,7 @@
       "status": "draft"
     },
     "symptom-dermatological-hair-oily-severity/label": {
-      "en": "Oily Hair",
+      "en": "Oily hair",
       "text": "Cabelo oleoso",
       "status": "draft"
     },
@@ -7833,7 +7833,7 @@
       "status": "draft"
     },
     "symptom-cognitive-focus-difficulty-severity/label": {
-      "en": "Difficulty Concentrating",
+      "en": "Difficulty concentrating",
       "text": "Dificuldade de concentração",
       "status": "draft"
     },
@@ -7903,7 +7903,7 @@
       "status": "draft"
     },
     "symptom-metabolic-water-retention-severity/label": {
-      "en": "Water Retention",
+      "en": "Water retention",
       "text": "Retenção de líquidos",
       "status": "draft"
     },
@@ -8203,7 +8203,7 @@
       "status": "draft"
     },
     "wellbeing-sex-drive/label": {
-      "en": "Sex Drive",
+      "en": "Sex drive",
       "text": "Libido",
       "status": "draft"
     },
@@ -19980,7 +19980,7 @@
       "status": "draft"
     },
     "chat/label": {
-      "en": "Chat Messages",
+      "en": "Chat messages",
       "text": "Mensagens de chat",
       "status": "draft"
     },
@@ -19990,7 +19990,7 @@
       "status": "draft"
     },
     "system-out/label": {
-      "en": "System Out (alerts to user)",
+      "en": "System out (alerts to user)",
       "text": "Saída do sistema (alertas para o usuário)",
       "status": "draft"
     },
@@ -20000,7 +20000,7 @@
       "status": "draft"
     },
     "system-in/label": {
-      "en": "System In (acknowledgements to requester)",
+      "en": "System in (acknowledgements to requester)",
       "text": "Entrada do sistema (confirmações de recebimento para o solicitante)",
       "status": "draft"
     },
@@ -20010,7 +20010,7 @@
       "status": "draft"
     },
     "webapp-settings/label": {
-      "en": "Webapp Settings",
+      "en": "Webapp settings",
       "text": "Configurações do aplicativo web",
       "status": "draft"
     },
@@ -20020,7 +20020,7 @@
       "status": "draft"
     },
     "sync/label": {
-      "en": "Sync Status",
+      "en": "Sync status",
       "text": "Status da sincronização",
       "status": "draft"
     },

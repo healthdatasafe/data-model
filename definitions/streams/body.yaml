@@ -9,11 +9,11 @@ description:
 parentId: null
 children:
   - id: body-height
-    name: Body Height
+    name: Body height
   - id: body-weight
-    name: Body Weight
+    name: Body weight
   - id: body-blood-pressure
-    name: Blood Pressure
+    name: Blood pressure
   # NOTE: body-blood-pressure above is a VITAL SIGN and a sibling of body-blood — not a
   # child of it, despite the shared prefix. Nothing resolves by prefix (D3 walk-up and
   # authorizations use this tree), so it is safe; but "all body-blood data" does not cover
@@ -337,20 +337,20 @@ children:
       fr: "Vulve"
     children:
       - id: body-vulva-wetness
-        name: Vulva Wetness
+        name: Vulva wetness
         label:
-          en: "Vulva Wetness"
+          en: "Vulva wetness"
           fr: "Humidité vulvaire"
         children:
           - id: body-vulva-wetness-wiping
-            name: Vulva Wetness when wiping
+            name: Vulva wetness when wiping
             label:
-              en: "Vulva Wetness when wiping"
+              en: "Vulva wetness when wiping"
               fr: "Humidité vulvaire à l'essuyage"
           - id: body-vulva-wetness-feeling
-            name: Vulva Wetness Feeling
+            name: Vulva wetness feeling
             label:
-              en: "Vulva Wetness Feeling"
+              en: "Vulva wetness feeling"
               fr: "Sensation d'humidité vulvaire"
       # Relabelled in plan 133 phase 2 (it was "Vulva Mucus" and "Vulva Mucus Inspect"): the observation and its count
       # share one consent row, which reads "Cervical fluid › Cervical fluid observations". `consentOptIn` as every
@@ -368,18 +368,18 @@ children:
               fr: "Observations de la glaire cervicale"
             consentOptIn: true
           - id: body-vulva-mucus-stretch
-            name: Vulva Mucus Stretch
+            name: Vulva mucus stretch
             label:
-              en: "Vulva Mucus Stretch"
+              en: "Vulva mucus stretch"
               fr: "Filance de la glaire cervicale"
       - id: body-vulva-cervix-position
-        name: Cervical Position
+        name: Cervical position
         consentOptIn: true
       # `consentOptIn` (plan 133, FHIR-MAPPING.md § SMART scopes): the grant root of Observation|fertility for the
       # bleeding and its four qualifiers, offered unticked. Its row is labelled "Vaginal bleeding intensity"; the
       # description, shown under the row in every language of the pack, says what else ticking it discloses.
       - id: body-vulva-bleeding
-        name: Vulva Bleeding
+        name: Vulva bleeding
         description:
           en: "Includes brown or dark bleeding, blood clots, bleeding after childbirth and bleeding from a pregnancy loss."
           fr: "Comprend les saignements bruns ou foncés, les caillots, les saignements après un accouchement et ceux d'une perte de grossesse."
@@ -390,11 +390,11 @@ children:
           - id: body-vulva-bleeding-clots
             name: Presence of blood clots
           - id: body-vulva-bleeding-postpartum
-            name: Postpartum Bleeding
+            name: Postpartum bleeding
           - id: body-vulva-bleeding-miscarriage
-            name: Miscarriage Bleeding
+            name: Miscarriage bleeding
       - id: body-vulva-menstrual-cup
-        name: Menstrual Cup
+        name: Menstrual cup
         consentOptIn: true
   - id: body-skin
     name: Skin
@@ -405,29 +405,29 @@ children:
       - id: body-skin-acne
         name: Acne
       - id: body-skin-dry
-        name: Dry Skin
+        name: Dry skin
       - id: body-skin-oily
-        name: Oily Skin
+        name: Oily skin
       - id: body-skin-glowing
-        name: Glowing Skin
+        name: Glowing skin
   - id: body-heart-rate
-    name: Heart Rate
+    name: Heart rate
   - id: body-oxygen-saturation
-    name: Oxygen Saturation
+    name: Oxygen saturation
   # `consentOptIn` (FHIR-MAPPING.md § SMART scopes): a SMART consent offers the stream unticked, since a grant on it
   # also reads the basal fertility readings and their disturbance flags. The description says so under the row.
   - id: body-temperature
-    name: Body Temperature
+    name: Body temperature
     description:
       en: "Includes basal (waking) temperatures recorded for fertility charting, and whether a reading was disturbed."
       fr: "Comprend les températures basales (au réveil) relevées pour le suivi de la fertilité, et si une mesure a été perturbée."
     consentOptIn: true
     children:
       - id: body-temperature-basal
-        name: Basal Body Temperature
+        name: Basal body temperature
         children:
           - id: body-temperature-basal-disturbance
-            name: Basal Temperature Disturbance
+            name: Basal temperature disturbance
   - id: body-urine
     name: Urine
     label:
@@ -435,9 +435,9 @@ children:
       fr: "Urines"
     children:
       - id: body-urine-hormones
-        name: Urine Hormones
+        name: Urine hormones
         label:
-          en: "Urine Hormones"
+          en: "Urine hormones"
           fr: "Hormones urinaires"
         # `consentOptIn` (plan 133): the quantitative urine hormones are fertility tracking readings (LH, E3G, PdG and
         # FSH chart the cycle, hCG says what a pregnancy test says), so each is offered unticked like the two home tests
