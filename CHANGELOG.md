@@ -1,5 +1,19 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation: who may mint the requester's profile share (B-2026-12-09-3)
+
+`documentation/APP-DESCRIPTION.md` § The requester's profile. No reader outcome changes (an extra entry always failed
+"exactly"); no build input changes.
+
+- **Who mints it:** the personal token, or an access that passes nothing on. An access with forced streams
+  (open-pryv.io 2.0.0-rc.102 and later) or `forbidden` restrictions gives the share those entries, and every reader
+  refuses it; the minter sees them in its own `access-info`; a refused share is deleted and minted again
+  (`accesses.update` cannot repair it, and its name is taken until then).
+- **Binding:** "no feature entry (`forcedStreams` or any other)" said explicitly; the core's own entries that do not
+  count are named (`:_system:account` at `none`, `read` on the access's own `:_audit:access-<id>`).
+
 ## [4.84.0] - 2026-12-10
 
 ### Changed: English labels and stream names in sentence case; "Conditions", "Procedures", "Treatments", "Findings" (B-2026-12-09-17)
