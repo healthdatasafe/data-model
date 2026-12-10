@@ -1,9 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [4.85.0] - 2026-12-10
 
-Additive (minor): one item, two streams, one eventType, one converter version. No existing key, stream, option or
-eventType changes; the published converter packs v0 to v3 and `pack-latest.json` are byte-identical.
+Additive (minor): one item, three streams, one eventType, one converter version. No existing key, stream, option or
+eventType changes; the published converter packs v0 to v3 and `pack-latest.json` are byte-identical. Reviewed twice
+by a Fable subagent before publish (first verdict: ship with changes, applied; second: ship with nits, applied).
 
 ### Added: the fertility monitor reading, `fertility-monitor-reading`
 
@@ -45,6 +46,19 @@ the new description and the three levels (drafts). See MENSTRUAL-CYCLE.md § Mar
 - **model-cervical-fluid** owns the method files: `models/marquette/v4.json` is to be copied there
   (`src/definitions/v0/marquette.json`), and its `method-rules.json` needs the category of `L` / `H` / `P` (dry,
   non-peak, peak-type).
+
+### Added: `sync-status-marquette-nfppro`, the Marquette NFP Pro importer's connection status leaf
+
+One new stream, no item, eventType, field or enum change.
+
+- **`sync-status-marquette-nfppro`** ("Marquette NFP Pro connection status"), a `role: context` leaf under
+  `sync-status`, for the Marquette NFP Pro file importer in bridge-cycles-files (catalogue id
+  `bridge-marquette-nfppro`; the leaf is the catalogue id minus `bridge-`, as every other leaf), on the pattern of
+  `sync-status-femm`, `-ryb` and `-cyclefeminin`: its `sync-status/connector-v1` event resolves to the `sync-status`
+  item through the walk-up. Labels: en, fr; de, es, it, pt-BR as drafts.
+- SYNC-STATUS.md: the tree lists the leaf. Tests: `[SYNC-STR-2]`, `[SYNC-STR-3]`, `[SYNC-PACK-1]` include it.
+- Consumers: none needs a code release; the catalogue entry names the leaf in its `statusStreamId` (to add once this
+  pack is published: hds-lib refuses a context stream it does not know), and apps resolve it from the published pack.
 
 ### Documentation: who may mint the requester's profile share (B-2026-12-09-3)
 

@@ -20,6 +20,7 @@ sync-status                     Connected services          ← item `sync-statu
   sync-status-cyclefeminin      cyclefeminin connection status    role: context
   sync-status-healthkit         Apple Health connection status    role: context
   sync-status-ehr-patient-access  Patient portal connection status  role: context
+  sync-status-marquette-nfppro  Marquette NFP Pro connection status  role: context
 ```
 
 `sync-status-ehr-patient-access` is the leaf of bridge-ehr-patient-access (catalogue id

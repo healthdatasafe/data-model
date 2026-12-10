@@ -322,7 +322,8 @@ surge). Import is unchanged: every HealthKit ovulation test result, `estrogenSur
 here. No LOINC or SNOMED CT concept was found for the reading (LOINC on tx.fhir.org, SNOMED CT in snomed-db,
 2026-10-28, for the earlier monitor item), so the item asserts none and has no `fhir` block yet (deferred: local codes
 as on `fertility-test-opk` would do, and the stream then needs `consentOptIn: true`). A fourth level would be a new
-value of the enum; a post-ovulation confirmation (PdG) is another item, never a value here.
+value of the enum (a minor release; a reader shows a value it does not know as unknown, never fails on it); a
+post-ovulation confirmation (PdG) is another item, never a value here.
 
 **Why a string, and why not Cycle Intelligence's key.** Cycle Intelligence carries its own overlay item
 `fertility-monitor-lh-marquette` (`ratio/generic` 0 / 1 / 2 on `fertility-monitor` → `fertility-monitor-lh-marquette`,

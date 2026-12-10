@@ -1074,7 +1074,8 @@ fertility-monitor-reading:
     `consentOptIn: true`).
     A string enum, not `ratio/generic` 0 / 1 / 2: the levels are categories of two hormones, not a
     proportion. A fourth level would be a new value of this enum (a minor release; a reader shows a value
-    it does not know as unknown, never fails on it); a post-ovulation confirmation (PdG) is another item, never a value here. Cycle Intelligence's overlay item `fertility-monitor-lh-marquette` (`ratio/generic`,
+    it does not know as unknown, never fails on it); a post-ovulation confirmation (PdG) is another
+    item, never a value here. Cycle Intelligence's overlay item `fertility-monitor-lh-marquette` (`ratio/generic`,
     its own stream under `fertility-monitor`, demo accounts) is another key and stream, so its model
     still loads; see documentation/MENSTRUAL-CYCLE.md "Fertility monitor reading".
 fertility-test-opk:

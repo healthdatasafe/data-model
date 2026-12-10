@@ -625,6 +625,11 @@
       "text": "Estado de la conexión con el portal del paciente",
       "status": "draft"
     },
+    "[id=\"sync-status\"]/children[id=\"sync-status-marquette-nfppro\"]/label": {
+      "en": "Marquette NFP Pro connection status",
+      "text": "Estado de la conexión con Marquette NFP Pro",
+      "status": "draft"
+    },
     "[id=\"treatment\"]/label": {
       "en": "Treatments",
       "text": "Tratamientos",
