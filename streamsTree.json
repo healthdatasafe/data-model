@@ -1516,12 +1516,12 @@
       "pt-BR": "Fertilidade"
     },
     "description": {
-      "en": "Your menstrual cycles, fertile days and ovulation, your sexual activity and any protection used, whether you are trying to conceive or to avoid a pregnancy, ovulation and pregnancy tests, and your pregnancies and births, including miscarriages and abortions.",
-      "fr": "Vos cycles menstruels, jours fertiles et ovulation, votre activité sexuelle et la protection utilisée, votre intention de concevoir ou d'éviter une grossesse, les tests d'ovulation et de grossesse, et vos grossesses et accouchements, y compris les fausses couches et les interruptions de grossesse.",
-      "de": "Ihre Menstruationszyklen, fruchtbaren Tage und Ihr Eisprung, Ihre sexuelle Aktivität und ein eventuell verwendeter Schutz, ob Sie versuchen, schwanger zu werden oder eine Schwangerschaft zu vermeiden, Ovulations- und Schwangerschaftstests sowie Ihre Schwangerschaften und Geburten, einschliesslich Fehlgeburten und Schwangerschaftsabbrüchen.",
-      "es": "Sus ciclos menstruales, días fértiles y ovulación, su actividad sexual y la protección utilizada, si busca un embarazo o intenta evitarlo, las pruebas de ovulación y de embarazo, y sus embarazos y partos, incluidos los abortos espontáneos y las interrupciones del embarazo.",
-      "it": "I suoi cicli mestruali, i giorni fertili e l'ovulazione, la sua attività sessuale e l'eventuale protezione utilizzata, se sta cercando di concepire o di evitare una gravidanza, i test di ovulazione e di gravidanza, e le sue gravidanze e i suoi parti, compresi aborti spontanei e interruzioni di gravidanza.",
-      "pt-BR": "Seus ciclos menstruais, dias férteis e ovulação, sua atividade sexual e a proteção usada, se você está tentando engravidar ou evitando a gravidez, testes de ovulação e de gravidez, e suas gestações e partos, incluindo abortos espontâneos e abortos induzidos."
+      "en": "Your menstrual cycles, fertile days and ovulation, your sexual activity and any protection used, whether you are trying to conceive or to avoid a pregnancy, fertility monitor readings, ovulation and pregnancy tests, and your pregnancies and births, including miscarriages and abortions.",
+      "fr": "Vos cycles menstruels, jours fertiles et ovulation, votre activité sexuelle et la protection utilisée, votre intention de concevoir ou d'éviter une grossesse, les lectures d'un moniteur de fertilité, les tests d'ovulation et de grossesse, et vos grossesses et accouchements, y compris les fausses couches et les interruptions de grossesse.",
+      "de": "Ihre Menstruationszyklen, fruchtbaren Tage und Ihr Eisprung, Ihre sexuelle Aktivität und ein eventuell verwendeter Schutz, ob Sie versuchen, schwanger zu werden oder eine Schwangerschaft zu vermeiden, die Messwerte eines Fruchtbarkeitsmonitors, Ovulations- und Schwangerschaftstests sowie Ihre Schwangerschaften und Geburten, einschliesslich Fehlgeburten und Schwangerschaftsabbrüchen.",
+      "es": "Sus ciclos menstruales, días fértiles y ovulación, su actividad sexual y la protección utilizada, si busca un embarazo o intenta evitarlo, las lecturas de un monitor de fertilidad, las pruebas de ovulación y de embarazo, y sus embarazos y partos, incluidos los abortos espontáneos y las interrupciones del embarazo.",
+      "it": "I suoi cicli mestruali, i giorni fertili e l'ovulazione, la sua attività sessuale e l'eventuale protezione utilizzata, se sta cercando di concepire o di evitare una gravidanza, le letture di un monitor della fertilità, i test di ovulazione e di gravidanza, e le sue gravidanze e i suoi parti, compresi aborti spontanei e interruzioni di gravidanza.",
+      "pt-BR": "Seus ciclos menstruais, dias férteis e ovulação, sua atividade sexual e a proteção usada, se você está tentando engravidar ou evitando a gravidez, leituras de um monitor de fertilidade, testes de ovulação e de gravidez, e suas gestações e partos, incluindo abortos espontâneos e abortos induzidos."
     },
     "parentId": null,
     "children": [
@@ -1668,6 +1668,26 @@
       {
         "id": "fertility-tracking-method",
         "name": "Fertility-tracking method",
+        "parentId": "fertility"
+      },
+      {
+        "id": "fertility-monitor",
+        "name": "Fertility monitor",
+        "label": {
+          "en": "Fertility monitor",
+          "fr": "Moniteur de fertilité",
+          "de": "Fruchtbarkeitsmonitor",
+          "es": "Monitor de fertilidad",
+          "it": "Monitor della fertilità",
+          "pt-BR": "Monitor de fertilidade"
+        },
+        "children": [
+          {
+            "id": "fertility-monitor-reading",
+            "name": "Fertility monitor reading",
+            "parentId": "fertility-monitor"
+          }
+        ],
         "parentId": "fertility"
       },
       {
@@ -2870,6 +2890,20 @@
           "es": "Estado de la conexión con el portal del paciente",
           "it": "Stato della connessione al portale del paziente",
           "pt-BR": "Status da conexão com o portal do paciente"
+        },
+        "role": "context",
+        "parentId": "sync-status"
+      },
+      {
+        "id": "sync-status-marquette-nfppro",
+        "name": "Marquette NFP Pro connection status",
+        "label": {
+          "en": "Marquette NFP Pro connection status",
+          "fr": "État de la connexion Marquette NFP Pro",
+          "de": "Verbindungsstatus Marquette NFP Pro",
+          "es": "Estado de la conexión con Marquette NFP Pro",
+          "it": "Stato della connessione Marquette NFP Pro",
+          "pt-BR": "Status da conexão com o Marquette NFP Pro"
         },
         "role": "context",
         "parentId": "sync-status"

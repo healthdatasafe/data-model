@@ -1,13 +1,14 @@
 {
   "cervical-fluid": {
-    "latestVersion": "v3",
+    "latestVersion": "v4",
     "versions": [
       "v0",
       "v1",
       "v2",
-      "v3"
+      "v3",
+      "v4"
     ],
-    "updatedAt": "2026-11-27T15:42:23.000Z"
+    "updatedAt": "2026-12-10T14:39:31.000Z"
   },
   "mood": {
     "latestVersion": "v0",

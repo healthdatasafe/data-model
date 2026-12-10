@@ -1,9 +1,9 @@
 {
-  "commit": "d69422bb6c1cb2f7a11c8c9b01d1673727890d55",
-  "commitShort": "d69422b",
+  "commit": "6095f35ba72b2b933af49c94b2657744d53feb41",
+  "commitShort": "6095f35",
   "branch": "main",
-  "buildDate": "2026-12-10T07:05:12Z",
-  "publicationDate": "2026-12-10T07:05:02.336Z",
+  "buildDate": "2026-12-10T14:40:09Z",
+  "publicationDate": "2026-12-10T14:40:00.210Z",
   "files": [
     {
       "title": "Pack items & streams",
@@ -138,6 +138,10 @@
       "file": "converters/cervical-fluid/pack-v3.json"
     },
     {
+      "title": "Converter: cervical-fluid — pack v4",
+      "file": "converters/cervical-fluid/pack-v4.json"
+    },
+    {
       "title": "Converter: cervical-fluid — pack v0 (legacy URL)",
       "file": "converters/cervical-fluid/pack-latest.json"
     },
@@ -198,7 +202,7 @@
       "file": "converters/mood/l10n-pt-BR.json"
     }
   ],
-  "version": "4.84.0",
+  "version": "4.85.0",
   "license": "CC-BY-4.0",
-  "attribution": "HDS Data Model 4.84.0, © Health Data Safe, https://model.datasafe.dev, CC BY 4.0. Third-party code systems excluded: see https://model.datasafe.dev/LICENSE.txt"
+  "attribution": "HDS Data Model 4.85.0, © Health Data Safe, https://model.datasafe.dev, CC BY 4.0. Third-party code systems excluded: see https://model.datasafe.dev/LICENSE.txt"
 }

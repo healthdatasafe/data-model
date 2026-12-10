@@ -16614,7 +16614,7 @@
     "eventType": "activity/plain",
     "type": "checkbox",
     "repeatable": "P1D",
-    "devNotes": "The peak of the luteinizing-hormone surge, as the person (or an app) marks it from urine LH\ntests (`fertility-test-opk`, `body-urine-hormones-lh`) or a fertility monitor. One event per\ncycle, `time` anywhere on that calendar day, no duration. Distinct from the mucus Peak Day\n(`fertility-cycles-peak-day`): the two usually fall a day or two apart and either can be\nrecorded without the other. Added in 3.24.0 (B-2026-10-26-19). A sibling stream, not a child of\n`fertility-cycles-peak-day`, so a permission on one never grants the other. No LOINC or SNOMED\nCT concept found for it (2026-10-28). HealthKit has no peak-day sample:\n`HKCategoryValueOvulationTestResult.luteinizingHormoneSurge` is a per-test result and maps to\n`fertility-test-opk`. FHIR: a locally coded Observation (plan 133: the HDS item coding, no value).",
+    "devNotes": "The peak of the luteinizing-hormone surge, as the person (or an app) marks it from urine LH\ntests (`fertility-test-opk`, `body-urine-hormones-lh`) or a fertility monitor. One event per\ncycle, `time` anywhere on that calendar day, no duration. Distinct from the mucus Peak Day\n(`fertility-cycles-peak-day`): the two usually fall a day or two apart and either can be\nrecorded without the other. Added in 3.24.0 (B-2026-10-26-19). A sibling stream, not a child of\n`fertility-cycles-peak-day`, so a permission on one never grants the other. No LOINC or SNOMED\nCT concept found for it (2026-10-28). HealthKit has no peak-day sample:\n`HKCategoryValueOvulationTestResult.luteinizingHormoneSurge` is a per-test result and maps to\n`fertility-test-opk`. FHIR: a locally coded Observation (plan 133: the HDS item coding, no value).\nA monitor's daily Peak reading is `fertility-monitor-reading`, never this mark.",
     "fhir": {
       "resourceType": "Observation",
       "category": "fertility",
@@ -17981,6 +17981,65 @@
         "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
       }
     }
+  },
+  "fertility-monitor-reading": {
+    "version": "v1",
+    "label": {
+      "en": "Fertility monitor reading",
+      "fr": "Lecture du moniteur de fertilité",
+      "de": "Messwert des Fruchtbarkeitsmonitors",
+      "es": "Lectura del monitor de fertilidad",
+      "it": "Lettura del monitor della fertilità",
+      "pt-BR": "Leitura do monitor de fertilidade"
+    },
+    "description": {
+      "en": "Low, High or Peak, as your fertility monitor shows it.",
+      "fr": "Bas, Haut ou Pic, tel que l'affiche votre moniteur de fertilité.",
+      "de": "Niedrig, Hoch oder Höchst, wie Ihr Fruchtbarkeitsmonitor es anzeigt.",
+      "es": "Bajo, Alto o Pico, tal como lo muestra su monitor de fertilidad.",
+      "it": "Basso, Alto o Picco, come lo mostra il suo monitor della fertilità.",
+      "pt-BR": "Baixo, Alto ou Pico, como mostra o seu monitor de fertilidade."
+    },
+    "streamId": "fertility-monitor-reading",
+    "eventType": "fertility/monitor-reading-v1",
+    "type": "select",
+    "options": [
+      {
+        "value": "low",
+        "label": {
+          "en": "Low",
+          "fr": "Bas",
+          "de": "Niedrig",
+          "es": "Bajo",
+          "it": "Basso",
+          "pt-BR": "Baixo"
+        }
+      },
+      {
+        "value": "high",
+        "label": {
+          "en": "High",
+          "fr": "Haut",
+          "de": "Hoch",
+          "es": "Alto",
+          "it": "Alto",
+          "pt-BR": "Alto"
+        }
+      },
+      {
+        "value": "peak",
+        "label": {
+          "en": "Peak",
+          "fr": "Pic",
+          "de": "Höchst",
+          "es": "Pico",
+          "it": "Picco",
+          "pt-BR": "Pico"
+        }
+      }
+    ],
+    "repeatable": "P1D",
+    "devNotes": "The daily reading of a home fertility monitor that tests urine for estrogen (E3G) and LH and shows\nLow, High or Peak (the Clearblue Fertility Monitor; any monitor or app showing the same three levels\nwrites it). On the Clearblue monitor High follows the estrogen (E3G) rise and Peak the LH surge,\nbut the display is also programmed (Peak two days, then High, then Low) and may be entered by\nhand: a reading is not evidence of a hormone event that day. A cycle can hold several separate\nPeak runs (monitor reset protocols) or start at Peak; readers assume neither one run per cycle nor\na Low before a High. One event per tested day, `time` anywhere on that calendar day, no duration.\nThe device's display, kept as shown: a writer never derives it from hormone values, and a reader\nderives no fertile or infertile day from it. A single-use test, digital sticks showing high / peak\nincluded, is `fertility-test-opk` (0.5 / 1); the daily status of a monitor that follows the cycle\nis this item.\nNot the same thing as: a hormone quantity (`body-urine-hormones-lh`, `-e3g`), an LH strip result\n(`fertility-test-opk`), the LH peak day (`fertility-cycles-lh-peak-day`: one mark per cycle; a\nmonitor shows Peak on several days, so a `peak` reading never writes that mark by itself), the\nmucus Peak Day (`fertility-cycles-peak-day`) or a mucus level (the `marquette` method's L / H / P\noptions of `body-vulva-mucus-inspect`).\nA day the monitor asked for a test and none was done (\"missed\") is not a reading: no event is\nwritten (FHIR would carry it as `dataAbsentReason`, not as a value); an import keeps it in its raw\nrecord. The device is not in the value: `clientData.hdsInstrument` (brand, model) names it, and\n`fertility-tracking-method` says which monitor the person uses.\nHealthKit `HKCategoryValueOvulationTestResult`, export only: low = `negative`, high =\n`estrogenSurge`, peak = `luteinizingHormoneSurge`. Import is unchanged: every HealthKit ovulation\ntest result, `estrogenSurge` included, is `fertility-test-opk` (HealthKit does not say whether a\nmonitor produced it), so the round trip changes item. The export is nearest-match: a monitor\nrepeats Peak and shows High after it by programme, not from a new surge. FHIR: an Observation with\na locally coded value and the device as `Observation.device`; no LOINC or SNOMED CT concept for the\nreading (searched 2026-10-28 for the earlier monitor item, not asserted). No fhir block yet\n(deferred; local codes as on `fertility-test-opk` would do, and the stream then needs\n`consentOptIn: true`).\nA string enum, not `ratio/generic` 0 / 1 / 2: the levels are categories of two hormones, not a\nproportion. A fourth level would be a new value of this enum (a minor release; a reader shows a value\nit does not know as unknown, never fails on it); a post-ovulation confirmation (PdG) is another\nitem, never a value here. Cycle Intelligence's overlay item `fertility-monitor-lh-marquette` (`ratio/generic`,\nits own stream under `fertility-monitor`, demo accounts) is another key and stream, so its model\nstill loads; see documentation/MENSTRUAL-CYCLE.md \"Fertility monitor reading\"."
   },
   "fertility-test-opk": {
     "version": "v1",
