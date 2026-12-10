@@ -1,6 +1,64 @@
 # Changelog
 
-## [Unreleased]
+## [4.85.0] - 2026-12-10
+
+Additive (minor): one item, three streams, one eventType, one converter version. No existing key, stream, option or
+eventType changes; the published converter packs v0 to v3 and `pack-latest.json` are byte-identical. Reviewed twice
+by a Fable subagent before publish (first verdict: ship with changes, applied; second: ship with nits, applied).
+
+### Added: the fertility monitor reading, `fertility-monitor-reading`
+
+The daily Low / High / Peak a home fertility monitor shows (the Clearblue Fertility Monitor; any monitor or app with
+the same three levels), the gap left open in 3.24.0. `select` on the new **`fertility/monitor-reading-v1`** (string
+`low` | `high` | `peak`), `repeatable: P1D`, on the new streams **`fertility-monitor`** → **`fertility-monitor-reading`**
+under `fertility`; the `fertility` consent description now names "fertility monitor readings" (en, fr, de, es, it, pt-BR).
+See MENSTRUAL-CYCLE.md § Fertility monitor reading.
+
+- Not the LH peak day (`fertility-cycles-lh-peak-day`, one mark per cycle: a `peak` reading never writes it by itself),
+  not an LH strip (`fertility-test-opk`), not a hormone value, not a mucus level.
+- **A missed test is no reading**: no event is written, an import keeps it in its raw record.
+- The device is `clientData.hdsInstrument` and `fertility-tracking-method`, never a value or a key.
+- A reading is the device's display (programmed, possibly entered by hand), not a hormone event: a cycle can hold
+  several Peak runs or start at Peak. A single-use test, digital sticks included, stays `fertility-test-opk`.
+- HealthKit `HKCategoryValueOvulationTestResult`, export only: `low` / `high` / `peak` → `negative` / `estrogenSurge` /
+  `luteinizingHormoneSurge`. HealthKit import is unchanged: every ovulation test result, `estrogenSurge` included, is
+  `fertility-test-opk`. No LOINC or SNOMED CT concept, no `fhir` block yet (deferred).
+- **Not Cycle Intelligence's overlay key** `fertility-monitor-lh-marquette` (`ratio/generic` 0 / 1 / 2), deferred in
+  3.24.0 and blocked since on that overlay (B-2026-10-28-5). A different key and stream, so that overlay still loads;
+  `[CYC-2]` now pins that its key and stream stay out of the model. **For consumers** that point at the overlay key
+  (hds-feminine-cycle-ui `monitorItem`, model-cervical-fluid `method-rules.json`, hds-webapp's monitor row): read
+  `fertility-monitor-reading`, string values, `low` < `high` < `peak` in option order. Cycle Intelligence: write the
+  canonical item (`0` → `low`, `1` → `high`, `2` → `peak`).
+
+### Added: cervical-fluid converter v4, Marquette mucus as Low / High / Peak
+
+`converter/v4.yaml` (v3 with `version: v4`) and `models/marquette/v4.json`: the 1 to 8 options unchanged, plus `L`, `H`,
+`P`, the levels the method's own app offers beside the scale (1–2 Low, 3–6 High, 7–8 Peak). Each level's vector is the
+centroid of the scale values it stands for; `produce: false` (a conversion to `marquette` keeps answering 1 to 8) and
+`offer: false` (read from imports, not proposed by pickers). The levels' labels follow the app's own legend (its CSV
+export: Low also covers scant, thick, opaque mucus). The method description names both notations. Every other
+method is unchanged. Test `[CNVV9]`; `pack-v4.json` pinned. de / es / it / pt-BR: the pack-v3 block copied to pack-v4, with
+the new description and the three levels (drafts). See MENSTRUAL-CYCLE.md § Marquette mucus as Low / High / Peak.
+
+- **hds-lib** reads it once `SUPPORTED_CONVERTER_VERSIONS['cervical-fluid']` is `v4` (no other change: it already reads
+  `produce` and `offer`). An older hds-lib keeps reading pack-v3, where `L` / `H` / `P` are unknown source codes: the
+  stored vector still converts.
+- **model-cervical-fluid** owns the method files: `models/marquette/v4.json` is to be copied there
+  (`src/definitions/v0/marquette.json`), and its `method-rules.json` needs the category of `L` / `H` / `P` (dry,
+  non-peak, peak-type).
+
+### Added: `sync-status-marquette-nfppro`, the Marquette NFP Pro importer's connection status leaf
+
+One new stream, no item, eventType, field or enum change.
+
+- **`sync-status-marquette-nfppro`** ("Marquette NFP Pro connection status"), a `role: context` leaf under
+  `sync-status`, for the Marquette NFP Pro file importer in bridge-cycles-files (catalogue id
+  `bridge-marquette-nfppro`; the leaf is the catalogue id minus `bridge-`, as every other leaf), on the pattern of
+  `sync-status-femm`, `-ryb` and `-cyclefeminin`: its `sync-status/connector-v1` event resolves to the `sync-status`
+  item through the walk-up. Labels: en, fr; de, es, it, pt-BR as drafts.
+- SYNC-STATUS.md: the tree lists the leaf. Tests: `[SYNC-STR-2]`, `[SYNC-STR-3]`, `[SYNC-PACK-1]` include it.
+- Consumers: none needs a code release; the catalogue entry names the leaf in its `statusStreamId` (to add once this
+  pack is published: hds-lib refuses a context stream it does not know), and apps resolve it from the published pack.
 
 ### Documentation: who may mint the requester's profile share (B-2026-12-09-3)
 

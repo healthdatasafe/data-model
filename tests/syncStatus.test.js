@@ -14,7 +14,8 @@ const LEAVES = [
   'sync-status-ryb',
   'sync-status-cyclefeminin',
   'sync-status-healthkit',
-  'sync-status-ehr-patient-access'
+  'sync-status-ehr-patient-access',
+  'sync-status-marquette-nfppro'
 ];
 
 describe('[SYNC] Connector status — sync-status (site-agents#19)', () => {

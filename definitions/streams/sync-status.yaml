@@ -44,3 +44,9 @@ children:
       en: "Patient portal connection status"
       fr: "État de la connexion au portail patient"
     role: context
+  - id: sync-status-marquette-nfppro
+    name: Marquette NFP Pro connection status
+    label:
+      en: "Marquette NFP Pro connection status"
+      fr: "État de la connexion Marquette NFP Pro"
+    role: context
