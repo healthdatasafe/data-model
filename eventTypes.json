@@ -7327,8 +7327,11 @@
                   "description": "The content as it would be stored, valid against type.",
                   "type": [
                     "number",
-                    "object"
-                  ]
+                    "object",
+                    "string"
+                  ],
+                  "maxLength": 64,
+                  "pattern": "^([0-9]+-)*[a-z][a-z0-9]*(-[a-z0-9]+)*$"
                 },
                 "time": {
                   "description": "The event time, Unix seconds. Absent when the document prints no usable date (a which-date question is asked).",
@@ -8336,8 +8339,11 @@
                   "type": [
                     "number",
                     "object",
+                    "string",
                     "null"
-                  ]
+                  ],
+                  "maxLength": 64,
+                  "pattern": "^([0-9]+-)*[a-z][a-z0-9]*(-[a-z0-9]+)*$"
                 },
                 "time": {
                   "description": "The event time, Unix seconds. Absent when the document prints no usable date (a which-date question is asked).",
