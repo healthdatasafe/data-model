@@ -379,6 +379,9 @@ describe('[RDR] HDS Reader', () => {
         ]) {
           assert.ok(!validate(bad), JSON.stringify(bad));
         }
+        // 4.86.0: a code (a string option of the type), never free text
+        for (const content of ['unspecified', 'low', '6-12-months', '2-4-per-month', '4-plus-per-week', 'a'.repeat(64)]) assert.ok(validate({ ...reading, proposal: { ...reading.proposal, content } }), 'proposal.content ' + JSON.stringify(content));
+        for (const content of ['2024-01-01', '12-', 'Unspecified', 'not stated', '-low', 'low-', 'low--high', 'a'.repeat(65), '']) assert.ok(!validate({ ...reading, proposal: { ...reading.proposal, content } }), 'proposal.content ' + JSON.stringify(content));
       });
     });
   }

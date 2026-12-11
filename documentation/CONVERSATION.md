@@ -633,6 +633,7 @@ The schema cannot express conditions between fields, so writers check them befor
 | `proposed-value` with reason `marked-unsure` (4.77.0) | have `status: ask` |
 | `proposed-value` with reason `stamp-differs` (4.78.0) | have `status: ask`, `grid`, `anchor` with its `bbox`, and `proposal`; be in a box that holds one `fertility-cycles-chart-stamp` part, every part of it `ask` with reason `stamp-differs` |
 | `proposed-value` with `proposal.itemKey` `fertility-cycles-chart-stamp` (4.78.0) | be on a dated grid, with `grid` and `anchor` with its `bbox`; carry `printed.value` = `proposal.content.stamp`, a stamp seen on the picture, never drawn from the code; `yellow` or `yellow-baby` only in a relationship where the contact turned them on (4.79.0); have `status: check`, or `ask` with reason `stamp-differs`; be the only stamp part of its box; never be in a box asked `marked-unsure`; in a box with a `not-read`, have `status: check`, whether or not it agrees with the part read (4.82.0) |
+| `proposed-value` with `proposal.itemKey` `fertility-sexual-activity` on a dated grid (4.86.0, the Creighton intercourse mark) | carry `printed.value` = the chart's mark as written (`I`); have `proposal.content` `unspecified` (a bare mark states no protection), `status: check`, never `ask`; be one part of its box, with the same `grid` and `anchor` as the box's other parts; at most one such part a box, never the only part of its box (an engine rule: hds-lib's writer does not check it) |
 | `answer` with `confirm` or `correct` covering an `ask` (4.77.0) | answer an `ask` with a `proposal`; name candidates of that one box only (same attachment, page and `grid`), outside a grid exactly one; carry no `basis` |
 | `proposed-value` with any other reason, or none | carry `printed.value` |
 | `proposed-value` or `proposed-document` with `replaces` | name an item of the same kind and the same document on the same child, not written (no `written` entry, no answer with `applied`); for a proposed value, one the person answered a question about |
@@ -909,6 +910,7 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 | `service-state.state` (4.75.0) | not known: everything is offered, nothing is claimed; the alert still counts by its `version` |
 | `service-state.what`, `scope`, `reason`, `until` (4.75.0) | an entry or a value it does not know is ignored; `what` with no known entry: as if absent; `reason`: a generic text; any of them on a state it does not go with: ignored |
 | `task-status.holdCode` (4.60.0) | absent: the generic on-hold text; on a status other than `on-hold`, ignored; a code it does not know (`monthly-limit` before 4.67.0): the generic on-hold text |
+| a code as `proposal.content` (4.86.0) | shown and checked against `proposal.type` as any proposal (R9: the type's own options, e.g. `reproductive-sexuality/detailed` since 4.58.0); a writer or a core on an older pack refuses the item at creation, so a contact writes none before the cores carry 4.86.0 (release order) |
 | an option code (`question.options`) | not selectable |
 | `proposed-document.proposal.documentKind` | the proposal is not confirmable |
 | `answer.note` | ignored by a contact that does not read notes (it may send `note-not-read`); never an action |
@@ -917,6 +919,10 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 | a kind (`proposed-document` before 4.26.0) | skipped: an older app shows nothing, and the contact does not wait for it |
 
 **R9. The proposal is checked before it is shown, and before it is written.**
+- `proposal.content` is a number, an object, a code (4.86.0: lowercase letters, digits and single hyphens, a word starting with
+  a letter, optionally after numeric parts such as `6-12-months`, at most 64 characters, for an eventType whose content is a
+  string option, such as `reproductive-sexuality/detailed` or `fertility/monitor-reading-v1`; never free text), or null (a `not-read` box, an `activity/plain` mark).
+  Its shape is the type's: the envelope only says which JSON kinds may stand there.
 - Her app validates `proposal.content` against `proposal.type` from the pack, and checks that `proposal.itemKey` is an
   item of the pack on that type, whose `type` is neither `system` nor `attachments`, and whose stream is not under an
   `explicitGrantOnly` root. Unlike a reminder (`isEnterable`), an `imported` item is allowed: a value read from a
