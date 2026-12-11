@@ -288,6 +288,9 @@ describe('[CNV] conversation', () => {
           assert.ok(!validate({ ...colQ, context: { ...colQ.context, column } }), 'context.column ' + JSON.stringify(column));
         }
         for (const content of [null, 48, {}]) assert.ok(validate({ ...proposed, proposal: { ...proposed.proposal, content } }), 'proposal.content ' + JSON.stringify(content));
+        // 4.86.0: a code (a string option of the type, e.g. reproductive-sexuality/detailed `unspecified`), never free text
+        for (const content of ['unspecified', 'low', '6-12-months', '2-4-per-month', '4-plus-per-week', 'a'.repeat(64)]) assert.ok(validate({ ...proposed, proposal: { ...proposed.proposal, content } }), 'proposal.content ' + JSON.stringify(content));
+        for (const content of ['48', '2024-01-01', '12-', 'Unspecified', 'not stated', '-low', 'low-', 'low--high', 'a'.repeat(65), '']) assert.ok(!validate({ ...proposed, proposal: { ...proposed.proposal, content } }), 'proposal.content ' + JSON.stringify(content));
         const { content: _c, ...noContent } = proposed.proposal;
         assert.ok(!validate({ ...proposed, proposal: noContent }), 'proposal without content, null is written');
         assert.ok(!validate({ ...VALID.question[4], context: {} }), 'an empty context');
@@ -533,7 +536,7 @@ describe('[CNV] conversation', () => {
       // stamp-differs (4.78.0)
       assert.deepStrictEqual(pv.reason.enum, [...rd.reason.enum, 'not-read', 'marked-unsure', 'stamp-differs']);
       const nonNull = strip(pv.proposal);
-      assert.deepStrictEqual(nonNull.properties.content.type, ['number', 'object', 'null']);
+      assert.deepStrictEqual(nonNull.properties.content.type, ['number', 'object', 'string', 'null']);
       nonNull.properties.content.type.pop();
       assert.deepStrictEqual(nonNull, strip(rd.proposal), 'proposed-value.proposal = reader-v1 reading.proposal, null aside');
       // printed is reader-v1's plus the column's printed time (4.25.0), display only, and value optional (4.36.0, not-read)

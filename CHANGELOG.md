@@ -1,5 +1,31 @@
 # Changelog
 
+## [4.86.0] - 2026-12-11
+
+Additive (minor): one JSON kind more where a proposed value's event is carried. No key, stream, option, eventType or converter
+pack changes. Reviewed by a Fable subagent before publish (ship with changes, applied: the pattern widened to the numeric-led options, the
+reader-v1 tests, the compatibility row, the release order, the I row).
+
+### Changed: a proposed value may carry a string `proposal.content`
+
+`message/hds-conversation-v1` (`proposed-value.proposal.content`) and `message/hds-reader-v1` (`reading.proposal.content`)
+allowed only a number or an object (and null in the conversation), so no item whose eventType's content is a string could be
+proposed: a select on `reproductive-sexuality/detailed` (`fertility-sexual-activity`) or `fertility/monitor-reading-v1`
+(`fertility-monitor-reading`, 4.85.0) was refused by the envelope, and hds-lib's `writeProposedValues` refused the whole
+batch. Both now also allow a **code**: lowercase letters, digits and single hyphens, a word starting with a letter, optionally
+after numeric parts, at most 64 characters (`^([0-9]+-)*[a-z][a-z0-9]*(-[a-z0-9]+)*$`). It fits every string option the
+pack's items offer (98 on 371 items, `6-12-months` and `2-4-per-month` included; checked on the built pack). Free text stays
+refused (`[CNV-ET-5]` / `[RDR-ET-5]`: "48", a date, a capitalised or spaced value are still not a content). The content's shape is still checked
+against `proposal.type` (R9), so only a valid value of that type is accepted.
+
+- First use: the HDS Reader's Creighton intercourse mark (plan 128 D118, core round 19): the chart's `I` proposed as
+  `fertility-sexual-activity`, content `unspecified` ("Intercourse, protection not stated"), one more part of its box on a dated
+  grid. CONVERSATION.md: the R9 note on `proposal.content`, and the row for that part in the checks table.
+- **Release order:** the cores check a `message/hds-conversation-v1` event at creation against the eventTypes they loaded, so
+  their eventTypes must be at 4.86.0 before any contact proposes a code (the Reader: before any relationship goes on
+  `reader.chart.intercourse`). An app on an older pack still shows such an item: it checks the content against the item's
+  type, and `reproductive-sexuality/detailed` has had `unspecified` since 4.58.0 (CONVERSATION.md, the compatibility table).
+
 ## [4.85.0] - 2026-12-10
 
 Additive (minor): one item, three streams, one eventType, one converter version. No existing key, stream, option or
