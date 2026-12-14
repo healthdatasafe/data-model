@@ -11,7 +11,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
 4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
-the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`; 4.78.0 a box's stamp, proposed by a contact; the reason `stamp-differs`; 4.79.0 a yellow stamp proposed as any other, per relationship; 4.82.0 a stamp beside a `not-read`, proposed as seen; 4.87.0 a value handed over, `basis` `handed-over` and `handed-over-corrected`). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`; 4.78.0 a box's stamp, proposed by a contact; the reason `stamp-differs`; 4.79.0 a yellow stamp proposed as any other, per relationship; 4.82.0 a stamp beside a `not-read`, proposed as seen; 4.87.0 a value handed over, `basis` `handed-over` and `handed-over-corrected`; 4.88.0 rows that overlap on paper). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -336,8 +336,8 @@ looks like an empty day.
   R3 allows it, sets the row aside the same way (4.73.2). It is on the question only: an undated value still gets no
   answer (above).
 - **A day handed back (4.66.0).** A `confirm` the contact cannot keep (boxes of the row whose written date contradicts
-  it or that fall after today: more than one, or more than 10 % of the row's boxes with a value; two rows that overlap
-  or run backwards): the contact rewrites the row's question in place, with the same content (4.69.0: but for
+  it or that fall after today: more than one, or more than 10 % of the row's boxes with a value; two rows that run
+  backwards, or that overlap where the paper does not back it (below)): the contact rewrites the row's question in place, with the same content (4.69.0: but for
   `context.mismatches`, set to the boxes whose written date disagrees with that day, or left out when none does), so her answer is void
   (R3: the question was modified after the answer) and the question waits again; the row's values stay, or go back to,
   undated (the same `candidateId`s as before its day). The contact rewrites only after reading her latest answer on the
@@ -347,6 +347,22 @@ looks like an empty day.
   may say which day was not kept. One box of a kept row whose own day is in doubt (its written date, or after today)
   stays `not-read` (4.69.0: with `mismatch` when its written date disagrees). Before 4.66.0 the contact wrote such a row's boxes as `not-read`; a reader meeting that shape (an
   answered question, the row's boxes all `not-read`, no value dated) shows the day as not kept.
+- **Rows that overlap on paper (4.88.0).** A row may run on past the first days of the next dated row below. The
+  contact keeps both rows when all hold: the row below starts later (the day of its column 1) and its last box with a
+  value is on no earlier a day than the row above's; each row has at least three boxes with a value whose written day
+  and month are the day her answer gives them, each backed by another box of the row by position, their days crossing a
+  ten or a month, and no box with a value on either row has a written date that disagrees with her day; and the row
+  above has such a box on or after the day of the row below's first box with a value. A shared day then has a box on
+  each row, each its own record and candidate (R5), proposed on its row's day; she confirms each, and her app writes
+  each as a value of its own (§ A value she already has: a value written from this document never makes another of
+  its values a duplicate). A row with a written value is judged the same way, and only when her latest answer on it
+  gives its written values the days they were written with; its question is never rewritten: when that answer does
+  not, or the paper does not back the overlap, the other row's day is handed back.
+  Before sending, her app still refuses a day after today, and a row that does not start after the nearest dated row
+  above starts, or whose nearest dated row below does not start after it starts (HDS's: hds-lib 2.130.0 or later); it
+  no longer refuses an overlap of a neighbour's last or first days, which the contact judges. A pre-filled day never
+  overlaps a neighbour (4.72.0, unchanged). An app before 4.88.0 that refuses any overlap stays conformant: she cannot
+  send such a day.
 - **She changes the day.** Until a value of the row is in a `written`, a later `confirm` replaces the earlier: the contact
   proposes the row again (other days, so other `candidateId`s) and deletes the row's earlier candidates that are not
   written; a new day it cannot keep returns the row to undated (above). Once one is written, a later answer changes

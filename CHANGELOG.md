@@ -1,5 +1,29 @@
 # Changelog
 
+## [4.88.0] - 2026-12-14
+
+Contract (minor, documentation only): a normative change in CONVERSATION.md § A dated grid. No key, stream, item,
+eventType or converter change. Reviewed by a Fable subagent (go with changes, applied: first and last days over the boxes
+with a value, only "starts later" on column 1; only boxes with a value judged; her app still refuses after-today; only the
+next dated row below compared; a row with a written value judged on its written days).
+
+### Changed: rows that overlap on paper (B-2026-12-02-17, plan 156)
+
+A woman who starts a new cycle on the next row while the row above still runs had her chart blocked: the contact handed
+back whichever row's day she answered last, and her app refused the overlap before sending. Now:
+
+- **Rows that overlap on paper (4.88.0)**, new in § A dated grid: the contact keeps both rows when the paper backs it (the
+  row below starts later and ends no earlier; each row has at least three boxes with a value whose written day and month
+  are her day, crossing a ten or a month, none disagreeing; the row above has such a box on or after the row below's
+  first). A shared day has a box on each row, each its own candidate; she confirms each. A row with a written value is
+  judged only when her latest answer gives its written days; its question is never rewritten.
+- **A day handed back (4.66.0)**: "two rows that overlap or run backwards" becomes "two rows that run backwards, or that
+  overlap where the paper does not back it".
+- **Her app** (HDS's: hds-lib 2.130.0) refuses before sending a day after today and a row that does not start after the
+  row above starts, or whose row below does not start after it; no longer a tail overlap. An app before 4.88.0 that refuses any overlap stays conformant.
+- **Implemented in:** hds-reader-core #85 (`overlapWritten`, `rowDayBacked`), hds-reader-engine #193 and #195
+  (`datedRows`), hds-lib #210 (2.130.0, `rowDayRefusal`), hds-forms-js 0.93.0 (refusal texts).
+
 ## [4.87.0] - 2026-12-14
 
 Additive (minor): two enum values on `message/hds-conversation-v1` `answer.basis`. No key, stream, item, eventType
