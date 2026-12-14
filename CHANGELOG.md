@@ -1,10 +1,12 @@
 # Changelog
 
-## [Unreleased]
+## [4.87.0] - 2026-12-14
 
-Additive (minor, written as 4.87.0 in the documentation: the number is part G's to confirm): two enum values on
-`message/hds-conversation-v1` `answer.basis`. No key, stream, item, eventType or converter change. **Fable review of this
-diff required before publish** (data-model directive).
+Additive (minor): two enum values on `message/hds-conversation-v1` `answer.basis`. No key, stream, item, eventType
+or converter change. Reviewed by a Fable subagent (go with changes, applied: "as proposed" includes a day answered for the
+value; an `ask` only under the rules of an `ask`; a plain `skip` on values handed over stays valid; the latest hand-over
+basis wins over a later plain `skip`; `handed-over-corrected` on a `not-read` box or an `ask` without proposal means typed;
+R3 names its three bases; the R8 row says what an older professional's app shows).
 
 ### Added: `basis: handed-over` and `handed-over-corrected`, a value handed over (B-2026-12-09-15, plan 156 A-3)
 
@@ -13,7 +15,11 @@ her as a `correction/entry-v1` `add` and answered its copy's proposed values wit
 read a value checked and sent exactly as a value set aside: any count built on answers (a reading kept as proposed or
 corrected, the trainer's contribution) was wrong for hand-over partners. The `skip` now says why:
 
-- `handed-over`: sent as proposed; `handed-over-corrected`: sent corrected, or typed for a box the contact did not read.
+- `handed-over`: sent as proposed (its item, type, content and day, the day answered for it included);
+  `handed-over-corrected`: sent corrected, or typed for a box the contact did not read.
+- A plain `skip` on values handed over (a writer before 4.87.0, an older pack) stays valid: skipped, not known whether
+  handed over. Among a value's counting skips, the latest with a hand-over basis says it; a later plain `skip` does not
+  take it back.
 - Only with `skip`, on proposed values the hand-over sent; never on a question or a proposed document; never from her own
   app on her own documents. The action stays `skip`: the value is skipped, nothing waits for it, the contact deletes it
   at `done` (R10), as before. CONVERSATION.md § A value handed over (new), the `answer` row, § Answers by what they

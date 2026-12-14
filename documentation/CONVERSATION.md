@@ -604,18 +604,29 @@ its `corr-` child of her account ([CORRECTIONS.md § A value a contact checked](
 Nothing is written on the professional's account, so its app answers each value sent with `skip`, and says why with
 `basis`:
 
-- **`handed-over`:** sent as proposed (the proposal's item, type, content and day).
+- **`handed-over`:** sent as proposed: the proposal's item, type and content, and its day (the proposal's, or the one
+  answered for it: a value without `proposal.time` takes its day from an answer and is still `handed-over`).
 - **`handed-over-corrected`:** sent as the professional corrected it (another value, item or unit), or typed for a box
   the contact did not read (no proposal).
 
 - **Written by the hand-over, once its `add`s are on her child** (written, or found there already from an earlier run),
   naming only the values sent. A hand-over that sends both kinds writes two answers, one per `basis`. What the check
   leaves open takes a `skip` without `basis` (§ R3).
+- **An `ask` is named only when handed over under the rules of an `ask`** (the asks of its one box; a box asked
+  `stamp-differs` whole; a stamp only if shown).
+- **A plain `skip` stays valid.** A writer before 4.87.0, or one whose loaded pack does not list these values, answers
+  the values it handed over with a `skip` without `basis`; that answer is conformant and reads as skipped, not known
+  whether handed over.
 - **Read as any `skip`:** the value is skipped, nothing waits for it, and the contact deletes it at `done`
   (R10). It writes nothing and confirms nothing on the professional's account.
+- **Which skip says it:** among the `skip` answers that count for a value, the latest one carrying a hand-over `basis`
+  says whether and how it was handed over. A later `skip` without `basis` (an end-of-check sweep, an older device) does
+  not take it back.
 - **What the contact learns:** that the professional's app says it sent the value to the person, as read or changed,
   never what was sent or to whom; it cannot read her account to check it. A contact may count the two apart (a reading
-  kept as proposed, a reading corrected). Her own app, on her own documents, never sends either.
+  kept as proposed, a reading corrected). On a candidate that is a `not-read` box or an `ask` without `proposal`,
+  `handed-over-corrected` means typed, not a reading corrected: a contact counting corrections leaves those out. Her own
+  app, on her own documents, never sends either.
 
 ### What a writer MUST include
 
@@ -854,7 +865,7 @@ this type outside the relationship's two children.
 - **`basis: not-pending`** (4.26.0, also without a tap): only with `skip` on a proposed document none of whose
   proposed fields is still pending on the document (she set them, or confirmed another contact's). It writes nothing
   and tells the contact nothing it cannot read on the shared document; the contact deletes the proposal (R10).
-- **No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself, a
+- **No day without her act (4.73.0).** The three `basis` values `profile-match`, `existing-value` and `not-pending` are the only answers her app gives by itself, a
   `skip` without `basis` apart (4.73.1, below). It sends a `confirm` on a `which-row-date` only after she saved that day
   for that row, shown to her with the row's box: never by itself, whatever gave the day (the printed day and month, the
   day that follows the row above, a first day it was given, a monitor, the day its written values carry), and never
@@ -867,8 +878,10 @@ this type outside the relationship's two children.
     aside. It sends one by itself only on a professional's copy of a person's document (a copy on the professional's
     account, bound to that person, for a check): on an open `is-this-yours`, which is not the professional's to answer,
     and on what is still open when the check ends (handed over, or ended by her app when left open), before the copy is
-    unshared; the values the hand-over sent take `handed-over` or `handed-over-corrected` instead (4.87.0). No other
-    action is ever sent by itself without one of the three `basis` values. A contact reads such a
+    unshared. From 4.87.0, on a pack that lists them, the values the hand-over sent take `handed-over` or
+    `handed-over-corrected`; a plain `skip` on them (a writer before 4.87.0, or an older pack) stays valid and reads as
+    skipped, not known whether handed over (§ A value handed over). No other action is ever sent by itself without
+    `profile-match`, `existing-value` or `not-pending`. A contact reads such a
     `skip` as any other. Never on an undated value of a dated grid (4.73.2): its row's question takes the `skip` (§ A
     dated grid).
 - **`basis: handed-over`, `handed-over-corrected`** (4.87.0): not answers her app gives by itself, but the reason of a
@@ -924,7 +937,7 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 | `reason` | a generic "not saved" (`not-read` before 4.36.0); on an `ask` (4.77.0), a generic "check this against your document" (`stamp-differs` before 4.78.0): still answerable under the rules of an `ask` (one item, beside its crop) |
 | `question.code` (bare or `x-`) | shown, not answerable |
 | `answer.action` | ignored by the contact, never a confirmation |
-| `answer.basis` | never a confirmation; the answer does not count. On a `duplicate` with `existing-value`, a contact that does not know it sees the value still open and never reaches `done`, and an older app shows it open: a contact reads `existing-value` before any app sends it. `not-pending` comes only from a 4.26.0 app, on a proposed document only a 4.26.0 contact writes, and `done` never waits for it. `handed-over` and `handed-over-corrected` (4.87.0): a contact that does not know them sees the values handed over still open and never reaches `done`, so a contact reads them before any professional's app sends them (release order: the cores' pack, the contacts, then the hand-over writers) |
+| `answer.basis` | never a confirmation; the answer does not count. On a `duplicate` with `existing-value`, a contact that does not know it sees the value still open and never reaches `done`, and an older app shows it open: a contact reads `existing-value` before any app sends it. `not-pending` comes only from a 4.26.0 app, on a proposed document only a 4.26.0 contact writes, and `done` never waits for it. `handed-over` and `handed-over-corrected` (4.87.0): a contact that does not know them sees the values handed over still open and never reaches `done`, so a contact reads them before any professional's app sends them (release order: the cores' pack, the contacts, then the hand-over writers). An older professional's app shows the values open again on its own copy; a second hand-over of them writes no `add` twice (CORRECTIONS.md, the same add is found and reused) |
 | `context.dates[].role` | `other` |
 | `context.dates[].anchor` (a field, 4.47.0) | ignored: an app before 4.47.0 shows the date as before, without its crop; her app shows the crop before any contact lists such a date (release order: forms and the webapp, then the engine) |
 | `proposal.clientData.hdsComparator` | the proposal is not confirmable |

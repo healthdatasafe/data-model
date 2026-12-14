@@ -1302,11 +1302,14 @@ describe('[CNV] conversation', () => {
       assert.ok(!para.includes('else the latest such date not after today, her device\'s day.'), 'today never gives the year');
       assert.ok(!para.includes('(when that row has a `confirm` that counts), else'), 'the 4.69.0 year rule is replaced');
       for (const s of [
-        '**No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself, a `skip` without `basis` apart (4.73.1, below).',
+        '**No day without her act (4.73.0).** The three `basis` values `profile-match`, `existing-value` and `not-pending` are the only answers her app gives by itself, a `skip` without `basis` apart (4.73.1, below).',
         '**A `skip` without `basis` (4.73.1, a clarification: no wire change).**',
         'which questions and proposed values the act sets aside',
         'on a professional\'s copy of a person\'s document',
-        'No other action is ever sent by itself without one of the three `basis` values.',
+        'No other action is ever sent by itself without `profile-match`, `existing-value` or `not-pending`.',
+        // 4.87.0: a plain skip on values handed over stays conformant (Fable review of data-model#200)
+        'a plain `skip` on them (a writer before 4.87.0, or an older pack) stays valid and reads as skipped, not known whether handed over',
+        'A later `skip` without `basis` (an end-of-check sweep, an older device) does not take it back.',
         'It sends one by itself only on a professional\'s copy of a person\'s document',
         'A contact reads such a `skip` as any other.',
         'never by itself, whatever gave the day',
