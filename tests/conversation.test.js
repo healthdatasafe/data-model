@@ -130,6 +130,9 @@ const VALID = {
     { kind: 'answer', inReplyTo: 'ckq3w8n1x0017', about: DOC, action: 'duplicate', candidateIds: ['c-3f9a1e0b', 'c-79'], basis: 'existing-value' },
     { kind: 'answer', inReplyTo: 'ckq3w8n1x0018', about: DOC, action: 'skip', candidateIds: ['c-77'] },
     { kind: 'answer', inReplyTo: 'ckq3w8n1x0019', about: DOC, action: 'skip', candidateIds: ['c-79'], note: 'I think this one was taken after lunch.' },
+    // a professional's copy (4.87.0): values handed over to the person, as proposed and as corrected
+    { kind: 'answer', inReplyTo: 'ckq3w8n1x0018', about: DOC, action: 'skip', candidateIds: ['c-77', 'c-3f9a1e0b'], basis: 'handed-over' },
+    { kind: 'answer', inReplyTo: 'ckq3w8n1x0019', about: DOC, action: 'skip', candidateIds: ['c-79'], basis: 'handed-over-corrected' },
     { kind: 'answer', inReplyTo: 'ckq3w8n1x0024', about: DOC, action: 'confirm', candidateIds: ['d-5c2e9a14'], applied: ['time', 'kind'], note: 'The follow-up blood test.' },
     { kind: 'answer', inReplyTo: 'ckq3w8n1x0025', about: DOC, action: 'choose', option: 'laboratory-report', candidateIds: ['d-1'] },
     { kind: 'answer', inReplyTo: 'ckq3w8n1x0026', about: DOC, action: 'confirm', candidateIds: ['d-1'], time: 1773316800, timePrecision: 'day' },
@@ -516,7 +519,7 @@ describe('[CNV] conversation', () => {
     it('[CNV-SHAPE-3] every enum is exactly this list', () => {
       assert.deepStrictEqual(branch(schema, 'answer').properties.action.enum, ['confirm', 'correct', 'not-mine', 'skip', 'choose', 'request-item', 'duplicate']);
       assert.deepStrictEqual(branch(schema, 'answer').properties.timePrecision.enum, ['day', 'month', 'year', 'unknown']);
-      assert.deepStrictEqual(branch(schema, 'answer').properties.basis.enum, ['profile-match', 'existing-value', 'not-pending']);
+      assert.deepStrictEqual(branch(schema, 'answer').properties.basis.enum, ['profile-match', 'existing-value', 'not-pending', 'handed-over', 'handed-over-corrected']);
       assert.deepStrictEqual(branch(ALERT, 'task-status').properties.status.enum, ['received', 'reading', 'on-hold', 'awaiting-answers', 'done', 'error']);
       assert.strictEqual(branch(schema, 'question').properties.code.enum, undefined, 'an open code');
       const codeRe = new RegExp(branch(schema, 'question').properties.code.pattern);
@@ -777,6 +780,10 @@ describe('[CNV] conversation', () => {
         }
         if (m.basis === 'profile-match') assert.ok(m.action === 'confirm' && !m.candidateIds && !m.written, 'profile-match only on an is-this-yours confirm');
         if (m.basis === 'existing-value') assert.ok(m.action === 'duplicate' && m.candidateIds?.length && !m.written, 'existing-value only on a duplicate of proposed values, writing nothing');
+        if (m.basis === 'handed-over' || m.basis === 'handed-over-corrected') {
+          assert.ok(m.action === 'skip' && m.candidateIds?.length && !m.written && !m.applied, 'handed-over (4.87.0) only on a skip of proposed values, writing nothing');
+          assert.ok(m.candidateIds.every((c) => proposals.some((p) => p.candidateId === c && p.about === m.about)), 'handed-over names proposed values, never a proposed document');
+        }
         if (m.applied) assert.ok(!m.written && m.candidateIds?.length === 1, 'applied: one proposed document, no written');
         if (m.timePrecision === 'unknown') assert.strictEqual(m.time, undefined, 'no time with unknown');
         else if (m.timePrecision) assert.strictEqual(typeof m.time, 'number');
@@ -1295,11 +1302,14 @@ describe('[CNV] conversation', () => {
       assert.ok(!para.includes('else the latest such date not after today, her device\'s day.'), 'today never gives the year');
       assert.ok(!para.includes('(when that row has a `confirm` that counts), else'), 'the 4.69.0 year rule is replaced');
       for (const s of [
-        '**No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself, a `skip` without `basis` apart (4.73.1, below).',
+        '**No day without her act (4.73.0).** The three `basis` values `profile-match`, `existing-value` and `not-pending` are the only answers her app gives by itself, a `skip` without `basis` apart (4.73.1, below).',
         '**A `skip` without `basis` (4.73.1, a clarification: no wire change).**',
         'which questions and proposed values the act sets aside',
         'on a professional\'s copy of a person\'s document',
-        'No other action is ever sent by itself without one of the three `basis` values.',
+        'No other action is ever sent by itself without `profile-match`, `existing-value` or `not-pending`.',
+        // 4.87.0: a plain skip on values handed over stays conformant (Fable review of data-model#200)
+        'a plain `skip` on them (a writer before 4.87.0, or an older pack) stays valid and reads as skipped, not known whether handed over',
+        'A later `skip` without `basis` (an end-of-check sweep, an older device) does not take it back.',
         'It sends one by itself only on a professional\'s copy of a person\'s document',
         'A contact reads such a `skip` as any other.',
         'never by itself, whatever gave the day',

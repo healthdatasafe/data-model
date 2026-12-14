@@ -11,7 +11,7 @@ dispatches on `hds.kind` and on `content.kind`, never on the contact's app code.
 notice codes, § Notice and error codes; 4.47.0 her other names in the match (§ R3), an anchor per date, the notice
 `pages-not-read`; 4.49.0 a document dated per page; 4.51.0 a written value's box; 4.60.0 why a document is on hold;
 4.66.0 a dated grid's undated values, a row's pre-filled day and a day handed back; 4.69.0 a row's printed day and month,
-the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`; 4.78.0 a box's stamp, proposed by a contact; the reason `stamp-differs`; 4.79.0 a yellow stamp proposed as any other, per relationship; 4.82.0 a stamp beside a `not-read`, proposed as seen). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
+the boxes whose written date disagrees with her day, the progress of a reading, the error `not-accepted`; 4.70.0 the notice `picture-too-small`; 4.72.0 a printed day and month never pre-fills a day her app would refuse; 4.73.0 the year of a printed day and month, never from today, no `which-row-date` confirmed without her act, one `is-this-yours` per document; 4.75.0 the alert kind `service-state`; 4.76.1 its tightening always said, only its loosening capped; 4.77.0 a value the document marks unsure, status `ask`; 4.78.0 a box's stamp, proposed by a contact; the reason `stamp-differs`; 4.79.0 a yellow stamp proposed as any other, per relationship; 4.82.0 a stamp beside a `not-read`, proposed as seen; 4.87.0 a value handed over, `basis` `handed-over` and `handed-over-corrected`). "MUST" and "never" bind writers; readers follow § Writers validate, readers dispatch.
 
 ## The principle: the conversation is standard, the content travels by reference
 
@@ -135,7 +135,7 @@ only). Every event carries `about` (the document's event id) and
 | `question` | `received` | the contact | `about`, `code`, `candidateId?`, `options?` (codes), `context?` (`identity?`, `dates?`, `grid?`, `column?`, `anchor?`, `printedDate?` and `mismatches?` (4.69.0)) |
 | `proposed-value` | `received` | the contact | `about`, `candidateId`, `replaces?` (the candidateId it replaces), `printed` (`label`, `value` (absent only with reason `not-read`, 4.36.0), `unit?`, `refRange?`, `flag?`, `section?`, `samplingTime?`: the line as printed; `samplingTime` is the time printed over the value's column, normalised to `HH:MM`, display only), `anchor?` (`hdsSourceAnchor`, with `eventId` = `about`), `grid?` (`row`, `column`, 4.36.0: § A dated grid), `mismatch?` (on a `not-read` box, 4.69.0: § A dated grid), `column?` (`index`, 4.39.0: § A table read per column), `proposal?` (`itemKey`, `type`, `content`, `time?`, `clientData?`: the event proposed), `status` (`clear`, `check`, `unmapped`, `unit-missing`, `kept-aside`, `ask` (4.77.0: § A value the document marks unsure)), `reason?`, `requestKey?`, `askOneByOne?`, `specimenImplied?`, `extraction` (`engine`, `engineVersion`, `kbVersion`, `backend`) |
 | `proposed-document` (4.26.0) | `received` | the contact | `about`, `candidateId`, `replaces?`, `proposal` (at least one of `documentKind`, a `documentKinds` key, and `time` with `timePrecision`: `day`, `month`, `year`), `anchor?` (where the date is printed), `status` (`clear`, `check`), `extraction?` (§ A document's date and kind) |
-| `answer` | `sent` | the person's app | `inReplyTo`, `about`, `action` (`confirm`, `correct`, `not-mine`, `skip`, `choose`, `request-item`, `duplicate`), `candidateIds?`, `option?`, `time?`, `timePrecision?` (`day`, `month`, `year`, `unknown`), `basis?` (`profile-match`, `existing-value`, `not-pending`), `written?` (`[{ candidateId, eventId }]`), `applied?` (`time`, `kind`: on a proposed document, 4.26.0), `note?` (plain text, at most 1000 characters, 4.26.0: § Her note) |
+| `answer` | `sent` | the person's app | `inReplyTo`, `about`, `action` (`confirm`, `correct`, `not-mine`, `skip`, `choose`, `request-item`, `duplicate`), `candidateIds?`, `option?`, `time?`, `timePrecision?` (`day`, `month`, `year`, `unknown`), `basis?` (`profile-match`, `existing-value`, `not-pending`, `handed-over` and `handed-over-corrected` (4.87.0: § A value handed over)), `written?` (`[{ candidateId, eventId }]`), `applied?` (`time`, `kind`: on a proposed document, 4.26.0), `note?` (plain text, at most 1000 characters, 4.26.0: § Her note) |
 
 `reason` is one of `no-item`, `unit-not-offered`, `no-coded-stream`, `timed-draw`, `implausible-value`,
 `ambiguous-label`, `qualitative-result`, `derived-index`, `not-read` (4.36.0, § A dated grid), `marked-unsure` (4.77.0,
@@ -546,7 +546,7 @@ printed text.
 
 | The answer is to | `action` | With |
 |---|---|---|
-| a proposed value | `confirm`, `correct`, `skip`, `request-item` (a kept-aside or unmapped one, never `not-read`), `duplicate` | `candidateIds`; `written` with `confirm` and `correct`; `basis: existing-value` only on an automatic `duplicate` (§ R3) |
+| a proposed value | `confirm`, `correct`, `skip`, `request-item` (a kept-aside or unmapped one, never `not-read`), `duplicate` | `candidateIds`; `written` with `confirm` and `correct`; `basis: existing-value` only on an automatic `duplicate` (§ R3); `basis: handed-over` or `handed-over-corrected` only on a `skip` of values handed over (4.87.0, § A value handed over) |
 | an `ask` (4.77.0) | `confirm` and `correct` (with a `proposal` only), `skip`; never `request-item`, never an automatic `duplicate` | as for a proposed value; a `confirm` covers the candidates of its box only (§ A value the document marks unsure) |
 | a box's stamp (4.78.0) | as a proposed value (or an `ask`, with `stamp-differs`); `confirm` and `correct` only from an act that showed her the stamp and the box's crop | as a proposed value; never in a confirm that names only written values (§ A dated grid, A box's stamp); with `stamp-differs`, a `confirm` names every open part of the box; after a `correct` of one part, the others stay asked |
 | a `which-specimen`, `which-unit`, `which-analyte` or `is-fasting` question | `choose` | `option`, one of the question's `options`; `candidateIds` naming the question's `candidateId` |
@@ -596,6 +596,38 @@ an answer counts once per `candidateId` until a `written` entry ends it).
 `hdsExtraction.corrected: true`. The answer carries exactly one `candidateIds` entry and its `written` entry: the
 contact learns that its reading was changed, never to what. Corrections stay on her account.
 
+### A value handed over (4.87.0)
+
+A professional may check a person's document on a copy on its own account, where the professional is the person of the
+conversation, and hand each value it checked to the person the document is about, as a `correction/entry-v1` `add` on
+its `corr-` child of her account ([CORRECTIONS.md § A value a contact checked](CORRECTIONS.md#a-value-a-contact-checked-provenance-on-an-add-4640)).
+Nothing is written on the professional's account, so its app answers each value sent with `skip`, and says why with
+`basis`:
+
+- **`handed-over`:** sent as proposed: the proposal's item, type and content, and its day (the proposal's, or the one
+  answered for it: a value without `proposal.time` takes its day from an answer and is still `handed-over`).
+- **`handed-over-corrected`:** sent as the professional corrected it (another value, item or unit), or typed for a box
+  the contact did not read (no proposal).
+
+- **Written by the hand-over, once its `add`s are on her child** (written, or found there already from an earlier run),
+  naming only the values sent. A hand-over that sends both kinds writes two answers, one per `basis`. What the check
+  leaves open takes a `skip` without `basis` (§ R3).
+- **An `ask` is named only when handed over under the rules of an `ask`** (the asks of its one box; a box asked
+  `stamp-differs` whole; a stamp only if shown).
+- **A plain `skip` stays valid.** A writer before 4.87.0, or one whose loaded pack does not list these values, answers
+  the values it handed over with a `skip` without `basis`; that answer is conformant and reads as skipped, not known
+  whether handed over.
+- **Read as any `skip`:** the value is skipped, nothing waits for it, and the contact deletes it at `done`
+  (R10). It writes nothing and confirms nothing on the professional's account.
+- **Which skip says it:** among the `skip` answers that count for a value, the latest one carrying a hand-over `basis`
+  says whether and how it was handed over. A later `skip` without `basis` (an end-of-check sweep, an older device) does
+  not take it back.
+- **What the contact learns:** that the professional's app says it sent the value to the person, as read or changed,
+  never what was sent or to whom; it cannot read her account to check it. A contact may count the two apart (a reading
+  kept as proposed, a reading corrected). On a candidate that is a `not-read` box or an `ask` without `proposal`,
+  `handed-over-corrected` means typed, not a reading corrected: a contact counting corrections leaves those out. Her own
+  app, on her own documents, never sends either.
+
 ### What a writer MUST include
 
 The schema cannot express conditions between fields, so writers check them before writing:
@@ -611,6 +643,7 @@ The schema cannot express conditions between fields, so writers check them befor
 | `answer` with `basis: profile-match` | be a `confirm` on an `is-this-yours` question (§ R3) |
 | `answer` with `basis: existing-value` | be a `duplicate` on proposed values, each one already in her record (§ R3, § A value she already has) |
 | `answer` with `basis: not-pending` | be a `skip` on one proposed document none of whose proposed fields is pending on the document (4.26.0) |
+| `answer` with `basis: handed-over` or `handed-over-corrected` (4.87.0) | be a `skip` on proposed values of a professional's copy, written by the hand-over that sent each of them to the person as a correction `add` (§ A value handed over): `handed-over` when every one was sent as proposed, `handed-over-corrected` when every one was sent as the professional corrected or typed it; never on a question or a proposed document |
 | `question` | follow its row of § Question codes (`candidateId`, `options`, `context`) |
 | `question` or `answer` with a `candidateId` | name a `proposed-value` (or, for the two document codes and an answer to a proposed document, a `proposed-document`) of the same document on the same relationship's `received` child |
 | `question` with `context.identity` | be `is-this-yours`; with `context.anchor`, be `is-this-yours`, `which-row-date`, `which-column-date` or `which-page-date`; with `context.dates`, be `which-date` or `which-document-date` |
@@ -832,7 +865,7 @@ this type outside the relationship's two children.
 - **`basis: not-pending`** (4.26.0, also without a tap): only with `skip` on a proposed document none of whose
   proposed fields is still pending on the document (she set them, or confirmed another contact's). It writes nothing
   and tells the contact nothing it cannot read on the shared document; the contact deletes the proposal (R10).
-- **No day without her act (4.73.0).** The three `basis` values above are the only answers her app gives by itself, a
+- **No day without her act (4.73.0).** The three `basis` values `profile-match`, `existing-value` and `not-pending` are the only answers her app gives by itself, a
   `skip` without `basis` apart (4.73.1, below). It sends a `confirm` on a `which-row-date` only after she saved that day
   for that row, shown to her with the row's box: never by itself, whatever gave the day (the printed day and month, the
   day that follows the row above, a first day it was given, a monitor, the day its written values carry), and never
@@ -845,9 +878,15 @@ this type outside the relationship's two children.
     aside. It sends one by itself only on a professional's copy of a person's document (a copy on the professional's
     account, bound to that person, for a check): on an open `is-this-yours`, which is not the professional's to answer,
     and on what is still open when the check ends (handed over, or ended by her app when left open), before the copy is
-    unshared. No other action is ever sent by itself without one of the three `basis` values. A contact reads such a
+    unshared. From 4.87.0, on a pack that lists them, the values the hand-over sent take `handed-over` or
+    `handed-over-corrected`; a plain `skip` on them (a writer before 4.87.0, or an older pack) stays valid and reads as
+    skipped, not known whether handed over (§ A value handed over). No other action is ever sent by itself without
+    `profile-match`, `existing-value` or `not-pending`. A contact reads such a
     `skip` as any other. Never on an undated value of a dated grid (4.73.2): its row's question takes the `skip` (§ A
     dated grid).
+- **`basis: handed-over`, `handed-over-corrected`** (4.87.0): not answers her app gives by itself, but the reason of a
+  `skip` written by a professional's hand-over: only on proposed values of the professional's copy that the hand-over
+  sent to the person (§ A value handed over).
 
 **R4. The state of the work is the latest `task-status`** of the document by alert `time`; `attempt` labels it and
 breaks a tie, never orders it (the contact deletes its alert copies, R10, so after a restart it may not know the last
@@ -898,7 +937,7 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 | `reason` | a generic "not saved" (`not-read` before 4.36.0); on an `ask` (4.77.0), a generic "check this against your document" (`stamp-differs` before 4.78.0): still answerable under the rules of an `ask` (one item, beside its crop) |
 | `question.code` (bare or `x-`) | shown, not answerable |
 | `answer.action` | ignored by the contact, never a confirmation |
-| `answer.basis` | never a confirmation; the answer does not count. On a `duplicate` with `existing-value`, a contact that does not know it sees the value still open and never reaches `done`, and an older app shows it open: a contact reads `existing-value` before any app sends it. `not-pending` comes only from a 4.26.0 app, on a proposed document only a 4.26.0 contact writes, and `done` never waits for it |
+| `answer.basis` | never a confirmation; the answer does not count. On a `duplicate` with `existing-value`, a contact that does not know it sees the value still open and never reaches `done`, and an older app shows it open: a contact reads `existing-value` before any app sends it. `not-pending` comes only from a 4.26.0 app, on a proposed document only a 4.26.0 contact writes, and `done` never waits for it. `handed-over` and `handed-over-corrected` (4.87.0): a contact that does not know them sees the values handed over still open and never reaches `done`, so a contact reads them before any professional's app sends them (release order: the cores' pack, the contacts, then the hand-over writers). An older professional's app shows the values open again on its own copy; a second hand-over of them writes no `add` twice (CORRECTIONS.md, the same add is found and reused) |
 | `context.dates[].role` | `other` |
 | `context.dates[].anchor` (a field, 4.47.0) | ignored: an app before 4.47.0 shows the date as before, without its crop; her app shows the crop before any contact lists such a date (release order: forms and the webapp, then the engine) |
 | `proposal.clientData.hdsComparator` | the proposal is not confirmable |
