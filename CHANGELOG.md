@@ -1,5 +1,29 @@
 # Changelog
 
+## [Unreleased]
+
+Additive (minor, written as 4.87.0 in the documentation: the number is part G's to confirm): two enum values on
+`message/hds-conversation-v1` `answer.basis`. No key, stream, item, eventType or converter change. **Fable review of this
+diff required before publish** (data-model directive).
+
+### Added: `basis: handed-over` and `handed-over-corrected`, a value handed over (B-2026-12-09-15, plan 156 A-3)
+
+A professional who checks a person's document on its own copy (plan 128 D70, Mater Fecunda) hands each checked value to
+her as a `correction/entry-v1` `add` and answered its copy's proposed values with a plain `skip`, so the reading program
+read a value checked and sent exactly as a value set aside: any count built on answers (a reading kept as proposed or
+corrected, the trainer's contribution) was wrong for hand-over partners. The `skip` now says why:
+
+- `handed-over`: sent as proposed; `handed-over-corrected`: sent corrected, or typed for a box the contact did not read.
+- Only with `skip`, on proposed values the hand-over sent; never on a question or a proposed document; never from her own
+  app on her own documents. The action stays `skip`: the value is skipped, nothing waits for it, the contact deletes it
+  at `done` (R10), as before. CONVERSATION.md § A value handed over (new), the `answer` row, § Answers by what they
+  answer, § What a writer MUST include, R3, the R8 fallback row; CORRECTIONS.md § A value a contact checked
+  (cross-reference).
+- **Release order** (R8: an unknown `basis` never counts, so the value would stay open and the document never reach
+  `done`): this pack on the cores (they check a conversation event at creation against the eventTypes they loaded), then
+  the contacts (the HDS Reader engine on hds-lib with the new bases), then the hand-over writers (hds-lib's
+  `handOverProposedValues`, the partner apps).
+
 ## [4.86.0] - 2026-12-11
 
 Additive (minor): one JSON kind more where a proposed value's event is carried. No key, stream, option, eventType or converter

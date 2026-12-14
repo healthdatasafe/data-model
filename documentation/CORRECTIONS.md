@@ -148,6 +148,10 @@ A contact who read her chart with a reading program and checked its values (plan
   document.
 - **No row date anywhere.** The day is the event `time` (§ Event `time`); nothing derives a row's days from the grid.
 - On a `change`, a `remove` or an `annotate`, a reader ignores these keys: the entry keeps its own.
+- **The contact's own conversation (4.87.0).** On its copy, the contact answers each value it handed over `skip` with
+  `basis: handed-over` (sent as proposed) or `handed-over-corrected` (sent corrected, or typed for a box not read), so
+  the reading program can tell a value handed over from one set aside
+  ([CONVERSATION.md § A value handed over](CONVERSATION.md#a-value-handed-over-4870)). Nothing of it reaches her.
 
 ### What a writer MUST include
 
