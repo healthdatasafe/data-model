@@ -8743,12 +8743,14 @@
               ]
             },
             "basis": {
-              "description": "An answer the person's app gave without a tap, and why. profile-match: a confirm on is-this-yours, the printed identity matches her profile. existing-value: a duplicate on proposed values, each already in her record (same item, same day, equal value; documentation/CONVERSATION.md, A value she already has). not-pending: a skip on a proposed document none of whose proposed fields is pending on the document any more (4.26.0). Absent when she answered herself.",
+              "description": "An answer the person's app gave without a tap (or, handed-over, with a hand-over), and why. profile-match: a confirm on is-this-yours, the printed identity matches her profile. existing-value: a duplicate on proposed values, each already in her record (same item, same day, equal value; documentation/CONVERSATION.md, A value she already has). not-pending: a skip on a proposed document none of whose proposed fields is pending on the document any more (4.26.0). handed-over, handed-over-corrected (4.87.0): a skip on proposed values of a professional's copy, each handed over to the person the document is about as a correction add, as proposed or with the professional's corrections (documentation/CONVERSATION.md, A value handed over); written with the hand-over, never without it. Absent when she answered herself.",
               "type": "string",
               "enum": [
                 "profile-match",
                 "existing-value",
-                "not-pending"
+                "not-pending",
+                "handed-over",
+                "handed-over-corrected"
               ]
             },
             "written": {
