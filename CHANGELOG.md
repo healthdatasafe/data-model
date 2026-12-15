@@ -1,5 +1,21 @@
 # Changelog
 
+## [4.89.0] - 2026-12-15
+
+Contract (minor): an additive, optional select-option field and reworded labels. No key, stream, value, eventType or
+converter change. Reviewed by a Fable subagent (go with changes, applied: the field named `clinicalDescription`, not
+`description`, so no form shows it by symmetry with slider tooltips; value 8 "even if needed"; first person for 6 in
+FR/DE; two DE wordings; distinct-label test; AGENTS.md and MENSTRUAL-CYCLE.md notes).
+
+### Changed: `fertility-ttc-tta` in plain words (plan 157)
+
+The intention options read as the clinical TTA/TTW/TTC scale (ending a pregnancy, adoption, unprotected intercourse),
+shown as is in the person's set-up and entry forms. Each option's `label` is now plain, first-person wording, in
+en/fr/de/es/it/pt-BR ("Trying to conceive, open to some fertility treatments"); the scale's text moves to the new
+option field **`clinicalDescription`** (schema: select options), for clinicians and exports, never shown to the person
+by default. The item records her current intention as she states it; HDS gives no advice on it. Values 0-10 are
+unchanged, so stored events read with the new words. Test `[FIN-TTA-1]`.
+
 ## [4.88.0] - 2026-12-14
 
 Contract (minor, documentation only): a normative change in CONVERSATION.md § A dated grid. No key, stream, item,

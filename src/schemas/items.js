@@ -739,6 +739,10 @@ const itemSchema = {
               properties: {
                 value: { type: ['number', 'string'] },
                 label: { $ref: 'defs.json#/definitions/localized' },
+                // The option's clinical wording when the label is a plain wording for the person (plan 157,
+                // `fertility-ttc-tta`: the TTA/TTW/TTC scale text). For clinicians and exports, NOT person-facing:
+                // a form never shows it by default (unlike a slider label's `description`, which is a tooltip).
+                clinicalDescription: { $ref: 'defs.json#/definitions/localized' },
                 // An answer that states the observation without its grade or detail (plan 133, B-2026-11-27-55:
                 // bleeding "amount not stated", intercourse "protection not stated"): not a point of the scale, so a
                 // reader matching a stored number to its nearest option leaves it out. A form hides a marked option of

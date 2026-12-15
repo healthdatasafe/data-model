@@ -422,49 +422,82 @@ fertility-ttc-tta:
   options:
     - value: 0
       label:
+        en: "Avoiding pregnancy: a pregnancy now is not an option for me"
+        fr: "J'évite une grossesse : une grossesse maintenant n'est pas envisageable"
+      clinicalDescription:
         en: "TTA - Not taking risks. Would take all available measures to end a pregnancy."
         fr: "TTA — Aucun risque pris. Prendrait toutes les mesures disponibles pour interrompre une grossesse."
     - value: 1
       label:
+        en: "Avoiding pregnancy: a pregnancy now would be very difficult for me"
+        fr: "J'évite une grossesse : une grossesse maintenant serait très difficile"
+      clinicalDescription:
         en: "TTA - Not taking risks. Would strongly consider placing baby for adoption."
         fr: "TTA — Aucun risque pris. Envisagerait fortement de confier le bébé à l'adoption."
     - value: 2
       label:
+        en: "Avoiding pregnancy: a pregnancy now would be difficult, but I would welcome it in time"
+        fr: "J'évite une grossesse : ce serait difficile, mais je l'accueillerais avec le temps"
+      clinicalDescription:
         en: "TTA - Not taking risks. Would need some time, maybe counseling. Ultimately keeping the pregnancy."
         fr: "TTA — Aucun risque pris. Aurait besoin de temps, peut-être d'un accompagnement, mais mènerait finalement la grossesse à terme."
     - value: 4
       label:
+        en: "Avoiding pregnancy, but a surprise pregnancy would be welcome"
+        fr: "J'évite une grossesse, mais une surprise serait bienvenue"
+      clinicalDescription:
         en: "TTA - Not taking risks. Currently content with family size but a surprise pregnancy would be welcome."
         fr: "TTA — Aucun risque pris. Satisfait(e) de la taille actuelle de la famille, mais une grossesse surprise serait bienvenue."
     - value: 5
       label:
+        en: "Not really avoiding: a pregnancy would be welcome"
+        fr: "Je n'évite pas vraiment : une grossesse serait bienvenue"
+      clinicalDescription:
         en: "TTW/TTA - \"Loosely TTA\" known risks are taken in the fertile window. \"OOPS\" pregnancy would be welcome."
         fr: "TTW/TTA — « TTA souple » : des risques connus sont pris pendant la fenêtre fertile. Une grossesse imprévue serait bienvenue."
     - value: 6
       label:
+        en: "Neither trying nor avoiding: a pregnancy would be very welcome"
+        fr: "Je n'essaie pas et je n'évite pas : une grossesse serait très bienvenue"
+      clinicalDescription:
         en: "TTW - Charting only for health/curiosity. Unprotected intercourse happens whenever. Pregnancy very welcome."
         fr: "TTW — Suivi uniquement par intérêt pour la santé ou par curiosité. Rapports non protégés à tout moment. Grossesse très bienvenue."
     - value: 7
       label:
+        en: "About to start trying: a pregnancy would be very welcome"
+        fr: "Je vais bientôt essayer : une grossesse serait très bienvenue"
+      clinicalDescription:
         en: "TTW/TTC - Pregnancy very welcome (moving up the scale in very near future)."
         fr: "TTW/TTC — Grossesse très bienvenue (progression sur l'échelle dans un avenir très proche)."
     - value: 8
       label:
+        en: "Trying to conceive, without fertility treatment even if needed"
+        fr: "J'essaie de concevoir, sans traitement de fertilité même si besoin"
+      clinicalDescription:
         en: "TTC - \"Excited to start or grow a family.\" Intentional intercourse every cycle, but would not use any fertility treatments if needed."
         fr: "TTC — « Impatient(e) de fonder ou d'agrandir la famille ». Rapports intentionnels à chaque cycle, mais sans recourir à un traitement de fertilité."
     - value: 9
       label:
+        en: "Trying to conceive, open to some fertility treatments"
+        fr: "J'essaie de concevoir, avec certains traitements de fertilité si besoin"
+      clinicalDescription:
         en: "TTC - \"Highly hopeful TTC\" Intentional intercourse every cycle. Would consider some but not all fertility treatments if needed."
         fr: "TTC — « Très motivé(e) ». Rapports intentionnels à chaque cycle. Envisagerait certains traitements de fertilité, mais pas tous."
     - value: 10
       label:
+        en: "Trying to conceive, open to any fertility treatment"
+        fr: "J'essaie de concevoir, avec tout traitement de fertilité si besoin"
+      clinicalDescription:
         en: "TTC - \"Seriously trying.\" Intentional intercourse every cycle. Would pursue any and all fertility treatments or procedures if needed."
         fr: "TTC — « Sérieusement en essai ». Rapports intentionnels à chaque cycle. Envisagerait tous les traitements ou interventions de fertilité."
   repeatable: P1D
   devNotes: >-
     A recalled time trying lives on fertility-ttc-duration (3.45.0), never as a back-dated event here; an
     intake writes the current intention here, dated the intake (MENSTRUAL-CYCLE.md § Time trying to
-    conceive).
+    conceive). The item records the person's current intention as she states it; HDS gives no advice on it.
+    Labels are plain, everyday words she can recognise herself in, shown in set-up and entry forms (plan 157,
+    perki 2026-12-15); each option's `clinicalDescription` keeps the clinical TTA/TTW/TTC text of the scale. Values are
+    unchanged.
 fertility-ttc-duration:
   version: v1
   label:
