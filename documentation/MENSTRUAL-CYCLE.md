@@ -457,6 +457,11 @@ writes the current intention there, dated the intake, for the four bands, and no
 written as a back-dated `fertility-ttc-tta` event with `hdsTimePrecision: approx`: "more than 2 years" has no date to
 approximate, and that would rewrite the intention timeline readers already use.
 
+**`fertility-ttc-tta` wording (4.89.0):** each option's `label` is plain, first-person words the person recognises
+herself in ("Avoiding pregnancy, but a surprise pregnancy would be welcome"); the scale's clinical text (TTA/TTW/TTC,
+what she would do if pregnant, intercourse and treatment) is the option's `clinicalDescription`, for clinicians and
+exports. The item records her current intention as she states it; HDS gives no advice on it. Values are unchanged.
+
 SNOMED `169449001` Trying to conceive (finding), a reference only: it states trying, and `on-break` is a pause. LOINC
 `64632-3` (PhenX, TRIAL) asks the same question as a number of months, so it is not this item's code. FHIR (plan 133,
 phase 2): the HDS item coding with one HDS fertility code per band, named after the option value (`ttc-6-12-months`):

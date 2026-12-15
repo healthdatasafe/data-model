@@ -4473,51 +4473,101 @@
       "status": "draft"
     },
     "fertility-ttc-tta/options[value=0]/label": {
+      "en": "Avoiding pregnancy: a pregnancy now is not an option for me",
+      "text": "Evito un embarazo: un embarazo ahora no es una opción para mí",
+      "status": "draft"
+    },
+    "fertility-ttc-tta/options[value=0]/clinicalDescription": {
       "en": "TTA - Not taking risks. Would take all available measures to end a pregnancy.",
       "text": "TTA - Sin asumir riesgos. Tomaría todas las medidas disponibles para interrumpir un embarazo.",
       "status": "draft"
     },
     "fertility-ttc-tta/options[value=1]/label": {
+      "en": "Avoiding pregnancy: a pregnancy now would be very difficult for me",
+      "text": "Evito un embarazo: un embarazo ahora sería muy difícil para mí",
+      "status": "draft"
+    },
+    "fertility-ttc-tta/options[value=1]/clinicalDescription": {
       "en": "TTA - Not taking risks. Would strongly consider placing baby for adoption.",
       "text": "TTA - Sin asumir riesgos. Consideraría seriamente dar al bebé en adopción.",
       "status": "draft"
     },
     "fertility-ttc-tta/options[value=2]/label": {
+      "en": "Avoiding pregnancy: a pregnancy now would be difficult, but I would welcome it in time",
+      "text": "Evito un embarazo: sería difícil, pero lo acogería con el tiempo",
+      "status": "draft"
+    },
+    "fertility-ttc-tta/options[value=2]/clinicalDescription": {
       "en": "TTA - Not taking risks. Would need some time, maybe counseling. Ultimately keeping the pregnancy.",
       "text": "TTA - Sin asumir riesgos. Necesitaría algo de tiempo, quizá asesoramiento. Finalmente seguiría adelante con el embarazo.",
       "status": "draft"
     },
     "fertility-ttc-tta/options[value=4]/label": {
+      "en": "Avoiding pregnancy, but a surprise pregnancy would be welcome",
+      "text": "Evito un embarazo, pero una sorpresa sería bienvenida",
+      "status": "draft"
+    },
+    "fertility-ttc-tta/options[value=4]/clinicalDescription": {
       "en": "TTA - Not taking risks. Currently content with family size but a surprise pregnancy would be welcome.",
       "text": "TTA - Sin asumir riesgos. Conforme por ahora con el tamaño de la familia, pero un embarazo sorpresa sería bienvenido.",
       "status": "draft"
     },
     "fertility-ttc-tta/options[value=5]/label": {
+      "en": "Not really avoiding: a pregnancy would be welcome",
+      "text": "No lo evito realmente: un embarazo sería bienvenido",
+      "status": "draft"
+    },
+    "fertility-ttc-tta/options[value=5]/clinicalDescription": {
       "en": "TTW/TTA - \"Loosely TTA\" known risks are taken in the fertile window. \"OOPS\" pregnancy would be welcome.",
       "text": "TTW/TTA - «TTA flexible»: se asumen riesgos conocidos en la ventana fértil. Un embarazo «imprevisto» sería bienvenido.",
       "status": "draft"
     },
     "fertility-ttc-tta/options[value=6]/label": {
+      "en": "Neither trying nor avoiding: a pregnancy would be very welcome",
+      "text": "Ni lo busco ni lo evito: un embarazo sería muy bienvenido",
+      "status": "draft"
+    },
+    "fertility-ttc-tta/options[value=6]/clinicalDescription": {
       "en": "TTW - Charting only for health/curiosity. Unprotected intercourse happens whenever. Pregnancy very welcome.",
       "text": "TTW - Registro solo por salud o curiosidad. Relaciones sin protección en cualquier momento. Embarazo muy bienvenido.",
       "status": "draft"
     },
     "fertility-ttc-tta/options[value=7]/label": {
+      "en": "About to start trying: a pregnancy would be very welcome",
+      "text": "Pronto empezaré a intentarlo: un embarazo sería muy bienvenido",
+      "status": "draft"
+    },
+    "fertility-ttc-tta/options[value=7]/clinicalDescription": {
       "en": "TTW/TTC - Pregnancy very welcome (moving up the scale in very near future).",
       "text": "TTW/TTC - Embarazo muy bienvenido (subiendo en la escala en un futuro muy próximo).",
       "status": "draft"
     },
     "fertility-ttc-tta/options[value=8]/label": {
+      "en": "Trying to conceive, without fertility treatment even if needed",
+      "text": "Intento concebir, sin tratamiento de fertilidad aunque haga falta",
+      "status": "draft"
+    },
+    "fertility-ttc-tta/options[value=8]/clinicalDescription": {
       "en": "TTC - \"Excited to start or grow a family.\" Intentional intercourse every cycle, but would not use any fertility treatments if needed.",
       "text": "TTC - «Con ilusión por formar o ampliar una familia». Relaciones intencionadas en cada ciclo, pero no recurriría a ningún tratamiento de fertilidad si fuera necesario.",
       "status": "draft"
     },
     "fertility-ttc-tta/options[value=9]/label": {
+      "en": "Trying to conceive, open to some fertility treatments",
+      "text": "Intento concebir, con algunos tratamientos de fertilidad si hace falta",
+      "status": "draft"
+    },
+    "fertility-ttc-tta/options[value=9]/clinicalDescription": {
       "en": "TTC - \"Highly hopeful TTC\" Intentional intercourse every cycle. Would consider some but not all fertility treatments if needed.",
       "text": "TTC - «Con muchas esperanzas de concebir». Relaciones intencionadas en cada ciclo. Consideraría algunos tratamientos de fertilidad, pero no todos, si fuera necesario.",
       "status": "draft"
     },
     "fertility-ttc-tta/options[value=10]/label": {
+      "en": "Trying to conceive, open to any fertility treatment",
+      "text": "Intento concebir, con cualquier tratamiento de fertilidad si hace falta",
+      "status": "draft"
+    },
+    "fertility-ttc-tta/options[value=10]/clinicalDescription": {
       "en": "TTC - \"Seriously trying.\" Intentional intercourse every cycle. Would pursue any and all fertility treatments or procedures if needed.",
       "text": "TTC - «Buscando en serio». Relaciones intencionadas en cada ciclo. Recurriría a todos los tratamientos o procedimientos de fertilidad si fuera necesario.",
       "status": "draft"

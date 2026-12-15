@@ -121,6 +121,8 @@ If a maintainer needs to know something, it goes in **`devNotes`** (a schema fie
 
 `item.label`, `item.description`, and each `option.label` are the **canonical**, generic, reusable wording. They are rendered directly by readers and by [hds-forms-js](https://github.com/healthdatasafe/hds-forms-js) when no override is provided.
 
+A select option may also carry **`clinicalDescription`** (4.89.0): the clinical wording of a scale whose `label` is plain, person-facing words (`fertility-ttc-tta`: the TTA/TTW/TTC text). It is for clinicians and exports, **never shown to the person by default**: a form renders `label` only (unlike a slider `labels[n].description`, which is a tooltip).
+
 Form-specific wording (e.g. EuroQol's first-person sentences for EQ-5D-5L) lives in the **form template**, not in `data-model`. Templates carry per-itemKey overrides on the `CollectorRequest.sections[].itemCustomizations[itemKey].labels` bag (defined by [`appTemplates.ItemLabels`](https://github.com/healthdatasafe/hds-lib-js/blob/main/ts/appTemplates/itemLabels.ts) in hds-lib). Renderers prefer the override; in their absence they fall back to the item's canonical wording.
 
 This means: do **not** add questionnaire-specific wording to items. Add the generic wording to items here, and have the form template override it for that questionnaire's licensed phrasing.

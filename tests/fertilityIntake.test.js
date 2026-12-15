@@ -109,6 +109,24 @@ describe('[FIN] Fertility-intake items (3.44.0, 3.45.0)', () => {
     });
   });
 
+  describe('[FIN-TTA] fertility-ttc-tta: plain labels, the scale kept as clinicalDescription (plan 157, 4.89.0)', () => {
+    const item = itemsById['fertility-ttc-tta'];
+
+    it('[FIN-TTA-1] the same values, each with a plain label and the clinical text as its clinicalDescription', () => {
+      assert.deepStrictEqual(item.options.map((o) => o.value), [0, 1, 2, 4, 5, 6, 7, 8, 9, 10]);
+      for (const o of item.options) {
+        assert.ok(o.label.en && o.label.fr && o.clinicalDescription.en && o.clinicalDescription.fr, 'option ' + o.value);
+        assert.strictEqual(o.description, undefined, 'the scale text is a clinicalDescription, never a person-facing description');
+        assert.ok(!/\b(TTA|TTW|TTC)\b/.test(o.label.en + ' ' + o.label.fr), 'no scale jargon in the label of ' + o.value);
+        assert.match(o.clinicalDescription.en, /\b(TTA|TTW|TTC)\b/, 'the clinical text keeps the scale of ' + o.value);
+      }
+      for (const lang of ['en', 'fr']) {
+        const labels = item.options.map((o) => o.label[lang]);
+        assert.strictEqual(new Set(labels).size, labels.length, 'distinct ' + lang + ' labels');
+      }
+    });
+  });
+
   describe('[FIN-AJV] contents validate under both validators', () => {
     const validators = {
       'draft-07': new Ajv({ strict: false, allErrors: true, logger: false }),
