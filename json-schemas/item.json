@@ -290,6 +290,9 @@
                 "label": {
                   "$ref": "defs.json#/definitions/localized"
                 },
+                "clinicalDescription": {
+                  "$ref": "defs.json#/definitions/localized"
+                },
                 "unspecified": {
                   "const": true
                 }
