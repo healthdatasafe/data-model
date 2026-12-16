@@ -1,5 +1,34 @@
 # Changelog
 
+## [4.93.0] - 2026-12-16
+
+Contract (minor): additive. One reason code on `message/hds-conversation-v1` `proposed-value`; no new eventType, item,
+stream, key or option. B-2026-12-15-11 (HDS Reader).
+
+### Added: a box outside the picture, reason `not-visible`
+
+A box of a dated grid that lies outside the picture (past its edge, or in the blank around a turned photo) produced
+nothing, so her app could not tell it from a day she left blank.
+
+- **`reason: 'not-visible'`**, with `status: 'unmapped'` only: `printed.label` only, `grid`, `anchor` (its `bbox`
+  clipped to her attachment as displayed; none when nothing of the box is in it or the clip has no width or height),
+  nothing else: no `printed.value` (now absent with `not-read` or `not-visible`), `proposal`, `requestKey`, `mismatch`,
+  `replaces`. The schema enforces this shape (a third `anyOf` branch, portable, draft-04 and draft-07); nothing changes
+  for any other reason. Only on a row the contact read (one value or `not-read` at least). One per box, never beside
+  another value of the same `grid`: a box cut by the picture's edge with anything seen in it (if only a stamp or a
+  written date) is proposed for what is read and carries a `not-read`.
+- **Answers and retention.** Never `confirm`, `correct`, `request-item` or `duplicate`; a `skip` settles it, as a
+  `not-read`, and it stays until she answers it (R10). In none of `task-status.counts`, never a day; counted in the
+  `proposed-values` alert's `count`. No value and no box of its row in any row rule (pre-filled day, after today,
+  10 % hand-back, overlap); `not-visible` boxes after a row's last value may make the next row's pre-filled day early.
+- **R5.** Its record is the box, shared with that box's `not-read`; `reason` is part of its `candidateId`, so a re-read
+  that turns one into the other supersedes it.
+- **The grid's edge.** A grid partly outside the picture is read when the contact is still sure of every box's row and
+  column (its boxes outside are `not-visible`), else `grid-not-located`.
+- **Release order.** A contact writes it only once its relationship's apps are at least hds-lib 2.135.0, hds-forms-js
+  0.96.0, hds-reader-ui 0.28.0 and hds-feminine-cycle-ui 0.27.0. An older app reads it as a generic "not saved" (R8),
+  and may `skip` or `request-item` it, read as a `skip`. CONVERSATION.md § A dated grid.
+
 ## [4.92.0] - 2026-12-16
 
 Contract (minor): additive. 5 items on 6 new streams (one group), 2 eventTypes (`nutrition/regimen-v1`,
