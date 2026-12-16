@@ -16,13 +16,15 @@ body/
     body-blood-serum/          ← serum / plasma analytes (most of the domain), "Serum or plasma"
     body-blood-cbc/            ← whole blood — complete blood count, % and absolute counts
     body-blood-coagulation/    ← citrated plasma — PT, Quick %, aPTT, fibrinogen (3.32.0), INR (3.33.0)
-    body-blood-rbc/            ← erythrocyte specimen (RBC magnesium)
+    body-blood-rbc/            ← erythrocyte specimen (RBC magnesium, RBC folate)
     body-blood-hba1c           ← whole blood, not serum — hence the direct placement
+    body-blood-glucose-capillary ← capillary whole blood on a glucose meter (4.90.0) — placed like HbA1c
     body-blood-esr             ← whole blood, erythrocyte sedimentation rate (first hour) — placed like HbA1c
     body-blood-coded           ← results with no item of their own (lab-result/coded-v1)
   body-urine/
     body-urine-hormones/       ← urine hormone assays
-    body-urine-chemistry/      ← spot urine chemistry (4.29.0): creatinine
+    body-urine-chemistry/      ← spot urine chemistry: creatinine (4.29.0); sodium, potassium, chloride,
+                                 calcium, phosphate, urea, protein, albumin (4.90.0)
     body-urine-coded           ← results with no item of their own
   body-csf/
     body-csf-coded             ← cerebrospinal fluid results (lab-result/coded-v1)
@@ -41,6 +43,51 @@ ratio. It is a **spot** (random) urine concentration, in mg/dL (`2161-8`) or mmo
 collection is another observation and stays coded: the 24-hour rate (`2162-6`, `14684-5`) and the 24-hour
 concentration (`20624-3`, `25886-3`), which a report prints in the same units as a spot sample. Ratios to creatinine
 (albumin/creatinine, protein/creatinine) are other observations too.
+
+**Urine chemistry, first set (4.90.0, site-agents#82).** Eight spot concentrations join the group: sodium (`2955-3`),
+potassium (`2828-2`), chloride (`2078-4`), calcium (`2004-0`), phosphate (`13539-2`) and urea (`22700-9`) in mmol/L,
+protein in mg/L then g/L (`2888-6`, one mass code) and albumin in mg/L (`1754-1`; `14957-5` "Microalbumin" is owned and
+never exported). The same rule as creatinine: a spot sample only. Timed collections, ratios to creatinine, osmolality,
+the test-strip fields (§ Verified codes) and microscopy counts stay coded. A result printed in another unit (calcium
+or urea in mg/dL, protein in mg/dL) stays coded until its option ships; urea is urea, never urea nitrogen. Sodium,
+potassium and chloride printed in mEq/L are the same number as mmol/L (monovalent ions) and go to the item; calcium
+in mEq/L is twice its mmol/L and stays coded. Protein is the one item whose first unit is not the US one (mg/L, as
+the requesting reports print it): mg/dL would be appended as a third option.
+
+**Capillary glucose (4.90.0, site-agents#84).** `body-blood-glucose-capillary` is a glucose meter reading on a drop of
+capillary blood, by the person or at the bedside: mg/dL (`41653-7`) then mmol/L (`14743-9`), the glucose factor of the
+serum items, `repeatable: unlimited`. Whole blood, so a leaf under `body-blood` like HbA1c, never one of the serum
+glucose items (laboratory venous assays). **One item whatever the meal:** it owns the unqualified glucometer pair only, and the
+meal context (before or after a meal) is not modelled; a source that knows it keeps it in the event `description`. A
+reading coded as fasting (`41604-0`, `14770-2`) or at a set hour stays coded until it is: a fasting twin or a context
+key would be additive, as serum has fasting and untimed items. A venous whole-blood glucose from a blood-gas analyser (`2339-0`, `15074-8`) stays coded, and
+continuous interstitial glucose (a sensor) is another observation with no item yet.
+
+**Round 2 of analytes (4.90.0, site-agents#80).** Eighteen serum or plasma items (uric acid, creatine kinase,
+holotranscobalamin, transferrin, procalcitonin, IGF-1, growth hormone, cystatin C, NT-proBNP, troponin I and
+hs-troponin I, AFP, beta-hCG, ammonia, pancreatic amylase, aldolase, CTX, P1NP), red-cell folate, four blood count
+extras and four coagulation items:
+- **A method that changes the number is its own item:** `body-blood-serum-troponin-i-hs` (`89579-7`, ng/L) beside
+  `body-blood-serum-troponin-i` (`10839-9`), as hs-CRP beside CRP. The printed test name or the code decides, never
+  the value or the unit. Most reports still send a high-sensitivity result under `10839-9`, in ng/L: it then lands on
+  option 2 of the conventional item, as coded. Troponin T has no item.
+- **Tumour markers sit under `body-blood-serum`** (AFP, as total PSA and CA-125). AFP is the mass concentration only
+  (a kIU/L result stays coded).
+- **Serum hCG** (`body-blood-serum-hcg`) is the quantitative pregnancy test in IU/L, whatever the lab calls it: it
+  exports `21198-7` (beta subunit) and owns `19080-1` (no form stated) and `45194-8` (intact + beta), so one series
+  stays on one stream. That stream is **`consentOptIn`**, like the urine assay `body-urine-hormones-hcg` and the home
+  pregnancy test. The intact hormone alone (`30243-0`), the free beta subunit (`19180-9`) and the tumour-marker assay
+  (`53959-3`) stay coded.
+- **The blood count extras** are what a smear or an analyser prints beside the differential: blasts (`26446-5`),
+  promyelocytes (`26524-9`) and plasma cells (`13047-6`) as a share of the leukocytes, like myelocytes; the
+  analyser's immature granulocytes (IG) as a share (`38518-7`) and as a count (`51584-1`) on one stream, like the
+  differential pairs. The manual or automated count codes are owned (`loincMethod`), never exported.
+- **Factor VIII, IX and XI activities** (`3209-4`, `3187-2`, `3226-8`) are stored as printed in % of normal on
+  `ratio/percent`, like the Quick % (they exceed 100 %). The clotting assay only: a chromogenic assay, an antigen or
+  an inhibitor titre stays coded. A result in IU/dL is the same number; one in IU/mL (0.85) is not and stays coded. The thrombin time (`3243-3`) is in seconds.
+- **Units:** conventional first, SI second, as before. Uric acid mg/dL → μmol/L is 59.48 (168.11 g/mol); IGF-1
+  μg/L → nmol/L is 0.1307 (7648.7 g/mol); red-cell folate takes the serum folate factor. Troponin I and CTX are
+  printed in μg/L (ng/mL) or ng/L (pg/mL): two options of one mass code, an exact factor of 1000.
 
 ### ⚠️ `body-blood-pressure` is not part of this domain
 
@@ -65,8 +112,8 @@ SNOMED agrees — it codes the specimen as part of the procedure:
 | FSH | `167382006` Urine follicle stimulating hormone measurement | `273971007` Serum follicle stimulating hormone measurement |
 
 So the keys say so too: `body-urine-hormones-fsh` vs `body-blood-serum-fsh`. Every lab item's key equals
-its `streamId`, with one exception: the absolute counts of the white-cell differential and of the
-reticulocytes (`body-blood-cbc-<cell>-count`, 3.32.0) sit on the cell's own stream (`body-blood-cbc-<cell>`),
+its `streamId`, with one exception: the absolute counts of the white-cell differential, of the reticulocytes and,
+since 4.90.0, of the immature granulocytes (`body-blood-cbc-<cell>-count`, 3.32.0) sit on the cell's own stream (`body-blood-cbc-<cell>`),
 beside the item that stores its share as a percentage, so that one grant on the cell covers both
 (site-agents#27). The two items differ by eventType (`ratio/proportion` for the share, `megacount-ml` /
 `count-ul` for the count), so `forEvent` resolves each event to its own item; a consumer that groups by
@@ -106,8 +153,8 @@ no value. Every analyte stores the number as the lab prints it.
 | Concern | Decision |
 |---|---|
 | **Cell counts** | `concentration/megacount-ml` (10⁶/mL) carries WBC and platelets — × 10⁹/L is × 10⁶/mL, so 3.4–10.8 and 150–400 store as printed. RBC is × 10¹²/L ≡ × 10⁹/mL, which would be 4300–4800 on that unit, so **`concentration/gigacount-ml`** exists for it: 4.3–4.8. The mixed-unit panel *mirrors the report*, which genuinely prints RBC in × 10¹²/L and WBC in × 10⁹/L. The display symbols follow the report too: `megacount-ml` shows `G/L`, `gigacount-ml` shows `T/L`. |
-| **Absolute counts in /μL** | US reports print some counts as cells per μL (4500/μL for 4.5 × 10⁹/L). That is not the number `megacount-ml` stores, so **`concentration/count-ul`** (symbol `/μL`) exists for it, as option 2 of the eight `-count` items; 10⁹/L is option 1, as on WBC; the factor is × 1000, exact. `count-ml` (#/mL) would store 4 500 000. **Per mm³ is per μL** (1 mm³ = 1 μL): French reports print counts per mm³ (6 500/mm³, 250 000/mm³), stored as printed on `count-ul`, whose options read "/μL (/mm³)". Since 4.30.0 the WBC, platelet and RBC items offer it too, as option 2 (site-agents#60): WBC and platelets × 1000 from 10⁹/L, RBC × 10⁶ from 10¹²/L (4 500 000/mm³ is 4.5 × 10¹²/L). **Only a full count goes to `count-ul`:** a scaled count is option 1's number, so 6,5 10³/mm³ (or G/L) stores 6.5 on `megacount-ml`, and 4,50 10⁶/mm³ (or M/mm³, T/L) stores 4.5 on `gigacount-ml`. Keying on "/mm³" alone stores 6.5 per μL, 1000 times too low. |
-| **Percentages** | Lab percentages are genuine fractions (HbA1c is the glycated fraction of total hemoglobin; hematocrit the packed-cell fraction), so they store `0..1` on `ratio/proportion` and render via `number.display.multiplier: 100`. The `0..1` bound is enforced, and fractions match Apple HealthKit's `HKUnit.percent()`. FHIR/LOINC export applies the × 100 in the mapper. **The rule: a part of a whole is `ratio/proportion`, 0..1; a ratio to a reference, which can exceed 100 %, is the legacy `ratio/percent`, stored as printed** (plan 114 Q16): Quick % (`body-blood-coagulation-prothrombin-activity`, up to about 130 %) and nucleated red cells per 100 white cells. `ratio/percent` has no symbol, so every item on it declares `number.display.suffix` (`[LAB27-PCT-1]`). |
+| **Absolute counts in /μL** | US reports print some counts as cells per μL (4500/μL for 4.5 × 10⁹/L). That is not the number `megacount-ml` stores, so **`concentration/count-ul`** (symbol `/μL`) exists for it, as option 2 of the eight `-count` items (nine with the immature granulocytes, 4.90.0); 10⁹/L is option 1, as on WBC; the factor is × 1000, exact. `count-ml` (#/mL) would store 4 500 000. **Per mm³ is per μL** (1 mm³ = 1 μL): French reports print counts per mm³ (6 500/mm³, 250 000/mm³), stored as printed on `count-ul`, whose options read "/μL (/mm³)". Since 4.30.0 the WBC, platelet and RBC items offer it too, as option 2 (site-agents#60): WBC and platelets × 1000 from 10⁹/L, RBC × 10⁶ from 10¹²/L (4 500 000/mm³ is 4.5 × 10¹²/L). **Only a full count goes to `count-ul`:** a scaled count is option 1's number, so 6,5 10³/mm³ (or G/L) stores 6.5 on `megacount-ml`, and 4,50 10⁶/mm³ (or M/mm³, T/L) stores 4.5 on `gigacount-ml`. Keying on "/mm³" alone stores 6.5 per μL, 1000 times too low. |
+| **Percentages** | Lab percentages are genuine fractions (HbA1c is the glycated fraction of total hemoglobin; hematocrit the packed-cell fraction), so they store `0..1` on `ratio/proportion` and render via `number.display.multiplier: 100`. The `0..1` bound is enforced, and fractions match Apple HealthKit's `HKUnit.percent()`. FHIR/LOINC export applies the × 100 in the mapper. **The rule: a part of a whole is `ratio/proportion`, 0..1; a ratio to a reference, which can exceed 100 %, is the legacy `ratio/percent`, stored as printed** (plan 114 Q16): Quick % (`body-blood-coagulation-prothrombin-activity`, up to about 130 %), nucleated red cells per 100 white cells and, since 4.90.0, the factor VIII, IX and XI activities. `ratio/percent` has no symbol, so every item on it declares `number.display.suffix` (`[LAB27-PCT-1]`). |
 | **ng/mL** | Not a unit here: **1 ng/mL = 1 μg/L**, so ferritin, folate, 25-OH-D, C-peptide, AMH, thyroglobulin, progesterone, prolactin and total testosterone (its third option) use the legacy `concentration/ug-l` with the identical stored number. Adding `ng-ml` would have split one measurement across two type names. See the no-equivalent-types rule in `AGENTS.md`. Likewise **1 ng/L = 1 pg/mL**: a PTH printed in ng/L stores its number unchanged on `concentration/pg-ml`. |
 | **SI units as variations** | An analyte that labs print in two units offers both as `variations.eventType` options, conventional unit first (the unit the item had), SI unit second: `body-blood-serum-glucose-fasting` from the start; since the lab-units release (3.21.0) the lipids, calcium, creatinine, the reproductive, adrenal and thyroid hormones, vitamin D (both forms), B12 and folate (site-agents#20); since 3.30.0 magnesium, total bilirubin, iron, TIBC, zinc, copper, vitamin A, C-peptide, PTH (pmol/L), hemoglobin, albumin, total protein and globulin (g/L), hs-CRP (mg/dL), ceruloplasmin (mg/L) and urea on `body-blood-serum-bun` (below); the items added in 3.32.0
 are two-unit from the start, US conventional first (untimed glucose, direct bilirubin, phosphate, haptoglobin, IgG,

@@ -22,8 +22,8 @@ it.
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| Items | **371** (302 active, 69 deprecated) | Health data point definitions (body, fertility, lifestyle, treatment, procedure, …) |
-| Streams | **30** top-level, **360** at all levels | Hierarchical data categories |
+| Items | **410** (340 active, 70 deprecated) | Health data point definitions (body, fertility, lifestyle, treatment, procedure, …) |
+| Streams | **30** top-level, **397** at all levels | Hierarchical data categories |
 | Event types (HDS) | **103** | Custom Pryv event type schemas |
 | Event types (legacy) | **366** | Standard Pryv measurement types (mirror of pryv/data-types) |
 | Converters | 2 | Cross-method conversion engines (cervical-fluid, mood) |

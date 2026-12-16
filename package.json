@@ -1,6 +1,6 @@
 {
   "name": "@hds/data-model",
-  "version": "4.89.0",
+  "version": "4.90.0",
   "description": "HDS data model",
   "engines": {
     "node": ">=24"

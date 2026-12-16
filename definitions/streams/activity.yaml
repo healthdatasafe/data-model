@@ -23,6 +23,8 @@ children:
     name: Jogging
   - id: activity-hiking
     name: Hiking
+  - id: activity-walking
+    name: Walking
   - id: activity-steps
     name: Daily steps
   - id: activity-distance-walking-running

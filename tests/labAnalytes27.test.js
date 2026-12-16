@@ -50,7 +50,8 @@ describe('[LAB27] lab analytes (site-agents#27)', () => {
     const lab = /^body-(blood|urine|semen)-/;
     const keyNotStream = Object.entries(itemsById)
       .filter(([k, i]) => lab.test(k) && !i.deprecated && k !== i.streamId).map(([k]) => k).sort();
-    assert.deepStrictEqual(keyNotStream, CELLS.map((c) => `${CBC}${c}-count`).sort(),
+    // 4.90.0 (site-agents#80): the immature granulocytes, the analyser's IG figure, follow the same pattern
+    assert.deepStrictEqual(keyNotStream, [...CELLS, 'immature-granulocytes'].map((c) => `${CBC}${c}-count`).sort(),
       'the only lab items whose key is not their streamId (BLOOD-CHEMISTRY.md § Specimen is explicit)');
   });
 
@@ -76,7 +77,7 @@ describe('[LAB27] lab analytes (site-agents#27)', () => {
 
   it('[LAB27-PCT-1] every ratio/percent item declares its suffix (the eventType has no symbol)', () => {
     const pct = Object.entries(itemsById).filter(([, i]) => i.eventType === 'ratio/percent');
-    assert.deepStrictEqual(pct.map(([k]) => k).sort(), [CBC + 'nucleated-rbc', COAG + 'prothrombin-activity'].sort());
+    assert.deepStrictEqual(pct.map(([k]) => k).sort(), [CBC + 'nucleated-rbc', COAG + 'prothrombin-activity', COAG + 'factor-viii', COAG + 'factor-ix', COAG + 'factor-xi'].sort());
     for (const [k, i] of pct) {
       assert.ok(i.number?.display?.suffix?.en && i.number.display.suffix.fr, k);
       assert.strictEqual(i.number.display.multiplier, undefined, `${k}: stored as printed`);

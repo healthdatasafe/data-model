@@ -20,6 +20,8 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
   const FERTILITY_ROOTS = ['body-vulva-bleeding', 'body-vulva-menstrual-cup', 'fertility-cycles-fertile-window', 'fertility-cycles-lh-peak-day', 'fertility-cycles-ovulation', 'fertility-cycles-peak-day', 'fertility-cycles-period', 'fertility-cycles-start', 'fertility-genital-contact', 'fertility-sexual-activity', ...FERTILITY_ROOTS_P2].sort();
   const URINE_HORMONES = ['body-urine-hormones-lh', 'body-urine-hormones-e3g', 'body-urine-hormones-pdg', 'body-urine-hormones-fsh', 'body-urine-hormones-hcg'];
   const FERTILITY_OPT_IN = [...FERTILITY_ROOTS, 'fertility-test-opk', 'fertility-test-pregnancy', ...URINE_HORMONES];
+  // 4.90.0: the quantitative serum pregnancy test, opt-in as the urine one
+  const SERUM_HCG = 'body-blood-serum-hcg';
 
   describe('[FHIR-ITEM] the shipped blocks', () => {
     it('[FHIR-ITEM-1] the mapped items load and keep their blocks; the VAS slider is unmapped', () => {
@@ -211,7 +213,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       const { streamsById } = require('../src/streams');
       assert.strictEqual(streamsById['body-temperature'].consentOptIn, true);
       // with the fertility rows, the two home tests and the urine hCG (plan 133 fertility, FHIR-ITEM-20)
-      assert.deepStrictEqual(Object.values(streamsById).filter((s) => s.consentOptIn !== undefined).map((s) => s.id).sort(), ['body-temperature', ...FERTILITY_OPT_IN].sort());
+      assert.deepStrictEqual(Object.values(streamsById).filter((s) => s.consentOptIn !== undefined).map((s) => s.id).sort(), ['body-temperature', SERUM_HCG, ...FERTILITY_OPT_IN].sort());
       // the consent row is "Body temperature"; its description says what else ticking it discloses
       assert.match(streamsById['body-temperature'].description.en, /basal.*fertility.*disturbed/);
       assert.match(streamsById['body-temperature'].description.fr, /basales.*fertilité.*perturbée/);
@@ -239,7 +241,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       assert.strictEqual(find(pack.streams, 'body-temperature-basal').consentOptIn, undefined);
     });
 
-    it('[FHIR-ITEM-18] physical activity (plan 133): a session is 73985-4 with the sport as a fixed-coded value, the intensity as a 74008-4 component naming its presence twin; the daily totals are a day (effective.day); 21 blocks under Observation|activity', () => {
+    it('[FHIR-ITEM-18] physical activity (plan 133): a session is 73985-4 with the sport as a fixed-coded value, the intensity as a 74008-4 component naming its presence twin; the daily totals are a day (effective.day); 23 blocks under Observation|activity', () => {
       const SCT = 'http://snomed.info/sct';
       const LOINC = 'http://loinc.org';
       const ACT = 'https://hds.ngo/fhir/CodeSystem/activity';
@@ -254,11 +256,12 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
         swimming: [[c(LOINC, 'LA11838-2'), c(SCT, '20461001')], []],
         cycling: [[c(LOINC, 'LA11837-4'), c(SCT, '54391000087108')], []],
         jogging: [[c(LOINC, 'LA11835-8'), c(SCT, '1968006')], [c(LOINC, 'LA11836-6')]],
-        hiking: [[c(ACT, 'hiking')], [c(LOINC, 'LA26655-3')]]
+        hiking: [[c(ACT, 'hiking')], [c(LOINC, 'LA26655-3')]],
+        walking: [[c(LOINC, 'LA11834-1'), c(SCT, '870595007')], []]
       };
       const pairs = (list) => (list ?? []).map((x) => [x.system, x.code]);
       const blocks = Object.entries(itemsById).filter(([, i]) => i.streamId?.startsWith('activity-') && i.fhir != null);
-      assert.strictEqual(blocks.length, 21);
+      assert.strictEqual(blocks.length, 23);
       for (const [sport, [codings, also]] of Object.entries(sports)) {
         const presence = itemsById[`activity-${sport}`];
         const intensity = itemsById[`activity-${sport}-intensity`];
@@ -2480,10 +2483,11 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       // 135 active items, plus the two legacy urine-hormone items (LH, PdG) whose stream is their replacement's. The
       // eight differential streams hold two items each (the percentage and the absolute count). 4.29.0 adds PSA total
       // and urine creatinine. The three lab-result/coded-v1 items (blood, urine, cerebrospinal fluid), one stream each.
-      // Plan 133 fertility adds the two home tests (OPK, pregnancy), one stream each.
-      assert.strictEqual(labBlocks.length, 142);
+      // Plan 133 fertility adds the two home tests (OPK, pregnancy), one stream each. 4.90.0 (site-agents#80, #82, #84)
+      // adds 37 items on 36 streams (the immature granulocytes hold the percentage and the count).
+      assert.strictEqual(labBlocks.length, 179);
       const lab = [...new Set(labBlocks.map(([, i]) => i.streamId))].sort();
-      assert.strictEqual(lab.length, 132);
+      assert.strictEqual(lab.length, 168);
       const symptomRoots = Object.entries(itemsById).filter(([, i]) => i.fhir?.category === 'symptom').map(([, i]) => i.streamId);
       assert.deepStrictEqual(fhirScopes, {
         AllergyIntolerance: ['allergy'],
@@ -2492,7 +2496,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
         Immunization: ['immunization'],
         MedicationRequest: ['medication-prescription'],
         MedicationStatement: ['medication-intake'],
-        'Observation|activity': ['activity-cycling', 'activity-distance-walking-running', 'activity-duration-active', 'activity-hiit', 'activity-hiking', 'activity-jogging', 'activity-pilates', 'activity-steps', 'activity-stretching', 'activity-swimming', 'activity-weights', 'activity-yoga'],
+        'Observation|activity': ['activity-cycling', 'activity-distance-walking-running', 'activity-duration-active', 'activity-hiit', 'activity-hiking', 'activity-jogging', 'activity-pilates', 'activity-steps', 'activity-stretching', 'activity-swimming', 'activity-walking', 'activity-weights', 'activity-yoga'],
         'Observation|fertility': FERTILITY_ROOTS,
         'Observation|laboratory': lab,
         'Observation|symptom': [...new Set(symptomRoots)].sort(),
@@ -2504,7 +2508,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
         Questionnaire: ['questionnaire-request'],
         QuestionnaireResponse: ['questionnaire-answer']
       });
-      // physical activity (plan 133): the 12 streams are grant roots, each with its items; the root holds none and is not locked
+      // physical activity (plan 133; walking since 4.90.0): the 13 streams are grant roots, each with its items; the root holds none and is not locked
       assert.deepStrictEqual(readLock().streams['activity-yoga'], { pair: 'Observation|activity', parent: 'activity', items: ['activity-yoga', 'activity-yoga-intensity'] });
       assert.deepStrictEqual(readLock().streams['activity-steps'], { pair: 'Observation|activity', parent: 'activity', items: ['activity-steps'] });
       assert.strictEqual(readLock().streams.activity, undefined);

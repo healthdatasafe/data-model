@@ -616,6 +616,75 @@ activity-hiking-intensity:
     effective: { from: span }
     profiles: {}
 
+## Walking (site-agents#86)
+# A walking session: a walk taken as exercise (a prescribed walk in rehabilitation, a daily walk). The day's
+# distance on foot is activity-distance-walking-running, and a hike is activity-hiking.
+activity-walking:
+  version: v1
+  label: Walking
+  description: Presence marker for sources that record occurrence only (no grade); use activity-walking-intensity when an intensity is known.
+  deprecated: true
+  streamId: activity-walking
+  eventType: activity/plain
+  type: checkbox
+  repeatable: unlimited
+  fhir:
+    resourceType: Observation
+    category: activity
+    code: { system: http://loinc.org, code: 73985-4, display: Exercise activity }
+    value:
+      kind: fixed-coded
+      codings:
+        - { system: http://loinc.org, code: LA11834-1, display: Walking }
+        - { system: http://snomed.info/sct, code: "870595007", display: Walking }
+    effective: { from: span }
+    profiles: {}
+
+activity-walking-intensity:
+  version: v1
+  label:
+    en: Walking
+    fr: Marche
+  description:
+    en: Walking session, with intensity.
+    fr: Séance de marche, avec intensité.
+  streamId: activity-walking
+  eventType: ratio/proportion
+  type: select
+  options:
+    - value: 0.25
+      label:
+        en: Light intensity
+        fr: Intensité légère
+    - value: 0.5
+      label:
+        en: Moderate intensity
+        fr: Intensité modérée
+    - value: 1.0
+      label:
+        en: Vigorous intensity
+        fr: Intensité élevée
+  repeatable: unlimited
+  fhir:
+    resourceType: Observation
+    category: activity
+    code: { system: http://loinc.org, code: 73985-4, display: Exercise activity }
+    value:
+      kind: fixed-coded
+      codings:
+        - { system: http://loinc.org, code: LA11834-1, display: Walking }
+        - { system: http://snomed.info/sct, code: "870595007", display: Walking }
+      component:
+        absent: activity-walking
+        code: { system: http://loinc.org, code: 74008-4, display: Exercise intensity }
+        options:
+          "0.25": { system: http://loinc.org, code: LA20164-2, display: Light exercise intensity }
+          "0.5": { system: http://loinc.org, code: LA20165-9, display: Moderate exercise intensity }
+          "1": { system: http://loinc.org, code: LA20166-7, display: Vigorous exercise intensity }
+    effective: { from: span }
+    profiles: {}
+
+
 ## Daily totals (site-agents#25)
 # One event per day, as phone and watch exports carry them: a period starting at local midnight,
 # duration 86400 s (a convention: a DST day is 23 or 25 h). Not sessions: a session stays

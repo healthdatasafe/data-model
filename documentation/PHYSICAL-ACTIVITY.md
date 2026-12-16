@@ -19,6 +19,7 @@ HealthKit models exercise as `HKWorkout` objects with an `HKWorkoutActivityType`
 | `activity-cycling` | `.cycling` | Direct match |
 | `activity-jogging` | `.running` | HealthKit uses "running" (no separate jogging) |
 | `activity-hiking` | `.hiking` | Direct match |
+| `activity-walking` | `.walking` | Direct match (4.90.0, site-agents#86) |
 
 Each row names the sport's presence item; its `-intensity` item (Light, Moderate, Vigorous) is on the same stream and
 maps to the same workout type (§ Design Decisions). A session's duration is the event's own `duration`, on either.
@@ -40,6 +41,7 @@ International Edition 20260201, every code verified active in the local snomed-d
 | `activity-cycling` | 54391000087108 | Cycling (qualifier value) | yes |
 | `activity-jogging` | 1968006 | Jogging (qualifier value) | yes; 229166008 Jogging training is a therapy |
 | `activity-hiking` | none | searched "hiking", "hike", "hill walking", "trekking"; 257737006 Mountaineering is not hiking | |
+| `activity-walking` | 870595007 | Walking (qualifier value) | yes; 129006008 Walking (observable entity) is a question, not a value (verified 2026-12-16) |
 
 Removed from the earlier table, wrong or not in the International Edition: `229033006` is "Radioisotope scan of total
 body (procedure)"; `710951000000107`, `713015008`, `56493006`, `55881007` and `451261000124100` are not in it.
@@ -68,8 +70,8 @@ first where LL734-5 has one, then SNOMED CT, and for HIIT and hiking, which have
 its LL2553-7 answer (Light `LA20164-2`, Moderate `LA20165-9`, Vigorous `LA20166-7`), HDS's choice, so no PA profile is
 claimed. A session with a duration states it as `effectivePeriod`. Import only: Running into `activity-jogging`,
 Weightlifting `1386230000` into `activity-weights`, `229070002` into `activity-stretching`, Hiking `LA26655-3` (an
-answer of LL4118-7 "Outdoor activities", not of LL734-5, so never emitted) into `activity-hiking`; Walking and Mixed are refused (no
-item). The IG's split shape (a separate 55411-3, `PAPanel`) is not matched: a bridge assembles it.
+answer of LL4118-7 "Outdoor activities", not of LL734-5, so never emitted) into `activity-hiking`. Walking
+(`LA11834-1`) is `activity-walking` since 4.90.0; Mixed is refused (no item). The IG's split shape (a separate 55411-3, `PAPanel`) is not matched: a bridge assembles it.
 
 ## Mira
 
@@ -120,6 +122,12 @@ Phones and watches export daily totals, not sessions. Three items carry them, on
   conversion).
 
 ## Design Decisions
+
+- **Walking (4.90.0, site-agents#86):** `activity-walking` / `activity-walking-intensity`, the tenth session pair:
+  a walk taken as exercise, the most common prescribed activity (cardiac or pulmonary rehabilitation, post-operative
+  care, diabetes). Until then a FHIR Walking session was refused on import. Three things stay apart: a walking
+  **session** (this item, its length the event's `duration`), the **day's distance** on foot
+  (`activity-distance-walking-running`, a daily total) and a **hike** (`activity-hiking`).
 
 - **Presence flags** (`activity/plain`): Matches Mira, Clue, Flo. The presence items are deprecated (hidden from
   pickers, still written by presence-only sources); since plan 77 each sport also has an `-intensity` item (Light,

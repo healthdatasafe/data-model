@@ -1,6 +1,50 @@
 # Changelog
 
-## [Unreleased]
+## [4.90.0] - 2026-12-16
+
+Contract (minor): additive. 39 items on 37 streams, one of them `consentOptIn`; no new eventType, no changed key,
+option, value or stream. Plan 158 (site-agents#80, #82, #84, #86). Reviewed by a Fable subagent (go with changes, all
+applied: serum hCG generic and opt-in, as the urine assay, owning the two other codes labs send; the capillary
+glucose item owns the unqualified glucometer pair only; stream counts; unit notes for urine and the factors; tests for
+the owned codes).
+
+### Added: round 2 of missing items (site-agents#80, #82, #84, #86)
+
+Additive: 39 items, 37 streams (two pairs share a stream); no new eventType, no changed key, option or stream. From a real archive exported to
+HDS (health-files), where these results had no item.
+
+- **Serum or plasma** (`body-blood-serum-*`, site-agents#80): `-uric-acid` (mg/dL `3084-1`, μmol/L `14933-6`),
+  `-creatine-kinase` (`2157-6`), `-holotranscobalamin` (pmol/L, `72160-5`), `-transferrin` (mg/dL, g/L, `3034-6`),
+  `-procalcitonin` (`33959-8`), `-igf-1` (μg/L `2484-4`, nmol/L `29775-4`), `-growth-hormone` (`2963-7`),
+  `-cystatin-c` (`33863-2`), `-nt-probnp` (pg/mL, `33762-6`), `-troponin-i` (μg/L, ng/L, `10839-9`),
+  `-troponin-i-hs` (ng/L, `89579-7`: the high-sensitivity assay is its own item, as hs-CRP), `-afp` (`1834-1`),
+  `-hcg` (IU/L, `21198-7`; `19080-1` and `45194-8` owned; its stream is `consentOptIn`, like urine hCG), `-ammonia` (μmol/L, `16362-6`), `-amylase-pancreatic` (`1805-1`), `-aldolase`
+  (`1761-6`), `-ctx` (ng/L, μg/L, `41171-0`), `-p1np` (`47255-5`); and `body-blood-rbc-folate` (ng/mL `2283-0`,
+  nmol/L `14731-4`).
+- **Blood count extras** (`body-blood-cbc-*`, `ratio/proportion`): `-blasts` (`26446-5`), `-promyelocytes`
+  (`26524-9`), `-plasma-cells` (`13047-6`), `-immature-granulocytes` (`38518-7`) with
+  `-immature-granulocytes-count` on the same stream (10⁹/L, /μL, `51584-1`). The manual or automated count codes
+  (`709-6`, `783-1`, `79426-3`, `71695-1`, `53115-2`) are owned, never exported.
+- **Coagulation** (`body-blood-coagulation-*`): `-thrombin-time` (s, `3243-3`); `-factor-viii`, `-factor-ix`,
+  `-factor-xi` (activity in % of normal on `ratio/percent`, as the Quick %; `3209-4`, `3187-2`, `3226-8`).
+- **Urine chemistry, first set** (`body-urine-chemistry-*`, site-agents#82), spot samples: `-sodium` (`2955-3`),
+  `-potassium` (`2828-2`), `-chloride` (`2078-4`), `-calcium` (`2004-0`), `-phosphate` (`13539-2`), `-urea`
+  (`22700-9`), all mmol/L; `-protein` (mg/L, g/L, `2888-6`); `-albumin` (mg/L, `1754-1`; `14957-5` owned).
+- **Capillary glucose** (site-agents#84): `body-blood-glucose-capillary`, a glucose meter reading, a leaf under
+  `body-blood` like HbA1c; mg/dL `41653-7`, mmol/L `14743-9`, `repeatable: unlimited`. One item whatever the meal; a reading coded as fasting (`41604-0`, `14770-2`) stays coded.
+- **Walking sessions** (site-agents#86): `activity-walking-intensity` and its presence twin `activity-walking`
+  (deprecated, still written by presence-only sources), as the nine sports; FHIR `73985-4` with Walking `LA11834-1`
+  and SNOMED CT `870595007`. A FHIR Walking session was refused on import until now.
+- Unit conversions: uric acid 59.48 (168.11 g/mol), IGF-1 0.1307 (7648.7 g/mol), red-cell folate 2.266, capillary
+  glucose 0.05551; exact factors for the two-unit mass items.
+- Every LOINC code checked in loinc-db (LOINC 2.83: ACTIVE, component, property, system) and every SNOMED CT code in
+  snomed-db (20260201, active), 2026-12-16. es, it, pt-BR and de texts are drafts.
+- The FHIR scope lock gains 37 streams: 36 under `Observation|laboratory` and `activity-walking` under
+  `Observation|activity`, each its own grant root, like every sibling. No grant already issued reaches them.
+- **For consumers:** results stored as `lab-result/coded-v1` under one of these codes are now owned by an item and
+  can move to it (BLOOD-CHEMISTRY.md § Moving a result to its item). hds-fhir-js needs these mappings before its
+  `check:pack` passes on this pack.
+- Tests `[LABR2-1]` to `[LABR2-8]`. BLOOD-CHEMISTRY.md § Stream tree, PHYSICAL-ACTIVITY.md.
 
 ### Documentation: a Condition's rendered `recordedDate` (B-2026-12-09-20)
 
