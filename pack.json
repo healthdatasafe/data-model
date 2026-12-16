@@ -1,6 +1,6 @@
 {
-  "version": "4.92.0",
-  "publicationDate": "2026-12-16T17:16:20.333Z",
+  "version": "4.93.0",
+  "publicationDate": "2026-12-16T17:31:34.355Z",
   "streams": [
     {
       "id": "activity",
@@ -53139,11 +53139,27 @@
             ],
             "anyOf": [
               {
+                "description": "Every reason but not-visible; a reason added to properties.reason.enum is added here too (CNV-C92-4).",
                 "properties": {
                   "printed": {
                     "required": [
                       "label",
                       "value"
+                    ]
+                  },
+                  "reason": {
+                    "enum": [
+                      "no-item",
+                      "unit-not-offered",
+                      "no-coded-stream",
+                      "timed-draw",
+                      "implausible-value",
+                      "ambiguous-label",
+                      "qualitative-result",
+                      "derived-index",
+                      "not-read",
+                      "marked-unsure",
+                      "stamp-differs"
                     ]
                   }
                 }
@@ -53158,6 +53174,36 @@
                       "not-read"
                     ]
                   }
+                }
+              },
+              {
+                "description": "4.93.0: reason not-visible, a box of a dated grid outside the picture: unmapped, its grid and anchor, printed.label only, nothing read, nothing proposed (documentation/CONVERSATION.md).",
+                "required": [
+                  "reason",
+                  "grid",
+                  "anchor"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "kind": {},
+                  "about": {},
+                  "candidateId": {},
+                  "printed": {
+                    "maxProperties": 1
+                  },
+                  "grid": {},
+                  "anchor": {},
+                  "status": {
+                    "enum": [
+                      "unmapped"
+                    ]
+                  },
+                  "reason": {
+                    "enum": [
+                      "not-visible"
+                    ]
+                  },
+                  "extraction": {}
                 }
               }
             ],
@@ -53187,7 +53233,7 @@
                 "pattern": "^[a-zA-Z0-9_-]+$"
               },
               "printed": {
-                "description": "What the document prints or bears there, exactly. value is absent only with reason not-read (documentation/CONVERSATION.md).",
+                "description": "What the document prints or bears there, exactly. value is absent only with reason not-read or not-visible (documentation/CONVERSATION.md).",
                 "type": "object",
                 "additionalProperties": false,
                 "required": [
@@ -53458,7 +53504,7 @@
                 }
               },
               "status": {
-                "description": "clear: proposed, may be confirmed in a batch; check: proposed, asked one by one; unmapped: read or seen, no event proposed (see reason); unit-missing: the line prints no unit; kept-aside: read; no item can hold it yet; kept for a later offer (see reason, requestKey); ask (4.77.0): read, and not proposed as a value to confirm with others (see reason: the document marks it unsure, or, 4.78.0, the box's stamp and its writing differ): she is asked about that one box, never in a batch, with the proposal when there is one. Set when the line is read, never after an answer.",
+                "description": "clear: proposed, may be confirmed in a batch; check: proposed, asked one by one; unmapped: read or seen, or (4.93.0, reason not-visible) a box outside the picture, no event proposed (see reason); unit-missing: the line prints no unit; kept-aside: read; no item can hold it yet; kept for a later offer (see reason, requestKey); ask (4.77.0): read, and not proposed as a value to confirm with others (see reason: the document marks it unsure, or, 4.78.0, the box's stamp and its writing differ): she is asked about that one box, never in a batch, with the proposal when there is one. Set when the line is read, never after an answer.",
                 "type": "string",
                 "enum": [
                   "clear",
@@ -53483,7 +53529,8 @@
                   "derived-index",
                   "not-read",
                   "marked-unsure",
-                  "stamp-differs"
+                  "stamp-differs",
+                  "not-visible"
                 ]
               },
               "requestKey": {
