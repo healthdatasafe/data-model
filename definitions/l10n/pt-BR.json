@@ -421,8 +421,8 @@
       "status": "draft"
     },
     "[id=\"lifestyle\"]/description": {
-      "en": "Your use of tobacco and nicotine, how often and how much alcohol you drink, and your diet, including foods you avoid for reasons of belief or health.",
-      "text": "Seu uso de tabaco e nicotina, com que frequência e quanto álcool você bebe, e a sua alimentação, incluindo alimentos que você evita por crença ou por saúde.",
+      "en": "Your use of tobacco and nicotine, how often and how much alcohol you drink, your diet, including foods you avoid for reasons of belief or health, and your work: your job, your employment status and how much you work.",
+      "text": "Seu uso de tabaco e nicotina, com que frequência e quanto álcool você bebe, a sua alimentação, incluindo alimentos que você evita por crença ou por saúde, e o seu trabalho: a sua profissão, a sua situação de trabalho e quanto você trabalha.",
       "status": "draft"
     },
     "[id=\"lifestyle\"]/children[id=\"lifestyle-tobacco\"]/label": {
@@ -793,6 +793,26 @@
     "[id=\"body\"]/children[id=\"body-other\"]/label": {
       "en": "Other samples",
       "text": "Outras amostras",
+      "status": "draft"
+    },
+    "[id=\"function\"]/description": {
+      "en": "Your difficulties with walking, self-care and usual activities, and the periods when a doctor certified you unable to work.",
+      "text": "Suas dificuldades para caminhar, com o autocuidado e com as atividades habituais, e os períodos em que um médico atestou que você não podia trabalhar.",
+      "status": "draft"
+    },
+    "[id=\"lifestyle\"]/children[id=\"lifestyle-work\"]/label": {
+      "en": "Work",
+      "text": "Trabalho",
+      "status": "draft"
+    },
+    "[id=\"nutrition\"]/description": {
+      "en": "Your appetite, and the diets, nutritional supplements and tube feeding a care team prescribed or advised.",
+      "text": "Seu apetite, e as dietas, os suplementos nutricionais e a alimentação por sonda que uma equipe de saúde prescreveu ou recomendou.",
+      "status": "draft"
+    },
+    "[id=\"nutrition\"]/children[id=\"nutrition-regimen\"]/description": {
+      "en": "The diets, nutritional supplements and tube feeding a care team prescribed or advised for you, with their names and notes, which can reveal an illness.",
+      "text": "As dietas, os suplementos nutricionais e a alimentação por sonda que uma equipe de saúde prescreveu ou recomendou a você, com seus nomes e notas, que podem revelar uma doença.",
       "status": "draft"
     }
   },
@@ -9351,6 +9371,221 @@
       "en": "Total number of spermatozoa in one ejaculate.",
       "text": "Número total de espermatozoides em um ejaculado.",
       "status": "draft"
+    },
+    "function-work-incapacity/label": {
+      "en": "Work incapacity",
+      "text": "Incapacidade para o trabalho",
+      "status": "draft"
+    },
+    "function-work-incapacity/description": {
+      "en": "A period when a doctor certified you unable to work, fully or in part.",
+      "text": "Um período em que um médico atestou que você não podia trabalhar, total ou parcialmente.",
+      "status": "draft"
+    },
+    "function-work-incapacity/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/label": {
+      "en": "Employment status",
+      "text": "Situação de trabalho",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/description": {
+      "en": "Your main work situation.",
+      "text": "A sua principal situação de trabalho.",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"employed\"]/label": {
+      "en": "Employee",
+      "text": "Empregado(a)",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"self-employed\"]/label": {
+      "en": "Self-employed",
+      "text": "Autônomo(a)",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"unemployed\"]/label": {
+      "en": "Unemployed",
+      "text": "Sem emprego",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"student\"]/label": {
+      "en": "Student or in training",
+      "text": "Estudante ou em formação",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"retired\"]/label": {
+      "en": "Retired",
+      "text": "Aposentado(a)",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"homemaker\"]/label": {
+      "en": "Homemaker",
+      "text": "Do lar",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"unable-to-work\"]/label": {
+      "en": "Not working because of illness or disability",
+      "text": "Não trabalha por doença ou deficiência",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"other\"]/label": {
+      "en": "Other",
+      "text": "Outro",
+      "status": "draft"
+    },
+    "lifestyle-work-occupation/label": {
+      "en": "Occupation",
+      "text": "Profissão",
+      "status": "draft"
+    },
+    "lifestyle-work-occupation/description": {
+      "en": "Your job or profession, in a few words.",
+      "text": "Seu trabalho ou profissão, em poucas palavras.",
+      "status": "draft"
+    },
+    "lifestyle-work-time-share/label": {
+      "en": "Working time",
+      "text": "Percentual da jornada",
+      "status": "draft"
+    },
+    "lifestyle-work-time-share/description": {
+      "en": "How much you usually work, as a percentage of full time, for example 70 %.",
+      "text": "Quanto você trabalha habitualmente, em porcentagem de uma jornada integral, por exemplo 70 %.",
+      "status": "draft"
+    },
+    "lifestyle-work-time-share/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "nutrition-regimen/label": {
+      "en": "Prescribed nutrition",
+      "text": "Nutrição prescrita",
+      "status": "draft"
+    },
+    "nutrition-regimen/description": {
+      "en": "A diet, a nutritional supplement or tube feeding that a care team prescribed or advised.",
+      "text": "Uma dieta, um suplemento nutricional ou uma alimentação por sonda que uma equipe de saúde prescreveu ou recomendou.",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/kind/label": {
+      "en": "Kind",
+      "text": "Categoria",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/kind/options[value=\"diet\"]/label": {
+      "en": "Diet",
+      "text": "Dieta",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/kind/options[value=\"supplement\"]/label": {
+      "en": "Oral nutritional supplement",
+      "text": "Suplemento nutricional oral",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/kind/options[value=\"enteral\"]/label": {
+      "en": "Tube feeding",
+      "text": "Alimentação por sonda",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/label": {
+      "en": "Type of diet",
+      "text": "Tipo de dieta",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"normal\"]/label": {
+      "en": "Normal diet",
+      "text": "Dieta normal",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"high-energy\"]/label": {
+      "en": "High energy",
+      "text": "Rica em energia",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"high-protein\"]/label": {
+      "en": "High protein",
+      "text": "Rica em proteínas",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-fiber\"]/label": {
+      "en": "Low fiber",
+      "text": "Pobre em fibras",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-fat\"]/label": {
+      "en": "Low fat",
+      "text": "Pobre em gorduras",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-protein\"]/label": {
+      "en": "Low protein",
+      "text": "Pobre em proteínas",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-potassium\"]/label": {
+      "en": "Low potassium",
+      "text": "Pobre em potássio",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"high-potassium\"]/label": {
+      "en": "High potassium",
+      "text": "Rica em potássio",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-sodium\"]/label": {
+      "en": "Low sodium",
+      "text": "Pouco sódio",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-microbial\"]/label": {
+      "en": "Low-microbial",
+      "text": "Com baixa carga microbiana",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"lactose-free\"]/label": {
+      "en": "Lactose-free",
+      "text": "Sem lactose",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"gluten-free\"]/label": {
+      "en": "Gluten-free",
+      "text": "Sem glúten",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"alcohol-free\"]/label": {
+      "en": "No alcohol",
+      "text": "Sem álcool",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/name/label": {
+      "en": "Name",
+      "text": "Nome",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/dailyEnergyValue/label": {
+      "en": "Energy per day",
+      "text": "Energia por dia",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/dailyEnergyUnit/label": {
+      "en": "Unit",
+      "text": "Unidade",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/dailyEnergyUnit/options[value=\"energy/kcal\"]/label": {
+      "en": "kcal",
+      "text": "kcal",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/notes/label": {
+      "en": "Notes",
+      "text": "Notas",
+      "status": "draft"
     }
   },
   "eventTypes.json": {
@@ -9904,6 +10139,86 @@
     "research-topic/values/rare-diseases/label": {
       "en": "Rare diseases",
       "text": "Doenças raras",
+      "status": "draft"
+    },
+    "nutrition-regimen-kind/values/diet/label": {
+      "en": "Diet",
+      "text": "Dieta",
+      "status": "draft"
+    },
+    "nutrition-regimen-kind/values/supplement/label": {
+      "en": "Oral nutritional supplement",
+      "text": "Suplemento nutricional oral",
+      "status": "draft"
+    },
+    "nutrition-regimen-kind/values/enteral/label": {
+      "en": "Tube feeding",
+      "text": "Alimentação por sonda",
+      "status": "draft"
+    },
+    "nutrition-diet/values/normal/label": {
+      "en": "Normal diet",
+      "text": "Dieta normal",
+      "status": "draft"
+    },
+    "nutrition-diet/values/high-energy/label": {
+      "en": "High energy",
+      "text": "Rica em energia",
+      "status": "draft"
+    },
+    "nutrition-diet/values/high-protein/label": {
+      "en": "High protein",
+      "text": "Rica em proteínas",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-fiber/label": {
+      "en": "Low fiber",
+      "text": "Pobre em fibras",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-fat/label": {
+      "en": "Low fat",
+      "text": "Pobre em gorduras",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-protein/label": {
+      "en": "Low protein",
+      "text": "Pobre em proteínas",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-potassium/label": {
+      "en": "Low potassium",
+      "text": "Pobre em potássio",
+      "status": "draft"
+    },
+    "nutrition-diet/values/high-potassium/label": {
+      "en": "High potassium",
+      "text": "Rica em potássio",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-sodium/label": {
+      "en": "Low sodium",
+      "text": "Pouco sódio",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-microbial/label": {
+      "en": "Low-microbial",
+      "text": "Com baixa carga microbiana",
+      "status": "draft"
+    },
+    "nutrition-diet/values/lactose-free/label": {
+      "en": "Lactose-free",
+      "text": "Sem lactose",
+      "status": "draft"
+    },
+    "nutrition-diet/values/gluten-free/label": {
+      "en": "Gluten-free",
+      "text": "Sem glúten",
+      "status": "draft"
+    },
+    "nutrition-diet/values/alcohol-free/label": {
+      "en": "No alcohol",
+      "text": "Sem álcool",
       "status": "draft"
     }
   },

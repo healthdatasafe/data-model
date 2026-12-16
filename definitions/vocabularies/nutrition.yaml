@@ -1,0 +1,33 @@
+# Labels and SNOMED CT codes of the prescribed-nutrition enums (site-agents#85; documentation/NUTRITION.md
+# § Prescribed nutrition). The eventType enum is the contract: the loader (src/vocabularies.js) checks that each
+# vocabulary's values equal, in order, the enum of the field it binds. `snomed` is a SNOMED CT SCTID, verified active
+# on the International 20260201 release (reference/snomed-db, 2026-12-16). SNOMED CT mixes the (finding) and
+# (regime/therapy) hierarchies across diets; the closest active concept is taken per value, as LIFESTYLE.md does.
+# Append-only: a new value is a minor release; a key is never renamed or removed. No `fhirElement`: no FHIR block
+# yet (NutritionOrder later).
+
+nutrition-regimen-kind:
+  binds:
+    - { eventType: nutrition/regimen-v1, path: kind }
+  values:
+    diet: { label: { en: Diet, fr: Régime }, snomed: '182922004' } # Dietary regime (regime/therapy)
+    supplement: { label: { en: Oral nutritional supplement, fr: Complément nutritionnel oral }, snomed: '448556005' } # Oral nutritional support (regime/therapy): close, not exact (wider than a supplement)
+    enteral: { label: { en: Tube feeding, fr: Alimentation par sonde }, snomed: '229912004' } # Enteral feeding (regime/therapy)
+
+nutrition-diet:
+  binds:
+    - { eventType: nutrition/regimen-v1, path: diets }
+  values:
+    normal: { label: { en: Normal diet, fr: Alimentation normale }, snomed: '36823005' } # Normal diet (finding): no restriction ordered, not "omnivore"
+    high-energy: { label: { en: High energy, fr: Riche en énergie }, snomed: '68097001' } # Increased calorie diet (finding)
+    high-protein: { label: { en: High protein, fr: Riche en protéines }, snomed: '14627000' } # Increased protein diet (finding)
+    low-fiber: { label: { en: Low fiber, fr: Pauvre en fibres }, snomed: '15108003' } # Restricted fiber diet (finding)
+    low-fat: { label: { en: Low fat, fr: Pauvre en graisses }, snomed: '16208003' } # Low fat diet (finding)
+    low-protein: { label: { en: Low protein, fr: Pauvre en protéines }, snomed: '160673009' } # Low protein diet (finding)
+    low-potassium: { label: { en: Low potassium, fr: Pauvre en potassium }, snomed: '26041009' } # Potassium restricted diet (finding)
+    high-potassium: { label: { en: High potassium, fr: Riche en potassium }, snomed: '437391000124102' } # Increased potassium diet (regime/therapy)
+    low-sodium: { label: { en: Low sodium, fr: Pauvre en sel }, snomed: '386619000' } # Low sodium diet (finding)
+    low-microbial: { label: { en: Low-microbial, fr: Pauvre en germes }, snomed: '1255387005' } # Low microbial diet (regime/therapy); "neutropenic diet" is its clinical synonym, kept out of the label
+    lactose-free: { label: { en: Lactose-free, fr: Sans lactose }, snomed: '425458000' } # Lactose-free diet (regime/therapy)
+    gluten-free: { label: { en: Gluten-free, fr: Sans gluten }, snomed: '437651000124104' } # Gluten free diet (regime/therapy)
+    alcohol-free: { label: { en: No alcohol, fr: Sans alcool }, snomed: '226138001' } # Alcohol-free diet (finding)

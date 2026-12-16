@@ -3,6 +3,10 @@ name: Functional status
 label:
   en: "Functional status"
   fr: "État fonctionnel"
+# A grant on the root reads a certified fact since function-work-incapacity (site-agents#87): the description says so.
+description:
+  en: "Your difficulties with walking, self-care and usual activities, and the periods when a doctor certified you unable to work."
+  fr: "Vos difficultés pour marcher, prendre soin de vous et mener vos activités habituelles, et les périodes d'incapacité de travail attestées par un médecin."
 parentId: null
 children:
   - id: function-mobility
@@ -11,3 +15,7 @@ children:
     name: Self-care
   - id: function-usual-activities
     name: Usual activities
+  # Flat like its three siblings (site-agents#87, FUNCTION.md § Work incapacity): a doctor's certificate only, a share
+  # and a period, never a diagnosis. An insurer's assessed capacity is not written here.
+  - id: function-work-incapacity
+    name: Work incapacity

@@ -4,8 +4,8 @@ label:
   en: "Lifestyle"
   fr: "Mode de vie"
 description:
-  en: "Your use of tobacco and nicotine, how often and how much alcohol you drink, and your diet, including foods you avoid for reasons of belief or health."
-  fr: "Votre consommation de tabac, de nicotine et d'alcool, et votre alimentation, y compris les aliments que vous évitez par conviction ou pour raison de santé."
+  en: "Your use of tobacco and nicotine, how often and how much alcohol you drink, your diet, including foods you avoid for reasons of belief or health, and your work: your job, your employment status and how much you work."
+  fr: "Votre consommation de tabac, de nicotine et d'alcool, votre alimentation, y compris les aliments que vous évitez par conviction ou pour raison de santé, et votre travail : votre métier, votre situation professionnelle et votre taux d'activité."
 parentId: null
 children:
   # "Tobacco and nicotine", not "Tobacco": the e-cigarette child may carry nicotine
@@ -47,3 +47,19 @@ children:
         name: Dietary pattern
       - id: lifestyle-diet-restriction
         name: Dietary restrictions
+  # Work (site-agents#87, LIFESTYLE.md § Work): what a clinician writes in a social history. One leaf per fact, so a
+  # grant can take the status without the free-text job. `lifestyle-work-occupation` is named for the fact, not its
+  # form: a coded occupation, if ever added, is a twin item on the same stream. A certified incapacity for work is
+  # health data and lives under `function`.
+  - id: lifestyle-work
+    name: Work
+    label:
+      en: "Work"
+      fr: "Travail"
+    children:
+      - id: lifestyle-work-employment-status
+        name: Employment status
+      - id: lifestyle-work-occupation
+        name: Occupation
+      - id: lifestyle-work-time-share
+        name: Working time

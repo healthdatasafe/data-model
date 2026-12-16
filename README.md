@@ -22,9 +22,9 @@ it.
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| Items | **424** (354 active, 70 deprecated) | Health data point definitions (body, fertility, lifestyle, treatment, procedure, …) |
-| Streams | **30** top-level, **415** at all levels | Hierarchical data categories |
-| Event types (HDS) | **103** | Custom Pryv event type schemas |
+| Items | **429** (359 active, 70 deprecated) | Health data point definitions (body, fertility, lifestyle, treatment, procedure, …) |
+| Streams | **30** top-level, **421** at all levels | Hierarchical data categories |
+| Event types (HDS) | **105** | Custom Pryv event type schemas |
 | Event types (legacy) | **366** | Standard Pryv measurement types (mirror of pryv/data-types) |
 | Converters | 2 | Cross-method conversion engines (cervical-fluid, mood) |
 
@@ -51,12 +51,12 @@ definitions/
     family.yaml            1 / 1    children count
     fertility.yaml        28 / 32   cycles, hormones, tests, sexual activity
     finding.yaml           1 / 1    coded clinical finding
-    function.yaml          3 / 3    mobility, self-care, usual activities (ICF/EQ-5D)
+    function.yaml          4 / 4    mobility, self-care, usual activities (ICF/EQ-5D), certified work incapacity
     genetics.yaml          1 / 1    genetic test results (`type: imported`)
     immunization.yaml      1 / 1    vaccinations (`type: imported`)
-    lifestyle.yaml         8 / 8    tobacco, alcohol, diet
+    lifestyle.yaml        11 / 11   tobacco, alcohol, diet, work (status, occupation, working time)
     medication.yaml        4 / 4    intake basic and coded, prescription coded and basic
-    nutrition.yaml         1 / 1    appetite
+    nutrition.yaml         2 / 2    appetite, prescribed nutrition (diets, supplements, tube feeding)
     other-names.yaml       1 / 1    other names the person is known by
     procedure.yaml         2 / 2    basic (free-text), coded (SNOMED-CT search)
     profile.yaml          10 / 10   display name, DOB, sex, address, reproductive stage
@@ -72,7 +72,7 @@ definitions/
     cervical-fluid/  9D vector model for mucus observation methods
     mood/            5D vector model for mood states
   datasources/     External data source definitions
-  vocabularies/    Labels and code mappings of eventType enum values (pack.vocabularies; medication.yaml, allergy.yaml)
+  vocabularies/    Labels and code mappings of eventType enum values (pack.vocabularies; medication.yaml, allergy.yaml, nutrition.yaml, …)
   documentKinds.yaml  Document kind → CH-EPR class / type codes and which date counts (pack.documentKinds)
   labResultThemes.yaml  LOINC code → theme → coded stream of a lab result with no item of its own (pack.labResultThemes)
 ```
@@ -82,11 +82,11 @@ definitions/
 In-depth notes on specific subdomains live in `documentation/`:
 
 - `MENSTRUAL-CYCLE.md`, `CERVICAL-POSITION.md`, `MOOD.md`, `SKIN.md`, `SYMPTOMS.md`, `PHYSICAL-ACTIVITY.md`, `FUNCTION.md`
-- `LIFESTYLE.md` — tobacco, alcohol and diet: why `lifestyle` is a top-level domain, the AUDIT-C mapping, why alcohol quantity is stored in grams of ethanol, and the per-option SNOMED tables.
+- `LIFESTYLE.md` — tobacco, alcohol, diet and work: why `lifestyle` is a top-level domain, the AUDIT-C mapping, why alcohol quantity is stored in grams of ethanol, the per-option SNOMED tables, and the three work statements (employment status, occupation, working time).
 - `TREATMENT-PROCEDURE.md` — D3 mechanic: parent items (`treatment`, `procedure`) reused under descendant streams (e.g. `treatment-fertility`, `procedure-fertility`) via the `forEvent` walk-up. Treatment items carry `event.duration` (Pryv-native); procedures are point-in-time.
 - `BLOOD-CHEMISTRY.md` — blood analytes: the `body-blood` tree, why specimen is explicit in item keys, reported-unit choices (gigacount vs megacount, percentages as fractions), unit conversions, the reference range and flag a lab printed for one result (`clientData.hdsRefRange`, `hdsFlag`, `hdsInterpretation`), and what is deliberately absent (per-analyte reference ranges, derived indices).
 - `LAB-CODES.md` — the verified LOINC codes of coded lab results a hospital record adds (drug levels, viral loads, serologies, blood gases, fusion transcripts, lymphocyte subsets), by theme: the themed ones are `pack.labResultThemes`, which decides the coded stream of a result (4.91.0).
-- `PROFILE.md`, `CONDITION.md`, `FINDING.md`, `NUTRITION.md`, `FAMILY.md` — the five smaller domains. `FINDING.md` records an **open question**: the `finding` root's scope is undecided, and the doc says so rather than inventing one.
+- `PROFILE.md`, `CONDITION.md`, `FINDING.md`, `NUTRITION.md`, `FAMILY.md` — the five smaller domains. `NUTRITION.md` also holds prescribed nutrition (`nutrition-regimen`: one event per diet, supplement or tube-feeding line, over the period it was in force) and its boundary with `lifestyle-diet`, `treatment` and `medication`; `FUNCTION.md` the certified work incapacity. `FINDING.md` records an **open question**: the `finding` root's scope is undecided, and the doc says so rather than inventing one.
 - `CONSENTS.md` — the account-level consent record: the non-clinical `consents` root, the `type: system` item `consent-record` and the `consent/record-v1` eventType (plan 91).
 - `SYNC-STATUS.md` — connector status: the non-clinical `sync-status` root, one `role: context` leaf per connector, the `type: system` item and the `sync-status/connector-v1` eventType, and how it differs from the writer-private `sync` watermark.
 - `DOCUMENTS.md` — medical documents: the `documents` root, the `file/xds-v1` eventType and the `type: attachments` item `document` (XDS DocumentEntry / FHIR DocumentReference metadata, site-agents#23), and the `document-shares` root for sharing one document in a conversation.

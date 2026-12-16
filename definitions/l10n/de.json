@@ -421,8 +421,8 @@
       "status": "draft"
     },
     "[id=\"lifestyle\"]/description": {
-      "en": "Your use of tobacco and nicotine, how often and how much alcohol you drink, and your diet, including foods you avoid for reasons of belief or health.",
-      "text": "Ihr Konsum von Tabak und Nikotin, wie oft und wie viel Alkohol Sie trinken, und Ihre Ernährungsweise, einschliesslich Lebensmitteln, die Sie aus Glaubens- oder Gesundheitsgründen meiden.",
+      "en": "Your use of tobacco and nicotine, how often and how much alcohol you drink, your diet, including foods you avoid for reasons of belief or health, and your work: your job, your employment status and how much you work.",
+      "text": "Ihr Konsum von Tabak und Nikotin, wie oft und wie viel Alkohol Sie trinken, Ihre Ernährungsweise, einschliesslich Lebensmitteln, die Sie aus Glaubens- oder Gesundheitsgründen meiden, und Ihre Arbeit: Ihr Beruf, Ihre Erwerbssituation und Ihr Arbeitspensum.",
       "status": "draft"
     },
     "[id=\"lifestyle\"]/children[id=\"lifestyle-tobacco\"]/label": {
@@ -793,6 +793,26 @@
     "[id=\"body\"]/children[id=\"body-other\"]/label": {
       "en": "Other samples",
       "text": "Andere Proben",
+      "status": "draft"
+    },
+    "[id=\"function\"]/description": {
+      "en": "Your difficulties with walking, self-care and usual activities, and the periods when a doctor certified you unable to work.",
+      "text": "Ihre Schwierigkeiten beim Gehen, bei der Selbstversorgung und bei alltäglichen Tätigkeiten sowie die Zeiträume, für die eine Ärztin oder ein Arzt Ihnen eine Arbeitsunfähigkeit bescheinigt hat.",
+      "status": "draft"
+    },
+    "[id=\"lifestyle\"]/children[id=\"lifestyle-work\"]/label": {
+      "en": "Work",
+      "text": "Arbeit",
+      "status": "draft"
+    },
+    "[id=\"nutrition\"]/description": {
+      "en": "Your appetite, and the diets, nutritional supplements and tube feeding a care team prescribed or advised.",
+      "text": "Ihr Appetit sowie die Diäten, Zusatznahrungen und Sondenernährungen, die ein Behandlungsteam verordnet oder empfohlen hat.",
+      "status": "draft"
+    },
+    "[id=\"nutrition\"]/children[id=\"nutrition-regimen\"]/description": {
+      "en": "The diets, nutritional supplements and tube feeding a care team prescribed or advised for you, with their names and notes, which can reveal an illness.",
+      "text": "Die Diäten, Zusatznahrungen und Sondenernährungen, die ein Behandlungsteam Ihnen verordnet oder empfohlen hat, mit ihren Namen und Notizen, die auf eine Krankheit schliessen lassen können.",
       "status": "draft"
     }
   },
@@ -9351,6 +9371,221 @@
       "en": "Total number of spermatozoa in one ejaculate.",
       "text": "Gesamtzahl der Spermien in einem Ejakulat.",
       "status": "draft"
+    },
+    "function-work-incapacity/label": {
+      "en": "Work incapacity",
+      "text": "Arbeitsunfähigkeit",
+      "status": "draft"
+    },
+    "function-work-incapacity/description": {
+      "en": "A period when a doctor certified you unable to work, fully or in part.",
+      "text": "Ein Zeitraum, für den eine Ärztin oder ein Arzt Ihnen bescheinigt hat, dass Sie ganz oder teilweise nicht arbeiten konnten.",
+      "status": "draft"
+    },
+    "function-work-incapacity/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/label": {
+      "en": "Employment status",
+      "text": "Erwerbssituation",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/description": {
+      "en": "Your main work situation.",
+      "text": "Ihre hauptsächliche Erwerbssituation.",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"employed\"]/label": {
+      "en": "Employee",
+      "text": "Angestellt",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"self-employed\"]/label": {
+      "en": "Self-employed",
+      "text": "Selbstständig",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"unemployed\"]/label": {
+      "en": "Unemployed",
+      "text": "Arbeitslos",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"student\"]/label": {
+      "en": "Student or in training",
+      "text": "In Ausbildung oder Studium",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"retired\"]/label": {
+      "en": "Retired",
+      "text": "Pensioniert",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"homemaker\"]/label": {
+      "en": "Homemaker",
+      "text": "Hausfrau oder Hausmann",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"unable-to-work\"]/label": {
+      "en": "Not working because of illness or disability",
+      "text": "Nicht erwerbstätig wegen Krankheit oder Behinderung",
+      "status": "draft"
+    },
+    "lifestyle-work-employment-status/options[value=\"other\"]/label": {
+      "en": "Other",
+      "text": "Anderes",
+      "status": "draft"
+    },
+    "lifestyle-work-occupation/label": {
+      "en": "Occupation",
+      "text": "Beruf",
+      "status": "draft"
+    },
+    "lifestyle-work-occupation/description": {
+      "en": "Your job or profession, in a few words.",
+      "text": "Ihre Tätigkeit oder Ihr Beruf, in wenigen Worten.",
+      "status": "draft"
+    },
+    "lifestyle-work-time-share/label": {
+      "en": "Working time",
+      "text": "Arbeitspensum",
+      "status": "draft"
+    },
+    "lifestyle-work-time-share/description": {
+      "en": "How much you usually work, as a percentage of full time, for example 70 %.",
+      "text": "Wie viel Sie üblicherweise arbeiten, in Prozent einer Vollzeitstelle, zum Beispiel 70 %.",
+      "status": "draft"
+    },
+    "lifestyle-work-time-share/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "nutrition-regimen/label": {
+      "en": "Prescribed nutrition",
+      "text": "Verordnete Ernährung",
+      "status": "draft"
+    },
+    "nutrition-regimen/description": {
+      "en": "A diet, a nutritional supplement or tube feeding that a care team prescribed or advised.",
+      "text": "Eine Diät, eine Zusatznahrung oder eine Sondenernährung, die ein Behandlungsteam verordnet oder empfohlen hat.",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/kind/label": {
+      "en": "Kind",
+      "text": "Kategorie",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/kind/options[value=\"diet\"]/label": {
+      "en": "Diet",
+      "text": "Diät",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/kind/options[value=\"supplement\"]/label": {
+      "en": "Oral nutritional supplement",
+      "text": "Orale Zusatznahrung",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/kind/options[value=\"enteral\"]/label": {
+      "en": "Tube feeding",
+      "text": "Sondenernährung",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/label": {
+      "en": "Type of diet",
+      "text": "Art der Diät",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"normal\"]/label": {
+      "en": "Normal diet",
+      "text": "Normalkost",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"high-energy\"]/label": {
+      "en": "High energy",
+      "text": "Energiereich",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"high-protein\"]/label": {
+      "en": "High protein",
+      "text": "Eiweissreich",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-fiber\"]/label": {
+      "en": "Low fiber",
+      "text": "Ballaststoffarm",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-fat\"]/label": {
+      "en": "Low fat",
+      "text": "Fettarm",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-protein\"]/label": {
+      "en": "Low protein",
+      "text": "Eiweissarm",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-potassium\"]/label": {
+      "en": "Low potassium",
+      "text": "Kaliumarm",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"high-potassium\"]/label": {
+      "en": "High potassium",
+      "text": "Kaliumreich",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-sodium\"]/label": {
+      "en": "Low sodium",
+      "text": "Natriumarm",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"low-microbial\"]/label": {
+      "en": "Low-microbial",
+      "text": "Keimarm",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"lactose-free\"]/label": {
+      "en": "Lactose-free",
+      "text": "Laktosefrei",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"gluten-free\"]/label": {
+      "en": "Gluten-free",
+      "text": "Glutenfrei",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/diets/options[value=\"alcohol-free\"]/label": {
+      "en": "No alcohol",
+      "text": "Ohne Alkohol",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/name/label": {
+      "en": "Name",
+      "text": "Name",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/dailyEnergyValue/label": {
+      "en": "Energy per day",
+      "text": "Energie pro Tag",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/dailyEnergyUnit/label": {
+      "en": "Unit",
+      "text": "Einheit",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/dailyEnergyUnit/options[value=\"energy/kcal\"]/label": {
+      "en": "kcal",
+      "text": "kcal",
+      "status": "draft"
+    },
+    "nutrition-regimen/composite/notes/label": {
+      "en": "Notes",
+      "text": "Notizen",
+      "status": "draft"
     }
   },
   "eventTypes.json": {
@@ -9904,6 +10139,86 @@
     "research-topic/values/rare-diseases/label": {
       "en": "Rare diseases",
       "text": "Seltene Krankheiten",
+      "status": "draft"
+    },
+    "nutrition-regimen-kind/values/diet/label": {
+      "en": "Diet",
+      "text": "Diät",
+      "status": "draft"
+    },
+    "nutrition-regimen-kind/values/supplement/label": {
+      "en": "Oral nutritional supplement",
+      "text": "Orale Zusatznahrung",
+      "status": "draft"
+    },
+    "nutrition-regimen-kind/values/enteral/label": {
+      "en": "Tube feeding",
+      "text": "Sondenernährung",
+      "status": "draft"
+    },
+    "nutrition-diet/values/normal/label": {
+      "en": "Normal diet",
+      "text": "Normalkost",
+      "status": "draft"
+    },
+    "nutrition-diet/values/high-energy/label": {
+      "en": "High energy",
+      "text": "Energiereich",
+      "status": "draft"
+    },
+    "nutrition-diet/values/high-protein/label": {
+      "en": "High protein",
+      "text": "Eiweissreich",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-fiber/label": {
+      "en": "Low fiber",
+      "text": "Ballaststoffarm",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-fat/label": {
+      "en": "Low fat",
+      "text": "Fettarm",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-protein/label": {
+      "en": "Low protein",
+      "text": "Eiweissarm",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-potassium/label": {
+      "en": "Low potassium",
+      "text": "Kaliumarm",
+      "status": "draft"
+    },
+    "nutrition-diet/values/high-potassium/label": {
+      "en": "High potassium",
+      "text": "Kaliumreich",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-sodium/label": {
+      "en": "Low sodium",
+      "text": "Natriumarm",
+      "status": "draft"
+    },
+    "nutrition-diet/values/low-microbial/label": {
+      "en": "Low-microbial",
+      "text": "Keimarm",
+      "status": "draft"
+    },
+    "nutrition-diet/values/lactose-free/label": {
+      "en": "Lactose-free",
+      "text": "Laktosefrei",
+      "status": "draft"
+    },
+    "nutrition-diet/values/gluten-free/label": {
+      "en": "Gluten-free",
+      "text": "Glutenfrei",
+      "status": "draft"
+    },
+    "nutrition-diet/values/alcohol-free/label": {
+      "en": "No alcohol",
+      "text": "Ohne Alkohol",
       "status": "draft"
     }
   },

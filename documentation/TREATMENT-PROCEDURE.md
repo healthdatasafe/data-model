@@ -261,6 +261,7 @@ does not cover it.
   regimen has `duration: null`; a finished one may span up to 50 years (`maxSeconds`, a UI hint,
   site-agents#32), and the cores never cap it.
 - A treatment may aggregate medications and procedures; a procedure may have associated peri-procedure medications. The subdomains compose; they do not subsume each other.
+- **Prescribed nutrition is not a treatment.** A diet, an oral nutritional supplement or tube feeding with a formula is a `nutrition-regimen` line, whatever list the source prints it in (a discharge letter often ends its treatment list with "Nutrition entérale …"): never `treatment-basic`. Parenteral nutrition is a medication period; a gastrostomy or the placement of a feeding tube is a procedure. The table is in NUTRITION.md § One fact, one home.
 
 ## Edge case — IVF egg retrieval
 

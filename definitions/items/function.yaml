@@ -113,3 +113,46 @@ function-usual-activities:
   references:
     icf: ["d630", "d640", "d845", "d859", "d920"]
     snomed: ["284545001"]
+
+# A certified fact, not a self-rated severity (site-agents#87, FUNCTION.md § Work incapacity): a period, with the
+# share of the certificate. Same eventType as its three siblings and another meaning: 0.5 is half of her working
+# time, not "moderate problems". Never averaged with them.
+function-work-incapacity:
+  version: v1
+  label:
+    en: Work incapacity
+    fr: Incapacité de travail
+  description:
+    en: A period when a doctor certified you unable to work, fully or in part.
+    fr: Une période pendant laquelle un médecin a attesté que vous ne pouviez pas travailler, en tout ou en partie.
+  streamId: function-work-incapacity
+  eventType: ratio/proportion
+  type: number
+  min: 0
+  max: 1
+  number:
+    display: { multiplier: 100, precision: 0, suffix: { en: "%", fr: "%" } }
+  duration:
+    mandatory: false
+    canBeNull: true
+    maxSeconds: 1576800000 # 50 years, as treatments. UI hint only, not validated. No duration: the end is not known; null: running now.
+  repeatable: unlimited
+  references:
+    snomed: ["302119000"] # Fitness for work (observable entity)
+  devNotes: >-
+    The share a doctor's certificate states for the person's own job, stored as a proportion: 1 is fully unable to
+    work, 0.5 is half. The share is of her own working time or workload, as the certificate states it (a part-time
+    worker certified 100 % stores 1); it is never multiplied by `lifestyle-work-time-share` by a writer.
+    Never an insurer's or an expert's assessment of the capacity that can be demanded of her ("capacité de travail
+    exigible", in the usual or an adapted activity), never a disability-pension degree, never a self-estimate: those
+    stay in their document, and no arithmetic turns one into this item. One conversion only: a certificate worded
+    as a remaining capacity for the same job ("reprise à 50 % dès le") is written as its complement, computed on the
+    printed whole percent, (100 − p) / 100.
+    Never 0: a return to work is the end of the period. `time` is the first day (12:00 UTC, `hdsTimePrecision: day`);
+    a `duration` to the last day ("du … au …", a future end is the certified end); no duration when no end is
+    stated ("dès le …": read "from <date>, end not stated", never counted as current); `duration: null` only from
+    the person's own statement that it is running now, never from an importer. A new event never ends another one;
+    an extension is a second event. `hdsTimePrecision: unknown` is not allowed. A stored value above 1 is invalid (a
+    writer stored the percentage): readers refuse it, never divide it. No ICF code asserted (d850 "remunerative
+    employment" not checked: no local ICF database). SNOMED CT has no concept for a percentage of work incapacity;
+    302119000 is the observable. No `fhir` block.

@@ -34,7 +34,10 @@ describe('[STRL] Localised stream labels', () => {
   const DESCRIBED_CHILDREN = {
     fertility: ['fertility-cycles', 'fertility-trainings', 'fertility-ttc-tta', 'fertility-ttc-duration', 'fertility-sexual-activity', 'fertility-genital-contact', 'fertility-tracking-method', 'fertility-monitor', 'fertility-test-opk', 'fertility-test-pregnancy', 'fertility-pregnancies'],
     body: ['body-height', 'body-weight', 'body-blood-pressure', 'body-blood', 'body-vulva', 'body-skin', 'body-heart-rate', 'body-oxygen-saturation', 'body-temperature', 'body-urine', 'body-csf', 'body-stool', 'body-other', 'body-semen'], // 4.91.0: stool and other specimens ("other samples" in the description)
-    lifestyle: ['lifestyle-tobacco', 'lifestyle-alcohol', 'lifestyle-diet'],
+    lifestyle: ['lifestyle-tobacco', 'lifestyle-alcohol', 'lifestyle-diet', 'lifestyle-work'],
+    // site-agents#85, #87: a root grant reads prescribed nutrition, and a certified work incapacity
+    nutrition: ['nutrition-appetite', 'nutrition-regimen'],
+    function: ['function-mobility', 'function-self-care', 'function-usual-activities', 'function-work-incapacity'],
     family: ['family-children'],
     documents: ['documents-clinical', 'documents-admin'], // 4.35.0
     // 4.9.0
@@ -59,6 +62,12 @@ describe('[STRL] Localised stream labels', () => {
     assert.match(d('body').fr, /intimes/);
     assert.match(d('lifestyle').en, /belief/);
     assert.match(d('lifestyle').fr, /conviction/);
+    assert.match(d('lifestyle').en, /your work: your job, your employment status and how much you work/);
+    assert.match(d('lifestyle').fr, /votre métier, votre situation professionnelle et votre taux d'activité/);
+    assert.match(d('nutrition').en, /tube feeding a care team prescribed or advised/);
+    assert.match(d('nutrition').fr, /alimentations par sonde prescrits ou conseillés/);
+    assert.match(d('function').en, /a doctor certified you unable to work/);
+    assert.match(d('function').fr, /incapacité de travail attestées par un médecin/);
     assert.match(d('wellbeing').en, /depression/);
     assert.match(d('wellbeing').fr, /désir sexuel/);
     assert.match(d('profile').en, /ethnicity/);

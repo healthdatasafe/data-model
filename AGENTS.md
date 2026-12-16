@@ -385,10 +385,10 @@ data-model/
 ├── package.json, eslint.config.mjs, etc.
 │
 ├── definitions/                           # THE SOURCE OF TRUTH
-│   ├── items/*.yaml                       # Health data point definitions (424 items, 354 active, 28 YAML files)
-│   ├── streams/*.yaml                     # Clinical-domain tree (30 top-level roots, 415 streams in all)
+│   ├── items/*.yaml                       # Health data point definitions (429 items, 359 active, 28 YAML files)
+│   ├── streams/*.yaml                     # Clinical-domain tree (30 top-level roots, 421 streams in all)
 │   ├── eventTypes/
-│   │   ├── eventTypes-hds.json            # Custom HDS event type JSON Schemas (103)
+│   │   ├── eventTypes-hds.json            # Custom HDS event type JSON Schemas (105)
 │   │   └── eventTypes-legacy.json         # Pryv's dictionary, MIRRORED (366) — see below
 │   ├── converters/
 │   │   ├── cervical-fluid/                # 9D vector converter (12 charting methods)
@@ -433,13 +433,13 @@ data-model/
 │   ├── MENSTRUAL-CYCLE.md                 # Cycle modeling
 │   ├── PHYSICAL-ACTIVITY.md               # Activity items
 │   ├── SKIN.md                            # Skin observations
-│   ├── LIFESTYLE.md                       # Tobacco, alcohol, diet; AUDIT-C
+│   ├── LIFESTYLE.md                       # Tobacco, alcohol, diet, work (status, occupation, working time); AUDIT-C
 │   ├── PROFILE.md                         # Durable identity/demographic facts
 │   ├── CONDITION.md                       # Coded diagnoses; the 4-way coded split
 │   ├── ALLERGY.md                         # Allergies and intolerances: allergy root, coded / basic twins, AllergyIntolerance
 │   ├── IMMUNIZATION.md                    # Vaccinations: immunization root, one administered dose, codes as received, Immunization
 │   ├── FINDING.md                         # Coded findings — ROOT SCOPE UNDECIDED
-│   ├── NUTRITION.md                       # Nutritional state vs lifestyle-diet
+│   ├── NUTRITION.md                       # Nutritional state, prescribed nutrition (nutrition/regimen-v1), boundary with lifestyle-diet / treatment / medication
 │   ├── FAMILY.md                          # Household / family-structure facts
 │   ├── SYNC-STATUS.md                     # Connector status: sync-status root, `type: system` item
 │   ├── PROVENANCE.md                      # clientData keys: hdsInstrument, related.<eventId>, sourceKey, hdsSourceAnchor, hdsExtraction; index of the others
@@ -455,7 +455,7 @@ data-model/
 │   ├── RESEARCH.md                        # HDS research relationship: hds-research tree, research/topics-v1, research alert kinds
 │   ├── BLOOD-CHEMISTRY.md                 # Lab analytes: body-blood tree, units and conversions, LOINC codes, lab-result/coded-v1, the coded streams and their themes
 │   ├── LAB-CODES.md                       # Verified LOINC codes of coded lab results, by theme (maintained with labResultThemes.yaml; [LABT-7] holds the two equal)
-│   ├── FUNCTION.md                        # Functional status: function-* items, ICF, EQ-5D-5L dimensions
+│   ├── FUNCTION.md                        # Functional status: function-* items, ICF, EQ-5D-5L dimensions; certified work incapacity
 │   ├── TREATMENT-PROCEDURE.md             # Treatment regimens and procedures; context via substream (D3)
 │   ├── QUESTIONNAIRE.md                   # questionnaire/request-v1 and /answer-v1, the questionnaire root
 │   ├── CONVERSATION.md                    # message/hds-conversation-v1, conversation-items root, conversation alerts
@@ -717,6 +717,22 @@ From `documentation/MOOD.md` (Plan 24, 2026-03-23):
 - 5D vector space: valence / arousal / dominance / socialOrientation / temporalFocus.
 - Converter engine: weighted Euclidean distance.
 - Methods supported: multiple external vocabularies (Apple HealthKit, Daylio, How We Feel, third-party bridges) plus a direct `_raw` virtual method.
+
+From `documentation/NUTRITION.md`, `LIFESTYLE.md` and `FUNCTION.md` (site-agents#85, #87, plan 158):
+
+- **Prescribed nutrition is `nutrition-regimen`** (`nutrition/regimen-v1`): one event per line (a diet, an oral
+  supplement, tube feeding), a regimen over a span like `treatment-*` (no duration: end not known; `null`: in force,
+  from the person only), never a point event like a prescription. Not `lifestyle-diet-restriction` (what the person
+  follows, a snapshot), not `treatment-*` (locked under `Procedure`), and parenteral nutrition is a medication
+  period. `dailyEnergyValue` is per day and per line: a whole-day target is not written. Its leaf holds this one
+  item, so it can later be the grant root of a FHIR NutritionOrder key.
+- **Work is three statements under `lifestyle-work`** (employment status, occupation on `note/txt`, working time as
+  a share of full time) **and one certified fact under `function`** (`function-work-incapacity`: a doctor's
+  certificate, a share of her own working time over a period). An insurer's "capacité de travail exigible" and a
+  pension degree are not written: no `1 − c` across authors. The status is never derived from a certificate nor the
+  reverse, and the two shares are never multiplied by a writer.
+- **A root that gains a child says so**: `nutrition`, `function` and `lifestyle` describe what a root grant now
+  reads (`[STRL-3]`).
 
 ---
 
