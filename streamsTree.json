@@ -58,6 +58,11 @@
         "parentId": "activity"
       },
       {
+        "id": "activity-walking",
+        "name": "Walking",
+        "parentId": "activity"
+      },
+      {
         "id": "activity-steps",
         "name": "Daily steps",
         "parentId": "activity"
@@ -443,6 +448,97 @@
                 "parentId": "body-blood-serum"
               },
               {
+                "id": "body-blood-serum-uric-acid",
+                "name": "Uric acid",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-creatine-kinase",
+                "name": "Creatine kinase",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-holotranscobalamin",
+                "name": "Holotranscobalamin",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-transferrin",
+                "name": "Transferrin",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-procalcitonin",
+                "name": "Procalcitonin",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-igf-1",
+                "name": "IGF-1",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-growth-hormone",
+                "name": "Growth hormone",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-cystatin-c",
+                "name": "Cystatin C",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-nt-probnp",
+                "name": "NT-proBNP",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-troponin-i",
+                "name": "Troponin I",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-troponin-i-hs",
+                "name": "hs-Troponin I",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-afp",
+                "name": "AFP",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-hcg",
+                "name": "hCG",
+                "consentOptIn": true,
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-ammonia",
+                "name": "Ammonia",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-amylase-pancreatic",
+                "name": "Pancreatic amylase",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-aldolase",
+                "name": "Aldolase",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-ctx",
+                "name": "CTX",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-p1np",
+                "name": "P1NP",
+                "parentId": "body-blood-serum"
+              },
+              {
                 "id": "body-blood-serum-free-t4",
                 "name": "Free T4",
                 "parentId": "body-blood-serum"
@@ -750,6 +846,34 @@
                 "id": "body-blood-cbc-metamyelocytes",
                 "name": "Metamyelocytes",
                 "parentId": "body-blood-cbc"
+              },
+              {
+                "id": "body-blood-cbc-blasts",
+                "name": "Blasts",
+                "parentId": "body-blood-cbc"
+              },
+              {
+                "id": "body-blood-cbc-promyelocytes",
+                "name": "Promyelocytes",
+                "parentId": "body-blood-cbc"
+              },
+              {
+                "id": "body-blood-cbc-plasma-cells",
+                "name": "Plasma cells",
+                "parentId": "body-blood-cbc"
+              },
+              {
+                "id": "body-blood-cbc-immature-granulocytes",
+                "name": "Immature granulocytes",
+                "label": {
+                  "en": "Immature granulocytes",
+                  "fr": "Granulocytes immatures",
+                  "de": "Unreife Granulozyten",
+                  "es": "Granulocitos inmaduros",
+                  "it": "Granulociti immaturi",
+                  "pt-BR": "Granulócitos imaturos"
+                },
+                "parentId": "body-blood-cbc"
               }
             ],
             "parentId": "body-blood"
@@ -790,6 +914,26 @@
                 "id": "body-blood-coagulation-inr",
                 "name": "INR",
                 "parentId": "body-blood-coagulation"
+              },
+              {
+                "id": "body-blood-coagulation-thrombin-time",
+                "name": "Thrombin time",
+                "parentId": "body-blood-coagulation"
+              },
+              {
+                "id": "body-blood-coagulation-factor-viii",
+                "name": "Factor VIII",
+                "parentId": "body-blood-coagulation"
+              },
+              {
+                "id": "body-blood-coagulation-factor-ix",
+                "name": "Factor IX",
+                "parentId": "body-blood-coagulation"
+              },
+              {
+                "id": "body-blood-coagulation-factor-xi",
+                "name": "Factor XI",
+                "parentId": "body-blood-coagulation"
               }
             ],
             "parentId": "body-blood"
@@ -810,6 +954,11 @@
                 "id": "body-blood-rbc-magnesium",
                 "name": "Magnesium (RBC)",
                 "parentId": "body-blood-rbc"
+              },
+              {
+                "id": "body-blood-rbc-folate",
+                "name": "Folate (RBC)",
+                "parentId": "body-blood-rbc"
               }
             ],
             "parentId": "body-blood"
@@ -817,6 +966,11 @@
           {
             "id": "body-blood-hba1c",
             "name": "HbA1c",
+            "parentId": "body-blood"
+          },
+          {
+            "id": "body-blood-glucose-capillary",
+            "name": "Capillary glucose",
             "parentId": "body-blood"
           },
           {
@@ -1139,6 +1293,46 @@
               {
                 "id": "body-urine-chemistry-creatinine",
                 "name": "Creatinine",
+                "parentId": "body-urine-chemistry"
+              },
+              {
+                "id": "body-urine-chemistry-sodium",
+                "name": "Sodium",
+                "parentId": "body-urine-chemistry"
+              },
+              {
+                "id": "body-urine-chemistry-potassium",
+                "name": "Potassium",
+                "parentId": "body-urine-chemistry"
+              },
+              {
+                "id": "body-urine-chemistry-chloride",
+                "name": "Chloride",
+                "parentId": "body-urine-chemistry"
+              },
+              {
+                "id": "body-urine-chemistry-calcium",
+                "name": "Calcium",
+                "parentId": "body-urine-chemistry"
+              },
+              {
+                "id": "body-urine-chemistry-phosphate",
+                "name": "Phosphate",
+                "parentId": "body-urine-chemistry"
+              },
+              {
+                "id": "body-urine-chemistry-urea",
+                "name": "Urea",
+                "parentId": "body-urine-chemistry"
+              },
+              {
+                "id": "body-urine-chemistry-protein",
+                "name": "Protein",
+                "parentId": "body-urine-chemistry"
+              },
+              {
+                "id": "body-urine-chemistry-albumin",
+                "name": "Albumin",
                 "parentId": "body-urine-chemistry"
               }
             ],

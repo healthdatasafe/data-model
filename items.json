@@ -1382,6 +1382,159 @@
       "profiles": {}
     }
   },
+  "activity-walking": {
+    "version": "v1",
+    "label": {
+      "en": "Walking"
+    },
+    "description": {
+      "en": "Presence marker for sources that record occurrence only (no grade); use activity-walking-intensity when an intensity is known."
+    },
+    "deprecated": true,
+    "streamId": "activity-walking",
+    "eventType": "activity/plain",
+    "type": "checkbox",
+    "repeatable": "unlimited",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "activity",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "73985-4",
+        "display": "Exercise activity"
+      },
+      "value": {
+        "kind": "fixed-coded",
+        "codings": [
+          {
+            "system": "http://loinc.org",
+            "code": "LA11834-1",
+            "display": "Walking"
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "code": "870595007",
+            "display": "Walking"
+          }
+        ]
+      },
+      "effective": {
+        "from": "span"
+      },
+      "profiles": {}
+    }
+  },
+  "activity-walking-intensity": {
+    "version": "v1",
+    "label": {
+      "en": "Walking",
+      "fr": "Marche",
+      "de": "Gehen",
+      "es": "Caminata",
+      "it": "Camminata",
+      "pt-BR": "Caminhada"
+    },
+    "description": {
+      "en": "Walking session, with intensity.",
+      "fr": "Séance de marche, avec intensité.",
+      "de": "Geh-Einheit, mit Intensität.",
+      "es": "Sesión de caminata, con intensidad.",
+      "it": "Sessione di camminata, con intensità.",
+      "pt-BR": "Sessão de caminhada, com intensidade."
+    },
+    "streamId": "activity-walking",
+    "eventType": "ratio/proportion",
+    "type": "select",
+    "options": [
+      {
+        "value": 0.25,
+        "label": {
+          "en": "Light intensity",
+          "fr": "Intensité légère",
+          "de": "Leichte Intensität",
+          "es": "Intensidad ligera",
+          "it": "Intensità leggera",
+          "pt-BR": "Intensidade leve"
+        }
+      },
+      {
+        "value": 0.5,
+        "label": {
+          "en": "Moderate intensity",
+          "fr": "Intensité modérée",
+          "de": "Mittlere Intensität",
+          "es": "Intensidad moderada",
+          "it": "Intensità moderata",
+          "pt-BR": "Intensidade moderada"
+        }
+      },
+      {
+        "value": 1,
+        "label": {
+          "en": "Vigorous intensity",
+          "fr": "Intensité élevée",
+          "de": "Hohe Intensität",
+          "es": "Intensidad vigorosa",
+          "it": "Intensità elevata",
+          "pt-BR": "Intensidade vigorosa"
+        }
+      }
+    ],
+    "repeatable": "unlimited",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "activity",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "73985-4",
+        "display": "Exercise activity"
+      },
+      "value": {
+        "kind": "fixed-coded",
+        "codings": [
+          {
+            "system": "http://loinc.org",
+            "code": "LA11834-1",
+            "display": "Walking"
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "code": "870595007",
+            "display": "Walking"
+          }
+        ],
+        "component": {
+          "absent": "activity-walking",
+          "code": {
+            "system": "http://loinc.org",
+            "code": "74008-4",
+            "display": "Exercise intensity"
+          },
+          "options": {
+            "1": {
+              "system": "http://loinc.org",
+              "code": "LA20166-7",
+              "display": "Vigorous exercise intensity"
+            },
+            "0.25": {
+              "system": "http://loinc.org",
+              "code": "LA20164-2",
+              "display": "Light exercise intensity"
+            },
+            "0.5": {
+              "system": "http://loinc.org",
+              "code": "LA20165-9",
+              "display": "Moderate exercise intensity"
+            }
+          }
+        }
+      },
+      "effective": {
+        "from": "span"
+      },
+      "profiles": {}
+    }
+  },
   "activity-steps": {
     "version": "v1",
     "label": {
@@ -5050,6 +5203,117 @@
       }
     }
   },
+  "body-blood-glucose-capillary": {
+    "version": "v1",
+    "label": {
+      "en": "Blood glucose (finger-prick)",
+      "fr": "Glycémie capillaire",
+      "de": "Blutzucker (Kapillarblut)",
+      "es": "Glucemia capilar",
+      "it": "Glicemia capillare",
+      "pt-BR": "Glicemia capilar"
+    },
+    "description": {
+      "en": "Blood sugar measured from a drop of blood with a glucose meter.",
+      "fr": "Votre taux de sucre mesuré sur une goutte de sang avec un lecteur de glycémie.",
+      "de": "Ihr Blutzucker, mit einem Messgerät aus einem Tropfen Blut gemessen.",
+      "es": "Su nivel de azúcar medido en una gota de sangre con un glucómetro.",
+      "it": "La sua glicemia misurata su una goccia di sangue con un glucometro.",
+      "pt-BR": "Sua glicemia medida em uma gota de sangue com um glicosímetro."
+    },
+    "streamId": "body-blood-glucose-capillary",
+    "type": "number",
+    "repeatable": "unlimited",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/mg-dl",
+            "label": {
+              "en": "mg/dL",
+              "fr": "mg/dL",
+              "de": "mg/dL",
+              "es": "mg/dL",
+              "it": "mg/dL",
+              "pt-BR": "mg/dL"
+            },
+            "loinc": "41653-7"
+          },
+          {
+            "value": "concentration/mmol-l",
+            "label": {
+              "en": "mmol/L",
+              "fr": "mmol/L",
+              "de": "mmol/L",
+              "es": "mmol/L",
+              "it": "mmol/L",
+              "pt-BR": "mmol/L"
+            },
+            "loinc": "14743-9"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/mg-dl",
+          "to": "concentration/mmol-l",
+          "factor": 0.05551,
+          "molarMass": 180.16,
+          "source": "Molar mass of glucose, C6H12O6, 180.16 g/mol (PubChem CID 5793; IUPAC standard atomic weights)"
+        }
+      ]
+    },
+    "references": {
+      "snomed": [
+        "302789003"
+      ],
+      "loinc": [
+        "41653-7",
+        "14743-9"
+      ]
+    },
+    "devNotes": "A glucometer reading (finger-prick), several a day: `repeatable: unlimited`, the time to the minute. The laboratory assays are `body-blood-serum-glucose-fasting` and `-glucose-random`. One item whatever the meal, owning the unqualified glucometer pair only: the meal context (before or after a meal) is not modelled (site-agents#84), and a reading coded as fasting (41604-0, 14770-2) or at a set hour stays `lab-result/coded-v1` until it is; a fasting twin or a context key would be additive, as serum has fasting and untimed items. A venous whole-blood glucose from a blood-gas analyser (2339-0, 15074-8) and continuous interstitial glucose (a sensor) are other observations, not this item.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "from": "eventType",
+        "codings": {
+          "concentration/mg-dl": {
+            "system": "http://loinc.org",
+            "code": "41653-7",
+            "display": "Glucose [Mass/volume] in Capillary blood by Glucometer"
+          },
+          "concentration/mmol-l": {
+            "system": "http://loinc.org",
+            "code": "14743-9",
+            "display": "Glucose [Moles/volume] in Capillary blood by Glucometer"
+          }
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mg-dl": "mg/dL",
+          "concentration/mmol-l": "mmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
   "body-blood-serum-c-peptide": {
     "version": "v1",
     "label": {
@@ -8579,6 +8843,417 @@
       }
     }
   },
+  "body-blood-cbc-blasts": {
+    "version": "v1",
+    "label": {
+      "en": "Blasts",
+      "fr": "Blastes",
+      "de": "Blasten",
+      "es": "Blastos",
+      "it": "Blasti",
+      "pt-BR": "Blastos"
+    },
+    "description": {
+      "en": "The share of your white blood cells that are blasts, the most immature blood cells.",
+      "fr": "La part de vos globules blancs qui sont des blastes, les cellules sanguines les plus immatures.",
+      "de": "Der Anteil Ihrer weissen Blutkörperchen, die Blasten, die unreifsten Blutzellen, sind.",
+      "es": "La proporción de sus glóbulos blancos que son blastos, las células sanguíneas más inmaduras.",
+      "it": "La parte dei suoi globuli bianchi che sono blasti, le cellule del sangue più immature.",
+      "pt-BR": "A parte dos seus leucócitos que são blastos, as células sanguíneas mais imaturas."
+    },
+    "streamId": "body-blood-cbc-blasts",
+    "eventType": "ratio/proportion",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "multiplier": 100,
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "references": {
+      "snomed": [
+        "271040006"
+      ],
+      "loinc": [
+        "26446-5"
+      ],
+      "loincMethod": [
+        "709-6"
+      ]
+    },
+    "devNotes": "Printed in the differential of a blood smear, as myelocytes are. The absolute count is not an item: `lab-result/coded-v1` meanwhile. Blasts of a bone-marrow aspirate are another specimen.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "26446-5",
+        "display": "Blasts/Leukocytes in Blood"
+      },
+      "alsoMatch": [
+        {
+          "system": "http://loinc.org",
+          "code": "709-6",
+          "display": "Blasts/Leukocytes in Blood by Manual count"
+        }
+      ],
+      "value": {
+        "kind": "scaled-quantity",
+        "units": {
+          "ratio/proportion": {
+            "unit": "%",
+            "factor": 100
+          }
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-cbc-promyelocytes": {
+    "version": "v1",
+    "label": {
+      "en": "Promyelocytes",
+      "fr": "Promyélocytes",
+      "de": "Promyelozyten",
+      "es": "Promielocitos",
+      "it": "Promielociti",
+      "pt-BR": "Promielócitos"
+    },
+    "description": {
+      "en": "The share of your white blood cells that are promyelocytes, immature cells from the bone marrow.",
+      "fr": "La part de vos globules blancs qui sont des promyélocytes, des cellules immatures venues de la moelle osseuse.",
+      "de": "Der Anteil Ihrer weissen Blutkörperchen, die Promyelozyten, unreife Zellen aus dem Knochenmark, sind.",
+      "es": "La proporción de sus glóbulos blancos que son promielocitos, células inmaduras procedentes de la médula ósea.",
+      "it": "La parte dei suoi globuli bianchi che sono promielociti, cellule immature provenienti dal midollo osseo.",
+      "pt-BR": "A parte dos seus leucócitos que são promielócitos, células imaturas vindas da medula óssea."
+    },
+    "streamId": "body-blood-cbc-promyelocytes",
+    "eventType": "ratio/proportion",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "multiplier": 100,
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "references": {
+      "snomed": [
+        "313478005"
+      ],
+      "loinc": [
+        "26524-9"
+      ],
+      "loincMethod": [
+        "783-1"
+      ]
+    },
+    "devNotes": "The absolute count is not an item: `lab-result/coded-v1` meanwhile.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "26524-9",
+        "display": "Promyelocytes/Leukocytes in Blood"
+      },
+      "alsoMatch": [
+        {
+          "system": "http://loinc.org",
+          "code": "783-1",
+          "display": "Promyelocytes/Leukocytes in Blood by Manual count"
+        }
+      ],
+      "value": {
+        "kind": "scaled-quantity",
+        "units": {
+          "ratio/proportion": {
+            "unit": "%",
+            "factor": 100
+          }
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-cbc-plasma-cells": {
+    "version": "v1",
+    "label": {
+      "en": "Plasma cells",
+      "fr": "Plasmocytes",
+      "de": "Plasmazellen",
+      "es": "Células plasmáticas",
+      "it": "Plasmacellule",
+      "pt-BR": "Plasmócitos"
+    },
+    "description": {
+      "en": "The share of your white blood cells that are plasma cells, the cells that make antibodies.",
+      "fr": "La part de vos globules blancs qui sont des plasmocytes, les cellules qui fabriquent les anticorps.",
+      "de": "Der Anteil Ihrer weissen Blutkörperchen, die Plasmazellen, die Zellen, die Antikörper bilden, sind.",
+      "es": "La proporción de sus glóbulos blancos que son células plasmáticas, las células que producen anticuerpos.",
+      "it": "La parte dei suoi globuli bianchi che sono plasmacellule, le cellule che producono anticorpi.",
+      "pt-BR": "A parte dos seus leucócitos que são plasmócitos, as células que produzem anticorpos."
+    },
+    "streamId": "body-blood-cbc-plasma-cells",
+    "eventType": "ratio/proportion",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "multiplier": 100,
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "references": {
+      "snomed": [
+        "407663004"
+      ],
+      "loinc": [
+        "13047-6"
+      ],
+      "loincMethod": [
+        "79426-3"
+      ]
+    },
+    "devNotes": "Plasma cells in blood, in the differential. The absolute count, and the plasma cells of a bone-marrow aspirate, are not this item: `lab-result/coded-v1` meanwhile.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "13047-6",
+        "display": "Plasma cells/Leukocytes in Blood"
+      },
+      "alsoMatch": [
+        {
+          "system": "http://loinc.org",
+          "code": "79426-3",
+          "display": "Plasma cells/Leukocytes in Blood by Manual count"
+        }
+      ],
+      "value": {
+        "kind": "scaled-quantity",
+        "units": {
+          "ratio/proportion": {
+            "unit": "%",
+            "factor": 100
+          }
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-cbc-immature-granulocytes": {
+    "version": "v1",
+    "label": {
+      "en": "Immature granulocytes",
+      "fr": "Granulocytes immatures",
+      "de": "Unreife Granulozyten",
+      "es": "Granulocitos inmaduros",
+      "it": "Granulociti immaturi",
+      "pt-BR": "Granulócitos imaturos"
+    },
+    "description": {
+      "en": "The share of your white blood cells that are immature granulocytes.",
+      "fr": "La part de vos globules blancs qui sont des granulocytes immatures.",
+      "de": "Der Anteil Ihrer weissen Blutkörperchen, die unreife Granulozyten sind.",
+      "es": "La proporción de sus glóbulos blancos que son granulocitos inmaduros.",
+      "it": "La parte dei suoi globuli bianchi che sono granulociti immaturi.",
+      "pt-BR": "A parte dos seus leucócitos que são granulócitos imaturos."
+    },
+    "streamId": "body-blood-cbc-immature-granulocytes",
+    "eventType": "ratio/proportion",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "multiplier": 100,
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "references": {
+      "loinc": [
+        "38518-7"
+      ],
+      "loincMethod": [
+        "71695-1"
+      ]
+    },
+    "devNotes": "The analyser's \"IG\" figure (promyelocytes, myelocytes and metamyelocytes together), with its absolute count on the same stream (`body-blood-cbc-immature-granulocytes-count`), so one grant covers both. A smear that prints each cell line goes to their own items.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "38518-7",
+        "display": "Immature granulocytes/Leukocytes in Blood"
+      },
+      "alsoMatch": [
+        {
+          "system": "http://loinc.org",
+          "code": "71695-1",
+          "display": "Immature granulocytes/Leukocytes in Blood by Automated count"
+        }
+      ],
+      "value": {
+        "kind": "scaled-quantity",
+        "units": {
+          "ratio/proportion": {
+            "unit": "%",
+            "factor": 100
+          }
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-cbc-immature-granulocytes-count": {
+    "version": "v1",
+    "label": {
+      "en": "Immature granulocytes (count)",
+      "fr": "Granulocytes immatures (valeur absolue)",
+      "de": "Unreife Granulozyten (absolut)",
+      "es": "Granulocitos inmaduros (recuento)",
+      "it": "Granulociti immaturi (valore assoluto)",
+      "pt-BR": "Granulócitos imaturos (absoluto)"
+    },
+    "description": {
+      "en": "How many immature granulocytes are in your blood.",
+      "fr": "Le nombre de granulocytes immatures dans votre sang.",
+      "de": "Wie viele unreife Granulozyten in Ihrem Blut sind.",
+      "es": "Cuántos granulocitos inmaduros hay en su sangre.",
+      "it": "Quanti granulociti immaturi ci sono nel suo sangue.",
+      "pt-BR": "Quantos granulócitos imaturos há no seu sangue."
+    },
+    "streamId": "body-blood-cbc-immature-granulocytes",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/megacount-ml",
+            "label": {
+              "en": "10⁹/L",
+              "fr": "10⁹/L",
+              "de": "10⁹/L",
+              "es": "10⁹/L",
+              "it": "10⁹/L",
+              "pt-BR": "10⁹/L"
+            },
+            "loinc": "51584-1"
+          },
+          {
+            "value": "concentration/count-ul",
+            "label": {
+              "en": "/μL (/mm³)",
+              "fr": "/μL (/mm³)",
+              "de": "/μL (/mm³)",
+              "es": "/μL (/mm³)",
+              "it": "/μL (/mm³)",
+              "pt-BR": "/μL (/mm³)"
+            },
+            "loinc": "51584-1"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/megacount-ml",
+          "to": "concentration/count-ul",
+          "factor": 1000,
+          "source": "Exact by the definition of the units: 10⁶/mL = 10⁹/L = 10³/μL, as 1 mL = 1000 μL (SI Brochure, 9th edition, BIPM 2019)"
+        }
+      ]
+    },
+    "references": {
+      "loinc": [
+        "51584-1"
+      ],
+      "loincMethod": [
+        "53115-2"
+      ]
+    },
+    "devNotes": "The absolute count, on the same stream as the share of white blood cells, so one grant covers both (site-agents#27, #80). Option 1 is 10⁹/L, as `body-blood-cbc-wbc`; option 2 is the \"cells/μL\" figure, 1000 times the number.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "51584-1",
+        "display": "Immature granulocytes [#/volume] in Blood"
+      },
+      "alsoMatch": [
+        {
+          "system": "http://loinc.org",
+          "code": "53115-2",
+          "display": "Immature granulocytes [#/volume] in Blood by Automated count"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/megacount-ml": "10*6/mL",
+          "concentration/count-ul": "/uL"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
   "body-blood-coagulation-prothrombin-time": {
     "version": "v1",
     "label": {
@@ -8912,6 +9587,246 @@
           "ratio/generic": "{INR}"
         },
         "relativeTo": 1
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-coagulation-thrombin-time": {
+    "version": "v1",
+    "label": {
+      "en": "Thrombin time",
+      "fr": "Temps de thrombine",
+      "de": "Thrombinzeit",
+      "es": "Tiempo de trombina",
+      "it": "Tempo di trombina",
+      "pt-BR": "Tempo de trombina"
+    },
+    "description": {
+      "en": "A clotting time that checks the last step of clotting.",
+      "fr": "Un temps de coagulation qui teste la dernière étape de la coagulation.",
+      "de": "Eine Gerinnungszeit, die den letzten Schritt der Gerinnung prüft.",
+      "es": "Un tiempo de coagulación que comprueba el último paso de la coagulación.",
+      "it": "Un tempo di coagulazione che verifica l'ultima fase della coagulazione.",
+      "pt-BR": "Um tempo de coagulação que verifica a última etapa da coagulação."
+    },
+    "streamId": "body-blood-coagulation-thrombin-time",
+    "eventType": "time/s",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "55323000"
+      ],
+      "loinc": [
+        "3243-3"
+      ]
+    },
+    "devNotes": "In seconds. The ratio to a control (68325-0) is not an item: `lab-result/coded-v1` meanwhile.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "3243-3",
+        "display": "Thrombin time"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "time/s": "s"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-coagulation-factor-viii": {
+    "version": "v1",
+    "label": {
+      "en": "Factor VIII",
+      "fr": "Facteur VIII",
+      "de": "Faktor VIII",
+      "es": "Factor VIII",
+      "it": "Fattore VIII",
+      "pt-BR": "Fator VIII"
+    },
+    "description": {
+      "en": "The activity of clotting factor VIII, as a percentage of normal.",
+      "fr": "L'activité du facteur VIII de la coagulation, en pourcentage de la normale.",
+      "de": "Die Aktivität des Gerinnungsfaktors VIII, in Prozent des Normalwerts.",
+      "es": "La actividad del factor VIII de la coagulación, como porcentaje de lo normal.",
+      "it": "L'attività del fattore VIII della coagulazione, in percentuale del normale.",
+      "pt-BR": "A atividade do fator VIII da coagulação, em porcentagem do normal."
+    },
+    "streamId": "body-blood-coagulation-factor-viii",
+    "eventType": "ratio/percent",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "references": {
+      "snomed": [
+        "269819008"
+      ],
+      "loinc": [
+        "3209-4"
+      ]
+    },
+    "devNotes": "Factor VIII activity, stored as printed in % of normal: it exceeds 100 %, so `ratio/percent`, not `ratio/proportion`, as the Quick % (plan 114 Q16). The clotting (one-stage) assay, the figure most reports print; a result printed in IU/dL is the same number. A chromogenic assay, the antigen and an inhibitor titre are other observations: `lab-result/coded-v1` meanwhile.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "3209-4",
+        "display": "Coagulation factor VIII activity actual/normal in Platelet poor plasma by Coagulation assay"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "ratio/percent": "%"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-coagulation-factor-ix": {
+    "version": "v1",
+    "label": {
+      "en": "Factor IX",
+      "fr": "Facteur IX",
+      "de": "Faktor IX",
+      "es": "Factor IX",
+      "it": "Fattore IX",
+      "pt-BR": "Fator IX"
+    },
+    "description": {
+      "en": "The activity of clotting factor IX, as a percentage of normal.",
+      "fr": "L'activité du facteur IX de la coagulation, en pourcentage de la normale.",
+      "de": "Die Aktivität des Gerinnungsfaktors IX, in Prozent des Normalwerts.",
+      "es": "La actividad del factor IX de la coagulación, como porcentaje de lo normal.",
+      "it": "L'attività del fattore IX della coagulazione, in percentuale del normale.",
+      "pt-BR": "A atividade do fator IX da coagulação, em porcentagem do normal."
+    },
+    "streamId": "body-blood-coagulation-factor-ix",
+    "eventType": "ratio/percent",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "references": {
+      "snomed": [
+        "78882004"
+      ],
+      "loinc": [
+        "3187-2"
+      ]
+    },
+    "devNotes": "Factor IX activity, stored as printed in % of normal: it exceeds 100 %, so `ratio/percent`, not `ratio/proportion`, as the Quick % (plan 114 Q16). The clotting (one-stage) assay, the figure most reports print; a result printed in IU/dL is the same number. A chromogenic assay, the antigen and an inhibitor titre are other observations: `lab-result/coded-v1` meanwhile.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "3187-2",
+        "display": "Coagulation factor IX activity actual/normal in Platelet poor plasma by Coagulation assay"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "ratio/percent": "%"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-coagulation-factor-xi": {
+    "version": "v1",
+    "label": {
+      "en": "Factor XI",
+      "fr": "Facteur XI",
+      "de": "Faktor XI",
+      "es": "Factor XI",
+      "it": "Fattore XI",
+      "pt-BR": "Fator XI"
+    },
+    "description": {
+      "en": "The activity of clotting factor XI, as a percentage of normal.",
+      "fr": "L'activité du facteur XI de la coagulation, en pourcentage de la normale.",
+      "de": "Die Aktivität des Gerinnungsfaktors XI, in Prozent des Normalwerts.",
+      "es": "La actividad del factor XI de la coagulación, como porcentaje de lo normal.",
+      "it": "L'attività del fattore XI della coagulazione, in percentuale del normale.",
+      "pt-BR": "A atividade do fator XI da coagulação, em porcentagem do normal."
+    },
+    "streamId": "body-blood-coagulation-factor-xi",
+    "eventType": "ratio/percent",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "references": {
+      "snomed": [
+        "88040009"
+      ],
+      "loinc": [
+        "3226-8"
+      ]
+    },
+    "devNotes": "Factor XI activity, stored as printed in % of normal: it exceeds 100 %, so `ratio/percent`, not `ratio/proportion`, as the Quick % (plan 114 Q16). The clotting (one-stage) assay, the figure most reports print; a result printed in IU/dL is the same number. A chromogenic assay, the antigen and an inhibitor titre are other observations: `lab-result/coded-v1` meanwhile.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "3226-8",
+        "display": "Coagulation factor XI activity actual/normal in Platelet poor plasma by Coagulation assay"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "ratio/percent": "%"
+        }
       },
       "profiles": {
         "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
@@ -11665,6 +12580,116 @@
       }
     }
   },
+  "body-blood-rbc-folate": {
+    "version": "v1",
+    "label": {
+      "en": "Folate (RBC)",
+      "fr": "Folates (globules rouges)",
+      "de": "Folat (Erythrozyten)",
+      "es": "Folato (glóbulos rojos)",
+      "it": "Folati (globuli rossi)",
+      "pt-BR": "Folato (hemácias)"
+    },
+    "description": {
+      "en": "Folate (vitamin B9) inside your red blood cells.",
+      "fr": "Les folates (vitamine B9) à l'intérieur de vos globules rouges.",
+      "de": "Das Folat (Vitamin B9) in Ihren roten Blutkörperchen.",
+      "es": "El folato (vitamina B9) dentro de sus glóbulos rojos.",
+      "it": "I folati (vitamina B9) all'interno dei suoi globuli rossi.",
+      "pt-BR": "O folato (vitamina B9) dentro das suas hemácias."
+    },
+    "streamId": "body-blood-rbc-folate",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/ug-l",
+            "label": {
+              "en": "ng/mL",
+              "fr": "ng/mL",
+              "de": "ng/mL",
+              "es": "ng/mL",
+              "it": "ng/mL",
+              "pt-BR": "ng/mL"
+            },
+            "loinc": "2283-0"
+          },
+          {
+            "value": "concentration/nmol-l",
+            "label": {
+              "en": "nmol/L",
+              "fr": "nmol/L",
+              "de": "nmol/L",
+              "es": "nmol/L",
+              "it": "nmol/L",
+              "pt-BR": "nmol/L"
+            },
+            "loinc": "14731-4"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/ug-l",
+          "to": "concentration/nmol-l",
+          "factor": 2.266,
+          "molarMass": 441.4,
+          "source": "Molar mass of folic acid, the convention for folate, C19H19N7O6, 441.40 g/mol (PubChem CID 135398658; IUPAC standard atomic weights); 1000 / 441.40 = 2.2655, the AMA SI conversion figure 2.266"
+        }
+      ]
+    },
+    "references": {
+      "snomed": [
+        "69152001"
+      ],
+      "loinc": [
+        "2283-0",
+        "14731-4"
+      ]
+    },
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "from": "eventType",
+        "codings": {
+          "concentration/ug-l": {
+            "system": "http://loinc.org",
+            "code": "2283-0",
+            "display": "Folate [Mass/volume] in Red Blood Cells"
+          },
+          "concentration/nmol-l": {
+            "system": "http://loinc.org",
+            "code": "14731-4",
+            "display": "Folate [Moles/volume] in Red Blood Cells"
+          }
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/ug-l": "ug/L",
+          "concentration/nmol-l": "nmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
   "body-blood-serum-selenium": {
     "version": "v1",
     "label": {
@@ -13313,6 +14338,1216 @@
         "units": {
           "concentration/mg-l": "mg/L",
           "concentration/mg-dl": "mg/dL"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-uric-acid": {
+    "version": "v1",
+    "label": {
+      "en": "Uric acid",
+      "fr": "Acide urique",
+      "de": "Harnsäure",
+      "es": "Ácido úrico",
+      "it": "Acido urico",
+      "pt-BR": "Ácido úrico"
+    },
+    "description": {
+      "en": "A waste product that can build up and cause gout.",
+      "fr": "Un déchet qui peut s'accumuler et provoquer la goutte.",
+      "de": "Ein Abbauprodukt, das sich ansammeln und Gicht auslösen kann.",
+      "es": "Un producto de desecho que puede acumularse y causar gota.",
+      "it": "Un prodotto di scarto che può accumularsi e causare la gotta.",
+      "pt-BR": "Um resíduo que pode se acumular e causar gota."
+    },
+    "streamId": "body-blood-serum-uric-acid",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/mg-dl",
+            "label": {
+              "en": "mg/dL",
+              "fr": "mg/dL",
+              "de": "mg/dL",
+              "es": "mg/dL",
+              "it": "mg/dL",
+              "pt-BR": "mg/dL"
+            },
+            "loinc": "3084-1"
+          },
+          {
+            "value": "concentration/umol-l",
+            "label": {
+              "en": "μmol/L",
+              "fr": "μmol/L",
+              "de": "μmol/L",
+              "es": "μmol/L",
+              "it": "μmol/L",
+              "pt-BR": "μmol/L"
+            },
+            "loinc": "14933-6"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/mg-dl",
+          "to": "concentration/umol-l",
+          "factor": 59.48,
+          "molarMass": 168.11,
+          "source": "Molar mass of uric acid, C5H4N4O3, 168.11 g/mol (PubChem CID 1175; IUPAC standard atomic weights)"
+        }
+      ]
+    },
+    "references": {
+      "snomed": [
+        "275740009"
+      ],
+      "loinc": [
+        "3084-1",
+        "14933-6"
+      ]
+    },
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "from": "eventType",
+        "codings": {
+          "concentration/mg-dl": {
+            "system": "http://loinc.org",
+            "code": "3084-1",
+            "display": "Urate [Mass/volume] in Serum or Plasma"
+          },
+          "concentration/umol-l": {
+            "system": "http://loinc.org",
+            "code": "14933-6",
+            "display": "Urate [Moles/volume] in Serum or Plasma"
+          }
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mg-dl": "mg/dL",
+          "concentration/umol-l": "umol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-creatine-kinase": {
+    "version": "v1",
+    "label": {
+      "en": "Creatine kinase (CK)",
+      "fr": "Créatine kinase (CPK)",
+      "de": "Kreatinkinase (CK)",
+      "es": "Creatina quinasa (CK)",
+      "it": "Creatinchinasi (CK)",
+      "pt-BR": "Creatina quinase (CK)"
+    },
+    "description": {
+      "en": "An enzyme released when muscle is damaged.",
+      "fr": "Une enzyme libérée lorsque le muscle est abîmé.",
+      "de": "Ein Enzym, das bei einer Muskelschädigung freigesetzt wird.",
+      "es": "Una enzima que se libera cuando el músculo se daña.",
+      "it": "Un enzima rilasciato quando il muscolo è danneggiato.",
+      "pt-BR": "Uma enzima liberada quando o músculo é lesionado."
+    },
+    "streamId": "body-blood-serum-creatine-kinase",
+    "eventType": "catalytic-activity/u-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "398245009"
+      ],
+      "loinc": [
+        "2157-6"
+      ]
+    },
+    "devNotes": "Total CK. The isoenzymes (CK-MB, CK-BB) are other analytes: `lab-result/coded-v1` meanwhile.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "2157-6",
+        "display": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "catalytic-activity/u-l": "U/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-holotranscobalamin": {
+    "version": "v1",
+    "label": {
+      "en": "Active vitamin B12 (holotranscobalamin)",
+      "fr": "Vitamine B12 active (holotranscobalamine)",
+      "de": "Aktives Vitamin B12 (Holotranscobalamin)",
+      "es": "Vitamina B12 activa (holotranscobalamina)",
+      "it": "Vitamina B12 attiva (olotranscobalamina)",
+      "pt-BR": "Vitamina B12 ativa (holotranscobalamina)"
+    },
+    "description": {
+      "en": "The part of your vitamin B12 that your cells can use.",
+      "fr": "La part de votre vitamine B12 que vos cellules peuvent utiliser.",
+      "de": "Der Anteil Ihres Vitamin B12, den Ihre Zellen nutzen können.",
+      "es": "La parte de su vitamina B12 que sus células pueden utilizar.",
+      "it": "La parte della sua vitamina B12 che le cellule possono utilizzare.",
+      "pt-BR": "A parte da sua vitamina B12 que as células podem usar."
+    },
+    "streamId": "body-blood-serum-holotranscobalamin",
+    "eventType": "concentration/pmol-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "439568007"
+      ],
+      "loinc": [
+        "72160-5"
+      ]
+    },
+    "devNotes": "Not `body-blood-serum-vitamin-b12` (total B12): another analyte with its own reference range. LOINC names the specimen \"Serum\".",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "72160-5",
+        "display": "Holo-transcobalamin II [Moles/volume] in Serum"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/pmol-l": "pmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-transferrin": {
+    "version": "v1",
+    "label": {
+      "en": "Transferrin",
+      "fr": "Transferrine",
+      "de": "Transferrin",
+      "es": "Transferrina",
+      "it": "Transferrina",
+      "pt-BR": "Transferrina"
+    },
+    "description": {
+      "en": "The protein that carries iron in your blood.",
+      "fr": "La protéine qui transporte le fer dans votre sang.",
+      "de": "Das Eiweiss, das Eisen in Ihrem Blut transportiert.",
+      "es": "La proteína que transporta el hierro en su sangre.",
+      "it": "La proteina che trasporta il ferro nel suo sangue.",
+      "pt-BR": "A proteína que transporta o ferro no seu sangue."
+    },
+    "streamId": "body-blood-serum-transferrin",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/mg-dl",
+            "label": {
+              "en": "mg/dL",
+              "fr": "mg/dL",
+              "de": "mg/dL",
+              "es": "mg/dL",
+              "it": "mg/dL",
+              "pt-BR": "mg/dL"
+            },
+            "loinc": "3034-6"
+          },
+          {
+            "value": "concentration/g-l",
+            "label": {
+              "en": "g/L",
+              "fr": "g/L",
+              "de": "g/L",
+              "es": "g/L",
+              "it": "g/L",
+              "pt-BR": "g/L"
+            },
+            "loinc": "3034-6"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/mg-dl",
+          "to": "concentration/g-l",
+          "factor": 0.01,
+          "source": "Exact by the definition of the units: 1 mg/dL = 10 mg/L = 0.01 g/L (SI Brochure, 9th edition, BIPM 2019)"
+        }
+      ]
+    },
+    "references": {
+      "snomed": [
+        "359982005"
+      ],
+      "loinc": [
+        "3034-6"
+      ]
+    },
+    "devNotes": "The protein itself. Its saturation is `body-blood-serum-transferrin-saturation`, the binding capacity `body-blood-serum-tibc`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "3034-6",
+        "display": "Transferrin [Mass/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mg-dl": "mg/dL",
+          "concentration/g-l": "g/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-procalcitonin": {
+    "version": "v1",
+    "label": {
+      "en": "Procalcitonin",
+      "fr": "Procalcitonine",
+      "de": "Procalcitonin",
+      "es": "Procalcitonina",
+      "it": "Procalcitonina",
+      "pt-BR": "Procalcitonina"
+    },
+    "description": {
+      "en": "A marker that rises with bacterial infections.",
+      "fr": "Un marqueur qui augmente lors d'infections bactériennes.",
+      "de": "Ein Marker, der bei bakteriellen Infektionen ansteigt.",
+      "es": "Un marcador que aumenta con las infecciones bacterianas.",
+      "it": "Un indicatore che aumenta in caso di infezioni batteriche.",
+      "pt-BR": "Um marcador que aumenta nas infecções bacterianas."
+    },
+    "streamId": "body-blood-serum-procalcitonin",
+    "eventType": "concentration/ug-l",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "suffix": {
+          "en": "ng/mL",
+          "fr": "ng/mL",
+          "de": "ng/mL",
+          "es": "ng/mL",
+          "it": "ng/mL",
+          "pt-BR": "ng/mL"
+        }
+      }
+    },
+    "references": {
+      "snomed": [
+        "1409587008"
+      ],
+      "loinc": [
+        "33959-8"
+      ]
+    },
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "33959-8",
+        "display": "Procalcitonin [Mass/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/ug-l": "ug/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-igf-1": {
+    "version": "v1",
+    "label": {
+      "en": "IGF-1",
+      "fr": "IGF-1",
+      "de": "IGF-1",
+      "es": "IGF-1",
+      "it": "IGF-1",
+      "pt-BR": "IGF-1"
+    },
+    "description": {
+      "en": "A hormone that reflects your growth hormone activity.",
+      "fr": "Une hormone qui reflète l'activité de votre hormone de croissance.",
+      "de": "Ein Hormon, das die Aktivität Ihres Wachstumshormons widerspiegelt.",
+      "es": "Una hormona que refleja la actividad de su hormona del crecimiento.",
+      "it": "Un ormone che riflette l'attività del suo ormone della crescita.",
+      "pt-BR": "Um hormônio que reflete a atividade do seu hormônio do crescimento."
+    },
+    "streamId": "body-blood-serum-igf-1",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/ug-l",
+            "label": {
+              "en": "μg/L (ng/mL)",
+              "fr": "μg/L (ng/mL)",
+              "de": "μg/L (ng/mL)",
+              "es": "μg/L (ng/mL)",
+              "it": "μg/L (ng/mL)",
+              "pt-BR": "μg/L (ng/mL)"
+            },
+            "loinc": "2484-4"
+          },
+          {
+            "value": "concentration/nmol-l",
+            "label": {
+              "en": "nmol/L",
+              "fr": "nmol/L",
+              "de": "nmol/L",
+              "es": "nmol/L",
+              "it": "nmol/L",
+              "pt-BR": "nmol/L"
+            },
+            "loinc": "29775-4"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/ug-l",
+          "to": "concentration/nmol-l",
+          "factor": 0.1307,
+          "molarMass": 7648.7,
+          "source": "Molar mass of human IGF-1 (70 residues, three disulfide bonds; UniProt P05019, chain 49-118), C331H512N94O101S7, 7648.7 g/mol, computed from its sequence with IUPAC standard atomic weights"
+        }
+      ]
+    },
+    "references": {
+      "snomed": [
+        "313787000"
+      ],
+      "loinc": [
+        "2484-4",
+        "29775-4"
+      ]
+    },
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "from": "eventType",
+        "codings": {
+          "concentration/ug-l": {
+            "system": "http://loinc.org",
+            "code": "2484-4",
+            "display": "Insulin-like growth factor-I [Mass/volume] in Serum or Plasma"
+          },
+          "concentration/nmol-l": {
+            "system": "http://loinc.org",
+            "code": "29775-4",
+            "display": "Insulin-like growth factor-I [Moles/volume] in Serum or Plasma"
+          }
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/ug-l": "ug/L",
+          "concentration/nmol-l": "nmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-growth-hormone": {
+    "version": "v1",
+    "label": {
+      "en": "Growth hormone (GH)",
+      "fr": "Hormone de croissance (GH)",
+      "de": "Wachstumshormon (GH)",
+      "es": "Hormona del crecimiento (GH)",
+      "it": "Ormone della crescita (GH)",
+      "pt-BR": "Hormônio do crescimento (GH)"
+    },
+    "description": {
+      "en": "The hormone that drives growth and tissue repair.",
+      "fr": "L'hormone qui stimule la croissance et la réparation des tissus.",
+      "de": "Das Hormon, das Wachstum und Gewebereparatur antreibt.",
+      "es": "La hormona que impulsa el crecimiento y la reparación de los tejidos.",
+      "it": "L'ormone che stimola la crescita e la riparazione dei tessuti.",
+      "pt-BR": "O hormônio que estimula o crescimento e a reparação dos tecidos."
+    },
+    "streamId": "body-blood-serum-growth-hormone",
+    "eventType": "concentration/ug-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "271534009"
+      ],
+      "loinc": [
+        "2963-7"
+      ]
+    },
+    "devNotes": "An untimed sample. The timed samples of a stimulation or suppression test (LOINC \"--baseline\", \"--30 minutes post…\") are other observations: `lab-result/coded-v1` meanwhile. A result printed in mIU/L stays coded too (no unit option yet).",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "2963-7",
+        "display": "Somatotropin [Mass/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/ug-l": "ug/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-cystatin-c": {
+    "version": "v1",
+    "label": {
+      "en": "Cystatin C",
+      "fr": "Cystatine C",
+      "de": "Cystatin C",
+      "es": "Cistatina C",
+      "it": "Cistatina C",
+      "pt-BR": "Cistatina C"
+    },
+    "description": {
+      "en": "A marker of how well your kidneys filter.",
+      "fr": "Un marqueur de la capacité de filtration de vos reins.",
+      "de": "Ein Marker dafür, wie gut Ihre Nieren filtern.",
+      "es": "Un marcador de la capacidad de filtración de sus riñones.",
+      "it": "Un indicatore della capacità di filtrazione dei suoi reni.",
+      "pt-BR": "Um marcador da capacidade de filtração dos seus rins."
+    },
+    "streamId": "body-blood-serum-cystatin-c",
+    "eventType": "concentration/mg-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "408650007"
+      ],
+      "loinc": [
+        "33863-2"
+      ]
+    },
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "33863-2",
+        "display": "Cystatin C [Mass/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mg-l": "mg/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-nt-probnp": {
+    "version": "v1",
+    "label": {
+      "en": "NT-proBNP",
+      "fr": "NT-proBNP",
+      "de": "NT-proBNP",
+      "es": "NT-proBNP",
+      "it": "NT-proBNP",
+      "pt-BR": "NT-proBNP"
+    },
+    "description": {
+      "en": "A marker of strain on your heart.",
+      "fr": "Un marqueur de la charge imposée à votre cœur.",
+      "de": "Ein Marker für die Belastung Ihres Herzens.",
+      "es": "Un marcador de la sobrecarga de su corazón.",
+      "it": "Un indicatore del carico di lavoro del suo cuore.",
+      "pt-BR": "Um marcador da sobrecarga do seu coração."
+    },
+    "streamId": "body-blood-serum-nt-probnp",
+    "eventType": "concentration/pg-ml",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "414799001"
+      ],
+      "loinc": [
+        "33762-6"
+      ]
+    },
+    "devNotes": "pg/mL, the same number as ng/L. BNP (the active peptide) is another analyte: `lab-result/coded-v1` meanwhile. A result printed in pmol/L stays coded (no unit option yet).",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "33762-6",
+        "display": "Natriuretic peptide.B prohormone N-Terminal [Mass/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/pg-ml": "pg/mL"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-troponin-i": {
+    "version": "v1",
+    "label": {
+      "en": "Troponin I",
+      "fr": "Troponine I",
+      "de": "Troponin I",
+      "es": "Troponina I",
+      "it": "Troponina I",
+      "pt-BR": "Troponina I"
+    },
+    "description": {
+      "en": "A marker of damage to the heart muscle.",
+      "fr": "Un marqueur d'atteinte du muscle cardiaque.",
+      "de": "Ein Marker für eine Schädigung des Herzmuskels.",
+      "es": "Un marcador de daño del músculo cardíaco.",
+      "it": "Un indicatore di danno del muscolo cardiaco.",
+      "pt-BR": "Um marcador de lesão do músculo cardíaco."
+    },
+    "streamId": "body-blood-serum-troponin-i",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/ug-l",
+            "label": {
+              "en": "μg/L (ng/mL)",
+              "fr": "μg/L (ng/mL)",
+              "de": "μg/L (ng/mL)",
+              "es": "μg/L (ng/mL)",
+              "it": "μg/L (ng/mL)",
+              "pt-BR": "μg/L (ng/mL)"
+            },
+            "loinc": "10839-9"
+          },
+          {
+            "value": "concentration/pg-ml",
+            "label": {
+              "en": "ng/L (pg/mL)",
+              "fr": "ng/L (pg/mL)",
+              "de": "ng/L (pg/mL)",
+              "es": "ng/L (pg/mL)",
+              "it": "ng/L (pg/mL)",
+              "pt-BR": "ng/L (pg/mL)"
+            },
+            "loinc": "10839-9"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/ug-l",
+          "to": "concentration/pg-ml",
+          "factor": 1000,
+          "source": "Exact by the definition of the units: 1 μg/L = 1000 ng/L = 1000 pg/mL (SI Brochure, 9th edition, BIPM 2019)"
+        }
+      ]
+    },
+    "references": {
+      "snomed": [
+        "313616005"
+      ],
+      "loinc": [
+        "10839-9"
+      ]
+    },
+    "devNotes": "The conventional cardiac troponin I assay (LOINC 10839-9). The high-sensitivity assay is `body-blood-serum-troponin-i-hs` (89579-7): the printed test name or the code decides which item, never the value or the unit. Troponin T is another analyte: `lab-result/coded-v1` meanwhile.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "10839-9",
+        "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/ug-l": "ug/L",
+          "concentration/pg-ml": "pg/mL"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-troponin-i-hs": {
+    "version": "v1",
+    "label": {
+      "en": "hs-Troponin I",
+      "fr": "Troponine I ultrasensible",
+      "de": "Hochsensitives Troponin I",
+      "es": "Troponina I ultrasensible",
+      "it": "Troponina I ad alta sensibilità",
+      "pt-BR": "Troponina I ultrassensível"
+    },
+    "description": {
+      "en": "A sensitive marker of damage to the heart muscle.",
+      "fr": "Un marqueur sensible d'atteinte du muscle cardiaque.",
+      "de": "Ein empfindlicher Marker für eine Schädigung des Herzmuskels.",
+      "es": "Un marcador sensible de daño del músculo cardíaco.",
+      "it": "Un indicatore sensibile di danno del muscolo cardiaco.",
+      "pt-BR": "Um marcador sensível de lesão do músculo cardíaco."
+    },
+    "streamId": "body-blood-serum-troponin-i-hs",
+    "eventType": "concentration/pg-ml",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "suffix": {
+          "en": "ng/L",
+          "fr": "ng/L",
+          "de": "ng/L",
+          "es": "ng/L",
+          "it": "ng/L",
+          "pt-BR": "ng/L"
+        }
+      }
+    },
+    "references": {
+      "loinc": [
+        "89579-7"
+      ]
+    },
+    "devNotes": "The high-sensitivity assay, as hs-CRP beside CRP: the method changes the number and the decision limits (site-agents#80). In ng/L, as the assays report it.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "89579-7",
+        "display": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/pg-ml": "pg/mL"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-afp": {
+    "version": "v1",
+    "label": {
+      "en": "AFP (alpha-fetoprotein)",
+      "fr": "AFP (alpha-fœtoprotéine)",
+      "de": "AFP (Alpha-Fetoprotein)",
+      "es": "AFP (alfafetoproteína)",
+      "it": "AFP (alfa-fetoproteina)",
+      "pt-BR": "AFP (alfafetoproteína)"
+    },
+    "description": {
+      "en": "A protein followed in certain liver conditions and tumours.",
+      "fr": "Une protéine suivie dans certaines maladies du foie et certaines tumeurs.",
+      "de": "Ein Eiweiss, das bei bestimmten Lebererkrankungen und Tumoren verfolgt wird.",
+      "es": "Una proteína que se controla en ciertas enfermedades del hígado y ciertos tumores.",
+      "it": "Una proteina monitorata in alcune malattie del fegato e in alcuni tumori.",
+      "pt-BR": "Uma proteína acompanhada em certas doenças do fígado e certos tumores."
+    },
+    "streamId": "body-blood-serum-afp",
+    "eventType": "concentration/ug-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "104404005"
+      ],
+      "loinc": [
+        "1834-1"
+      ]
+    },
+    "devNotes": "A tumour marker under `body-blood-serum`, as total PSA and CA-125. The mass concentration only: a result printed in kIU/L (IU/mL), and the multiple of the median of a prenatal screen, stay `lab-result/coded-v1`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "1834-1",
+        "display": "Alpha-1-Fetoprotein [Mass/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/ug-l": "ug/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-hcg": {
+    "version": "v1",
+    "label": {
+      "en": "hCG (serum)",
+      "fr": "hCG (sérum)",
+      "de": "hCG (Serum)",
+      "es": "hCG (suero)",
+      "it": "hCG (siero)",
+      "pt-BR": "hCG (soro)"
+    },
+    "description": {
+      "en": "The pregnancy hormone, measured in your blood.",
+      "fr": "L'hormone de grossesse, mesurée dans votre sang.",
+      "de": "Das Schwangerschaftshormon, in Ihrem Blut gemessen.",
+      "es": "La hormona del embarazo, medida en su sangre.",
+      "it": "L'ormone della gravidanza, misurato nel suo sangue.",
+      "pt-BR": "O hormônio da gravidez, medido no seu sangue."
+    },
+    "streamId": "body-blood-serum-hcg",
+    "eventType": "concentration/iu-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "386558001"
+      ],
+      "loinc": [
+        "21198-7"
+      ],
+      "loincMethod": [
+        "19080-1",
+        "45194-8"
+      ]
+    },
+    "devNotes": "The quantitative serum pregnancy test, in IU/L (the same number as mIU/mL), whatever the lab calls it: labs send one test as the beta subunit (21198-7, exported), as \"Choriogonadotropin\" with no form stated (19080-1) or as intact + beta (45194-8); the last two are owned, never exported, so one series stays on one stream, which is `consentOptIn` like the urine assay `body-urine-hormones-hcg` (it says what a pregnancy test says). The intact hormone alone (30243-0), the free beta subunit (19180-9, a prenatal screen), the tumour-marker assay (53959-3) and a qualitative result stay `lab-result/coded-v1`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "21198-7",
+        "display": "Choriogonadotropin.beta subunit [Units/volume] in Serum or Plasma"
+      },
+      "alsoMatch": [
+        {
+          "system": "http://loinc.org",
+          "code": "19080-1",
+          "display": "Choriogonadotropin [Units/volume] in Serum or Plasma"
+        },
+        {
+          "system": "http://loinc.org",
+          "code": "45194-8",
+          "display": "Choriogonadotropin.intact+Beta subunit [Units/volume] in Serum or Plasma"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/iu-l": "[IU]/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-ammonia": {
+    "version": "v1",
+    "label": {
+      "en": "Ammonia",
+      "fr": "Ammoniaque",
+      "de": "Ammoniak",
+      "es": "Amoníaco",
+      "it": "Ammoniaca",
+      "pt-BR": "Amônia"
+    },
+    "description": {
+      "en": "A waste product your liver normally clears.",
+      "fr": "Un déchet que votre foie élimine normalement.",
+      "de": "Ein Abbauprodukt, das Ihre Leber normalerweise entfernt.",
+      "es": "Un producto de desecho que su hígado elimina normalmente.",
+      "it": "Un prodotto di scarto che il suo fegato normalmente elimina.",
+      "pt-BR": "Um resíduo que o seu fígado normalmente elimina."
+    },
+    "streamId": "body-blood-serum-ammonia",
+    "eventType": "concentration/umol-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "313952006"
+      ],
+      "loinc": [
+        "16362-6"
+      ]
+    },
+    "devNotes": "Measured in plasma (LOINC \"in Plasma\"), stored on the serum-or-plasma branch as ACTH is. A whole-blood ammonia (1839-0) and a result printed in μg/dL stay `lab-result/coded-v1`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "16362-6",
+        "display": "Ammonia [Moles/volume] in Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/umol-l": "umol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-amylase-pancreatic": {
+    "version": "v1",
+    "label": {
+      "en": "Pancreatic amylase",
+      "fr": "Amylase pancréatique",
+      "de": "Pankreas-Amylase",
+      "es": "Amilasa pancreática",
+      "it": "Amilasi pancreatica",
+      "pt-BR": "Amilase pancreática"
+    },
+    "description": {
+      "en": "The part of your amylase that comes from your pancreas.",
+      "fr": "La part de votre amylase qui vient de votre pancréas.",
+      "de": "Der Anteil Ihrer Amylase, der aus der Bauchspeicheldrüse stammt.",
+      "es": "La parte de su amilasa que procede de su páncreas.",
+      "it": "La parte della sua amilasi che proviene dal pancreas.",
+      "pt-BR": "A parte da sua amilase que vem do pâncreas."
+    },
+    "streamId": "body-blood-serum-amylase-pancreatic",
+    "eventType": "catalytic-activity/u-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "166570006"
+      ],
+      "loinc": [
+        "1805-1"
+      ]
+    },
+    "devNotes": "The pancreatic isoenzyme. Total amylase is `body-blood-serum-amylase`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "1805-1",
+        "display": "Amylase.pancreatic [Enzymatic activity/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "catalytic-activity/u-l": "U/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-aldolase": {
+    "version": "v1",
+    "label": {
+      "en": "Aldolase",
+      "fr": "Aldolase",
+      "de": "Aldolase",
+      "es": "Aldolasa",
+      "it": "Aldolasi",
+      "pt-BR": "Aldolase"
+    },
+    "description": {
+      "en": "An enzyme found in your muscles and liver.",
+      "fr": "Une enzyme présente dans vos muscles et votre foie.",
+      "de": "Ein Enzym, das in Ihren Muskeln und Ihrer Leber vorkommt.",
+      "es": "Una enzima presente en sus músculos y su hígado.",
+      "it": "Un enzima presente nei suoi muscoli e nel fegato.",
+      "pt-BR": "Uma enzima presente nos seus músculos e no fígado."
+    },
+    "streamId": "body-blood-serum-aldolase",
+    "eventType": "catalytic-activity/u-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "79676006"
+      ],
+      "loinc": [
+        "1761-6"
+      ]
+    },
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "1761-6",
+        "display": "Aldolase [Enzymatic activity/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "catalytic-activity/u-l": "U/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-ctx": {
+    "version": "v1",
+    "label": {
+      "en": "CTX (bone breakdown marker)",
+      "fr": "CTX (marqueur de résorption osseuse)",
+      "de": "CTX (Knochenabbaumarker)",
+      "es": "CTX (marcador de resorción ósea)",
+      "it": "CTX (marcatore di riassorbimento osseo)",
+      "pt-BR": "CTX (marcador de reabsorção óssea)"
+    },
+    "description": {
+      "en": "A marker of how fast your bone is being broken down.",
+      "fr": "Un marqueur de la vitesse à laquelle votre os est dégradé.",
+      "de": "Ein Marker dafür, wie schnell Ihr Knochen abgebaut wird.",
+      "es": "Un marcador de la velocidad a la que se degrada su hueso.",
+      "it": "Un indicatore della velocità con cui il suo osso viene riassorbito.",
+      "pt-BR": "Um marcador da velocidade com que o seu osso é reabsorvido."
+    },
+    "streamId": "body-blood-serum-ctx",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/pg-ml",
+            "label": {
+              "en": "ng/L (pg/mL)",
+              "fr": "ng/L (pg/mL)",
+              "de": "ng/L (pg/mL)",
+              "es": "ng/L (pg/mL)",
+              "it": "ng/L (pg/mL)",
+              "pt-BR": "ng/L (pg/mL)"
+            },
+            "loinc": "41171-0"
+          },
+          {
+            "value": "concentration/ug-l",
+            "label": {
+              "en": "μg/L (ng/mL)",
+              "fr": "μg/L (ng/mL)",
+              "de": "μg/L (ng/mL)",
+              "es": "μg/L (ng/mL)",
+              "it": "μg/L (ng/mL)",
+              "pt-BR": "μg/L (ng/mL)"
+            },
+            "loinc": "41171-0"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/pg-ml",
+          "to": "concentration/ug-l",
+          "factor": 0.001,
+          "source": "Exact by the definition of the units: 1 pg/mL = 1 ng/L = 0.001 μg/L (SI Brochure, 9th edition, BIPM 2019)"
+        }
+      ]
+    },
+    "references": {
+      "loinc": [
+        "41171-0"
+      ]
+    },
+    "devNotes": "Serum C-terminal telopeptide of type I collagen (β-CrossLaps). The urine assay (48586-2) and a molar result (53092-3) stay `lab-result/coded-v1`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "41171-0",
+        "display": "Collagen crosslinked C-telopeptide [Mass/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/pg-ml": "pg/mL",
+          "concentration/ug-l": "ug/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-p1np": {
+    "version": "v1",
+    "label": {
+      "en": "P1NP (bone formation marker)",
+      "fr": "P1NP (marqueur de formation osseuse)",
+      "de": "P1NP (Knochenaufbaumarker)",
+      "es": "P1NP (marcador de formación ósea)",
+      "it": "P1NP (marcatore di formazione ossea)",
+      "pt-BR": "P1NP (marcador de formação óssea)"
+    },
+    "description": {
+      "en": "A marker of how fast new bone is being formed.",
+      "fr": "Un marqueur de la vitesse à laquelle votre os se forme.",
+      "de": "Ein Marker dafür, wie schnell neuer Knochen gebildet wird.",
+      "es": "Un marcador de la velocidad a la que se forma hueso nuevo.",
+      "it": "Un indicatore della velocità con cui si forma nuovo osso.",
+      "pt-BR": "Um marcador da velocidade com que osso novo é formado."
+    },
+    "streamId": "body-blood-serum-p1np",
+    "eventType": "concentration/ug-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "416399002"
+      ],
+      "loinc": [
+        "47255-5"
+      ]
+    },
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "47255-5",
+        "display": "Procollagen type I.N-terminal propeptide [Mass/volume] in Serum or Plasma"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/ug-l": "ug/L"
         }
       },
       "profiles": {
@@ -15620,6 +17855,472 @@
         "units": {
           "concentration/mg-dl": "mg/dL",
           "concentration/mmol-l": "mmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-urine-chemistry-sodium": {
+    "version": "v1",
+    "label": {
+      "en": "Sodium (urine)",
+      "fr": "Sodium (urine)",
+      "de": "Natrium (Urin)",
+      "es": "Sodio (orina)",
+      "it": "Sodio (urine)",
+      "pt-BR": "Sódio (urina)"
+    },
+    "description": {
+      "en": "Sodium measured in your urine.",
+      "fr": "Le sodium mesuré dans vos urines.",
+      "de": "Das Natrium in Ihrem Urin.",
+      "es": "El sodio medido en su orina.",
+      "it": "Il sodio misurato nelle sue urine.",
+      "pt-BR": "O sódio medido na sua urina."
+    },
+    "streamId": "body-urine-chemistry-sodium",
+    "eventType": "concentration/mmol-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "104935006"
+      ],
+      "loinc": [
+        "2955-3"
+      ]
+    },
+    "devNotes": "A spot (random) urine sample only, in mmol/L. Any timed collection (the 24-hour rate or concentration) and the ratio to creatinine are other observations and stay `lab-result/coded-v1` on `body-urine-coded`, as for `body-urine-chemistry-creatinine`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "2955-3",
+        "display": "Sodium [Moles/volume] in Urine"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mmol-l": "mmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-urine-chemistry-potassium": {
+    "version": "v1",
+    "label": {
+      "en": "Potassium (urine)",
+      "fr": "Potassium (urine)",
+      "de": "Kalium (Urin)",
+      "es": "Potasio (orina)",
+      "it": "Potassio (urine)",
+      "pt-BR": "Potássio (urina)"
+    },
+    "description": {
+      "en": "Potassium measured in your urine.",
+      "fr": "Le potassium mesuré dans vos urines.",
+      "de": "Das Kalium in Ihrem Urin.",
+      "es": "El potasio medido en su orina.",
+      "it": "Il potassio misurato nelle sue urine.",
+      "pt-BR": "O potássio medido na sua urina."
+    },
+    "streamId": "body-urine-chemistry-potassium",
+    "eventType": "concentration/mmol-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "49833001"
+      ],
+      "loinc": [
+        "2828-2"
+      ]
+    },
+    "devNotes": "A spot (random) urine sample only, in mmol/L. Any timed collection (the 24-hour rate or concentration) and the ratio to creatinine are other observations and stay `lab-result/coded-v1` on `body-urine-coded`, as for `body-urine-chemistry-creatinine`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "2828-2",
+        "display": "Potassium [Moles/volume] in Urine"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mmol-l": "mmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-urine-chemistry-chloride": {
+    "version": "v1",
+    "label": {
+      "en": "Chloride (urine)",
+      "fr": "Chlorure (urine)",
+      "de": "Chlorid (Urin)",
+      "es": "Cloruro (orina)",
+      "it": "Cloruro (urine)",
+      "pt-BR": "Cloreto (urina)"
+    },
+    "description": {
+      "en": "Chloride measured in your urine.",
+      "fr": "Le chlorure mesuré dans vos urines.",
+      "de": "Das Chlorid in Ihrem Urin.",
+      "es": "El cloruro medido en su orina.",
+      "it": "Il cloruro misurato nelle sue urine.",
+      "pt-BR": "O cloreto medido na sua urina."
+    },
+    "streamId": "body-urine-chemistry-chloride",
+    "eventType": "concentration/mmol-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "14663000"
+      ],
+      "loinc": [
+        "2078-4"
+      ]
+    },
+    "devNotes": "A spot (random) urine sample only, in mmol/L. Any timed collection (the 24-hour rate or concentration) and the ratio to creatinine are other observations and stay `lab-result/coded-v1` on `body-urine-coded`, as for `body-urine-chemistry-creatinine`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "2078-4",
+        "display": "Chloride [Moles/volume] in Urine"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mmol-l": "mmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-urine-chemistry-calcium": {
+    "version": "v1",
+    "label": {
+      "en": "Calcium (urine)",
+      "fr": "Calcium (urine)",
+      "de": "Calcium (Urin)",
+      "es": "Calcio (orina)",
+      "it": "Calcio (urine)",
+      "pt-BR": "Cálcio (urina)"
+    },
+    "description": {
+      "en": "Calcium measured in your urine.",
+      "fr": "Le calcium mesuré dans vos urines.",
+      "de": "Das Calcium in Ihrem Urin.",
+      "es": "El calcio medido en su orina.",
+      "it": "Il calcio misurato nelle sue urine.",
+      "pt-BR": "O cálcio medido na sua urina."
+    },
+    "streamId": "body-urine-chemistry-calcium",
+    "eventType": "concentration/mmol-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "73668004"
+      ],
+      "loinc": [
+        "2004-0"
+      ]
+    },
+    "devNotes": "A spot (random) urine sample only, in mmol/L. Any timed collection (the 24-hour rate or concentration) and the ratio to creatinine are other observations and stay `lab-result/coded-v1` on `body-urine-coded`, as for `body-urine-chemistry-creatinine`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "2004-0",
+        "display": "Calcium [Moles/volume] in Urine"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mmol-l": "mmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-urine-chemistry-phosphate": {
+    "version": "v1",
+    "label": {
+      "en": "Phosphate (urine)",
+      "fr": "Phosphate (urine)",
+      "de": "Phosphat (Urin)",
+      "es": "Fosfato (orina)",
+      "it": "Fosfato (urine)",
+      "pt-BR": "Fosfato (urina)"
+    },
+    "description": {
+      "en": "Phosphate measured in your urine.",
+      "fr": "Le phosphate mesuré dans vos urines.",
+      "de": "Das Phosphat in Ihrem Urin.",
+      "es": "El fosfato medido en su orina.",
+      "it": "Il fosfato misurato nelle sue urine.",
+      "pt-BR": "O fosfato medido na sua urina."
+    },
+    "streamId": "body-urine-chemistry-phosphate",
+    "eventType": "concentration/mmol-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "271262001"
+      ],
+      "loinc": [
+        "13539-2"
+      ]
+    },
+    "devNotes": "A spot (random) urine sample only, in mmol/L. Any timed collection (the 24-hour rate or concentration) and the ratio to creatinine are other observations and stay `lab-result/coded-v1` on `body-urine-coded`, as for `body-urine-chemistry-creatinine`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "13539-2",
+        "display": "Phosphate [Moles/volume] in Urine"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mmol-l": "mmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-urine-chemistry-urea": {
+    "version": "v1",
+    "label": {
+      "en": "Urea (urine)",
+      "fr": "Urée (urine)",
+      "de": "Harnstoff (Urin)",
+      "es": "Urea (orina)",
+      "it": "Urea (urine)",
+      "pt-BR": "Ureia (urina)"
+    },
+    "description": {
+      "en": "Urea measured in your urine.",
+      "fr": "L'urée mesurée dans vos urines.",
+      "de": "Der Harnstoff in Ihrem Urin.",
+      "es": "La urea medida en su orina.",
+      "it": "L'urea misurata nelle sue urine.",
+      "pt-BR": "A ureia medida na sua urina."
+    },
+    "streamId": "body-urine-chemistry-urea",
+    "eventType": "concentration/mmol-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "271259004"
+      ],
+      "loinc": [
+        "22700-9"
+      ]
+    },
+    "devNotes": "A spot (random) urine sample only, in mmol/L of urea: a urea nitrogen figure (mg/dL) is another property and stays coded. Any timed collection and the ratio to creatinine stay `lab-result/coded-v1` on `body-urine-coded`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "22700-9",
+        "display": "Urea [Moles/volume] in Urine"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mmol-l": "mmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-urine-chemistry-protein": {
+    "version": "v1",
+    "label": {
+      "en": "Protein (urine)",
+      "fr": "Protéines (urine)",
+      "de": "Eiweiss (Urin)",
+      "es": "Proteínas (orina)",
+      "it": "Proteine (urine)",
+      "pt-BR": "Proteínas (urina)"
+    },
+    "description": {
+      "en": "Protein measured in your urine.",
+      "fr": "Les protéines mesurées dans vos urines.",
+      "de": "Das Eiweiss in Ihrem Urin.",
+      "es": "Las proteínas medidas en su orina.",
+      "it": "Le proteine misurate nelle sue urine.",
+      "pt-BR": "As proteínas medidas na sua urina."
+    },
+    "streamId": "body-urine-chemistry-protein",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/mg-l",
+            "label": {
+              "en": "mg/L",
+              "fr": "mg/L",
+              "de": "mg/L",
+              "es": "mg/L",
+              "it": "mg/L",
+              "pt-BR": "mg/L"
+            },
+            "loinc": "2888-6"
+          },
+          {
+            "value": "concentration/g-l",
+            "label": {
+              "en": "g/L",
+              "fr": "g/L",
+              "de": "g/L",
+              "es": "g/L",
+              "it": "g/L",
+              "pt-BR": "g/L"
+            },
+            "loinc": "2888-6"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/mg-l",
+          "to": "concentration/g-l",
+          "factor": 0.001,
+          "source": "Exact by the definition of the units: 1 mg = 0.001 g (SI Brochure, 9th edition, BIPM 2019)"
+        }
+      ]
+    },
+    "references": {
+      "snomed": [
+        "270999004"
+      ],
+      "loinc": [
+        "2888-6"
+      ]
+    },
+    "devNotes": "A quantitative spot (random) urine protein. The test-strip field (20454-5), the 24-hour excretion and the protein/creatinine ratio are other observations and stay `lab-result/coded-v1` on `body-urine-coded`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "2888-6",
+        "display": "Protein [Mass/volume] in Urine"
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mg-l": "mg/L",
+          "concentration/g-l": "g/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-urine-chemistry-albumin": {
+    "version": "v1",
+    "label": {
+      "en": "Albumin (urine)",
+      "fr": "Albumine (urine)",
+      "de": "Albumin (Urin)",
+      "es": "Albúmina (orina)",
+      "it": "Albumina (urine)",
+      "pt-BR": "Albumina (urina)"
+    },
+    "description": {
+      "en": "Albumin measured in your urine.",
+      "fr": "L'albumine mesurée dans vos urines.",
+      "de": "Das Albumin in Ihrem Urin.",
+      "es": "La albúmina medida en su orina.",
+      "it": "L'albumina misurata nelle sue urine.",
+      "pt-BR": "A albumina medida na sua urina."
+    },
+    "streamId": "body-urine-chemistry-albumin",
+    "eventType": "concentration/mg-l",
+    "type": "number",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "271000000"
+      ],
+      "loinc": [
+        "1754-1"
+      ],
+      "loincMethod": [
+        "14957-5"
+      ]
+    },
+    "devNotes": "A quantitative spot (random) urine albumin, in mg/L. Owned, never exported: 14957-5 \"Microalbumin\", the same analyte under the name of a sensitive assay. The 24-hour excretion and the albumin/creatinine ratio are other observations and stay `lab-result/coded-v1` on `body-urine-coded`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "http://loinc.org",
+        "code": "1754-1",
+        "display": "Albumin [Mass/volume] in Urine"
+      },
+      "alsoMatch": [
+        {
+          "system": "http://loinc.org",
+          "code": "14957-5",
+          "display": "Microalbumin [Mass/volume] in Urine"
+        }
+      ],
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mg-l": "mg/L"
         }
       },
       "profiles": {
