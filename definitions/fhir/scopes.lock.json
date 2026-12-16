@@ -78,6 +78,14 @@
         "activity-swimming-intensity"
       ]
     },
+    "activity-walking": {
+      "pair": "Observation|activity",
+      "parent": "activity",
+      "items": [
+        "activity-walking",
+        "activity-walking-intensity"
+      ]
+    },
     "activity-weights": {
       "pair": "Observation|activity",
       "parent": "activity",
@@ -111,6 +119,13 @@
         "body-blood-cbc-basophils-count"
       ]
     },
+    "body-blood-cbc-blasts": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-cbc",
+      "items": [
+        "body-blood-cbc-blasts"
+      ]
+    },
     "body-blood-cbc-eosinophils": {
       "pair": "Observation|laboratory",
       "parent": "body-blood-cbc",
@@ -131,6 +146,14 @@
       "parent": "body-blood-cbc",
       "items": [
         "body-blood-cbc-hemoglobin"
+      ]
+    },
+    "body-blood-cbc-immature-granulocytes": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-cbc",
+      "items": [
+        "body-blood-cbc-immature-granulocytes",
+        "body-blood-cbc-immature-granulocytes-count"
       ]
     },
     "body-blood-cbc-lymphocytes": {
@@ -222,11 +245,25 @@
         "body-blood-cbc-nucleated-rbc"
       ]
     },
+    "body-blood-cbc-plasma-cells": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-cbc",
+      "items": [
+        "body-blood-cbc-plasma-cells"
+      ]
+    },
     "body-blood-cbc-platelets": {
       "pair": "Observation|laboratory",
       "parent": "body-blood-cbc",
       "items": [
         "body-blood-cbc-platelets"
+      ]
+    },
+    "body-blood-cbc-promyelocytes": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-cbc",
+      "items": [
+        "body-blood-cbc-promyelocytes"
       ]
     },
     "body-blood-cbc-rbc": {
@@ -279,6 +316,27 @@
         "body-blood-coagulation-aptt"
       ]
     },
+    "body-blood-coagulation-factor-ix": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-coagulation",
+      "items": [
+        "body-blood-coagulation-factor-ix"
+      ]
+    },
+    "body-blood-coagulation-factor-viii": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-coagulation",
+      "items": [
+        "body-blood-coagulation-factor-viii"
+      ]
+    },
+    "body-blood-coagulation-factor-xi": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-coagulation",
+      "items": [
+        "body-blood-coagulation-factor-xi"
+      ]
+    },
     "body-blood-coagulation-fibrinogen": {
       "pair": "Observation|laboratory",
       "parent": "body-blood-coagulation",
@@ -307,6 +365,13 @@
         "body-blood-coagulation-prothrombin-time"
       ]
     },
+    "body-blood-coagulation-thrombin-time": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-coagulation",
+      "items": [
+        "body-blood-coagulation-thrombin-time"
+      ]
+    },
     "body-blood-coded": {
       "pair": "Observation|laboratory",
       "parent": "body-blood",
@@ -321,6 +386,13 @@
         "body-blood-esr"
       ]
     },
+    "body-blood-glucose-capillary": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood",
+      "items": [
+        "body-blood-glucose-capillary"
+      ]
+    },
     "body-blood-hba1c": {
       "pair": "Observation|laboratory",
       "parent": "body-blood",
@@ -333,6 +405,13 @@
       "parent": "body",
       "items": [
         "body-blood-pressure"
+      ]
+    },
+    "body-blood-rbc-folate": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-rbc",
+      "items": [
+        "body-blood-rbc-folate"
       ]
     },
     "body-blood-rbc-magnesium": {
@@ -356,11 +435,25 @@
         "body-blood-serum-acth"
       ]
     },
+    "body-blood-serum-afp": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-afp"
+      ]
+    },
     "body-blood-serum-albumin": {
       "pair": "Observation|laboratory",
       "parent": "body-blood-serum",
       "items": [
         "body-blood-serum-albumin"
+      ]
+    },
+    "body-blood-serum-aldolase": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-aldolase"
       ]
     },
     "body-blood-serum-aldosterone": {
@@ -391,11 +484,25 @@
         "body-blood-serum-amh"
       ]
     },
+    "body-blood-serum-ammonia": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-ammonia"
+      ]
+    },
     "body-blood-serum-amylase": {
       "pair": "Observation|laboratory",
       "parent": "body-blood-serum",
       "items": [
         "body-blood-serum-amylase"
+      ]
+    },
+    "body-blood-serum-amylase-pancreatic": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-amylase-pancreatic"
       ]
     },
     "body-blood-serum-androstenedione": {
@@ -517,6 +624,13 @@
         "body-blood-serum-cortisol"
       ]
     },
+    "body-blood-serum-creatine-kinase": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-creatine-kinase"
+      ]
+    },
     "body-blood-serum-creatinine": {
       "pair": "Observation|laboratory",
       "parent": "body-blood-serum",
@@ -536,6 +650,20 @@
       "parent": "body-blood-serum",
       "items": [
         "body-blood-serum-crp-hs"
+      ]
+    },
+    "body-blood-serum-ctx": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-ctx"
+      ]
+    },
+    "body-blood-serum-cystatin-c": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-cystatin-c"
       ]
     },
     "body-blood-serum-dhea-s": {
@@ -622,11 +750,32 @@
         "body-blood-serum-glucose-random"
       ]
     },
+    "body-blood-serum-growth-hormone": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-growth-hormone"
+      ]
+    },
     "body-blood-serum-haptoglobin": {
       "pair": "Observation|laboratory",
       "parent": "body-blood-serum",
       "items": [
         "body-blood-serum-haptoglobin"
+      ]
+    },
+    "body-blood-serum-hcg": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-hcg"
+      ]
+    },
+    "body-blood-serum-holotranscobalamin": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-holotranscobalamin"
       ]
     },
     "body-blood-serum-homocysteine": {
@@ -641,6 +790,13 @@
       "parent": "body-blood-serum",
       "items": [
         "body-blood-serum-iga"
+      ]
+    },
+    "body-blood-serum-igf-1": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-igf-1"
       ]
     },
     "body-blood-serum-igg": {
@@ -706,6 +862,20 @@
         "body-blood-serum-magnesium"
       ]
     },
+    "body-blood-serum-nt-probnp": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-nt-probnp"
+      ]
+    },
+    "body-blood-serum-p1np": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-p1np"
+      ]
+    },
     "body-blood-serum-phosphate": {
       "pair": "Observation|laboratory",
       "parent": "body-blood-serum",
@@ -718,6 +888,13 @@
       "parent": "body-blood-serum",
       "items": [
         "body-blood-serum-potassium"
+      ]
+    },
+    "body-blood-serum-procalcitonin": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-procalcitonin"
       ]
     },
     "body-blood-serum-progesterone": {
@@ -839,6 +1016,13 @@
         "body-blood-serum-trab"
       ]
     },
+    "body-blood-serum-transferrin": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-transferrin"
+      ]
+    },
     "body-blood-serum-transferrin-saturation": {
       "pair": "Observation|laboratory",
       "parent": "body-blood-serum",
@@ -853,6 +1037,20 @@
         "body-blood-serum-triglycerides"
       ]
     },
+    "body-blood-serum-troponin-i": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-troponin-i"
+      ]
+    },
+    "body-blood-serum-troponin-i-hs": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-troponin-i-hs"
+      ]
+    },
     "body-blood-serum-tsh": {
       "pair": "Observation|laboratory",
       "parent": "body-blood-serum",
@@ -865,6 +1063,13 @@
       "parent": "body-blood-serum",
       "items": [
         "body-blood-serum-tsi"
+      ]
+    },
+    "body-blood-serum-uric-acid": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-uric-acid"
       ]
     },
     "body-blood-serum-vitamin-a": {
@@ -1021,11 +1226,67 @@
         "body-temperature-basal-disturbance"
       ]
     },
+    "body-urine-chemistry-albumin": {
+      "pair": "Observation|laboratory",
+      "parent": "body-urine-chemistry",
+      "items": [
+        "body-urine-chemistry-albumin"
+      ]
+    },
+    "body-urine-chemistry-calcium": {
+      "pair": "Observation|laboratory",
+      "parent": "body-urine-chemistry",
+      "items": [
+        "body-urine-chemistry-calcium"
+      ]
+    },
+    "body-urine-chemistry-chloride": {
+      "pair": "Observation|laboratory",
+      "parent": "body-urine-chemistry",
+      "items": [
+        "body-urine-chemistry-chloride"
+      ]
+    },
     "body-urine-chemistry-creatinine": {
       "pair": "Observation|laboratory",
       "parent": "body-urine-chemistry",
       "items": [
         "body-urine-chemistry-creatinine"
+      ]
+    },
+    "body-urine-chemistry-phosphate": {
+      "pair": "Observation|laboratory",
+      "parent": "body-urine-chemistry",
+      "items": [
+        "body-urine-chemistry-phosphate"
+      ]
+    },
+    "body-urine-chemistry-potassium": {
+      "pair": "Observation|laboratory",
+      "parent": "body-urine-chemistry",
+      "items": [
+        "body-urine-chemistry-potassium"
+      ]
+    },
+    "body-urine-chemistry-protein": {
+      "pair": "Observation|laboratory",
+      "parent": "body-urine-chemistry",
+      "items": [
+        "body-urine-chemistry-protein"
+      ]
+    },
+    "body-urine-chemistry-sodium": {
+      "pair": "Observation|laboratory",
+      "parent": "body-urine-chemistry",
+      "items": [
+        "body-urine-chemistry-sodium"
+      ]
+    },
+    "body-urine-chemistry-urea": {
+      "pair": "Observation|laboratory",
+      "parent": "body-urine-chemistry",
+      "items": [
+        "body-urine-chemistry-urea"
       ]
     },
     "body-urine-coded": {

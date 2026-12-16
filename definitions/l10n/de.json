@@ -649,6 +649,11 @@
       "en": "Your mood and mood swings, your sex drive and how you rate your health, and your mental distress, including anxiety, depression and stress.",
       "text": "Ihre Stimmung und Stimmungsschwankungen, Ihr sexuelles Verlangen und wie Sie Ihre Gesundheit einschätzen, sowie Ihre psychische Belastung, einschliesslich Angst, Depression und Stress.",
       "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-blood\"]/children[id=\"body-blood-cbc\"]/children[id=\"body-blood-cbc-immature-granulocytes\"]/label": {
+      "en": "Immature granulocytes",
+      "text": "Unreife Granulozyten",
+      "status": "draft"
     }
   },
   "items.json": {
@@ -8490,6 +8495,581 @@
     "wellbeing-mood-swings-severity/options[value=1]/label": {
       "en": "Extreme",
       "text": "Extrem",
+      "status": "draft"
+    },
+    "body-blood-serum-uric-acid/label": {
+      "en": "Uric acid",
+      "text": "Harnsäure",
+      "status": "draft"
+    },
+    "body-blood-serum-uric-acid/description": {
+      "en": "A waste product that can build up and cause gout.",
+      "text": "Ein Abbauprodukt, das sich ansammeln und Gicht auslösen kann.",
+      "status": "draft"
+    },
+    "body-blood-serum-uric-acid/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Einheit",
+      "status": "draft"
+    },
+    "body-blood-serum-uric-acid/variations/eventType/options[value=\"concentration/mg-dl\"]/label": {
+      "en": "mg/dL",
+      "text": "mg/dL",
+      "status": "draft"
+    },
+    "body-blood-serum-uric-acid/variations/eventType/options[value=\"concentration/umol-l\"]/label": {
+      "en": "μmol/L",
+      "text": "μmol/L",
+      "status": "draft"
+    },
+    "body-blood-serum-creatine-kinase/label": {
+      "en": "Creatine kinase (CK)",
+      "text": "Kreatinkinase (CK)",
+      "status": "draft"
+    },
+    "body-blood-serum-creatine-kinase/description": {
+      "en": "An enzyme released when muscle is damaged.",
+      "text": "Ein Enzym, das bei einer Muskelschädigung freigesetzt wird.",
+      "status": "draft"
+    },
+    "body-blood-serum-holotranscobalamin/label": {
+      "en": "Active vitamin B12 (holotranscobalamin)",
+      "text": "Aktives Vitamin B12 (Holotranscobalamin)",
+      "status": "draft"
+    },
+    "body-blood-serum-holotranscobalamin/description": {
+      "en": "The part of your vitamin B12 that your cells can use.",
+      "text": "Der Anteil Ihres Vitamin B12, den Ihre Zellen nutzen können.",
+      "status": "draft"
+    },
+    "body-blood-serum-transferrin/label": {
+      "en": "Transferrin",
+      "text": "Transferrin",
+      "status": "draft"
+    },
+    "body-blood-serum-transferrin/description": {
+      "en": "The protein that carries iron in your blood.",
+      "text": "Das Eiweiss, das Eisen in Ihrem Blut transportiert.",
+      "status": "draft"
+    },
+    "body-blood-serum-transferrin/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Einheit",
+      "status": "draft"
+    },
+    "body-blood-serum-transferrin/variations/eventType/options[value=\"concentration/mg-dl\"]/label": {
+      "en": "mg/dL",
+      "text": "mg/dL",
+      "status": "draft"
+    },
+    "body-blood-serum-transferrin/variations/eventType/options[value=\"concentration/g-l\"]/label": {
+      "en": "g/L",
+      "text": "g/L",
+      "status": "draft"
+    },
+    "body-blood-serum-procalcitonin/label": {
+      "en": "Procalcitonin",
+      "text": "Procalcitonin",
+      "status": "draft"
+    },
+    "body-blood-serum-procalcitonin/description": {
+      "en": "A marker that rises with bacterial infections.",
+      "text": "Ein Marker, der bei bakteriellen Infektionen ansteigt.",
+      "status": "draft"
+    },
+    "body-blood-serum-procalcitonin/number/display/suffix": {
+      "en": "ng/mL",
+      "text": "ng/mL",
+      "status": "draft"
+    },
+    "body-blood-serum-igf-1/label": {
+      "en": "IGF-1",
+      "text": "IGF-1",
+      "status": "draft"
+    },
+    "body-blood-serum-igf-1/description": {
+      "en": "A hormone that reflects your growth hormone activity.",
+      "text": "Ein Hormon, das die Aktivität Ihres Wachstumshormons widerspiegelt.",
+      "status": "draft"
+    },
+    "body-blood-serum-igf-1/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Einheit",
+      "status": "draft"
+    },
+    "body-blood-serum-igf-1/variations/eventType/options[value=\"concentration/ug-l\"]/label": {
+      "en": "μg/L (ng/mL)",
+      "text": "μg/L (ng/mL)",
+      "status": "draft"
+    },
+    "body-blood-serum-igf-1/variations/eventType/options[value=\"concentration/nmol-l\"]/label": {
+      "en": "nmol/L",
+      "text": "nmol/L",
+      "status": "draft"
+    },
+    "body-blood-serum-growth-hormone/label": {
+      "en": "Growth hormone (GH)",
+      "text": "Wachstumshormon (GH)",
+      "status": "draft"
+    },
+    "body-blood-serum-growth-hormone/description": {
+      "en": "The hormone that drives growth and tissue repair.",
+      "text": "Das Hormon, das Wachstum und Gewebereparatur antreibt.",
+      "status": "draft"
+    },
+    "body-blood-serum-cystatin-c/label": {
+      "en": "Cystatin C",
+      "text": "Cystatin C",
+      "status": "draft"
+    },
+    "body-blood-serum-cystatin-c/description": {
+      "en": "A marker of how well your kidneys filter.",
+      "text": "Ein Marker dafür, wie gut Ihre Nieren filtern.",
+      "status": "draft"
+    },
+    "body-blood-serum-nt-probnp/label": {
+      "en": "NT-proBNP",
+      "text": "NT-proBNP",
+      "status": "draft"
+    },
+    "body-blood-serum-nt-probnp/description": {
+      "en": "A marker of strain on your heart.",
+      "text": "Ein Marker für die Belastung Ihres Herzens.",
+      "status": "draft"
+    },
+    "body-blood-serum-troponin-i/label": {
+      "en": "Troponin I",
+      "text": "Troponin I",
+      "status": "draft"
+    },
+    "body-blood-serum-troponin-i/description": {
+      "en": "A marker of damage to the heart muscle.",
+      "text": "Ein Marker für eine Schädigung des Herzmuskels.",
+      "status": "draft"
+    },
+    "body-blood-serum-troponin-i/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Einheit",
+      "status": "draft"
+    },
+    "body-blood-serum-troponin-i/variations/eventType/options[value=\"concentration/ug-l\"]/label": {
+      "en": "μg/L (ng/mL)",
+      "text": "μg/L (ng/mL)",
+      "status": "draft"
+    },
+    "body-blood-serum-troponin-i/variations/eventType/options[value=\"concentration/pg-ml\"]/label": {
+      "en": "ng/L (pg/mL)",
+      "text": "ng/L (pg/mL)",
+      "status": "draft"
+    },
+    "body-blood-serum-troponin-i-hs/label": {
+      "en": "hs-Troponin I",
+      "text": "Hochsensitives Troponin I",
+      "status": "draft"
+    },
+    "body-blood-serum-troponin-i-hs/description": {
+      "en": "A sensitive marker of damage to the heart muscle.",
+      "text": "Ein empfindlicher Marker für eine Schädigung des Herzmuskels.",
+      "status": "draft"
+    },
+    "body-blood-serum-troponin-i-hs/number/display/suffix": {
+      "en": "ng/L",
+      "text": "ng/L",
+      "status": "draft"
+    },
+    "body-blood-serum-afp/label": {
+      "en": "AFP (alpha-fetoprotein)",
+      "text": "AFP (Alpha-Fetoprotein)",
+      "status": "draft"
+    },
+    "body-blood-serum-afp/description": {
+      "en": "A protein followed in certain liver conditions and tumours.",
+      "text": "Ein Eiweiss, das bei bestimmten Lebererkrankungen und Tumoren verfolgt wird.",
+      "status": "draft"
+    },
+    "body-blood-serum-hcg/label": {
+      "en": "hCG (serum)",
+      "text": "hCG (Serum)",
+      "status": "draft"
+    },
+    "body-blood-serum-hcg/description": {
+      "en": "The pregnancy hormone, measured in your blood.",
+      "text": "Das Schwangerschaftshormon, in Ihrem Blut gemessen.",
+      "status": "draft"
+    },
+    "body-blood-serum-ammonia/label": {
+      "en": "Ammonia",
+      "text": "Ammoniak",
+      "status": "draft"
+    },
+    "body-blood-serum-ammonia/description": {
+      "en": "A waste product your liver normally clears.",
+      "text": "Ein Abbauprodukt, das Ihre Leber normalerweise entfernt.",
+      "status": "draft"
+    },
+    "body-blood-serum-amylase-pancreatic/label": {
+      "en": "Pancreatic amylase",
+      "text": "Pankreas-Amylase",
+      "status": "draft"
+    },
+    "body-blood-serum-amylase-pancreatic/description": {
+      "en": "The part of your amylase that comes from your pancreas.",
+      "text": "Der Anteil Ihrer Amylase, der aus der Bauchspeicheldrüse stammt.",
+      "status": "draft"
+    },
+    "body-blood-serum-aldolase/label": {
+      "en": "Aldolase",
+      "text": "Aldolase",
+      "status": "draft"
+    },
+    "body-blood-serum-aldolase/description": {
+      "en": "An enzyme found in your muscles and liver.",
+      "text": "Ein Enzym, das in Ihren Muskeln und Ihrer Leber vorkommt.",
+      "status": "draft"
+    },
+    "body-blood-serum-ctx/label": {
+      "en": "CTX (bone breakdown marker)",
+      "text": "CTX (Knochenabbaumarker)",
+      "status": "draft"
+    },
+    "body-blood-serum-ctx/description": {
+      "en": "A marker of how fast your bone is being broken down.",
+      "text": "Ein Marker dafür, wie schnell Ihr Knochen abgebaut wird.",
+      "status": "draft"
+    },
+    "body-blood-serum-ctx/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Einheit",
+      "status": "draft"
+    },
+    "body-blood-serum-ctx/variations/eventType/options[value=\"concentration/pg-ml\"]/label": {
+      "en": "ng/L (pg/mL)",
+      "text": "ng/L (pg/mL)",
+      "status": "draft"
+    },
+    "body-blood-serum-ctx/variations/eventType/options[value=\"concentration/ug-l\"]/label": {
+      "en": "μg/L (ng/mL)",
+      "text": "μg/L (ng/mL)",
+      "status": "draft"
+    },
+    "body-blood-serum-p1np/label": {
+      "en": "P1NP (bone formation marker)",
+      "text": "P1NP (Knochenaufbaumarker)",
+      "status": "draft"
+    },
+    "body-blood-serum-p1np/description": {
+      "en": "A marker of how fast new bone is being formed.",
+      "text": "Ein Marker dafür, wie schnell neuer Knochen gebildet wird.",
+      "status": "draft"
+    },
+    "body-blood-rbc-folate/label": {
+      "en": "Folate (RBC)",
+      "text": "Folat (Erythrozyten)",
+      "status": "draft"
+    },
+    "body-blood-rbc-folate/description": {
+      "en": "Folate (vitamin B9) inside your red blood cells.",
+      "text": "Das Folat (Vitamin B9) in Ihren roten Blutkörperchen.",
+      "status": "draft"
+    },
+    "body-blood-rbc-folate/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Einheit",
+      "status": "draft"
+    },
+    "body-blood-rbc-folate/variations/eventType/options[value=\"concentration/ug-l\"]/label": {
+      "en": "ng/mL",
+      "text": "ng/mL",
+      "status": "draft"
+    },
+    "body-blood-rbc-folate/variations/eventType/options[value=\"concentration/nmol-l\"]/label": {
+      "en": "nmol/L",
+      "text": "nmol/L",
+      "status": "draft"
+    },
+    "body-blood-glucose-capillary/label": {
+      "en": "Blood glucose (finger-prick)",
+      "text": "Blutzucker (Kapillarblut)",
+      "status": "draft"
+    },
+    "body-blood-glucose-capillary/description": {
+      "en": "Blood sugar measured from a drop of blood with a glucose meter.",
+      "text": "Ihr Blutzucker, mit einem Messgerät aus einem Tropfen Blut gemessen.",
+      "status": "draft"
+    },
+    "body-blood-glucose-capillary/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Einheit",
+      "status": "draft"
+    },
+    "body-blood-glucose-capillary/variations/eventType/options[value=\"concentration/mg-dl\"]/label": {
+      "en": "mg/dL",
+      "text": "mg/dL",
+      "status": "draft"
+    },
+    "body-blood-glucose-capillary/variations/eventType/options[value=\"concentration/mmol-l\"]/label": {
+      "en": "mmol/L",
+      "text": "mmol/L",
+      "status": "draft"
+    },
+    "body-blood-cbc-blasts/label": {
+      "en": "Blasts",
+      "text": "Blasten",
+      "status": "draft"
+    },
+    "body-blood-cbc-blasts/description": {
+      "en": "The share of your white blood cells that are blasts, the most immature blood cells.",
+      "text": "Der Anteil Ihrer weissen Blutkörperchen, die Blasten, die unreifsten Blutzellen, sind.",
+      "status": "draft"
+    },
+    "body-blood-cbc-blasts/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "body-blood-cbc-promyelocytes/label": {
+      "en": "Promyelocytes",
+      "text": "Promyelozyten",
+      "status": "draft"
+    },
+    "body-blood-cbc-promyelocytes/description": {
+      "en": "The share of your white blood cells that are promyelocytes, immature cells from the bone marrow.",
+      "text": "Der Anteil Ihrer weissen Blutkörperchen, die Promyelozyten, unreife Zellen aus dem Knochenmark, sind.",
+      "status": "draft"
+    },
+    "body-blood-cbc-promyelocytes/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "body-blood-cbc-plasma-cells/label": {
+      "en": "Plasma cells",
+      "text": "Plasmazellen",
+      "status": "draft"
+    },
+    "body-blood-cbc-plasma-cells/description": {
+      "en": "The share of your white blood cells that are plasma cells, the cells that make antibodies.",
+      "text": "Der Anteil Ihrer weissen Blutkörperchen, die Plasmazellen, die Zellen, die Antikörper bilden, sind.",
+      "status": "draft"
+    },
+    "body-blood-cbc-plasma-cells/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "body-blood-cbc-immature-granulocytes/label": {
+      "en": "Immature granulocytes",
+      "text": "Unreife Granulozyten",
+      "status": "draft"
+    },
+    "body-blood-cbc-immature-granulocytes/description": {
+      "en": "The share of your white blood cells that are immature granulocytes.",
+      "text": "Der Anteil Ihrer weissen Blutkörperchen, die unreife Granulozyten sind.",
+      "status": "draft"
+    },
+    "body-blood-cbc-immature-granulocytes/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "body-blood-cbc-immature-granulocytes-count/label": {
+      "en": "Immature granulocytes (count)",
+      "text": "Unreife Granulozyten (absolut)",
+      "status": "draft"
+    },
+    "body-blood-cbc-immature-granulocytes-count/description": {
+      "en": "How many immature granulocytes are in your blood.",
+      "text": "Wie viele unreife Granulozyten in Ihrem Blut sind.",
+      "status": "draft"
+    },
+    "body-blood-cbc-immature-granulocytes-count/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Einheit",
+      "status": "draft"
+    },
+    "body-blood-cbc-immature-granulocytes-count/variations/eventType/options[value=\"concentration/megacount-ml\"]/label": {
+      "en": "10⁹/L",
+      "text": "10⁹/L",
+      "status": "draft"
+    },
+    "body-blood-cbc-immature-granulocytes-count/variations/eventType/options[value=\"concentration/count-ul\"]/label": {
+      "en": "/μL (/mm³)",
+      "text": "/μL (/mm³)",
+      "status": "draft"
+    },
+    "body-blood-coagulation-thrombin-time/label": {
+      "en": "Thrombin time",
+      "text": "Thrombinzeit",
+      "status": "draft"
+    },
+    "body-blood-coagulation-thrombin-time/description": {
+      "en": "A clotting time that checks the last step of clotting.",
+      "text": "Eine Gerinnungszeit, die den letzten Schritt der Gerinnung prüft.",
+      "status": "draft"
+    },
+    "body-blood-coagulation-factor-viii/label": {
+      "en": "Factor VIII",
+      "text": "Faktor VIII",
+      "status": "draft"
+    },
+    "body-blood-coagulation-factor-viii/description": {
+      "en": "The activity of clotting factor VIII, as a percentage of normal.",
+      "text": "Die Aktivität des Gerinnungsfaktors VIII, in Prozent des Normalwerts.",
+      "status": "draft"
+    },
+    "body-blood-coagulation-factor-viii/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "body-blood-coagulation-factor-ix/label": {
+      "en": "Factor IX",
+      "text": "Faktor IX",
+      "status": "draft"
+    },
+    "body-blood-coagulation-factor-ix/description": {
+      "en": "The activity of clotting factor IX, as a percentage of normal.",
+      "text": "Die Aktivität des Gerinnungsfaktors IX, in Prozent des Normalwerts.",
+      "status": "draft"
+    },
+    "body-blood-coagulation-factor-ix/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "body-blood-coagulation-factor-xi/label": {
+      "en": "Factor XI",
+      "text": "Faktor XI",
+      "status": "draft"
+    },
+    "body-blood-coagulation-factor-xi/description": {
+      "en": "The activity of clotting factor XI, as a percentage of normal.",
+      "text": "Die Aktivität des Gerinnungsfaktors XI, in Prozent des Normalwerts.",
+      "status": "draft"
+    },
+    "body-blood-coagulation-factor-xi/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "body-urine-chemistry-sodium/label": {
+      "en": "Sodium (urine)",
+      "text": "Natrium (Urin)",
+      "status": "draft"
+    },
+    "body-urine-chemistry-sodium/description": {
+      "en": "Sodium measured in your urine.",
+      "text": "Das Natrium in Ihrem Urin.",
+      "status": "draft"
+    },
+    "body-urine-chemistry-potassium/label": {
+      "en": "Potassium (urine)",
+      "text": "Kalium (Urin)",
+      "status": "draft"
+    },
+    "body-urine-chemistry-potassium/description": {
+      "en": "Potassium measured in your urine.",
+      "text": "Das Kalium in Ihrem Urin.",
+      "status": "draft"
+    },
+    "body-urine-chemistry-chloride/label": {
+      "en": "Chloride (urine)",
+      "text": "Chlorid (Urin)",
+      "status": "draft"
+    },
+    "body-urine-chemistry-chloride/description": {
+      "en": "Chloride measured in your urine.",
+      "text": "Das Chlorid in Ihrem Urin.",
+      "status": "draft"
+    },
+    "body-urine-chemistry-calcium/label": {
+      "en": "Calcium (urine)",
+      "text": "Calcium (Urin)",
+      "status": "draft"
+    },
+    "body-urine-chemistry-calcium/description": {
+      "en": "Calcium measured in your urine.",
+      "text": "Das Calcium in Ihrem Urin.",
+      "status": "draft"
+    },
+    "body-urine-chemistry-phosphate/label": {
+      "en": "Phosphate (urine)",
+      "text": "Phosphat (Urin)",
+      "status": "draft"
+    },
+    "body-urine-chemistry-phosphate/description": {
+      "en": "Phosphate measured in your urine.",
+      "text": "Das Phosphat in Ihrem Urin.",
+      "status": "draft"
+    },
+    "body-urine-chemistry-urea/label": {
+      "en": "Urea (urine)",
+      "text": "Harnstoff (Urin)",
+      "status": "draft"
+    },
+    "body-urine-chemistry-urea/description": {
+      "en": "Urea measured in your urine.",
+      "text": "Der Harnstoff in Ihrem Urin.",
+      "status": "draft"
+    },
+    "body-urine-chemistry-protein/label": {
+      "en": "Protein (urine)",
+      "text": "Eiweiss (Urin)",
+      "status": "draft"
+    },
+    "body-urine-chemistry-protein/description": {
+      "en": "Protein measured in your urine.",
+      "text": "Das Eiweiss in Ihrem Urin.",
+      "status": "draft"
+    },
+    "body-urine-chemistry-protein/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Einheit",
+      "status": "draft"
+    },
+    "body-urine-chemistry-protein/variations/eventType/options[value=\"concentration/mg-l\"]/label": {
+      "en": "mg/L",
+      "text": "mg/L",
+      "status": "draft"
+    },
+    "body-urine-chemistry-protein/variations/eventType/options[value=\"concentration/g-l\"]/label": {
+      "en": "g/L",
+      "text": "g/L",
+      "status": "draft"
+    },
+    "body-urine-chemistry-albumin/label": {
+      "en": "Albumin (urine)",
+      "text": "Albumin (Urin)",
+      "status": "draft"
+    },
+    "body-urine-chemistry-albumin/description": {
+      "en": "Albumin measured in your urine.",
+      "text": "Das Albumin in Ihrem Urin.",
+      "status": "draft"
+    },
+    "activity-walking-intensity/label": {
+      "en": "Walking",
+      "text": "Gehen",
+      "status": "draft"
+    },
+    "activity-walking-intensity/description": {
+      "en": "Walking session, with intensity.",
+      "text": "Geh-Einheit, mit Intensität.",
+      "status": "draft"
+    },
+    "activity-walking-intensity/options[value=0.25]/label": {
+      "en": "Light intensity",
+      "text": "Leichte Intensität",
+      "status": "draft"
+    },
+    "activity-walking-intensity/options[value=0.5]/label": {
+      "en": "Moderate intensity",
+      "text": "Mittlere Intensität",
+      "status": "draft"
+    },
+    "activity-walking-intensity/options[value=1]/label": {
+      "en": "Vigorous intensity",
+      "text": "Hohe Intensität",
       "status": "draft"
     }
   },

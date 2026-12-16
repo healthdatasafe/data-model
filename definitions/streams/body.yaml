@@ -162,6 +162,45 @@ children:
             name: CRP
           - id: body-blood-serum-crp-hs
             name: hs-CRP
+          # Round 2 (site-agents#80): routine chemistry, cardiac and tumour markers, bone turnover
+          - id: body-blood-serum-uric-acid
+            name: Uric acid
+          - id: body-blood-serum-creatine-kinase
+            name: Creatine kinase
+          - id: body-blood-serum-holotranscobalamin
+            name: Holotranscobalamin
+          - id: body-blood-serum-transferrin
+            name: Transferrin
+          - id: body-blood-serum-procalcitonin
+            name: Procalcitonin
+          - id: body-blood-serum-igf-1
+            name: IGF-1
+          - id: body-blood-serum-growth-hormone
+            name: Growth hormone
+          - id: body-blood-serum-cystatin-c
+            name: Cystatin C
+          - id: body-blood-serum-nt-probnp
+            name: NT-proBNP
+          - id: body-blood-serum-troponin-i
+            name: Troponin I
+          - id: body-blood-serum-troponin-i-hs
+            name: hs-Troponin I
+          - id: body-blood-serum-afp
+            name: AFP
+          # `consentOptIn`, as the urine assay and the home pregnancy test (plan 133): hCG says what a pregnancy test says
+          - id: body-blood-serum-hcg
+            name: hCG
+            consentOptIn: true
+          - id: body-blood-serum-ammonia
+            name: Ammonia
+          - id: body-blood-serum-amylase-pancreatic
+            name: Pancreatic amylase
+          - id: body-blood-serum-aldolase
+            name: Aldolase
+          - id: body-blood-serum-ctx
+            name: CTX
+          - id: body-blood-serum-p1np
+            name: P1NP
           # Thyroid — function & antibodies
           - id: body-blood-serum-free-t4
             name: Free T4
@@ -290,6 +329,17 @@ children:
             name: Myelocytes
           - id: body-blood-cbc-metamyelocytes
             name: Metamyelocytes
+          - id: body-blood-cbc-blasts
+            name: Blasts
+          - id: body-blood-cbc-promyelocytes
+            name: Promyelocytes
+          - id: body-blood-cbc-plasma-cells
+            name: Plasma cells
+          - id: body-blood-cbc-immature-granulocytes
+            name: Immature granulocytes
+            label:
+              en: "Immature granulocytes"
+              fr: "Granulocytes immatures"
       # Citrated plasma — coagulation. Named for the panel, like body-blood-cbc (plan 114 Q23).
       - id: body-blood-coagulation
         name: Coagulation
@@ -307,6 +357,14 @@ children:
             name: Fibrinogen
           - id: body-blood-coagulation-inr
             name: INR
+          - id: body-blood-coagulation-thrombin-time
+            name: Thrombin time
+          - id: body-blood-coagulation-factor-viii
+            name: Factor VIII
+          - id: body-blood-coagulation-factor-ix
+            name: Factor IX
+          - id: body-blood-coagulation-factor-xi
+            name: Factor XI
       # Erythrocyte specimen — distinct from serum for the same analyte
       - id: body-blood-rbc
         name: Red blood cell
@@ -316,8 +374,13 @@ children:
         children:
           - id: body-blood-rbc-magnesium
             name: Magnesium (RBC)
+          - id: body-blood-rbc-folate
+            name: "Folate (RBC)"
       - id: body-blood-hba1c
         name: HbA1c
+      # Capillary whole blood, read on a glucose meter (site-agents#84)
+      - id: body-blood-glucose-capillary
+        name: Capillary glucose
       # Whole blood — erythrocyte sedimentation rate (not a serum assay)
       - id: body-blood-esr
         name: ESR
@@ -466,6 +529,22 @@ children:
         children:
           - id: body-urine-chemistry-creatinine
             name: Creatinine
+          - id: body-urine-chemistry-sodium
+            name: Sodium
+          - id: body-urine-chemistry-potassium
+            name: Potassium
+          - id: body-urine-chemistry-chloride
+            name: Chloride
+          - id: body-urine-chemistry-calcium
+            name: Calcium
+          - id: body-urine-chemistry-phosphate
+            name: Phosphate
+          - id: body-urine-chemistry-urea
+            name: Urea
+          - id: body-urine-chemistry-protein
+            name: Protein
+          - id: body-urine-chemistry-albumin
+            name: Albumin
       - id: body-urine-coded
         name: Other urine results
         label:

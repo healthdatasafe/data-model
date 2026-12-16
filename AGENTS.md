@@ -385,8 +385,8 @@ data-model/
 ├── package.json, eslint.config.mjs, etc.
 │
 ├── definitions/                           # THE SOURCE OF TRUTH
-│   ├── items/*.yaml                       # Health data point definitions (371 items, 302 active, 28 YAML files)
-│   ├── streams/*.yaml                     # Clinical-domain tree (30 top-level roots, 360 streams in all)
+│   ├── items/*.yaml                       # Health data point definitions (410 items, 340 active, 28 YAML files)
+│   ├── streams/*.yaml                     # Clinical-domain tree (30 top-level roots, 397 streams in all)
 │   ├── eventTypes/
 │   │   ├── eventTypes-hds.json            # Custom HDS event type JSON Schemas (103)
 │   │   └── eventTypes-legacy.json         # Pryv's dictionary, MIRRORED (366) — see below

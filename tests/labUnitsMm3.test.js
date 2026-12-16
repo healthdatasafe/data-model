@@ -13,7 +13,8 @@ describe('[LAB60] counts per mm³ (site-agents#60)', () => {
   const FIRST_UCUM = { wbc: '10*6/mL', platelets: '10*6/mL', rbc: '10*9/mL' };
   const COUNT_UL_ITEMS = [
     'wbc', 'platelets', 'rbc', 'lymphocytes-count', 'neutrophils-count', 'neutrophils-segmented-count',
-    'neutrophils-band-count', 'monocytes-count', 'eosinophils-count', 'basophils-count', 'reticulocytes-count'
+    'neutrophils-band-count', 'monocytes-count', 'eosinophils-count', 'basophils-count', 'reticulocytes-count',
+    'immature-granulocytes-count'
   ].map((k) => CBC + k).sort();
 
   it('[LAB60-OPT-1] WBC, platelets and RBC keep their unit as option 1 and add /μL as option 2', () => {
