@@ -3,8 +3,8 @@
 ## [4.94.0] - 2026-12-16
 
 Contract (minor): additive. 64 LOINC codes added to `pack.labResultThemes.codes` (23 `infection`, 41 `immunity`; 242
-to 306) and to the lab result themes lock; two import-only LOINC codes on `body-semen-tmc`; the display symbol and
-English name of `energy/kcal`. No new item, stream, eventType, key or option; no change to the SMART scope lock; no
+to 306) and to the lab result themes lock; two import-only LOINC codes on `body-semen-tmc`; the Pryv mirror
+refreshed to 1.6.1 (`energy/kcal` prints `kcal`). No new item, stream, eventType, key or option; no change to the SMART scope lock; no
 exported code changes. Plan 158, round 3: the gaps the health-files importer reported after routing a real hospital
 archive with the 4.91.0 table. Each code checked in loinc-db (LOINC 2.83): ACTIVE, not replaced, component, property
 and system read, owned by no item. Reviewed by a Fable subagent on the diff (go with changes, all applied: the three
@@ -96,23 +96,26 @@ subtype takes 19F in two cases only.
     (its release follows this publish); an older importer ignores the import keys and accepts less.
 - Tests `[LABT-R3-1]` to `[LABT-R3-7]`; `[LABT-7]` holds the page, the table and the printed counts equal.
 
-### Changed: `energy/kcal` prints `kcal`
+### Changed: `eventTypes-legacy.json` mirror refreshed to pryv/data-types 1.6.1
 
-- The display symbol of `energy/kcal` is **`kcal`** (was `kg·cal`) and its English name **"Kilocalories"** (was
-  "Kilogram-calories"): `pack.eventTypes.extras`. Display data only, no schema change. The one field that names the
-  unit, `dailyEnergyUnit` of `nutrition-regimen`, already printed `kcal` from its option label.
-- **Not a mirror refresh.** The two values are those of pryv/data-types 1.6.1 (commit
-  `316dbe7cbf684da9e9b4d3ddd0989585dbf705d8`, 2026-12-16, branch `publish/transfer-free`, "Merge master (1.6.1:
-  energy/kcal symbol kcal) into the transfer-free catalogue"; published document fetched 2026-12-16 at
-  `pryv.github.io/event-types/flat.json`, byte-identical to `api.pryv.com/event-types/flat.json` after its redirect:
-  sha256 `c91cd05fc2e567cb4a933c2c2e34785b868e61702bc8ce462f0c9ace640023ca`, 185,527 bytes, `last-modified` 16 Dec
-  2026 17:53:01 GMT, etag `"6b22cffd-2d4b7"`), written by hand into `eventTypes-legacy.json`. The published 1.6.1
-  also differs from the mirror by its `version` field and by one description that changed upstream on 2026-12-10
-  with no version bump (`audit-log/account`, `record.trigger` lists `creation-undone`; `dd4fec9`, merged `9dcfa26`):
-  neither is taken here, so that nothing rides in that this release did not review. Until the next ordinary refresh
-  the file says `1.6.0` and is byte-identical to no published document (sha256
-  `efaffd35c2337248b6c6502598182512e77ce04cfd593fcd8911c8e640a7c3a0`, 185,508 bytes); AGENTS.md records the
-  exception.
+Display data and one description; no schema change, no type added or removed (366 → 366 types, 260 → 260 extras).
+
+- **`eventTypes-legacy.json` mirrors pryv/data-types 1.6.1.** Byte-faithful copy of the published document
+  (`pryv.github.io/event-types/flat.json`, byte-identical to `api.pryv.com/event-types/flat.json` after its
+  redirect), fetched and re-fetched 2026-12-16: sha256
+  `c91cd05fc2e567cb4a933c2c2e34785b868e61702bc8ce462f0c9ace640023ca`, 185,527 bytes, `last-modified` 16 Dec 2026
+  17:53:01 GMT, etag `"6b22cffd-2d4b7"`. **Source commit:** pryv/data-types
+  `316dbe7cbf684da9e9b4d3ddd0989585dbf705d8` (2026-12-16, branch `publish/transfer-free`, "Merge master (1.6.1:
+  energy/kcal symbol kcal) into the transfer-free catalogue"), whose `dist/flat.json` is that document.
+- **Changed, four lines in three places** (deep-compared with the 1.6.0 mirror; nothing else differs):
+  - **`energy/kcal` prints `kcal`**: its display symbol was `kg·cal` and its English name "Kilogram-calories", now
+    `kcal` and "Kilocalories" (`pack.eventTypes.extras`). The one field that names the unit, `dailyEnergyUnit` of
+    `nutrition-regimen`, already printed `kcal` from its option label;
+  - **`audit-log/account`**: the description of `record.trigger` lists one more word the erasure ledger keeps,
+    `creation-undone` (upstream `dd4fec9`, 2026-12-09, published with no version bump). A description only: the
+    property stays a free `string`, the platform writes the record, and no HDS definition, test or translation
+    reads that text;
+  - the `version` field, `1.6.1`.
 - NUTRITION.md no longer calls the symbol an upstream oddity. Test `[DSET-SYM-4]`.
 
 ## [4.93.0] - 2026-12-16

@@ -492,14 +492,8 @@ Every definition file is parsed with the **`yaml`** package (YAML 1.2). `js-yaml
 ## `eventTypes-legacy.json` is a mirror — never hand-edit it
 
 The file is a **byte-faithful copy of Pryv's published dictionary** (`pryv/data-types`,
-`dist/flat.json`, served at `https://pryv.github.io/event-types/flat.json`). It must not be
-hand-edited. HDS additions go in `eventTypes-hds.json`, always.
-
-**One exception on record, so that the next refresh is not surprised (4.94.0):** the `energy/kcal` English name and
-symbol (`Kilocalories`, `kcal`) were taken by hand from the published 1.6.1, ahead of a full refresh. Until that
-refresh the file is byte-identical to no published document: it is 1.6.0 (`4793e35`) with those two values, and
-differs from 1.6.1 (`316dbe7`) by the `version` field and one description (`audit-log/account`, `record.trigger`
-lists `creation-undone`). The next refresh is the ordinary one below and ends the exception.
+`dist/flat.json`, served at `https://pryv.github.io/event-types/flat.json`). It has never been
+hand-edited and must not be. HDS additions go in `eventTypes-hds.json`, always.
 
 **Refreshing it: fetch, deep-compare, record the SHA.**
 
