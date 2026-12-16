@@ -379,6 +379,13 @@
         "body-blood-coded"
       ]
     },
+    "body-blood-drugs-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood",
+      "items": [
+        "body-blood-drugs-coded"
+      ]
+    },
     "body-blood-esr": {
       "pair": "Observation|laboratory",
       "parent": "body-blood",
@@ -398,6 +405,20 @@
       "parent": "body-blood",
       "items": [
         "body-blood-hba1c"
+      ]
+    },
+    "body-blood-immunity-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood",
+      "items": [
+        "body-blood-immunity-coded"
+      ]
+    },
+    "body-blood-infection-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood",
+      "items": [
+        "body-blood-infection-coded"
       ]
     },
     "body-blood-pressure": {
@@ -1128,6 +1149,13 @@
         "body-csf-coded"
       ]
     },
+    "body-csf-infection-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-csf",
+      "items": [
+        "body-csf-infection-coded"
+      ]
+    },
     "body-heart-rate": {
       "pair": "Observation|vital-signs",
       "parent": "body",
@@ -1142,11 +1170,39 @@
         "body-height"
       ]
     },
+    "body-other-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-other",
+      "items": [
+        "body-other-coded"
+      ]
+    },
+    "body-other-drugs-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-other",
+      "items": [
+        "body-other-drugs-coded"
+      ]
+    },
+    "body-other-infection-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-other",
+      "items": [
+        "body-other-infection-coded"
+      ]
+    },
     "body-oxygen-saturation": {
       "pair": "Observation|vital-signs",
       "parent": "body",
       "items": [
         "body-oxygen-saturation"
+      ]
+    },
+    "body-semen-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-semen",
+      "items": [
+        "body-semen-coded"
       ]
     },
     "body-semen-concentration": {
@@ -1156,11 +1212,25 @@
         "body-semen-concentration"
       ]
     },
+    "body-semen-count-total": {
+      "pair": "Observation|laboratory",
+      "parent": "body-semen",
+      "items": [
+        "body-semen-count-total"
+      ]
+    },
     "body-semen-dna-fragmentation": {
       "pair": "Observation|laboratory",
       "parent": "body-semen",
       "items": [
         "body-semen-dna-fragmentation"
+      ]
+    },
+    "body-semen-infection-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-semen",
+      "items": [
+        "body-semen-infection-coded"
       ]
     },
     "body-semen-morphology-normal": {
@@ -1203,6 +1273,20 @@
       "parent": "body-semen",
       "items": [
         "body-semen-volume"
+      ]
+    },
+    "body-stool-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-stool",
+      "items": [
+        "body-stool-coded"
+      ]
+    },
+    "body-stool-infection-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-stool",
+      "items": [
+        "body-stool-infection-coded"
       ]
     },
     "body-temperature": {
@@ -1296,6 +1380,13 @@
         "body-urine-coded"
       ]
     },
+    "body-urine-drugs-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-urine",
+      "items": [
+        "body-urine-drugs-coded"
+      ]
+    },
     "body-urine-hormones-e3g": {
       "pair": "Observation|laboratory",
       "parent": "body-urine-hormones",
@@ -1331,6 +1422,13 @@
       "items": [
         "body-urine-hormones-pdg",
         "fertility-hormone-pdg"
+      ]
+    },
+    "body-urine-infection-coded": {
+      "pair": "Observation|laboratory",
+      "parent": "body-urine",
+      "items": [
+        "body-urine-infection-coded"
       ]
     },
     "body-vulva-bleeding": {

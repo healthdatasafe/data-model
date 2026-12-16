@@ -1,5 +1,81 @@
 # Changelog
 
+## [4.91.0] - 2026-12-16
+
+Contract (minor): additive. 14 items on 16 streams, nine of them `consentOptIn`; one new pack key
+(`labResultThemes`) with its schema; no new eventType, no changed key, option, value or stream id. Plan 158
+(site-agents#79, #81, #83). Reviewed by a Fable subagent before the build (the design: three sibling streams, no
+molecular stream, the table in the pack) and on the diff (go with changes, all applied: the canonical example on the
+infection stream, one rule for what the table does not list, the lock that holds "a code never changes theme", the
+false statements of the docs, the page's generator jargon, `Object.hasOwn`, the import keys as owners), then a delta review (go with changes, all applied: the rule for unlisted
+codes names the other LOINC classes that hold infection and drug results, a drugs stream for other samples, stale
+texts). Decided by the owner on their findings: an infection stream for every specimen and a drugs stream for urine
+and for other samples now, not later; total anti-HAV stays in the closed immunity list.
+
+### Added: coded lab results by theme, and for semen, stool and other specimens
+
+A hospital record put in one coded blood stream, so in one consent unit, a blood-gas potassium, an HIV viral load, a
+tacrolimus level and an anti-HBs titre. Lab values on semen, stool or any other specimen had no stream at all.
+
+- **Theme streams beside each specimen's coded stream** (siblings, each with one `type: imported` item on
+  `lab-result/coded-v1`, key = stream id, the block of `body-blood-coded`):
+  - **infection**, for every specimen, all `consentOptIn`: **`body-blood-infection-coded`**,
+    **`body-urine-infection-coded`**, **`body-csf-infection-coded`**, **`body-semen-infection-coded`**,
+    **`body-stool-infection-coded`**, **`body-other-infection-coded`**;
+  - **drugs** (drug levels and toxicology), `consentOptIn`: **`body-blood-drugs-coded`**,
+    **`body-urine-drugs-coded`**, **`body-other-drugs-coded`** (saliva, hair);
+  - **immunity** (antibodies to a vaccine antigen), plain: **`body-blood-immunity-coded`**.
+
+  A grant on a specimen's coded stream does not reach the streams beside it; a grant on the specimen, `body`, Pryv
+  `*` or the SMART laboratory scope reads them all. The residual stream keeps everything else (blood gases, printed
+  indices, lymphocyte subsets, free light chains, fusion transcripts, chimerism). `body-blood-coded`,
+  `body-urine-coded` and `body-csf-coded` now say that results recorded earlier can include infection tests and drug
+  levels or screening.
+- **No molecular stream** (asked in #79): a method is not a consent unit, and LOINC's molecular class mixes somatic
+  markers with constitutional tests. Somatic markers and chimerism stay on `body-blood-coded`; a germline result goes
+  to `genetics`, never to a coded lab stream (GENETICS.md).
+- **`pack.labResultThemes`** (new: `definitions/labResultThemes.yaml`, `labResultThemes.json`, schema
+  `json-schemas/labResultThemes.json`): `themes` (`infection`, `immunity`, `drugs`; `immunity` is closed), `streams`
+  (each specimen's coded stream → the stream of each theme beside it) and `codes` (LOINC code → theme, 242 codes,
+  permanent). A writer picks the specimen's coded stream as before, then the theme stream of the result when there
+  is one. The table is the model's because it is a consent boundary, and so is the rule for what it does not list: a
+  LOINC code of class MICRO or ABXBACT (or their panels) is `infection`, of class DRUG/TOX (or its panel) or DRUGDOSE
+  `drugs`, of any other class `infection` when its component names an infectious agent, never `immunity`; a result with no LOINC code
+  takes the theme the definitions give it; a code an item owns never goes to a theme stream; a writer that cannot
+  reach the theme stream keeps the result aside (BLOOD-CHEMISTRY.md § Which coded stream). The loader refuses a coded
+  stream that is not named, a stream named twice, a theme stream that is not a sibling, theme streams that do not
+  agree on `consentOptIn`, a wrong check digit and a code an item owns.
+- **`definitions/labResultThemes.lock.json`** (`npm run labthemes:lock`): what a release published. The build fails
+  when a locked code changes theme or is removed, a theme changes its `closed` flag, or a theme stream is removed or
+  replaced.
+- **Other specimens** (#83): **`body-semen-coded`**; **`body-stool`** with **`body-stool-coded`**; **`body-other`**
+  ("Other samples": lavage, pleural, peritoneal or synovial fluid, tissue, saliva, a swab) with
+  **`body-other-coded`**; each with its infection stream, the last with a drugs stream too.
+- **`body-semen-count-total`** "Total sperm count" (`count/mega`, LOINC `107184-4`, SNOMED CT `167804000`), the WHO
+  core parameter beside the total motile count (#83).
+- **Verified codes, round 2** (#81): new `documentation/LAB-CODES.md`, 329 LOINC codes checked in loinc-db 2.83 (ACTIVE,
+  name, property, system, owned by no item): 116 infection tests, 63 vaccine antibodies, 63 drug levels and toxicology
+  (these 242 are the pack table), 87 with no theme (blood gases, free light chains, fusion transcripts, lymphocyte
+  subsets beyond CD3 / CD4 / CD8), what no code fits, and the constitutional tests never coded on a lab stream.
+- Docs: BLOOD-CHEMISTRY.md (stream tree, § Which coded stream: themes, § Verified codes, round 2), FHIR-MAPPING.md,
+  TERMINOLOGY.md (the pack as a local lookup), GENETICS.md, AGENTS.md, README (the stream count was 2 short since an
+  earlier release: 414). es, it, pt-BR and de texts are drafts.
+- The FHIR scope lock gains 14 streams under `Observation|laboratory`, each its own grant root. No SMART grant
+  already issued, and no access issued on a list of streams, reaches them; an access on `body-blood`, `body` or `*`
+  does. A SMART consent offers nine more rows unticked and five ticked.
+- **Release order:** this pack ships first (thirteen blocks use the `concept` code and the `lab-result` kind, one `quantity`, which hds-fhir-js already renders and imports; its `check:pack` is red until its lab mappings are
+  synced); then the writers (hds-lib, the hds-mcp-js guide, the Reader, the importers), hds-fhir-js, the facade pin,
+  and the cores' extension options **last**: the unticked rows protect only what is written or moved after the
+  writers follow the table.
+- **For consumers:** a writer of coded results reads `pack.labResultThemes` and writes each new result on the stream
+  it gives; results already stored stay where they are (an importer may move its own with `events.update`,
+  BLOOD-CHEMISTRY.md § Which coded stream). hds-lib `checkLabResultCoded` and the hds-fhir-js importer are to hold
+  writers to the table (not yet: releases after this one); hds-lib `labSeriesKey` keys a series by item, so one
+  analyte written on two streams reads as two series. A consumer that names the three coded streams of 4.31.0 (a
+  guide, a specimen map) keeps writing themed results to the residual stream until it reads the table.
+- Tests `[LABT-1]` to `[LABT-8]`, `[LABT-REJ-1]` to `[LABT-REJ-5]`, `[LABT-LOCK-1]` to `[LABT-LOCK-4]`;
+  `[LABC-ITM-1]`, `[FHIR-LABC-1]`, `[FHIR-SCOPE-11]`, `[STRL-3]` extended.
+
 ## [4.90.0] - 2026-12-16
 
 Contract (minor): additive. 39 items on 37 streams, one of them `consentOptIn`; no new eventType, no changed key,

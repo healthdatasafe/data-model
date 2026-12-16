@@ -385,8 +385,8 @@ data-model/
 ├── package.json, eslint.config.mjs, etc.
 │
 ├── definitions/                           # THE SOURCE OF TRUTH
-│   ├── items/*.yaml                       # Health data point definitions (410 items, 340 active, 28 YAML files)
-│   ├── streams/*.yaml                     # Clinical-domain tree (30 top-level roots, 397 streams in all)
+│   ├── items/*.yaml                       # Health data point definitions (424 items, 354 active, 28 YAML files)
+│   ├── streams/*.yaml                     # Clinical-domain tree (30 top-level roots, 415 streams in all)
 │   ├── eventTypes/
 │   │   ├── eventTypes-hds.json            # Custom HDS event type JSON Schemas (103)
 │   │   └── eventTypes-legacy.json         # Pryv's dictionary, MIRRORED (366) — see below
@@ -397,6 +397,8 @@ data-model/
 │   ├── datasources/                       # External data source references
 │   ├── vocabularies/*.yaml                # Labels + FHIR/SNOMED codes of eventType enum values (pack.vocabularies, 3.46.0)
 │   ├── documentKinds.yaml                 # Document kind → CH-EPR class / type Codings + timeBasis (pack.documentKinds, 4.17.0)
+│   ├── labResultThemes.yaml               # LOINC code → theme → coded stream of a lab result with no item (pack.labResultThemes, 4.91.0)
+│   ├── labResultThemes.lock.json          # What a release published of it: append-only (npm run labthemes:lock)
 │   ├── conversions/                       # Unit conversions (mass, length, temperature)
 │   ├── settings/settings.yaml             # HDS user-settings definitions
 │   ├── fhir/mapping.yaml                  # FHIR tables: categories per resourceType, systems, IG versions
@@ -415,6 +417,8 @@ data-model/
 │   ├── schemas/vocabularies.js            # AJV JSON Schema for a vocabulary (published json-schemas/vocabulary.json)
 │   ├── documentKinds.js                   # Document-kind loader: one kind per class / type pair, one Coding per code
 │   ├── schemas/documentKinds.js           # AJV JSON Schema for the table (published json-schemas/documentKinds.json)
+│   ├── labResultThemes.js                 # Lab result themes loader: every coded stream named once, check digits, one owner per code, the lock; codedStreamFor
+│   ├── schemas/labResultThemes.js         # AJV JSON Schema for the table (published json-schemas/labResultThemes.json)
 │   ├── schemas/clientDataKeys.js          # JSON Schemas of the closed clientData keys (published json-schemas/hds-*.json: source anchor, extraction, … file source keys)
 │   ├── conversions.js                     # Unit conversion loader
 │   ├── settings.js                        # Settings loader
@@ -449,7 +453,8 @@ data-model/
 │   ├── SUPPORT.md                         # HDS support channel: hds-support anchor root, support/conversation-v1, retention
 │   ├── AI-USAGE.md                        # AI usage and allowance on the managed store: usage/ai-v1, budget/ai-v1 (no model stream)
 │   ├── RESEARCH.md                        # HDS research relationship: hds-research tree, research/topics-v1, research alert kinds
-│   ├── BLOOD-CHEMISTRY.md                 # Lab analytes: body-blood tree, units and conversions, LOINC codes, lab-result/coded-v1
+│   ├── BLOOD-CHEMISTRY.md                 # Lab analytes: body-blood tree, units and conversions, LOINC codes, lab-result/coded-v1, the coded streams and their themes
+│   ├── LAB-CODES.md                       # Verified LOINC codes of coded lab results, by theme (maintained with labResultThemes.yaml; [LABT-7] holds the two equal)
 │   ├── FUNCTION.md                        # Functional status: function-* items, ICF, EQ-5D-5L dimensions
 │   ├── TREATMENT-PROCEDURE.md             # Treatment regimens and procedures; context via substream (D3)
 │   ├── QUESTIONNAIRE.md                   # questionnaire/request-v1 and /answer-v1, the questionnaire root
@@ -624,6 +629,22 @@ Its eventType must be an object (`src/items.js`), and like `system` it is an ite
 left out of pickers and form sections. hds-lib exposes `HDSItemDef.isImported`, and since 2.28.0 `getAllActive()` is a
 whitelist of the types a form renders, so an item type added later never reaches a picker of a build that does not
 know it.
+
+**Which coded lab stream (4.91.0).** The sixteen `lab-result/coded-v1` items are one per specimen (blood, urine,
+cerebrospinal fluid, semen, stool, other) plus the theme streams beside them: infection tests for every specimen,
+drug levels for blood, urine and other samples, vaccine antibodies for blood (the infection and drug streams are `consentOptIn`).
+The theme of a result is its LOINC code's, in `definitions/labResultThemes.yaml` (`pack.labResultThemes`): a consent
+boundary, so the table is the model's and never a writer's, and so is the rule for a code it does not list
+(BLOOD-CHEMISTRY.md § Which coded stream: LOINC classes MICRO and ABXBACT are infection, DRUG/TOX and DRUGDOSE are
+drugs, any other class is infection when the component names an infectious agent, never immunity). A new
+coded stream must be named there (the loader refuses one that is not), and the streams of one theme agree on
+`consentOptIn`. A code never changes theme: `definitions/labResultThemes.lock.json` holds what was published, and
+`npm run labthemes:lock` adds to it before a release (never edit it by hand). Listing a code as `immunity` moves its new results from an
+unticked consent row to a ticked one: review it as a consent change. A listed code can never become an item without a
+deliberate lock change and a move of events. A code is added with its row in
+`documentation/LAB-CODES.md` after the loinc-db check; the page and the yaml are maintained by hand, `[LABT-7]` holds
+the two equal. `body-other` is a specimen branch (lavage, fluids, tissue, saliva, a swab), never other body data. A
+germline genetic result goes to no coded stream (GENETICS.md).
 
 ## `deprecated: true` on items
 

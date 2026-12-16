@@ -18,7 +18,25 @@ describe('[LABC] Coded lab results', () => {
   const numeric = () => ({ analyte: hiv(), value: 20, unit: '{copies}/mL' });
   const qualitative = () => ({ analyte: { label: { en: 'HBsAg' }, codes: [loinc('5196-1')] }, valueText: 'negative' });
 
-  const CODED = { 'body-blood-coded': 'body-blood', 'body-urine-coded': 'body-urine', 'body-csf-coded': 'body-csf' };
+  // 4.91.0 (site-agents#79, #83): three thematic blood streams, and semen, stool and other specimens
+  const CODED = {
+    'body-blood-coded': 'body-blood',
+    'body-blood-infection-coded': 'body-blood',
+    'body-blood-immunity-coded': 'body-blood',
+    'body-blood-drugs-coded': 'body-blood',
+    'body-urine-coded': 'body-urine',
+    'body-csf-coded': 'body-csf',
+    'body-semen-coded': 'body-semen',
+    'body-stool-coded': 'body-stool',
+    'body-other-coded': 'body-other',
+    'body-other-infection-coded': 'body-other',
+    'body-other-drugs-coded': 'body-other',
+    'body-urine-infection-coded': 'body-urine',
+    'body-urine-drugs-coded': 'body-urine',
+    'body-csf-infection-coded': 'body-csf',
+    'body-semen-infection-coded': 'body-semen',
+    'body-stool-infection-coded': 'body-stool'
+  };
 
   for (const [flavour, make] of [
     ['draft-04 (the cores)', () => new AjvDraft04({ strict: false, allErrors: true, coerceTypes: false, logger: false })],
@@ -108,7 +126,7 @@ describe('[LABC] Coded lab results', () => {
       assert.deepStrictEqual(imported, [...Object.keys(CODED), 'genetics-variant', 'fertility-cycles-chart-stamp', 'immunization-coded'].sort(), 'the only imported items');
     });
 
-    it('[LABC-ITM-2] the three items pass the item checks', () => {
+    it('[LABC-ITM-2] the coded items pass the item checks', () => {
       for (const key of Object.keys(CODED)) {
         const item = itemsById[key];
         assert.doesNotThrow(() => checkItem(item, key), key);

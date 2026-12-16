@@ -7,7 +7,10 @@ LOINC codes below were verified against LOINC 2.83 (tx.fhir.org) on 2026-11-03.
 
 **Scope.** One event per tested variant. Not modelled yet, each an additive sibling of `genetics-variant` when needed:
 pharmacogenomic diplotypes and phenotypes (`genetics-pgx`), karyotypes (`genetics-karyotype`), whole-genome or exome
-files (a document, `documents`). **Compound heterozygosity** (two variants of one gene on different alleles, their
+files (a document, `documents`). **A germline or constitutional result never goes to a coded lab stream**
+(`body-blood-coded` and its siblings), whatever LOINC code the report prints for it: it is written here or not at all.
+A somatic marker followed over time (a BCR-ABL1 transcript ratio, a JAK2 allele burden, a donor chimerism) is not a
+result of this root: it stays a coded lab result (BLOOD-CHEMISTRY.md § Which coded stream, 4.91.0). **Compound heterozygosity** (two variants of one gene on different alleles, their
 phase) is a relation between two results and is out of scope for a per-variant event: each variant is recorded with
 its own zygosity, and a printed phase statement goes to `notes`. Carrier screening needs nothing more: it is one event
 per variant tested.

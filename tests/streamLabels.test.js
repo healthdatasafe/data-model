@@ -33,7 +33,7 @@ describe('[STRL] Localised stream labels', () => {
   // gains or loses a direct child fails here until its description is re-read (grandchildren are not caught).
   const DESCRIBED_CHILDREN = {
     fertility: ['fertility-cycles', 'fertility-trainings', 'fertility-ttc-tta', 'fertility-ttc-duration', 'fertility-sexual-activity', 'fertility-genital-contact', 'fertility-tracking-method', 'fertility-monitor', 'fertility-test-opk', 'fertility-test-pregnancy', 'fertility-pregnancies'],
-    body: ['body-height', 'body-weight', 'body-blood-pressure', 'body-blood', 'body-vulva', 'body-skin', 'body-heart-rate', 'body-oxygen-saturation', 'body-temperature', 'body-urine', 'body-csf', 'body-semen'],
+    body: ['body-height', 'body-weight', 'body-blood-pressure', 'body-blood', 'body-vulva', 'body-skin', 'body-heart-rate', 'body-oxygen-saturation', 'body-temperature', 'body-urine', 'body-csf', 'body-stool', 'body-other', 'body-semen'], // 4.91.0: stool and other specimens ("other samples" in the description)
     lifestyle: ['lifestyle-tobacco', 'lifestyle-alcohol', 'lifestyle-diet'],
     family: ['family-children'],
     documents: ['documents-clinical', 'documents-admin'], // 4.35.0

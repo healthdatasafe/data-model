@@ -22,13 +22,13 @@ it.
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| Items | **410** (340 active, 70 deprecated) | Health data point definitions (body, fertility, lifestyle, treatment, procedure, …) |
-| Streams | **30** top-level, **397** at all levels | Hierarchical data categories |
+| Items | **424** (354 active, 70 deprecated) | Health data point definitions (body, fertility, lifestyle, treatment, procedure, …) |
+| Streams | **30** top-level, **415** at all levels | Hierarchical data categories |
 | Event types (HDS) | **103** | Custom Pryv event type schemas |
 | Event types (legacy) | **366** | Standard Pryv measurement types (mirror of pryv/data-types) |
 | Converters | 2 | Cross-method conversion engines (cervical-fluid, mood) |
 
-> Counts are as of 2026-12-02 (4.72.0). A **deprecated** item stays in the pack as a resolvable alias
+> Counts are as of 2026-12-16 (4.91.0). A **deprecated** item stays in the pack as a resolvable alias
 > so consumers pinned to the old key keep working — see `AGENTS.md` on item-key renames — so "active" is
 > the number that matters when reading the vocabulary, and the total is what a consumer can still
 > resolve.
@@ -38,9 +38,9 @@ it.
 ```
 definitions/
   items/           YAML item definitions by category (active / total)
-    activity.yaml         12 / 21   physical activity items
+    activity.yaml         13 / 23   physical activity items
     allergy.yaml           3 / 3    allergies and intolerances
-    body.yaml            141 / 141  weight, height, vitals, blood chemistry, semen
+    body.yaml            192 / 192  weight, height, vitals, blood, urine and semen results, coded results
     body-skin.yaml         4 / 4    skin condition items
     body-vulva.yaml        9 / 12   bleeding, mucus, cervix, wetness items
     condition.yaml         1 / 1    coded diagnosis
@@ -74,6 +74,7 @@ definitions/
   datasources/     External data source definitions
   vocabularies/    Labels and code mappings of eventType enum values (pack.vocabularies; medication.yaml, allergy.yaml)
   documentKinds.yaml  Document kind → CH-EPR class / type codes and which date counts (pack.documentKinds)
+  labResultThemes.yaml  LOINC code → theme → coded stream of a lab result with no item of its own (pack.labResultThemes)
 ```
 
 ## Subdomain documentation
@@ -84,6 +85,7 @@ In-depth notes on specific subdomains live in `documentation/`:
 - `LIFESTYLE.md` — tobacco, alcohol and diet: why `lifestyle` is a top-level domain, the AUDIT-C mapping, why alcohol quantity is stored in grams of ethanol, and the per-option SNOMED tables.
 - `TREATMENT-PROCEDURE.md` — D3 mechanic: parent items (`treatment`, `procedure`) reused under descendant streams (e.g. `treatment-fertility`, `procedure-fertility`) via the `forEvent` walk-up. Treatment items carry `event.duration` (Pryv-native); procedures are point-in-time.
 - `BLOOD-CHEMISTRY.md` — blood analytes: the `body-blood` tree, why specimen is explicit in item keys, reported-unit choices (gigacount vs megacount, percentages as fractions), unit conversions, the reference range and flag a lab printed for one result (`clientData.hdsRefRange`, `hdsFlag`, `hdsInterpretation`), and what is deliberately absent (per-analyte reference ranges, derived indices).
+- `LAB-CODES.md` — the verified LOINC codes of coded lab results a hospital record adds (drug levels, viral loads, serologies, blood gases, fusion transcripts, lymphocyte subsets), by theme: the themed ones are `pack.labResultThemes`, which decides the coded stream of a result (4.91.0).
 - `PROFILE.md`, `CONDITION.md`, `FINDING.md`, `NUTRITION.md`, `FAMILY.md` — the five smaller domains. `FINDING.md` records an **open question**: the `finding` root's scope is undecided, and the doc says so rather than inventing one.
 - `CONSENTS.md` — the account-level consent record: the non-clinical `consents` root, the `type: system` item `consent-record` and the `consent/record-v1` eventType (plan 91).
 - `SYNC-STATUS.md` — connector status: the non-clinical `sync-status` root, one `role: context` leaf per connector, the `type: system` item and the `sync-status/connector-v1` eventType, and how it differs from the writer-private `sync` watermark.
@@ -150,7 +152,7 @@ build publishes both next to the pack, as `LICENSE.txt` and `TERMS.txt`. Contrib
 ### LOINC notice
 
 The pack carries LOINC codes and their long common names (`references.loinc`, `references.loincMethod`, unit options,
-`fhir:` blocks). The LOINC licence (§10) requires this notice wherever the pack is distributed; the build also
+`fhir:` blocks; `labResultThemes` carries codes only). The LOINC licence (§10) requires this notice wherever the pack is distributed; the build also
 publishes it as `LOINC_NOTICE.txt` and on the landing page:
 
 > This material contains content from LOINC (http://loinc.org). LOINC is copyright © Regenstrief Institute, Inc. and

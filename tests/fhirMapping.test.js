@@ -22,6 +22,8 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
   const FERTILITY_OPT_IN = [...FERTILITY_ROOTS, 'fertility-test-opk', 'fertility-test-pregnancy', ...URINE_HORMONES];
   // 4.90.0: the quantitative serum pregnancy test, opt-in as the urine one
   const SERUM_HCG = 'body-blood-serum-hcg';
+  // 4.91.0 (site-agents#79): the infection and drug-level coded streams, each offered unticked
+  const CODED_OPT_IN = ['body-blood-infection-coded', 'body-blood-drugs-coded', 'body-urine-infection-coded', 'body-urine-drugs-coded', 'body-csf-infection-coded', 'body-semen-infection-coded', 'body-stool-infection-coded', 'body-other-infection-coded', 'body-other-drugs-coded'];
 
   describe('[FHIR-ITEM] the shipped blocks', () => {
     it('[FHIR-ITEM-1] the mapped items load and keep their blocks; the VAS slider is unmapped', () => {
@@ -213,7 +215,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       const { streamsById } = require('../src/streams');
       assert.strictEqual(streamsById['body-temperature'].consentOptIn, true);
       // with the fertility rows, the two home tests and the urine hCG (plan 133 fertility, FHIR-ITEM-20)
-      assert.deepStrictEqual(Object.values(streamsById).filter((s) => s.consentOptIn !== undefined).map((s) => s.id).sort(), ['body-temperature', SERUM_HCG, ...FERTILITY_OPT_IN].sort());
+      assert.deepStrictEqual(Object.values(streamsById).filter((s) => s.consentOptIn !== undefined).map((s) => s.id).sort(), ['body-temperature', SERUM_HCG, ...CODED_OPT_IN, ...FERTILITY_OPT_IN].sort());
       // the consent row is "Body temperature"; its description says what else ticking it discloses
       assert.match(streamsById['body-temperature'].description.en, /basal.*fertility.*disturbed/);
       assert.match(streamsById['body-temperature'].description.fr, /basales.*fertilité.*perturbée/);
@@ -1962,10 +1964,10 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
   });
 
   describe('[FHIR-LABC] lab results with no item of their own: a concept code and value kind lab-result (plan 133)', () => {
-    const CODED = ['body-blood-coded', 'body-urine-coded', 'body-csf-coded'];
+    const CODED = ['body-blood-coded', 'body-blood-infection-coded', 'body-blood-immunity-coded', 'body-blood-drugs-coded', 'body-urine-coded', 'body-urine-infection-coded', 'body-urine-drugs-coded', 'body-csf-coded', 'body-csf-infection-coded', 'body-semen-coded', 'body-semen-infection-coded', 'body-stool-coded', 'body-stool-infection-coded', 'body-other-coded', 'body-other-infection-coded', 'body-other-drugs-coded'];
     const { eventTypesById } = require('../src/eventTypes');
 
-    it('[FHIR-LABC-1] the three items carry the same block: the analyte as code, the content as value, lab profiles', () => {
+    it('[FHIR-LABC-1] the coded items carry the same block: the analyte as code, the content as value, lab profiles', () => {
       for (const k of CODED) {
         assert.deepStrictEqual(itemsById[k].fhir, {
           resourceType: 'Observation',
@@ -2485,9 +2487,10 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       // and urine creatinine. The three lab-result/coded-v1 items (blood, urine, cerebrospinal fluid), one stream each.
       // Plan 133 fertility adds the two home tests (OPK, pregnancy), one stream each. 4.90.0 (site-agents#80, #82, #84)
       // adds 37 items on 36 streams (the immature granulocytes hold the percentage and the count).
-      assert.strictEqual(labBlocks.length, 179);
+      // 4.91.0 (site-agents#79, #83): thirteen coded items and the total sperm count, one stream each.
+      assert.strictEqual(labBlocks.length, 193);
       const lab = [...new Set(labBlocks.map(([, i]) => i.streamId))].sort();
-      assert.strictEqual(lab.length, 168);
+      assert.strictEqual(lab.length, 182);
       const symptomRoots = Object.entries(itemsById).filter(([, i]) => i.fhir?.category === 'symptom').map(([, i]) => i.streamId);
       assert.deepStrictEqual(fhirScopes, {
         AllergyIntolerance: ['allergy'],

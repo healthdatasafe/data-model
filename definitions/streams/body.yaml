@@ -391,8 +391,37 @@ children:
           en: "Other blood results"
           fr: "Autres résultats sanguins"
         description:
-          en: "Blood test results that have no field of their own, which can include infectious disease tests (such as HIV or hepatitis), viral loads and drug levels."
-          fr: "Résultats d'analyses de sang qui n'ont pas de champ dédié, pouvant inclure des analyses de maladies infectieuses (comme le VIH ou les hépatites), des charges virales et des dosages de médicaments."
+          en: "Other blood test results that have no field of their own, such as blood gases, immune cell counts or cancer and transplant monitoring; results recorded earlier can include infectious disease tests and drug levels."
+          fr: "Autres résultats d'analyses de sang sans champ dédié, comme les gaz du sang, les numérations de cellules immunitaires ou le suivi de cancer et de greffe ; les résultats enregistrés auparavant peuvent inclure des analyses de maladies infectieuses et des dosages de médicaments."
+      # Thematic coded streams (site-agents#79, plan 158): siblings of body-blood-coded, so a grant on it does not reach
+      # them; a grant on body-blood, body or the SMART laboratory scope does. The pack table labResultThemes says which
+      # code goes where. `consentOptIn` on infection and drugs: offered unticked by a SMART consent.
+      - id: body-blood-infection-coded
+        name: Infectious disease tests
+        label:
+          en: "Infectious disease tests"
+          fr: "Analyses de maladies infectieuses"
+        description:
+          en: "Blood tests that look for an infection, such as HIV, hepatitis, syphilis or herpes viruses, including viral loads."
+          fr: "Analyses de sang qui recherchent une infection, comme le VIH, les hépatites, la syphilis ou les virus de l'herpès, charges virales comprises."
+        consentOptIn: true
+      - id: body-blood-immunity-coded
+        name: Immunity and vaccine response
+        label:
+          en: "Immunity and vaccine response"
+          fr: "Immunité et réponse vaccinale"
+        description:
+          en: "Antibody levels that show protection after a vaccine or a past illness, such as hepatitis B, tetanus, measles or chickenpox."
+          fr: "Taux d'anticorps qui montrent une protection après un vaccin ou une maladie passée, comme l'hépatite B, le tétanos, la rougeole ou la varicelle."
+      - id: body-blood-drugs-coded
+        name: Drug levels and toxicology
+        label:
+          en: "Drug levels and toxicology"
+          fr: "Dosages de médicaments et toxicologie"
+        description:
+          en: "Blood levels of medicines, such as immunosuppressants, antibiotics, antiepileptics or lithium, and tests for alcohol or other substances."
+          fr: "Dosages sanguins de médicaments, comme les immunosuppresseurs, les antibiotiques, les antiépileptiques ou le lithium, et recherches d'alcool ou d'autres substances."
+        consentOptIn: true
   - id: body-vulva
     name: Vulva
     label:
@@ -551,8 +580,26 @@ children:
           en: "Other urine results"
           fr: "Autres résultats urinaires"
         description:
-          en: "Urine test results that have no field of their own, which can include infectious disease tests and drug screening."
-          fr: "Résultats d'analyses d'urine qui n'ont pas de champ dédié, pouvant inclure des analyses de maladies infectieuses et des dépistages de drogues ou de médicaments."
+          en: "Urine test results that have no field of their own; results recorded earlier can include infectious disease tests and drug screening."
+          fr: "Résultats d'analyses d'urine qui n'ont pas de champ dédié ; les résultats enregistrés auparavant peuvent inclure des analyses de maladies infectieuses et des dépistages de drogues ou de médicaments."
+      - id: body-urine-infection-coded
+        name: Infectious disease tests on urine
+        label:
+          en: "Infectious disease tests on urine"
+          fr: "Analyses de maladies infectieuses dans les urines"
+        description:
+          en: "Urine tests that look for an infection, such as a urinary tract infection, chlamydia or gonorrhea."
+          fr: "Analyses d'urine qui recherchent une infection, comme une infection urinaire, la chlamydia ou la gonorrhée."
+        consentOptIn: true
+      - id: body-urine-drugs-coded
+        name: Drug levels and toxicology in urine
+        label:
+          en: "Drug levels and toxicology in urine"
+          fr: "Dosages de médicaments et toxicologie dans les urines"
+        description:
+          en: "Urine tests for medicines, alcohol or other substances, including drug screening."
+          fr: "Analyses d'urine qui recherchent des médicaments, de l'alcool ou d'autres substances, dépistages de drogues compris."
+        consentOptIn: true
   - id: body-csf
     name: Cerebrospinal fluid
     label:
@@ -565,8 +612,75 @@ children:
           en: "Cerebrospinal fluid results"
           fr: "Résultats du liquide céphalorachidien"
         description:
-          en: "Results of a cerebrospinal fluid test, which can include tests for infections."
-          fr: "Résultats d'une analyse du liquide céphalorachidien, pouvant inclure la recherche d'infections."
+          en: "Results of a cerebrospinal fluid test; results recorded earlier can include tests for infections."
+          fr: "Résultats d'une analyse du liquide céphalorachidien ; les résultats enregistrés auparavant peuvent inclure la recherche d'infections."
+      - id: body-csf-infection-coded
+        name: Infectious disease tests on cerebrospinal fluid
+        label:
+          en: "Infectious disease tests on cerebrospinal fluid"
+          fr: "Analyses de maladies infectieuses dans le liquide céphalorachidien"
+        description:
+          en: "Cerebrospinal fluid tests that look for an infection, such as a virus or bacteria."
+          fr: "Analyses du liquide céphalorachidien qui recherchent une infection, comme un virus ou une bactérie."
+        consentOptIn: true
+  # Stool: coded results only for now (site-agents#83); calprotectin and elastase items later. Every specimen has an
+  # infection stream beside its coded stream (consentOptIn), urine a drugs stream too (labResultThemes)
+  - id: body-stool
+    name: Stool
+    label:
+      en: "Stool"
+      fr: "Selles"
+    children:
+      - id: body-stool-coded
+        name: Stool test results
+        label:
+          en: "Stool test results"
+          fr: "Résultats d'analyses de selles"
+        description:
+          en: "Results of a stool test, such as markers of inflammation or digestion."
+          fr: "Résultats d'une analyse de selles, comme des marqueurs d'inflammation ou de digestion."
+      - id: body-stool-infection-coded
+        name: Infectious disease tests on stool
+        label:
+          en: "Infectious disease tests on stool"
+          fr: "Analyses de maladies infectieuses dans les selles"
+        description:
+          en: "Stool tests that look for an infection, such as bacteria, a virus or a parasite."
+          fr: "Analyses de selles qui recherchent une infection, comme une bactérie, un virus ou un parasite."
+        consentOptIn: true
+  # Specimens with no branch of their own (lavage, pleural, peritoneal or synovial fluid, tissue): coded results only
+  - id: body-other
+    name: Other samples
+    label:
+      en: "Other samples"
+      fr: "Autres prélèvements"
+    children:
+      - id: body-other-coded
+        name: Results on other samples
+        label:
+          en: "Results on other samples"
+          fr: "Résultats d'autres prélèvements"
+        description:
+          en: "Test results on other samples, such as fluid from the lungs, chest, abdomen or a joint, or a tissue sample."
+          fr: "Résultats d'analyses sur d'autres prélèvements, comme un liquide des poumons, de la plèvre, de l'abdomen ou d'une articulation, ou un prélèvement de tissu."
+      - id: body-other-infection-coded
+        name: Infectious disease tests on other samples
+        label:
+          en: "Infectious disease tests on other samples"
+          fr: "Analyses de maladies infectieuses sur d'autres prélèvements"
+        description:
+          en: "Tests that look for an infection in other samples, such as fluid from the lungs, chest, abdomen or a joint, or a tissue sample."
+          fr: "Analyses qui recherchent une infection dans d'autres prélèvements, comme un liquide des poumons, de la plèvre, de l'abdomen ou d'une articulation, ou un prélèvement de tissu."
+        consentOptIn: true
+      - id: body-other-drugs-coded
+        name: Drug levels and toxicology on other samples
+        label:
+          en: "Drug levels and toxicology on other samples"
+          fr: "Dosages de médicaments et toxicologie sur d'autres prélèvements"
+        description:
+          en: "Tests for medicines, alcohol or other substances on other samples, such as saliva or hair."
+          fr: "Analyses qui recherchent des médicaments, de l'alcool ou d'autres substances sur d'autres prélèvements, comme la salive ou les cheveux."
+        consentOptIn: true
   - id: body-semen
     name: Semen
     label:
@@ -589,4 +703,23 @@ children:
         name: Normal-form sperm morphology
       - id: body-semen-dna-fragmentation
         name: Sperm DNA fragmentation
+      - id: body-semen-count-total
+        name: Total sperm count
+      - id: body-semen-coded
+        name: Other semen results
+        label:
+          en: "Other semen results"
+          fr: "Autres résultats du sperme"
+        description:
+          en: "Semen analysis results that have no field of their own, such as detailed shape and movement measures."
+          fr: "Résultats d'analyses du sperme sans champ dédié, comme les mesures détaillées de forme et de mobilité."
+      - id: body-semen-infection-coded
+        name: Infectious disease tests on semen
+        label:
+          en: "Infectious disease tests on semen"
+          fr: "Analyses de maladies infectieuses dans le sperme"
+        description:
+          en: "Semen tests that look for an infection, such as bacteria or a virus."
+          fr: "Analyses du sperme qui recherchent une infection, comme une bactérie ou un virus."
+        consentOptIn: true
 

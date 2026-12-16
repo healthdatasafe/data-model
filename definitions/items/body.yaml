@@ -552,6 +552,40 @@ body-semen-tmc:
     profiles:
       us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
       ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+body-semen-count-total:
+  version: v1
+  label:
+    en: Total sperm count
+    fr: Nombre total de spermatozoïdes
+  description:
+    en: Total number of spermatozoa in one ejaculate.
+    fr: Nombre total de spermatozoïdes dans un éjaculat.
+  streamId: body-semen-count-total
+  eventType: count/mega
+  type: number
+  repeatable: any
+  # The WHO 2021 lower reference limit (39 × 10⁶ per ejaculate) is not asserted here: parked with the concentration's,
+  # pending direct verification against the manual (see body-semen-concentration).
+  referenceRange: null
+  references:
+    snomed: ["167804000"]
+    loinc: ["107184-4"]
+  devNotes: >-
+    Total sperm number per ejaculate (concentration × volume), a WHO core parameter, stored on `count/mega` (10⁶
+    spermatozoa) as labs print it (site-agents#83). Not the total motile count (`body-semen-tmc`). Stored only when the
+    report prints it, never computed from concentration and volume.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { system: http://loinc.org, code: 107184-4, display: "Spermatozoa [#] in Semen" }
+    value:
+      kind: quantity
+      units:
+        count/mega: "10*6"
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
 body-semen-morphology-normal:
   version: v1
   label:
@@ -6324,6 +6358,81 @@ body-blood-coded:
       us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
       ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
 
+body-blood-infection-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Infectious disease tests"
+    fr: "Analyses de maladies infectieuses"
+  description:
+    en: "Blood tests that look for an infection."
+    fr: "Analyses de sang qui recherchent une infection."
+  streamId: body-blood-infection-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-blood-coded, for a result that looks for a pathogen or an infection (nucleic acids, antigens, IgM,
+    antibodies that state an infection history): the theme `infection` of the pack table `labResultThemes`
+    (BLOOD-CHEMISTRY.md § Which coded stream). Its stream is `consentOptIn`.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-blood-immunity-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Immunity and vaccine response"
+    fr: "Immunité et réponse vaccinale"
+  description:
+    en: "Antibody levels that show protection after a vaccine or a past illness."
+    fr: "Taux d'anticorps qui montrent une protection après un vaccin ou une maladie passée."
+  streamId: body-blood-immunity-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-blood-coded, for an antibody to a vaccine antigen read as protection. A closed list: only a code the
+    pack table `labResultThemes` gives the theme `immunity` is written here; any other infection serology goes to
+    body-blood-infection-coded (BLOOD-CHEMISTRY.md § Which coded stream).
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-blood-drugs-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Drug levels and toxicology"
+    fr: "Dosages de médicaments et toxicologie"
+  description:
+    en: "Blood levels of medicines, and tests for alcohol or other substances."
+    fr: "Dosages sanguins de médicaments, et recherches d'alcool ou d'autres substances."
+  streamId: body-blood-drugs-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-blood-coded, for a therapeutic drug level or a toxicology result (the LOINC DRUG/TOX class): the theme
+    `drugs` of the pack table `labResultThemes` (BLOOD-CHEMISTRY.md § Which coded stream). Its stream is
+    `consentOptIn`.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
 # ── Urine chemistry ──────────────────────────────────────────────────────────
 # A spot (random) urine sample. Any timed collection (24-hour urine), as a rate or as a concentration, is another
 # observation with its own codes: it stays lab-result/coded-v1 on body-urine-coded.
@@ -6643,6 +6752,55 @@ body-urine-coded:
     profiles:
       us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
       ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-urine-infection-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Infectious disease tests on urine"
+    fr: "Analyses de maladies infectieuses dans les urines"
+  description:
+    en: "Urine tests that look for an infection."
+    fr: "Analyses d'urine qui recherchent une infection."
+  streamId: body-urine-infection-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-urine-coded, for a result of the theme `infection` of the pack table `labResultThemes` (it looks for a
+    pathogen or an infection). Its stream is `consentOptIn`.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-urine-drugs-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Drug levels and toxicology in urine"
+    fr: "Dosages de médicaments et toxicologie dans les urines"
+  description:
+    en: "Urine tests for medicines, alcohol or other substances."
+    fr: "Analyses d'urine qui recherchent des médicaments, de l'alcool ou d'autres substances."
+  streamId: body-urine-drugs-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-urine-coded, for a result of the theme `drugs` of the pack table `labResultThemes` (a drug level or a
+    toxicology result). Its stream is `consentOptIn`.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
 body-csf-coded:
   version: v1
   type: imported
@@ -6656,6 +6814,200 @@ body-csf-coded:
   eventType: lab-result/coded-v1
   repeatable: unlimited
   devNotes: As body-blood-coded, for a cerebrospinal fluid specimen.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-csf-infection-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Infectious disease tests on cerebrospinal fluid"
+    fr: "Analyses de maladies infectieuses dans le liquide céphalorachidien"
+  description:
+    en: "Cerebrospinal fluid tests that look for an infection."
+    fr: "Analyses du liquide céphalorachidien qui recherchent une infection."
+  streamId: body-csf-infection-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-csf-coded, for a result of the theme `infection` of the pack table `labResultThemes` (it looks for a
+    pathogen or an infection). Its stream is `consentOptIn`.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-semen-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Other semen results"
+    fr: "Autres résultats du sperme"
+  description:
+    en: "Semen analysis results that have no field of their own."
+    fr: "Résultats d'analyses du sperme qui n'ont pas de champ dédié."
+  streamId: body-semen-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-blood-coded, for a semen specimen: what the WHO core items do not cover (detailed morphology, motility
+    grades, kinematics, MAR test, round cells, leukocytes, viscosity, pH).
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-semen-infection-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Infectious disease tests on semen"
+    fr: "Analyses de maladies infectieuses dans le sperme"
+  description:
+    en: "Semen tests that look for an infection."
+    fr: "Analyses du sperme qui recherchent une infection."
+  streamId: body-semen-infection-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-semen-coded, for a result of the theme `infection` of the pack table `labResultThemes` (it looks for a
+    pathogen or an infection). Its stream is `consentOptIn`.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-stool-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Stool test results"
+    fr: "Résultats d'analyses de selles"
+  description:
+    en: "Results of a stool test."
+    fr: "Résultats d'une analyse de selles."
+  streamId: body-stool-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-blood-coded, for a stool specimen (calprotectin, elastase, occult blood; a pathogen test goes to
+    body-stool-infection-coded). A result in μg/g is
+    stored as printed (UCUM `ug/g`): no item and no eventType yet.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-stool-infection-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Infectious disease tests on stool"
+    fr: "Analyses de maladies infectieuses dans les selles"
+  description:
+    en: "Stool tests that look for an infection."
+    fr: "Analyses de selles qui recherchent une infection."
+  streamId: body-stool-infection-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-stool-coded, for a result of the theme `infection` of the pack table `labResultThemes` (it looks for a
+    pathogen or an infection). Its stream is `consentOptIn`.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-other-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Results on other samples"
+    fr: "Résultats d'autres prélèvements"
+  description:
+    en: "Test results on other samples."
+    fr: "Résultats d'analyses sur d'autres prélèvements."
+  streamId: body-other-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-blood-coded, for a specimen with no branch of its own (bronchoalveolar lavage, pleural, peritoneal or
+    synovial fluid, tissue, saliva, a swab): the LOINC System axis of the code carries the specimen. Never blood, urine,
+    cerebrospinal fluid, semen or stool, which have their stream.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-other-infection-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Infectious disease tests on other samples"
+    fr: "Analyses de maladies infectieuses sur d'autres prélèvements"
+  description:
+    en: "Tests that look for an infection in other samples."
+    fr: "Analyses qui recherchent une infection dans d'autres prélèvements."
+  streamId: body-other-infection-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-other-coded, for a result that looks for a pathogen or an infection (the theme `infection` of the pack
+    table `labResultThemes`). Its stream is `consentOptIn`.
+  fhir:
+    resourceType: Observation
+    category: laboratory
+    code: { from: concept, field: analyte }
+    value: { kind: lab-result }
+    profiles:
+      us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
+      ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
+
+body-other-drugs-coded:
+  version: v1
+  type: imported
+  label:
+    en: "Drug levels and toxicology on other samples"
+    fr: "Dosages de médicaments et toxicologie sur d'autres prélèvements"
+  description:
+    en: "Tests for medicines, alcohol or other substances on other samples."
+    fr: "Analyses qui recherchent des médicaments, de l'alcool ou d'autres substances sur d'autres prélèvements."
+  streamId: body-other-drugs-coded
+  eventType: lab-result/coded-v1
+  repeatable: unlimited
+  devNotes: >-
+    As body-other-coded, for a result of the theme `drugs` of the pack table `labResultThemes` (a drug level or a
+    toxicology result on saliva, hair, meconium, gastric fluid…). Its stream is `consentOptIn`.
   fhir:
     resourceType: Observation
     category: laboratory

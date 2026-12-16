@@ -1,0 +1,323 @@
+# Which coded stream a lab result with no item of its own goes to (4.91.0, site-agents#79 and #81;
+# documentation/BLOOD-CHEMISTRY.md § Which coded stream, documentation/LAB-CODES.md).
+#
+# A result on `lab-result/coded-v1` is written to the coded stream of its specimen (`body-blood-coded`, …). Three
+# themes are consent units of their own, so a person can share her routine results without her infection tests or her
+# drug levels:
+#   infection : a test that looks for a pathogen or an infection (nucleic acids, antigens, IgM, and the antibodies
+#               that state an infection history: anti-HBc, HIV, HCV, syphilis, CMV / EBV / HSV / toxoplasma IgG, IGRA)
+#   immunity  : an antibody to a vaccine antigen, read as protection. CLOSED: only a code listed here is ever written
+#               to an immunity stream; any other infection serology is `infection`.
+#   drugs     : a therapeutic drug level or a toxicology result (the LOINC DRUG/TOX class, except the trace elements
+#               an item owns)
+# `streams` gives, for each specimen's coded stream (the residual one), the stream of each theme beside it (a sibling:
+# a grant on one never reaches the other). Every specimen has an infection stream; blood, urine and other samples
+# have a drugs stream; blood alone has an immunity stream. The stream of a result is
+# `streams[<its specimen's coded stream>][<its theme>]`, else its specimen's coded stream
+# (src/labResultThemes.js `codedStreamFor` answers for the codes listed here).
+#
+# `codes` is the part every writer shares: one theme per LOINC code, permanent. A code is added only after the check
+# of BLOOD-CHEMISTRY.md § Codes (loinc-db: ACTIVE, not replaced, component, property and system read), with its row
+# in LAB-CODES.md. A code is listed `immunity` only with a blood system (an immunity code on another specimen would
+# fall to the plain residual stream, where the class rule alone says infection). Listing a code as `immunity` moves
+# its new results from an unticked row to a ticked one: it is reviewed as a consent change.
+# What the table does not list (the rule is the model's too, BLOOD-CHEMISTRY.md § Which coded stream):
+#   - a LOINC code that is not in `codes`: class MICRO, ABXBACT, PANEL.MICRO or PANEL.ABXBACT → infection; class
+#     DRUG/TOX, PANEL.DRUG/TOX or DRUGDOSE → drugs. Any other class: infection when the code's component names an
+#     infectious agent (LOINC files a few such tests elsewhere: an HIV-1 viral load 115802-1 is class MOLPATH), else
+#     no theme. Never immunity. The writer reports the code so that the table gains it.
+#   - a result with no LOINC code: the theme the definitions above give it (infection or drugs), never immunity.
+#   - several LOINC codings on one analyte: the theme of any of them; codings of two different themes are refused.
+#   - a code an item owns: its results go to the item, and its interim (a unit the item lacks) stays on the
+#     specimen's residual stream, never on a theme stream.
+#   - a writer whose access does not reach the theme stream keeps the result aside and reports it; it never falls
+#     back to the residual stream.
+# `closed`: an event on a stream of a closed theme must carry a LOINC code listed under that theme; an event on any
+# other coded stream must not carry a code the table sends elsewhere.
+# Never here: a code an item owns, and any germline or constitutional genetic result (factor V Leiden, HFE, CFTR, HLA
+# typing…), which belongs to no coded lab stream (GENETICS.md).
+# Append-only, held by definitions/labResultThemes.lock.json (`npm run labthemes:lock`): a code never changes theme; a
+# theme or a stream is never renamed or removed. So a listed code can never become an item (the loader refuses a code
+# an item owns, the lock refuses its removal): an item for a listed analyte is a deliberate lock change with a move of
+# events, never an addition. Not permanent: the stream a (residual stream, code) pair gives
+# changes the day a theme stream is added beside that residual stream.
+# hds-lib `checkLabResultCoded` and the hds-fhir-js importer are to hold writers to the table (their releases after
+# 4.91.0).
+# The comments are LOINC long common names (LOINC 2.83), for the reviewer; they are not published.
+
+system: http://loinc.org
+
+themes:
+  infection: { closed: false }
+  immunity: { closed: true }
+  drugs: { closed: false }
+
+streams:
+  body-blood-coded:
+    infection: body-blood-infection-coded
+    immunity: body-blood-immunity-coded
+    drugs: body-blood-drugs-coded
+  body-urine-coded:
+    infection: body-urine-infection-coded
+    drugs: body-urine-drugs-coded
+  body-csf-coded:
+    infection: body-csf-infection-coded
+  body-semen-coded:
+    infection: body-semen-infection-coded
+  body-stool-coded:
+    infection: body-stool-infection-coded
+  body-other-coded:
+    infection: body-other-infection-coded
+    drugs: body-other-drugs-coded
+
+codes:
+  # infection: Viral loads and quantitative PCR
+  "20447-9": infection # HIV 1 RNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "29541-0": infection # HIV 1 RNA [Log #/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "62469-2": infection # HIV 1 RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "42595-9": infection # Hepatitis B virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "48398-2": infection # Hepatitis B virus DNA [log units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "29615-2": infection # Hepatitis B virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "11011-4": infection # Hepatitis C virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "38180-6": infection # Hepatitis C virus RNA [log units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "72493-0": infection # Cytomegalovirus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "72494-8": infection # Cytomegalovirus DNA [log units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "30247-1": infection # Cytomegalovirus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "100675-8": infection # Cytomegalovirus DNA [Units/volume] (viral load) in Blood by NAA with probe detection
+  "100676-6": infection # Cytomegalovirus DNA [log units/volume] (viral load) in Blood by NAA with probe detection
+  "29604-6": infection # Cytomegalovirus DNA [#/volume] (viral load) in Blood by NAA with probe detection
+  "36923-1": infection # Epstein Barr virus DNA [#/volume] (viral load) in Blood by NAA with probe detection
+  "93840-7": infection # Epstein Barr virus DNA [Units/volume] (viral load) in Blood by NAA with probe detection
+  "93841-5": infection # Epstein Barr virus DNA [log units/volume] (viral load) in Blood by NAA with probe detection
+  "47982-4": infection # Epstein Barr virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "43730-1": infection # Epstein Barr virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "41479-7": infection # BK virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "32284-2": infection # BK virus DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "44805-0": infection # BK virus DNA [Log #/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "49345-2": infection # BK virus DNA [#/volume] (viral load) in Blood by NAA with probe detection
+  "49334-6": infection # Adenovirus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "49341-1": infection # Adenovirus DNA [#/volume] (viral load) in Blood by NAA with probe detection
+  "49392-4": infection # Herpes virus 6 DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "49391-6": infection # Herpes virus 6 DNA [#/volume] (viral load) in Blood by NAA with probe detection
+  "47003-9": infection # Varicella zoster virus DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "49434-4": infection # Parvovirus B19 DNA [#/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "74420-1": infection # Parvovirus B19 DNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  "69961-1": infection # Hepatitis E virus RNA [Units/volume] (viral load) in Serum or Plasma by NAA with probe detection
+  # infection: Qualitative PCR
+  "25835-0": infection # HIV 1 RNA [Presence] in Serum or Plasma by NAA with probe detection
+  "29610-3": infection # Hepatitis B virus DNA [Presence] in Serum or Plasma by NAA with probe detection
+  "11259-9": infection # Hepatitis C virus RNA [Presence] in Serum or Plasma by NAA with probe detection
+  "30246-3": infection # Cytomegalovirus DNA [Presence] in Serum or Plasma by NAA with probe detection
+  "4996-5": infection # Cytomegalovirus DNA [Presence] in Blood by NAA with probe detection
+  "107925-0": infection # Epstein Barr virus DNA [Presence] in Serum or Plasma by NAA with probe detection
+  "5002-1": infection # Epstein Barr virus DNA [Presence] in Blood by NAA with probe detection
+  "32362-6": infection # BK virus DNA [Presence] in Serum or Plasma by NAA with probe detection
+  "108108-2": infection # BK virus DNA [Presence] in Blood by NAA with probe detection
+  "21055-9": infection # Adenovirus DNA [Presence] in Serum or Plasma by NAA with probe detection
+  "86511-3": infection # Adenovirus DNA [Presence] in Blood by NAA with probe detection
+  "107346-9": infection # Herpes virus 6 DNA [Presence] in Serum or Plasma by NAA with probe detection
+  "33941-6": infection # Herpes virus 6 DNA [Presence] in Blood by NAA with probe detection
+  "44518-9": infection # Herpes simplex virus DNA [Presence] in Serum or Plasma by NAA with probe detection
+  "34451-5": infection # Herpes simplex virus DNA [Presence] in Blood by NAA with probe detection
+  "16953-2": infection # Herpes simplex virus 1 DNA [Presence] in Serum or Plasma by NAA with probe detection
+  "16959-9": infection # Herpes simplex virus 2 DNA [Presence] in Serum or Plasma by NAA with probe detection
+  "8049-9": infection # Varicella zoster virus DNA [Presence] in Serum by NAA with probe detection
+  "29248-2": infection # Varicella zoster virus DNA [Presence] in Blood by NAA with probe detection
+  "9572-9": infection # Parvovirus B19 DNA [Presence] in Serum by NAA with probe detection
+  "50348-2": infection # Parvovirus B19 DNA [Presence] in Blood by NAA with probe detection
+  "90460-7": infection # Hepatitis E virus RNA [Presence] in Serum or Plasma by NAA with probe detection
+  # infection: Infection serology
+  "5195-3": infection # Hepatitis B virus surface Ag [Presence] in Serum
+  "5196-1": infection # Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay
+  "63557-3": infection # Hepatitis B virus surface Ag [Units/volume] in Serum or Plasma by Immunoassay
+  "16933-4": infection # Hepatitis B virus core Ab [Presence] in Serum
+  "13952-7": infection # Hepatitis B virus core Ab [Presence] in Serum or Plasma by Immunoassay
+  "31204-1": infection # Hepatitis B virus core IgM Ab [Presence] in Serum
+  "24113-3": infection # Hepatitis B virus core IgM Ab [Presence] in Serum or Plasma by Immunoassay
+  "13954-3": infection # Hepatitis B virus e Ag [Presence] in Serum or Plasma by Immunoassay
+  "13953-5": infection # Hepatitis B virus e Ab [Presence] in Serum or Plasma by Immunoassay
+  "16128-1": infection # Hepatitis C virus Ab [Presence] in Serum
+  "13955-0": infection # Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay
+  "56888-1": infection # HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay
+  "58900-2": infection # HIV 1+2 Ab+HIV1 p24 Ag [Units/volume] in Serum or Plasma by Immunoassay
+  "18396-2": infection # HIV 1 p24 Ag [Presence] in Serum or Plasma by Immunoassay
+  "24110-9": infection # Treponema pallidum Ab [Presence] in Serum by Immunoassay
+  "47236-5": infection # Treponema pallidum IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay
+  "8041-6": infection # Treponema pallidum Ab [Presence] in Serum by Hemagglutination
+  "26009-1": infection # Treponema pallidum Ab [Titer] in Serum by Hemagglutination
+  "24312-1": infection # Treponema pallidum Ab [Presence] in Serum by Agglutination
+  "71793-4": infection # Treponema pallidum Ab [Titer] in Serum or Plasma by Agglutination
+  "20507-0": infection # Reagin Ab [Presence] in Serum by RPR
+  "31147-2": infection # Reagin Ab [Titer] in Serum by RPR
+  "5292-8": infection # Reagin Ab [Presence] in Serum by VDRL
+  "50690-7": infection # Reagin Ab [Titer] in Serum by VDRL
+  "13949-3": infection # Cytomegalovirus IgG Ab [Presence] in Serum or Plasma by Immunoassay
+  "5124-3": infection # Cytomegalovirus IgG Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "24119-0": infection # Cytomegalovirus IgM Ab [Presence] in Serum or Plasma by Immunoassay
+  "5126-8": infection # Cytomegalovirus IgM Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "24114-1": infection # Epstein Barr virus capsid IgG Ab [Presence] in Serum by Immunoassay
+  "5157-3": infection # Epstein Barr virus capsid IgG Ab [Units/volume] in Serum by Immunoassay
+  "24115-8": infection # Epstein Barr virus capsid IgM Ab [Presence] in Serum by Immunoassay
+  "5159-9": infection # Epstein Barr virus capsid IgM Ab [Units/volume] in Serum by Immunoassay
+  "5156-5": infection # Epstein Barr virus nuclear IgG Ab [Presence] in Serum by Immunoassay
+  "27948-9": infection # Herpes simplex virus 1+2 IgG Ab [Units/volume] in Serum by Immunoassay
+  "17850-9": infection # Herpes simplex virus 1 IgG Ab [Presence] in Serum
+  "17851-7": infection # Herpes simplex virus 2 IgG Ab [Presence] in Serum
+  "40677-7": infection # Toxoplasma gondii IgG Ab [Presence] in Serum by Immunoassay
+  "8039-0": infection # Toxoplasma gondii IgG Ab [Units/volume] in Serum
+  "25542-2": infection # Toxoplasma gondii IgM Ab [Presence] in Serum
+  "8040-8": infection # Toxoplasma gondii IgM Ab [Units/volume] in Serum
+  "21597-0": infection # Varicella zoster virus IgM Ab [Presence] in Serum
+  "13950-1": infection # Hepatitis A virus IgM Ab [Presence] in Serum or Plasma by Immunoassay
+  "14211-7": infection # Hepatitis E virus IgG Ab [Presence] in Serum
+  "14212-5": infection # Hepatitis E virus IgM Ab [Presence] in Serum
+  "22128-3": infection # Borrelia burgdorferi IgG Ab [Presence] in Serum
+  "22135-8": infection # Borrelia burgdorferi IgM Ab [Presence] in Serum
+  "21503-8": infection # Measles virus IgM Ab [Presence] in Serum
+  "24116-6": infection # Rubella virus IgM Ab [Presence] in Serum or Plasma by Immunoassay
+  "22418-8": infection # Mumps virus IgM Ab [Presence] in Serum
+  "94505-5": infection # SARS-CoV-2 (COVID-19) IgG Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "94769-7": infection # SARS-CoV-2 (COVID-19) Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "71773-6": infection # Mycobacterium tuberculosis stimulated gamma interferon [Interpretation] in Blood Qualitative
+  "64084-7": infection # Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ T-cells [Units/volume] corrected for background in Blood
+  "88517-8": infection # Mycobacterium tuberculosis stimulated gamma interferon release by CD4+ and CD8+ T-cells [Units/volume] corrected for background in Blood
+  "71774-4": infection # Mitogen stimulated gamma interferon [Units/volume] corrected for background in Blood
+  # infection: Antigens and other markers of infection
+  "44357-2": infection # Galactomannan Ag [Units/volume] in Serum or Plasma by Immunoassay
+  "44099-0": infection # Galactomannan Ag [Presence] in Serum or Plasma by Immunoassay
+  "27440-7": infection # Candida sp Ag [Units/volume] in Serum or Plasma by Immunoassay
+  "16539-9": infection # Candida sp Ag [Presence] in Serum
+  "26636-1": infection # Candida sp Ab [Presence] in Serum
+  "42176-8": infection # 1,3 beta glucan [Mass/volume] in Serum
+  "31790-9": infection # Cryptococcus sp Ag [Presence] in Serum
+  "40768-4": infection # Cryptococcus sp Ag [Titer] in Serum
+  # immunity: Vaccine serologies
+  "5193-8": immunity # Hepatitis B virus surface Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "16935-9": immunity # Hepatitis B virus surface Ab [Units/volume] in Serum
+  "10900-9": immunity # Hepatitis B virus surface Ab [Presence] in Serum by Immunoassay
+  "22322-2": immunity # Hepatitis B virus surface Ab [Presence] in Serum
+  "53935-3": immunity # Clostridium tetani toxoid IgG Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "48654-8": immunity # Corynebacterium diphtheriae toxin IgG Ab [Units/volume] in Serum by Immunoassay
+  "13227-4": immunity # Corynebacterium diphtheriae IgG Ab [Units/volume] in Serum
+  "11257-3": immunity # Haemophilus influenzae B IgG Ab [Mass/volume] in Serum by Immunoassay
+  "11256-5": immunity # Haemophilus influenzae B IgG Ab [Mass/volume] in Serum
+  "5244-9": immunity # Measles virus IgG Ab [Units/volume] in Serum by Immunoassay
+  "7962-4": immunity # Measles virus IgG Ab [Units/volume] in Serum
+  "35275-7": immunity # Measles virus IgG Ab [Presence] in Serum by Immunoassay
+  "20479-2": immunity # Measles virus IgG Ab [Presence] in Serum
+  "25418-5": immunity # Mumps virus IgG Ab [Units/volume] in Serum by Immunoassay
+  "6476-6": immunity # Mumps virus IgG Ab [Presence] in Serum by Immunoassay
+  "22415-4": immunity # Mumps virus IgG Ab [Presence] in Serum
+  "8014-3": immunity # Rubella virus IgG Ab [Units/volume] in Serum
+  "5334-8": immunity # Rubella virus IgG Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "25514-1": immunity # Rubella virus IgG Ab [Presence] in Serum
+  "5403-1": immunity # Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay
+  "8047-3": immunity # Varicella zoster virus IgG Ab [Units/volume] in Serum
+  "15410-4": immunity # Varicella zoster virus IgG Ab [Presence] in Serum by Immunoassay
+  "19162-7": immunity # Varicella zoster virus IgG Ab [Presence] in Serum
+  "13951-9": immunity # Hepatitis A virus Ab [Presence] in Serum by Immunoassay
+  "20575-7": immunity # Hepatitis A virus Ab [Presence] in Serum
+  "32018-4": immunity # Hepatitis A virus IgG Ab [Presence] in Serum
+  "40724-7": immunity # Hepatitis A virus IgG Ab [Presence] in Serum by Immunoassay
+  "5179-7": immunity # Hepatitis A virus IgG Ab [Units/volume] in Serum by Immunoassay
+  "5281-1": immunity # Polio virus 1 neutralizing antibody [Titer] in Serum by Neutralization test
+  "5283-7": immunity # Polio virus 2 neutralizing antibody [Titer] in Serum by Neutralization test
+  "5285-2": immunity # Polio virus 3 neutralizing antibody [Titer] in Serum by Neutralization test
+  "22446-9": immunity # Polio virus 1 Ab [Titer] in Serum
+  "22448-5": immunity # Polio virus 2 Ab [Titer] in Serum
+  "22450-1": immunity # Polio virus 3 Ab [Titer] in Serum
+  "99597-7": immunity # SARS-CoV-2 (COVID-19) S protein IgG Ab [Presence] in Serum or Plasma by Immunoassay
+  "98734-7": immunity # SARS-CoV-2 (COVID-19) S protein RBD neutralizing antibody [Units/volume] in Serum or Plasma by Immunoassay
+  "43236-9": immunity # Streptococcus pneumoniae IgG Ab [Mass/volume] in Serum by Immunoassay
+  "46205-1": immunity # Streptococcus pneumoniae IgG Ab [Mass/volume] in Serum
+  "8031-7": immunity # Streptococcus pneumoniae IgG Ab [Units/volume] in Serum
+  # immunity: Pneumococcal serotype IgG
+  "85954-6": immunity # Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum
+  "86039-5": immunity # Streptococcus pneumoniae Danish serotype 2 IgG Ab [Mass/volume] in Serum
+  "86080-9": immunity # Streptococcus pneumoniae Danish serotype 3 IgG Ab [Mass/volume] in Serum
+  "86107-0": immunity # Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum
+  "86130-2": immunity # Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum
+  "86136-9": immunity # Streptococcus pneumoniae Danish serotype 6A IgG Ab [Mass/volume] in Serum
+  "27118-9": immunity # Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum
+  "25296-5": immunity # Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum
+  "86147-6": immunity # Streptococcus pneumoniae Danish serotype 8 IgG Ab [Mass/volume] in Serum
+  "86169-0": immunity # Streptococcus pneumoniae Danish serotype 9N IgG Ab [Mass/volume] in Serum
+  "30153-1": immunity # Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum
+  "86098-1": immunity # Streptococcus pneumoniae Danish serotype 10A IgG Ab [Mass/volume] in Serum
+  "86122-9": immunity # Streptococcus pneumoniae Danish serotype 11A IgG Ab [Mass/volume] in Serum
+  "85977-7": immunity # Streptococcus pneumoniae Danish serotype 12F IgG Ab [Mass/volume] in Serum
+  "85991-8": immunity # Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum
+  "40973-0": immunity # Streptococcus pneumoniae Danish serotype 15B IgG Ab [Mass/volume] in Serum
+  "86009-8": immunity # Streptococcus pneumoniae Danish serotype 17F IgG Ab [Mass/volume] in Serum
+  "27395-3": immunity # Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum
+  "40974-8": immunity # Streptococcus pneumoniae Danish serotype 19A IgG Ab [Mass/volume] in Serum
+  "86024-7": immunity # Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum
+  "86045-2": immunity # Streptococcus pneumoniae Danish serotype 20A IgG Ab [Mass/volume] in Serum
+  "86052-8": immunity # Streptococcus pneumoniae Danish serotype 22F IgG Ab [Mass/volume] in Serum
+  "86064-3": immunity # Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum
+  "40969-8": immunity # Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum
+  # drugs: Therapeutic drug levels
+  "11253-2": drugs # Tacrolimus [Mass/volume] in Blood
+  "77348-1": drugs # Tacrolimus [Mass/volume] in Blood --trough
+  "3520-4": drugs # cycloSPORINE [Mass/volume] in Blood
+  "53828-0": drugs # cycloSPORINE [Mass/volume] in Blood --trough
+  "32997-9": drugs # cycloSPORINE [Mass/volume] in Blood --2 hours post dose
+  "29247-4": drugs # Sirolimus [Mass/volume] in Blood
+  "50544-6": drugs # Everolimus [Mass/volume] in Blood
+  "23905-3": drugs # Mycophenolate [Mass/volume] in Serum or Plasma
+  "14836-1": drugs # Methotrexate [Moles/volume] in Serum or Plasma
+  "3793-7": drugs # Methotrexate [Mass/volume] in Serum or Plasma
+  "15363-5": drugs # Busulfan [Mass/volume] in Serum or Plasma
+  "20578-1": drugs # Vancomycin [Mass/volume] in Serum or Plasma
+  "4092-3": drugs # Vancomycin [Mass/volume] in Serum or Plasma --trough
+  "4090-7": drugs # Vancomycin [Mass/volume] in Serum or Plasma --peak
+  "35668-3": drugs # Gentamicin [Mass/volume] in Serum or Plasma
+  "3665-7": drugs # Gentamicin [Mass/volume] in Serum or Plasma --trough
+  "3663-2": drugs # Gentamicin [Mass/volume] in Serum or Plasma --peak
+  "35669-1": drugs # Amikacin [Mass/volume] in Serum or Plasma
+  "3321-7": drugs # Amikacin [Mass/volume] in Serum or Plasma --trough
+  "3319-1": drugs # Amikacin [Mass/volume] in Serum or Plasma --peak
+  "35670-9": drugs # Tobramycin [Mass/volume] in Serum or Plasma
+  "4059-2": drugs # Tobramycin [Mass/volume] in Serum or Plasma --trough
+  "4057-6": drugs # Tobramycin [Mass/volume] in Serum or Plasma --peak
+  "4043-6": drugs # Teicoplanin [Mass/volume] in Serum or Plasma
+  "34379-8": drugs # Teicoplanin [Mass/volume] in Serum or Plasma --trough
+  "38370-3": drugs # Voriconazole [Mass/volume] in Serum or Plasma
+  "73676-9": drugs # Voriconazole [Mass/volume] in Serum or Plasma --trough
+  "53731-6": drugs # Posaconazole [Mass/volume] in Serum or Plasma
+  "10989-2": drugs # Itraconazole [Mass/volume] in Serum or Plasma
+  "18337-6": drugs # Hydroxyitraconazole [Mass/volume] in Serum or Plasma
+  "10987-6": drugs # Fluconazole [Mass/volume] in Serum or Plasma
+  "106687-7": drugs # Isavuconazole [Mass/volume] in Serum or Plasma
+  "4086-5": drugs # Valproate [Mass/volume] in Serum or Plasma
+  "14946-8": drugs # Valproate [Moles/volume] in Serum or Plasma
+  "30471-7": drugs # levETIRAcetam [Mass/volume] in Serum or Plasma
+  "48347-9": drugs # levETIRAcetam [Moles/volume] in Serum or Plasma
+  "6948-4": drugs # lamoTRIgine [Mass/volume] in Serum or Plasma
+  "25458-1": drugs # lamoTRIgine [Moles/volume] in Serum or Plasma
+  "3432-2": drugs # carBAMazepine [Mass/volume] in Serum or Plasma
+  "14639-9": drugs # carBAMazepine [Moles/volume] in Serum or Plasma
+  "3968-5": drugs # Phenytoin [Mass/volume] in Serum or Plasma
+  "14877-5": drugs # Phenytoin [Moles/volume] in Serum or Plasma
+  "3948-7": drugs # PHENobarbital [Mass/volume] in Serum or Plasma
+  "14874-2": drugs # PHENobarbital [Moles/volume] in Serum or Plasma
+  "59297-2": drugs # Lacosamide [Mass/volume] in Serum or Plasma
+  "14334-7": drugs # Lithium [Moles/volume] in Serum or Plasma
+  "10535-3": drugs # Digoxin [Mass/volume] in Serum or Plasma
+  "14698-5": drugs # Digoxin [Moles/volume] in Serum or Plasma
+  "4049-3": drugs # Theophylline [Mass/volume] in Serum or Plasma
+  "3330-8": drugs # Amiodarone [Mass/volume] in Serum or Plasma
+  "57844-3": drugs # Imatinib mesylate [Mass/volume] in Serum or Plasma
+  # drugs: Toxicology
+  "5643-2": drugs # Ethanol [Mass/volume] in Serum or Plasma
+  "5640-8": drugs # Ethanol [Mass/volume] in Blood
+  "14719-9": drugs # Ethanol [Moles/volume] in Serum or Plasma
+  "15120-9": drugs # Ethanol [Moles/volume] in Blood
+  "3298-7": drugs # Acetaminophen [Mass/volume] in Serum or Plasma
+  "14581-3": drugs # Acetaminophen [Moles/volume] in Serum or Plasma
+  "4024-6": drugs # Salicylates [Mass/volume] in Serum or Plasma
+  "14909-6": drugs # Salicylates [Moles/volume] in Serum or Plasma
+  "77307-7": drugs # Lead [Mass/volume] in Venous blood
+  "10368-9": drugs # Lead [Mass/volume] in Capillary blood
+  "14807-2": drugs # Lead [Moles/volume] in Blood
+  "10365-5": drugs # Cotinine [Mass/volume] in Serum or Plasma
