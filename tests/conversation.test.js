@@ -536,8 +536,8 @@ describe('[CNV] conversation', () => {
       assert.deepStrictEqual({ ...strip(pv.status), enum: pv.status.enum.slice(0, -1) }, strip(rd.status), 'proposed-value.status = reader-v1 reading.status + ask');
       assert.deepStrictEqual(pv.status.enum, [...rd.status.enum, 'ask']);
       // reason is reader-v1's plus not-read, proposal's content may be null (4.36.0); plus marked-unsure (4.77.0) and
-      // stamp-differs (4.78.0)
-      assert.deepStrictEqual(pv.reason.enum, [...rd.reason.enum, 'not-read', 'marked-unsure', 'stamp-differs']);
+      // stamp-differs (4.78.0); plus not-visible (4.92.0)
+      assert.deepStrictEqual(pv.reason.enum, [...rd.reason.enum, 'not-read', 'marked-unsure', 'stamp-differs', 'not-visible']);
       const nonNull = strip(pv.proposal);
       assert.deepStrictEqual(nonNull.properties.content.type, ['number', 'object', 'string', 'null']);
       nonNull.properties.content.type.pop();
@@ -1506,6 +1506,86 @@ describe('[CNV] conversation', () => {
       ]) assert.ok(conv.includes(s), s);
       const mc = fs.readFileSync(path.join(__dirname, '../documentation/MENSTRUAL-CYCLE.md'), 'utf-8').replace(/\s+/g, ' ');
       assert.ok(mc.includes('`frequency` qualifies one observation, so it stays an annotation'), 'the frequency is an annotation of the observation');
+    });
+  });
+
+  describe('[CNV-C92] a box outside the picture, reason not-visible (4.92.0)', () => {
+    const NOT_VISIBLE = { kind: 'proposed-value', about: GRID, candidateId: 'g-nv-2-35', printed: { label: '35' }, grid: { row: 2, column: 35 }, anchor: BOX, status: 'unmapped', reason: 'not-visible', extraction: EXTRACTION };
+    for (const [flavour, make] of FLAVOURS) {
+      it(`[CNV-C92-1] ${flavour}: no printed value, no proposal; the anchor may have no bbox`, () => {
+        const validate = make().compile(eventTypesById(TYPE));
+        const ok = (c) => assert.ok(validate(c), JSON.stringify(validate.errors));
+        ok(NOT_VISIBLE);
+        ok({ ...NOT_VISIBLE, anchor: { eventId: BOX.eventId, attachmentId: BOX.attachmentId, page: BOX.page } });
+        assert.ok(!validate({ ...NOT_VISIBLE, reason: 'not-seen' }), 'a closed reason');
+        assert.ok(!validate({ ...NOT_VISIBLE, replaces: 'g-nr-2-35' }), 'no replaces: a re-read supersedes, it does not replace');
+      });
+      it(`[CNV-C92-3] ${flavour}: the schema holds it to its shape, and changes nothing for any other reason`, () => {
+        const validate = make().compile(eventTypesById(TYPE));
+        const PROPOSAL = { itemKey: 'fertility-cycles-chart-stamp', type: 'fertility/chart-stamp-v1', content: { method: 'creighton', stamp: 'green' } };
+        const { grid, anchor, ...noBox } = NOT_VISIBLE;
+        for (const [bad, why] of [
+          [{ ...NOT_VISIBLE, proposal: PROPOSAL }, 'with a proposal'],
+          [{ ...NOT_VISIBLE, printed: { label: '35', value: 'G' } }, 'with printed.value'],
+          [{ ...NOT_VISIBLE, printed: { label: '35', unit: 'x' } }, 'printed.label only'],
+          [{ ...NOT_VISIBLE, status: 'clear' }, 'status clear'],
+          [{ ...NOT_VISIBLE, status: 'check' }, 'status check'],
+          [{ ...NOT_VISIBLE, status: 'kept-aside' }, 'status kept-aside'],
+          [{ ...NOT_VISIBLE, requestKey: 'k' }, 'with requestKey'],
+          [{ ...NOT_VISIBLE, mismatch: { printedDate: { dayOfMonth: 3, month: 4 }, day: '2026-04-04' } }, 'with mismatch'],
+          [{ ...NOT_VISIBLE, askOneByOne: true }, 'with askOneByOne'],
+          [{ ...NOT_VISIBLE, column: { index: 2 } }, 'with column'],
+          [{ ...noBox, anchor }, 'without grid'],
+          [{ ...noBox, grid }, 'without anchor']
+        ]) assert.ok(!validate(bad), why);
+        const ok = (c) => assert.ok(validate(c), JSON.stringify(validate.errors));
+        ok({ ...NOT_VISIBLE, reason: 'not-read' });
+        ok({ ...NOT_VISIBLE, reason: 'not-read', printed: { label: '35', value: '10KL' }, mismatch: { printedDate: { dayOfMonth: 3, month: 4 }, day: '2026-04-04' } });
+        ok({ ...NOT_VISIBLE, status: 'kept-aside', reason: 'no-item', printed: { label: '35', value: 'G' }, requestKey: 'k', askOneByOne: true });
+        const checked = { ...NOT_VISIBLE, status: 'check', printed: { label: '35', value: 'G' }, proposal: PROPOSAL };
+        delete checked.reason;
+        ok(checked);
+        assert.ok(!validate({ ...NOT_VISIBLE, reason: 'no-item' }), 'any other reason still needs printed.value');
+      });
+    }
+    it('[CNV-C92-4] the schema: the first anyOf branch names every reason but not-visible', () => {
+      const pv = eventTypesById(TYPE).oneOf.find((b) => b.properties.kind.enum[0] === 'proposed-value');
+      assert.deepStrictEqual(pv.anyOf[0].properties.reason.enum, pv.properties.reason.enum.filter((r) => r !== 'not-visible'));
+      assert.deepStrictEqual(pv.anyOf[1].properties.reason.enum, ['not-read']);
+      assert.deepStrictEqual(pv.anyOf[2].properties.reason.enum, ['not-visible']);
+      assert.deepStrictEqual(pv.anyOf[2].properties.status.enum, ['unmapped']);
+      assert.deepStrictEqual(Object.keys(pv.anyOf[2].properties).filter((k) => !pv.properties[k]), [], 'names only fields of a proposed value');
+    });
+    it('[CNV-C92-2] the rules: unmapped only, never confirmable, in no count, shown as not visible', () => {
+      const conv = fs.readFileSync(path.join(__dirname, '../documentation/CONVERSATION.md'), 'utf-8').replace(/\s+/g, ' ');
+      for (const s of ['`not-visible` (4.92.0, with status `unmapped` only', 'no `printed.value`, no `proposal`, no `requestKey`, no `mismatch`',
+        'never with another value of the same `grid`',
+        'lies outside the picture, wholly or in part (past its edge, or in the blank around a turned photo), and nothing is seen in the part the picture shows, if any.',
+        'A row the contact read is a row with at least one value or `not-read`: a blank row cut at the edge yields no `not-visible`.',
+        'a box cut by the picture\'s edge with something seen in it, if only a stamp or a written date, is never `not-visible`: what is read of it is proposed, and it carries a `not-read` (its other part may bear writing), also when only its date or its stamp is seen.',
+        'with only its date or its stamp, is none of them (a box cut by the picture\'s edge apart, 4.92.0, below).',
+        'no `mismatch`, and nothing else (the schema holds it to that)',
+        'The same holds when row n − 1 has `not-visible` boxes after its last value (4.92.0): row n\'s pre-filled day may be early.',
+        'The picture is her attachment as displayed (the frame of `bbox`), never a copy the contact straightened or cropped.',
+        'or when the clipped box has no width or no height',
+        'It is never confirmable: never `confirm`, `correct`, `request-item` or `duplicate`; a `skip` settles it, as for a `not-read`.',
+        'stays after `done` until she answers it, as a `not-read` (R10)', 'It is in none of `task-status.counts`, and no day is set from it.',
+        'The `proposed-values` alert\'s `count` includes it',
+        'A `not-visible` is no value and no box of its row in any rule of this section',
+        'hds-lib 2.135.0 or later, hds-forms-js 0.96.0 or later, hds-reader-ui 0.28.0 or later and hds-feminine-cycle-ui 0.27.0 or later',
+        'its boxes outside the picture are then `not-visible` (4.92.0, below); else it sends `grid-not-located`',
+        'whose every box\'s row and column the contact is still sure of is read, its boxes outside the picture `not-visible`',
+        '`value` (absent only with reason `not-read`, 4.36.0, or `not-visible`, 4.92.0)',
+        'or, with `not-visible` (4.92.0), nothing could be seen there',
+        '| `proposed-value` on a document with a `which-row-date` question, `not-read` and `not-visible` (4.92.0) apart |',
+        '| `proposed-value` with reason `not-visible` (4.92.0) | have `status: unmapped`, carry `grid` and `anchor`',
+        // the answers table, R5, R8, R10
+        '`request-item` (a kept-aside or unmapped one, never `not-read` or `not-visible`), `duplicate`; a `not-visible` (4.92.0): `skip` only |',
+        'A `not-visible` box (4.92.0) has the record of that box\'s `not-read`, the box, and its `reason` is part of what its `candidateId` derives from',
+        '| `reason` | a generic "not saved" (`not-read` before 4.36.0, `not-visible` before 4.92.0);',
+        'and so does an `ask` without `proposal` (4.77.0), and a `not-visible` one (4.92.0);']) {
+        assert.ok(conv.includes(s), s);
+      }
     });
   });
 });
