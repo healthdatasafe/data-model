@@ -20,15 +20,19 @@ category finer than `laboratory`, so `patient/Observation.rs?category=laboratory
 lipid panel as much as urine hCG (a pregnancy test), the semen analysis and the reproductive hormones; the patient
 narrows it per stream on the consent screen, as for vital signs. Since the plan 133 slice (4.31.0) it also
 reaches the three `*-coded` streams, the results with no item of their own, which hold infectious serology, viral
-loads and drug levels; their stream descriptions say so on the consent screen. A lab event's printed range, flag and comparator
+loads and drug levels; their stream descriptions say so on the consent screen. Since 4.91.0 there are sixteen: the
+infection tests of every specimen and the drug levels of blood, urine and other samples have a stream of their own, each
+**`consentOptIn`**, the vaccine antibodies of blood another, and semen, stool and other specimens their residual
+stream (BLOOD-CHEMISTRY.md § Which coded stream). A lab event's printed range, flag and comparator
 (`hdsRefRange`, `hdsInterpretation`, `hdsFlag`, `hdsComparator`) render as `referenceRange`, `interpretation` and the
 Quantity `comparator` (BLOOD-CHEMISTRY.md § Cross-system). The `ratio/proportion` percentages render in `%` through
 the `scaled-quantity` kind (factor 100): HbA1c, transferrin saturation, hematocrit, RDW, myelocytes and metamyelocytes,
 and the percentages of the labs slice.
 **The `lab-result/coded-v1` items** (`body-blood-coded`, `body-urine-coded`, `body-csf-coded`; plan 133, since
-4.31.0) carry the result's own code and unit, so their block reads both from the content: `code: { from: concept }`
-and `value: { kind: lab-result }` (§ code, § Value kinds). They claim no import key (§ Import), and their release
-order is renderer first (§ Forward compatibility). Urine LH was unmapped until 4.0.0 because its stream holds the
+4.31.0; thirteen more since 4.91.0, the same block) carry the result's own code and unit, so their block reads both from the content: `code: { from: concept }`
+and `value: { kind: lab-result }` (§ code, § Value kinds). They claim no import key (§ Import). Their release
+order was renderer first for the three of 4.31.0; the thirteen of 4.91.0 ship pack first, the code source and the kind
+being rendered already (§ Forward compatibility). Urine LH was unmapped until 4.0.0 because its stream holds the
 legacy urine LH typed mg/L: that item now carries the same block, rendering its IU/L numbers in `[IU]/L`.
 
 **The labs slice (4.5.0, plan 115):** every numeric lab item now carries a block. **Release order: data-model
@@ -520,8 +524,10 @@ content (`from: concept`, a lab result with no item of its own, and a vaccinatio
   and `field` is its `analyte`. No `alsoMatch`, no `alsoEmit`, no `alsoMatchCategories`, and the item owns no LOINC
   code. **On an Observation a renderer supports the pair**, the `concept` code with the `lab-result` kind, never either
   alone: a later `lab-result/coded-v2` takes a new kind. **It claims no import key** and is never matched by code or
-  category: the three items share (Observation, laboratory), one per specimen, and nothing in a resource states the
-  specimen for sure, so the importer is told the item (§ Import). Since 4.31.0.
+  category: the items share (Observation, laboratory), one per specimen (sixteen since 4.91.0, one per specimen and
+  theme), and nothing in a resource states the specimen for sure, so the importer is told the specimen (§ Import);
+  the theme follows from the code (`pack.labResultThemes`, BLOOD-CHEMISTRY.md § Which coded stream) from the
+  hds-fhir-js release that reads the table; until then the caller names the item, theme stream included. Since 4.31.0.
   **On an Immunization** (4.65.0) the concept is the vaccine, `code: { from: concept, field: vaccine }`, and there is
   no value: the resource has none, so no kind goes with it. The vaccine has the analyte's shape exactly (the build
   holds the two sub-schemas deep-equal, descriptions aside), so the source keeps one shape. An Immunization takes no
@@ -1047,7 +1053,7 @@ in production.
 a stream property, published in `pack.streams` like `explicitGrantOnly`. `body-temperature` carries it (a grant on it
 also reads the basal fertility readings and their disturbance flags; see "Body temperature" at the top of this
 document), and since plan 133 the grant roots of `Observation|fertility` (10 in phase 1, 18 with phase 2), the two home tests and the five
-quantitative urine hormones, `body-urine-hormones-lh`, `-e3g`, `-pdg`, `-fsh` and `-hcg` (see "Fertility charting"), and since 4.90.0 the serum pregnancy test `body-blood-serum-hcg` (the same reason as urine hCG). hds-fhir-js adds the marked stream's subtree to the same option list as the `explicitGrantOnly` streams, so its
+quantitative urine hormones, `body-urine-hormones-lh`, `-e3g`, `-pdg`, `-fsh` and `-hcg` (see "Fertility charting"), and since 4.90.0 the serum pregnancy test `body-blood-serum-hcg` (the same reason as urine hCG). Since 4.91.0 also the nine coded infection and drug streams (`body-<specimen>-infection-coded` for blood, urine, cerebrospinal fluid, semen, stool and other samples; `body-blood-drugs-coded`, `body-urine-drugs-coded`, `body-other-drugs-coded`; site-agents#79: a laboratory grant would otherwise offer an HIV result or a drug level ticked beside a blood count). hds-fhir-js adds the marked stream's subtree to the same option list as the `explicitGrantOnly` streams, so its
 consent row is unticked under a scope that names its key (`patient/Observation.rs?category=vital-signs`), under
 `patient/*.rs`, and under a native token on the stream itself or below it (`hds/stream/body-temperature.read`). Unlike
 `explicitGrantOnly`:
@@ -2139,6 +2145,10 @@ and the Vaccinations row appear. **A new value of a medication vocabulary needs 
 renders them from a checked copy of `pack.vocabularies` (`check:pack`), so a deployed renderer refuses an event
 carrying a value it does not know until it is released with it. A new dose unit or route, by contrast, rides in the
 block's `dosage` and needs no renderer change.
+
+**The coded lab items of 4.91.0 shipped pack first** as well: thirteen more items on the `concept` code and the
+`lab-result` kind, a pair hds-fhir-js already renders and imports, so no event is hidden from a SMART app; its
+`check:pack` is red until the lab mappings are synced.
 
 **A new field is not skipped:** a consumer that does not know a field ignores it. That is harmless for an import-only
 field (`alsoMatch`, `alsoMatchCategories`: an older importer accepts less), and it is why a change of what a block

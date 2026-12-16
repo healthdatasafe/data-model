@@ -36,8 +36,10 @@ writer may store at all is unchanged (BLOOD-CHEMISTRY.md: only curated codes, ne
 
 - **The published pack** (`https://model.datasafe.dev/pack.json`, fetched whole, the same file for everyone, so
   fetching it says nothing about the person). It holds every item's codes (`references.loinc`, `loincMethod`,
-  `snomed`), the `fhir` blocks' `alsoMatch` import codes, item labels in English and French (a few in Spanish), and
-  `documentKinds` (labels also in German and Italian). A printed LOINC code an item owns finds that item there; a
+  `snomed`), the `fhir` blocks' `alsoMatch` import codes, item labels in English and French (a few in Spanish),
+  `documentKinds` (labels also in German and Italian) and, since 4.91.0, `labResultThemes`: the verified LOINC codes
+  of infection tests, vaccine antibodies and drug levels, each with the coded stream it goes to (BLOOD-CHEMISTRY.md §
+  Which coded stream). A printed LOINC code an item owns finds that item there; a
   printed test name matches an item label there, when the label is in a language the pack has.
   - The local HDS MCP (stdio) loads the pack on the person's computer: `search_items` matches a code or a label there,
     and the text stays on the machine. Through the remote connector the same search runs on the HDS MCP server, so

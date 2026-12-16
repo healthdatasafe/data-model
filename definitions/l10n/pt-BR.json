@@ -91,8 +91,8 @@
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-blood\"]/children[id=\"body-blood-coded\"]/description": {
-      "en": "Blood test results that have no field of their own, which can include infectious disease tests (such as HIV or hepatitis), viral loads and drug levels.",
-      "text": "Resultados de exames de sangue que não têm campo próprio, podendo incluir testes de doenças infecciosas (como HIV ou hepatite), cargas virais e dosagens de medicamentos.",
+      "en": "Other blood test results that have no field of their own, such as blood gases, immune cell counts or cancer and transplant monitoring; results recorded earlier can include infectious disease tests and drug levels.",
+      "text": "Outros resultados de exames de sangue sem campo próprio, como gasometria, contagens de células imunes ou o acompanhamento de câncer e de transplante; os resultados registrados anteriormente podem incluir exames de doenças infecciosas e níveis de medicamentos.",
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-vulva\"]/label": {
@@ -166,8 +166,28 @@
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-urine\"]/children[id=\"body-urine-coded\"]/description": {
-      "en": "Urine test results that have no field of their own, which can include infectious disease tests and drug screening.",
-      "text": "Resultados de exames de urina que não têm campo próprio, podendo incluir testes de doenças infecciosas e triagem de drogas.",
+      "en": "Urine test results that have no field of their own; results recorded earlier can include infectious disease tests and drug screening.",
+      "text": "Resultados de exames de urina que não têm campo próprio; os resultados registrados anteriormente podem incluir testes de doenças infecciosas e triagem de drogas.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-urine\"]/children[id=\"body-urine-infection-coded\"]/label": {
+      "en": "Infectious disease tests on urine",
+      "text": "Exames de doenças infecciosas na urina",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-urine\"]/children[id=\"body-urine-infection-coded\"]/description": {
+      "en": "Urine tests that look for an infection, such as a urinary tract infection, chlamydia or gonorrhea.",
+      "text": "Exames de urina que procuram uma infecção, como infecção urinária, clamídia ou gonorreia.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-urine\"]/children[id=\"body-urine-drugs-coded\"]/label": {
+      "en": "Drug levels and toxicology in urine",
+      "text": "Níveis de medicamentos e toxicologia na urina",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-urine\"]/children[id=\"body-urine-drugs-coded\"]/description": {
+      "en": "Urine tests for medicines, alcohol or other substances, including drug screening.",
+      "text": "Exames de urina que procuram medicamentos, álcool ou outras substâncias, incluindo a triagem de drogas.",
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-csf\"]/label": {
@@ -181,8 +201,18 @@
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-csf\"]/children[id=\"body-csf-coded\"]/description": {
-      "en": "Results of a cerebrospinal fluid test, which can include tests for infections.",
-      "text": "Resultados de um exame do líquido cefalorraquidiano, podendo incluir pesquisa de infecções.",
+      "en": "Results of a cerebrospinal fluid test; results recorded earlier can include tests for infections.",
+      "text": "Resultados de um exame do líquido cefalorraquidiano; os resultados registrados anteriormente podem incluir pesquisa de infecções.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-csf\"]/children[id=\"body-csf-infection-coded\"]/label": {
+      "en": "Infectious disease tests on cerebrospinal fluid",
+      "text": "Exames de doenças infecciosas no líquido cefalorraquidiano",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-csf\"]/children[id=\"body-csf-infection-coded\"]/description": {
+      "en": "Cerebrospinal fluid tests that look for an infection, such as a virus or bacteria.",
+      "text": "Exames do líquido cefalorraquidiano que procuram uma infecção, como um vírus ou uma bactéria.",
       "status": "draft"
     },
     "[id=\"body\"]/children[id=\"body-semen\"]/label": {
@@ -653,6 +683,116 @@
     "[id=\"body\"]/children[id=\"body-blood\"]/children[id=\"body-blood-cbc\"]/children[id=\"body-blood-cbc-immature-granulocytes\"]/label": {
       "en": "Immature granulocytes",
       "text": "Granulócitos imaturos",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-blood\"]/children[id=\"body-blood-infection-coded\"]/label": {
+      "en": "Infectious disease tests",
+      "text": "Exames de doenças infecciosas",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-blood\"]/children[id=\"body-blood-infection-coded\"]/description": {
+      "en": "Blood tests that look for an infection, such as HIV, hepatitis, syphilis or herpes viruses, including viral loads.",
+      "text": "Exames de sangue que procuram uma infecção, como HIV, hepatites, sífilis ou vírus do herpes, incluindo cargas virais.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-blood\"]/children[id=\"body-blood-immunity-coded\"]/label": {
+      "en": "Immunity and vaccine response",
+      "text": "Imunidade e resposta às vacinas",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-blood\"]/children[id=\"body-blood-immunity-coded\"]/description": {
+      "en": "Antibody levels that show protection after a vaccine or a past illness, such as hepatitis B, tetanus, measles or chickenpox.",
+      "text": "Níveis de anticorpos que mostram proteção após uma vacina ou uma doença anterior, como hepatite B, tétano, sarampo ou catapora.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-blood\"]/children[id=\"body-blood-drugs-coded\"]/label": {
+      "en": "Drug levels and toxicology",
+      "text": "Níveis de medicamentos e toxicologia",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-blood\"]/children[id=\"body-blood-drugs-coded\"]/description": {
+      "en": "Blood levels of medicines, such as immunosuppressants, antibiotics, antiepileptics or lithium, and tests for alcohol or other substances.",
+      "text": "Níveis no sangue de medicamentos, como imunossupressores, antibióticos, antiepilépticos ou lítio, e testes de álcool ou outras substâncias.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-semen\"]/children[id=\"body-semen-coded\"]/label": {
+      "en": "Other semen results",
+      "text": "Outros resultados do sêmen",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-semen\"]/children[id=\"body-semen-coded\"]/description": {
+      "en": "Semen analysis results that have no field of their own, such as detailed shape and movement measures.",
+      "text": "Resultados de análise do sêmen sem campo próprio, como medidas detalhadas de forma e motilidade.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-semen\"]/children[id=\"body-semen-infection-coded\"]/label": {
+      "en": "Infectious disease tests on semen",
+      "text": "Exames de doenças infecciosas no sêmen",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-semen\"]/children[id=\"body-semen-infection-coded\"]/description": {
+      "en": "Semen tests that look for an infection, such as bacteria or a virus.",
+      "text": "Exames do sêmen que procuram uma infecção, como uma bactéria ou um vírus.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-stool\"]/children[id=\"body-stool-coded\"]/label": {
+      "en": "Stool test results",
+      "text": "Resultados de exames de fezes",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-stool\"]/children[id=\"body-stool-coded\"]/description": {
+      "en": "Results of a stool test, such as markers of inflammation or digestion.",
+      "text": "Resultados de um exame de fezes, como marcadores de inflamação ou de digestão.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-stool\"]/children[id=\"body-stool-infection-coded\"]/label": {
+      "en": "Infectious disease tests on stool",
+      "text": "Exames de doenças infecciosas nas fezes",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-stool\"]/children[id=\"body-stool-infection-coded\"]/description": {
+      "en": "Stool tests that look for an infection, such as bacteria, a virus or a parasite.",
+      "text": "Exames de fezes que procuram uma infecção, como uma bactéria, um vírus ou um parasita.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-other\"]/children[id=\"body-other-coded\"]/label": {
+      "en": "Results on other samples",
+      "text": "Resultados de outras amostras",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-other\"]/children[id=\"body-other-coded\"]/description": {
+      "en": "Test results on other samples, such as fluid from the lungs, chest, abdomen or a joint, or a tissue sample.",
+      "text": "Resultados de exames em outras amostras, como líquido dos pulmões, do tórax, do abdome ou de uma articulação, ou uma amostra de tecido.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-other\"]/children[id=\"body-other-infection-coded\"]/label": {
+      "en": "Infectious disease tests on other samples",
+      "text": "Exames de doenças infecciosas em outras amostras",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-other\"]/children[id=\"body-other-infection-coded\"]/description": {
+      "en": "Tests that look for an infection in other samples, such as fluid from the lungs, chest, abdomen or a joint, or a tissue sample.",
+      "text": "Exames que procuram uma infecção em outras amostras, como líquido dos pulmões, do tórax, do abdome ou de uma articulação, ou uma amostra de tecido.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-other\"]/children[id=\"body-other-drugs-coded\"]/label": {
+      "en": "Drug levels and toxicology on other samples",
+      "text": "Níveis de medicamentos e toxicologia em outras amostras",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-other\"]/children[id=\"body-other-drugs-coded\"]/description": {
+      "en": "Tests for medicines, alcohol or other substances on other samples, such as saliva or hair.",
+      "text": "Exames que procuram medicamentos, álcool ou outras substâncias em outras amostras, como a saliva ou o cabelo.",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-stool\"]/label": {
+      "en": "Stool",
+      "text": "Fezes",
+      "status": "draft"
+    },
+    "[id=\"body\"]/children[id=\"body-other\"]/label": {
+      "en": "Other samples",
+      "text": "Outras amostras",
       "status": "draft"
     }
   },
@@ -4172,6 +4312,26 @@
       "text": "Resultados de exames de urina que não têm campo próprio.",
       "status": "draft"
     },
+    "body-urine-infection-coded/label": {
+      "en": "Infectious disease tests on urine",
+      "text": "Exames de doenças infecciosas na urina",
+      "status": "draft"
+    },
+    "body-urine-infection-coded/description": {
+      "en": "Urine tests that look for an infection.",
+      "text": "Exames de urina que procuram uma infecção.",
+      "status": "draft"
+    },
+    "body-urine-drugs-coded/label": {
+      "en": "Drug levels and toxicology in urine",
+      "text": "Níveis de medicamentos e toxicologia na urina",
+      "status": "draft"
+    },
+    "body-urine-drugs-coded/description": {
+      "en": "Urine tests for medicines, alcohol or other substances.",
+      "text": "Exames de urina que procuram medicamentos, álcool ou outras substâncias.",
+      "status": "draft"
+    },
     "body-csf-coded/label": {
       "en": "Cerebrospinal fluid results",
       "text": "Resultados do líquido cefalorraquidiano",
@@ -4180,6 +4340,16 @@
     "body-csf-coded/description": {
       "en": "Results of a cerebrospinal fluid test.",
       "text": "Resultados de um exame do líquido cefalorraquidiano.",
+      "status": "draft"
+    },
+    "body-csf-infection-coded/label": {
+      "en": "Infectious disease tests on cerebrospinal fluid",
+      "text": "Exames de doenças infecciosas no líquido cefalorraquidiano",
+      "status": "draft"
+    },
+    "body-csf-infection-coded/description": {
+      "en": "Cerebrospinal fluid tests that look for an infection.",
+      "text": "Exames do líquido cefalorraquidiano que procuram uma infecção.",
       "status": "draft"
     },
     "condition-coded/label": {
@@ -9070,6 +9240,116 @@
     "activity-walking-intensity/options[value=1]/label": {
       "en": "Vigorous intensity",
       "text": "Intensidade vigorosa",
+      "status": "draft"
+    },
+    "body-blood-infection-coded/label": {
+      "en": "Infectious disease tests",
+      "text": "Exames de doenças infecciosas",
+      "status": "draft"
+    },
+    "body-blood-infection-coded/description": {
+      "en": "Blood tests that look for an infection.",
+      "text": "Exames de sangue que procuram uma infecção.",
+      "status": "draft"
+    },
+    "body-blood-immunity-coded/label": {
+      "en": "Immunity and vaccine response",
+      "text": "Imunidade e resposta às vacinas",
+      "status": "draft"
+    },
+    "body-blood-immunity-coded/description": {
+      "en": "Antibody levels that show protection after a vaccine or a past illness.",
+      "text": "Níveis de anticorpos que mostram proteção após uma vacina ou uma doença anterior.",
+      "status": "draft"
+    },
+    "body-blood-drugs-coded/label": {
+      "en": "Drug levels and toxicology",
+      "text": "Níveis de medicamentos e toxicologia",
+      "status": "draft"
+    },
+    "body-blood-drugs-coded/description": {
+      "en": "Blood levels of medicines, and tests for alcohol or other substances.",
+      "text": "Níveis no sangue de medicamentos, e testes de álcool ou outras substâncias.",
+      "status": "draft"
+    },
+    "body-semen-coded/label": {
+      "en": "Other semen results",
+      "text": "Outros resultados do sêmen",
+      "status": "draft"
+    },
+    "body-semen-coded/description": {
+      "en": "Semen analysis results that have no field of their own.",
+      "text": "Resultados de análise do sêmen que não têm campo próprio.",
+      "status": "draft"
+    },
+    "body-semen-infection-coded/label": {
+      "en": "Infectious disease tests on semen",
+      "text": "Exames de doenças infecciosas no sêmen",
+      "status": "draft"
+    },
+    "body-semen-infection-coded/description": {
+      "en": "Semen tests that look for an infection.",
+      "text": "Exames do sêmen que procuram uma infecção.",
+      "status": "draft"
+    },
+    "body-stool-coded/label": {
+      "en": "Stool test results",
+      "text": "Resultados de exames de fezes",
+      "status": "draft"
+    },
+    "body-stool-coded/description": {
+      "en": "Results of a stool test.",
+      "text": "Resultados de um exame de fezes.",
+      "status": "draft"
+    },
+    "body-stool-infection-coded/label": {
+      "en": "Infectious disease tests on stool",
+      "text": "Exames de doenças infecciosas nas fezes",
+      "status": "draft"
+    },
+    "body-stool-infection-coded/description": {
+      "en": "Stool tests that look for an infection.",
+      "text": "Exames de fezes que procuram uma infecção.",
+      "status": "draft"
+    },
+    "body-other-coded/label": {
+      "en": "Results on other samples",
+      "text": "Resultados de outras amostras",
+      "status": "draft"
+    },
+    "body-other-coded/description": {
+      "en": "Test results on other samples.",
+      "text": "Resultados de exames em outras amostras.",
+      "status": "draft"
+    },
+    "body-other-infection-coded/label": {
+      "en": "Infectious disease tests on other samples",
+      "text": "Exames de doenças infecciosas em outras amostras",
+      "status": "draft"
+    },
+    "body-other-infection-coded/description": {
+      "en": "Tests that look for an infection in other samples.",
+      "text": "Exames que procuram uma infecção em outras amostras.",
+      "status": "draft"
+    },
+    "body-other-drugs-coded/label": {
+      "en": "Drug levels and toxicology on other samples",
+      "text": "Níveis de medicamentos e toxicologia em outras amostras",
+      "status": "draft"
+    },
+    "body-other-drugs-coded/description": {
+      "en": "Tests for medicines, alcohol or other substances on other samples.",
+      "text": "Exames que procuram medicamentos, álcool ou outras substâncias em outras amostras.",
+      "status": "draft"
+    },
+    "body-semen-count-total/label": {
+      "en": "Total sperm count",
+      "text": "Contagem total de espermatozoides",
+      "status": "draft"
+    },
+    "body-semen-count-total/description": {
+      "en": "Total number of spermatozoa in one ejaculate.",
+      "text": "Número total de espermatozoides em um ejaculado.",
       "status": "draft"
     }
   },

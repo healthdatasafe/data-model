@@ -21,13 +21,28 @@ body/
     body-blood-glucose-capillary ← capillary whole blood on a glucose meter (4.90.0) — placed like HbA1c
     body-blood-esr             ← whole blood, erythrocyte sedimentation rate (first hour) — placed like HbA1c
     body-blood-coded           ← results with no item of their own (lab-result/coded-v1)
+    body-blood-infection-coded ← … that look for an infection (4.91.0, consentOptIn)
+    body-blood-immunity-coded  ← … antibodies to a vaccine antigen, read as protection (4.91.0)
+    body-blood-drugs-coded     ← … drug levels and toxicology (4.91.0, consentOptIn)
   body-urine/
     body-urine-hormones/       ← urine hormone assays
     body-urine-chemistry/      ← spot urine chemistry: creatinine (4.29.0); sodium, potassium, chloride,
                                  calcium, phosphate, urea, protein, albumin (4.90.0)
     body-urine-coded           ← results with no item of their own
+    body-urine-infection-coded ← … that look for an infection (4.91.0, consentOptIn)
+    body-urine-drugs-coded     ← … drug levels and toxicology (4.91.0, consentOptIn)
   body-csf/
     body-csf-coded             ← cerebrospinal fluid results (lab-result/coded-v1)
+    body-csf-infection-coded   ← … that look for an infection (4.91.0, consentOptIn)
+  body-stool/
+    body-stool-coded           ← stool results (4.91.0)
+    body-stool-infection-coded ← … that look for an infection (4.91.0, consentOptIn)
+  body-other/                  ← specimens with no branch of their own (lavage, serous or synovial fluid, tissue)
+    body-other-coded           ← their results (4.91.0)
+    body-other-infection-coded ← … that look for an infection (4.91.0, consentOptIn)
+    body-other-drugs-coded     ← … drug levels and toxicology, e.g. on saliva or hair (4.91.0, consentOptIn)
+  body-semen/                  ← the WHO core items, body-semen-coded for the rest and
+                                 body-semen-infection-coded (4.91.0, consentOptIn)
 ```
 
 Three blood specimens, not one. `body-blood-rbc-magnesium` and `body-blood-serum-magnesium` are the
@@ -376,11 +391,14 @@ reads `< 1.5` as an exact 1.5, in a chart, a trend, an average or a FHIR export:
 After the common analytes, records carry a long tail: drug levels, viral loads, blood gases, serologies,
 electrophoresis fractions, cerebrospinal-fluid chemistry. One item per analyte would explode the stream tree and the
 consent screen, so these results are coded **in content**, like `condition/coded-v1` (site-agents#28), in one stream
-per specimen: `body-blood-coded`, `body-urine-coded`, `body-csf-coded`.
+per specimen: `body-blood-coded`, `body-urine-coded`, `body-csf-coded` and, since 4.91.0, `body-semen-coded`,
+`body-stool-coded` and `body-other-coded` (a specimen with no branch of its own: bronchoalveolar lavage, pleural,
+peritoneal or synovial fluid, tissue). Since 4.91.0 three themes have streams of their own beside the specimen's
+(§ Which coded stream): infection tests (every specimen), drug levels (blood, urine and other samples) and immunity (blood).
 
 ```json
 {
-  "streamIds": ["body-blood-coded"],
+  "streamIds": ["body-blood-infection-coded"],
   "type": "lab-result/coded-v1",
   "content": {
     "analyte": {
@@ -540,12 +558,109 @@ All ten are "by Test strip" codes in Urine, on `body-urine-coded`: a strip resul
 count of leukocytes or red cells, a quantitative protein) is not one of them.
 
 **Consent.** The coded streams sit under their specimen, so a grant on `body-blood` (or `body-urine`, or `body`)
-covers every result of that specimen, including infectious serology, viral loads and drug levels. Consent screens name
-such a grant "Blood and everything under it" (hds-lib `permissionLabels`); an app that needs fewer results requests
-the item streams it needs, never the specimen. **Under SMART** (since 4.31.0, plan 133, perki's decision): the three
-streams are in `Observation|laboratory`, so a laboratory grant covers them too; their stream `description` says what
-they hold (infectious disease tests, viral loads, drug levels and screening), and the consent screen shows it under
-their row.
+covers every result of that specimen, including infectious serology, viral loads and drug levels. Since 4.91.0 the
+infection tests of every specimen, the drug levels of blood, urine and other samples and the vaccine antibodies of blood have a
+stream each, a sibling of the specimen's coded stream: a grant on one of them reads that one only (§ Which coded
+stream). Consent screens name a grant on the specimen "Blood and everything under it" (hds-lib `permissionLabels`);
+an app that needs fewer results requests the item streams it needs, never the specimen. **Under SMART** (since
+4.31.0, plan 133, perki's decision): the sixteen coded streams are in `Observation|laboratory`, so a laboratory grant
+covers them too; the nine infection and drug streams are offered unticked (`consentOptIn`), and each stream's
+`description` says under its row what it holds.
+
+### Which coded stream: themes (4.91.0)
+
+A hospital record puts in one coded blood stream, so in one consent unit, a potassium from a blood-gas analyser, an
+HIV viral load, a tacrolimus level and an anti-HBs titre: a person could not share her routine results without her
+infection tests, and a drug level tells the treatment as surely as the prescription does (site-agents#79). Since
+4.91.0 three **themes** have streams of their own:
+
+| Theme | Streams | Holds | SMART consent |
+|---|---|---|---|
+| `infection` | `body-<specimen>-infection-coded`, for every specimen: `blood`, `urine`, `csf`, `semen`, `stool`, `other` | a test that looks for a pathogen or an infection: nucleic acids (viral loads, PCR), antigens (viral, fungal), IgM, and the antibodies that state an infection history (anti-HBc, HIV, HCV, syphilis, CMV / EBV / HSV / toxoplasma IgG, IGRA) | unticked (`consentOptIn`) |
+| `immunity` | `body-blood-immunity-coded` | an antibody to a **vaccine antigen**, read as protection (anti-HBs, tetanus, diphtheria, Hib, pneumococcal, measles, mumps, rubella, VZV IgG, polio, hepatitis A IgG or total antibody, SARS-CoV-2 anti-spike) | ticked |
+| `drugs` | `body-blood-drugs-coded`, `body-urine-drugs-coded`, `body-other-drugs-coded` | a therapeutic drug level or a toxicology result: the LOINC DRUG/TOX class (immunosuppressants, antibiotics, antiepileptics, lithium, digoxin, ethanol, paracetamol, screens) | unticked (`consentOptIn`) |
+| none | the specimen's coded stream, the *residual* one (`body-blood-coded`, `body-urine-coded`, …) | everything else: blood gases, printed indices, electrophoresis, lymphocyte subsets, free light chains, fusion transcripts, chimerism | ticked |
+
+- **Siblings, not children.** A theme stream sits beside its specimen's residual stream, under the specimen. A grant
+  on `body-blood-coded` does not reach the three beside it; a grant on `body-blood`, `body`, Pryv `*`, or the SMART
+  laboratory scope reads all four, as before. A grant issued before 4.91.0 on a list of streams does not read the new
+  ones.
+- **The table is the model's, not the writer's.** A consent boundary cannot depend on who wrote the event, so the pack
+  carries it: `pack.labResultThemes` (`definitions/labResultThemes.yaml`, published as `labResultThemes.json`, schema
+  `json-schemas/labResultThemes.json`): `themes`; `streams`, which gives for each specimen's coded stream the stream
+  of each theme beside it; and `codes`, one theme per LOINC code, permanent. **A writer picks the specimen's coded
+  stream as before (`body-blood-coded`), then takes `streams[<that stream>][<theme of the result>]` when there is one**
+  (`src/labResultThemes.js` `codedStreamFor`, for the listed codes). The table names no specimen of its own: the coded
+  stream is the specimen family, as it always was. hds-lib `checkLabResultCoded` and the hds-fhir-js importer are to
+  hold writers to it (their releases after 4.91.0).
+- **What the table does not list** follows one rule, the model's too, so that two writers never file one result on two
+  streams:
+  - **A LOINC code that is not in `codes`**: class `MICRO`, `ABXBACT`, `PANEL.MICRO` or `PANEL.ABXBACT` →
+    `infection` (antibiograms and resistance genotyping are `ABXBACT`: an HIV resistance genotype is an infection
+    result); class `DRUG/TOX`, `PANEL.DRUG/TOX` or `DRUGDOSE` → `drugs`. Any other class: `infection` when the code's
+    component names an infectious agent (LOINC files a few such tests elsewhere: an HIV-1 viral load `115802-1` is
+    class `MOLPATH`), else no theme. Never `immunity`. The writer reads the class when it verifies the code (§ Codes) and reports
+    the code so that the table gains it (§ Verified codes, round 2). The listed codes are blood codes, so on every
+    other specimen an infection test or a drug screen is filed by this rule. `SERO` is autoimmune serology (ANA,
+    rheumatoid factor, anti-TPO): no theme.
+  - **A result with no LOINC code** (the writer's own code system) takes the theme the definitions above give it
+    (`infection` or `drugs`), never `immunity`; `codedStreamFor` answers for the table only.
+  - **Several LOINC codings on one analyte**: the theme of a result is the theme of any of its LOINC codings; codings
+    of two different themes are refused; a themed coding beside an unthemed one gives the theme.
+  - **A code an item owns** is no coded result: it goes to the item, and its interim place (a unit the item lacks,
+    § Moving a result to its item) is the specimen's residual stream, never a theme stream. Three items own DRUG/TOX
+    codes (serum zinc, copper and selenium).
+  - **A writer whose access does not reach the theme stream** keeps the result aside and reports it; it never falls
+    back to the residual stream.
+  - **Which specimen** for a code that names none or two: a code whose system is `XXX`, `Isolate` or a specimen
+    class takes the specimen the report states, else `body-other`; an antibody index (`Ser+CSF`) is a cerebrospinal
+    fluid result.
+  - **Who holds what.** hds-lib has no LOINC classes: it can hold the listed codes and the closed theme. The class
+    rule is the writer's, which reads the class when it verifies the code; nobody waits for a library to catch an
+    unlisted code.
+  - **Known limits.** A marker that tells a substance without being a drug test stays residual until the table
+    lists it as `drugs`: carbohydrate-deficient transferrin (`48495-6`, class CHEM), the adulterants check of a drug
+    screen (`59061-2`, CHEM).
+- **`immunity` is closed.** Only a code listed under it is ever written to an immunity stream: an unlisted serology
+  is `infection`. The rule is the antigen, not the antibody class: an IgG to an agent with no vaccine (CMV, EBV, HSV,
+  toxoplasma) states an infection history, and so do anti-HBc, any IgM, the HIV and HCV screens, syphilis serology and
+  an IGRA. The hepatitis B panel therefore splits: anti-HBs is `immunity`, HBsAg and anti-HBc are `infection`. For an
+  enforcer, `closed` means: an event on a stream of a closed theme must carry a LOINC code listed under that theme; an
+  event on any other coded stream must not carry a code the table sends elsewhere.
+- **`drugs` is the whole DRUG/TOX class** (except the trace elements an item owns), not therapeutic levels only: a
+  stream of "prescribed medicines" would have left alcohol and substance screens in the residual stream.
+- **A test that looks for a pathogen has an infection stream on every specimen**: a chlamydia PCR
+  on urine, a PCR on cerebrospinal fluid, a stool pathogen panel, a lavage PCR each goes to the infection stream of
+  its specimen. Urine and other samples have a drugs stream too (a urine drug screen, a test on saliva or hair). `immunity` is a blood theme. Where a theme has
+  no stream for a specimen (a drug level in cerebrospinal fluid), the result stays on the residual stream.
+  `body-urine-coded` and `body-csf-coded` existed before 4.91.0: their description says that results recorded
+  earlier can include such tests.
+- **No molecular stream.** A fusion-transcript ratio (BCR-ABL1), an allele burden or a donor chimerism stays on
+  `body-blood-coded`: "molecular" is a method, not something a person consents to, and the LOINC MOLPATH class mixes
+  these somatic markers with constitutional results. **A germline or constitutional genetic result (factor V Leiden,
+  HFE, CFTR, HLA typing) goes to no coded lab stream:** it belongs to the `genetics` root (GENETICS.md), which a `*`
+  grant never reaches: a `genetics-variant` when it is a tested variant; HLA typing has no item yet and stays in the
+  source document.
+- **Lymphocyte subsets** (CD3, CD4, CD8, CD19, NK) stay on `body-blood-coded`: cell counts, not pathogen tests, and
+  in `immunity` a CD4 count would reach whoever is shown a vaccine titre.
+- **Results written before 4.91.0** stay where they are: nothing moves by itself, and the residual streams that
+  existed say on the consent screen what results recorded earlier can include. An importer moves its own events with
+  `events.update` (the stream only; § Moving a result to its item gives the rules: same id, same `sourceKey`,
+  contribute on both streams; an event that carries `clientData.hdsCuration` gets `hdsCuration: null` in the same
+  write, as any change of `streamIds` that is not a curation, PROVENANCE.md). A series of one analyte is read per
+  item (hds-lib `labSeriesKey`), so an account not moved shows it as two series.
+
+### Verified codes, round 2 (4.91.0)
+
+The families a hospital record adds (site-agents#81) are in [LAB-CODES.md](LAB-CODES.md): 329 LOINC codes checked
+the same way (loinc-db 2.83, 2026-12-16), each with its printed form, its unit and what a writer must check before
+using it. 116 infection tests (viral loads, PCR, serology, antigens), 63 vaccine
+antibodies (the closed `immunity` list, pneumococcal serotypes included) and 63 drug levels and toxicology
+results are `pack.labResultThemes.codes`, so their stream follows from the code (§ Which coded stream); 87
+have no theme and stay on `body-blood-coded`: blood gases and analyser results (arterial, venous, capillary), free
+light chains, fusion transcripts and allele burdens, lymphocyte subsets beyond CD3 / CD4 / CD8 (CD19 `8117-4` /
+`8116-6`, NK `8112-5` / `9728-7`). The page also lists what no code fits (Th17, donor chimerism, Candida mannan in
+pg/mL) and the constitutional genetic tests that are never coded on a lab stream.
 
 ### Qualitative results: curated result codes (4.50.0)
 
@@ -622,7 +737,9 @@ data-model release, with contribute access on both streams.
 ### The three items
 
 `body-blood-coded`, `body-urine-coded` and `body-csf-coded` (`type: imported`, `lab-result/coded-v1`,
-`repeatable: unlimited`, no references: the code is per event) are in `definitions/items/body.yaml` since 3.28.0;
+`repeatable: unlimited`, no references: the code is per event) are in `definitions/items/body.yaml` since 3.28.0
+(4.91.0 adds thirteen of the same shape: `body-semen-coded`, `body-stool-coded`, `body-other-coded` and the ten theme
+streams of § Which coded stream);
 3.27.0 shipped the eventType and the streams first. Readers need hds-lib ≥ 2.28.0 and hds-forms-js ≥ 0.24.0: an
 older build lists an `imported` item in its pickers, breaks its form, and shows a coded result or a censored value as
 a bare number. A writer that restated the items in its overload under 3.27.0 can drop the restatement; until it does,
@@ -670,8 +787,10 @@ Note the schema's `variations` block supports **`eventType` only**. The `measure
   from the analytes; recompute rather than store. (Transferrin saturation is the grey zone — labs
   universally print it.) When the lab printed one, it is kept in `lab-result/coded-v1` (§ Results with no item of
   their own).
-- **Non-blood markers** — stool (elastase, calprotectin), saliva (diurnal cortisol), 24-hr urine iodine.
-  Demand exists; out of scope here.
+- **Non-blood markers as items** — stool (elastase, calprotectin), saliva (diurnal cortisol), 24-hr urine iodine.
+  Since 4.91.0 a stool result is kept coded on `body-stool-coded` (calprotectin and elastase are printed in μg/g,
+  for which no eventType exists: UCUM `ug/g`, as printed), and a result on another specimen (saliva, a swab, sweat
+  included) on `body-other-coded`. Items for them: demand exists, out of scope here.
 
 ## Known deprecation — `fertility-hormone-lh`
 
