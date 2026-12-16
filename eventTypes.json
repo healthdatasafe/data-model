@@ -779,7 +779,7 @@
               "type": "string"
             },
             "trigger": {
-              "description": "Deletion: what decided it, the word the erasure ledger keeps (`holder`, `admin`, `date`, `inactivity`, `ledger-replay`, `unfinished-registration`, `system` or `unknown`)",
+              "description": "Deletion: what decided it, the word the erasure ledger keeps (`holder`, `admin`, `date`, `inactivity`, `ledger-replay`, `unfinished-registration`, `creation-undone`, `system` or `unknown`)",
               "type": "string"
             },
             "backupDate": {
@@ -11367,10 +11367,10 @@
     },
     "energy/kcal": {
       "name": {
-        "en": "Kilogram-calories",
+        "en": "Kilocalories",
         "fr": "Kilocalories"
       },
-      "symbol": "kg·cal"
+      "symbol": "kcal"
     },
     "energy/ws": {
       "name": {

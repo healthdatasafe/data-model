@@ -4549,9 +4549,13 @@
     "references": {
       "snomed": [
         "167806003"
+      ],
+      "loincMethod": [
+        "107482-2",
+        "81282-6"
       ]
     },
-    "devNotes": "Clinically derived as concentration × volume × progressive-motility fraction, but stored as a measured value on `count/mega` (10⁶ sperm) because labs report it directly. Reference: Hamilton 2015, lower limit 9. No LOINC: 107482-2 counts all motile spermatozoa and 81319-6 the progressive ones by automated count only; labs compute TMC either way, so neither is asserted.",
+    "devNotes": "Clinically derived as concentration × volume × progressive-motility fraction, but stored as a measured value on `count/mega` (10⁶ sperm) because labs report it directly. Reference: Hamilton 2015, lower limit 9. No exported LOINC: 107482-2 \"Spermatozoa Motile [#] in Semen\" counts all motile spermatozoa and 81319-6 the progressive ones by automated count only; labs compute TMC either way and the event does not say which, so neither is asserted. 107482-2 and its method twin 81282-6 (\"by Automated count\") are owned (`loincMethod`, 4.94.0): a result coded with one is a total motile count and imports into the item; the export never claims it. 81319-6 (progressive) stays unowned.",
     "fhir": {
       "resourceType": "Observation",
       "category": "laboratory",
@@ -4560,6 +4564,18 @@
         "code": "body-semen-tmc",
         "display": "Total motile count"
       },
+      "alsoMatch": [
+        {
+          "system": "http://loinc.org",
+          "code": "107482-2",
+          "display": "Spermatozoa Motile [#] in Semen"
+        },
+        {
+          "system": "http://loinc.org",
+          "code": "81282-6",
+          "display": "Spermatozoa Motile [#] in Semen by Automated count"
+        }
+      ],
       "value": {
         "kind": "quantity",
         "units": {
