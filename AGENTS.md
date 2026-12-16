@@ -593,7 +593,8 @@ option stores, and two codes on a one-unit number item. `references.loincMethod`
 owner of a result coded that way and are never exported: method-specific codes ("… by Automated count"), codes whose
 LOINC definition does not match the stored value (Quick % as 5894-1), discouraged codes labs still send, and a code
 whose System is wider than the exported code's (INR 38875-1, "Platelet poor plasma or blood", beside 6301-6): the
-specimen it leaves open is not kept. A code has
+specimen it leaves open is not kept; and a code that states one of two readings the item does not tell apart (the
+total motile count: 107482-2 and its method twin 81282-6 count all motile spermatozoa, 4.94.0). A code has
 one owner across both lists. Verify every code on tx.fhir.org before asserting it (`documentation/BLOOD-CHEMISTRY.md`
 § Codes), including its property against the option's unit. That procedure is for curating definitions; coding a
 person's record sends no names to a third-party service (`documentation/TERMINOLOGY.md`).
@@ -640,7 +641,12 @@ drugs, any other class is infection when the component names an infectious agent
 coded stream must be named there (the loader refuses one that is not), and the streams of one theme agree on
 `consentOptIn`. A code never changes theme: `definitions/labResultThemes.lock.json` holds what was published, and
 `npm run labthemes:lock` adds to it before a release (never edit it by hand). Listing a code as `immunity` moves its new results from an
-unticked consent row to a ticked one: review it as a consent change. A listed code can never become an item without a
+unticked consent row to a ticked one: review it as a consent change.
+A method twin of a listed code (same component, so the same vaccine antigen and antibody class; same property and
+scale; a blood system; another method or none) is listed with it, so that one person's vaccine serology is one
+consent unit whichever code her lab sends. The exception is a method that reads a recent infection and not
+protection (complement fixation), which stays `infection` like an IgM.
+A listed code can never become an item without a
 deliberate lock change and a move of events. A code is added with its row in
 `documentation/LAB-CODES.md` after the loinc-db check; the page and the yaml are maintained by hand, `[LABT-7]` holds
 the two equal. `body-other` is a specimen branch (lavage, fluids, tissue, saliva, a swab), never other body data. A

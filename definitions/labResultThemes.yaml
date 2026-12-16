@@ -21,6 +21,10 @@
 # in LAB-CODES.md. A code is listed `immunity` only with a blood system (an immunity code on another specimen would
 # fall to the plain residual stream, where the class rule alone says infection). Listing a code as `immunity` moves
 # its new results from an unticked row to a ticked one: it is reviewed as a consent change.
+# A method twin of a listed code (same component, so the same vaccine antigen and antibody class; same property and
+# scale; a blood system; another method or none) is listed with it, so that one person's vaccine serology is one
+# consent unit whichever code her lab sends. The exception is a method that reads a recent infection and not
+# protection (complement fixation), which stays `infection` like an IgM.
 # What the table does not list (the rule is the model's too, BLOOD-CHEMISTRY.md § Which coded stream):
 #   - a LOINC code that is not in `codes`: class MICRO, ABXBACT, PANEL.MICRO or PANEL.ABXBACT → infection; class
 #     DRUG/TOX, PANEL.DRUG/TOX or DRUGDOSE → drugs. Any other class: infection when the code's component names an
@@ -130,18 +134,30 @@ codes:
   "5195-3": infection # Hepatitis B virus surface Ag [Presence] in Serum
   "5196-1": infection # Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay
   "63557-3": infection # Hepatitis B virus surface Ag [Units/volume] in Serum or Plasma by Immunoassay
+  "58452-4": infection # Hepatitis B virus surface Ag [Units/volume] in Serum
   "16933-4": infection # Hepatitis B virus core Ab [Presence] in Serum
   "13952-7": infection # Hepatitis B virus core Ab [Presence] in Serum or Plasma by Immunoassay
+  "106938-4": infection # Hepatitis B virus core Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "22316-4": infection # Hepatitis B virus core Ab [Units/volume] in Serum
   "31204-1": infection # Hepatitis B virus core IgM Ab [Presence] in Serum
   "24113-3": infection # Hepatitis B virus core IgM Ab [Presence] in Serum or Plasma by Immunoassay
+  "5185-4": infection # Hepatitis B virus core IgM Ab [Units/volume] in Serum or Plasma by Immunoassay
   "13954-3": infection # Hepatitis B virus e Ag [Presence] in Serum or Plasma by Immunoassay
+  "5191-2": infection # Hepatitis B virus e Ag [Units/volume] in Serum by Immunoassay
+  "31845-1": infection # Hepatitis B virus e Ag [Units/volume] in Serum
   "13953-5": infection # Hepatitis B virus e Ab [Presence] in Serum or Plasma by Immunoassay
   "16128-1": infection # Hepatitis C virus Ab [Presence] in Serum
   "13955-0": infection # Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay
+  "5198-7": infection # Hepatitis C virus Ab [Units/volume] in Serum by Immunoassay
+  "22327-1": infection # Hepatitis C virus Ab [Units/volume] in Serum
   "56888-1": infection # HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay
   "58900-2": infection # HIV 1+2 Ab+HIV1 p24 Ag [Units/volume] in Serum or Plasma by Immunoassay
+  "5223-3": infection # HIV 1+2 Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "22357-8": infection # HIV 1+2 Ab [Units/volume] in Serum
   "18396-2": infection # HIV 1 p24 Ag [Presence] in Serum or Plasma by Immunoassay
   "24110-9": infection # Treponema pallidum Ab [Presence] in Serum by Immunoassay
+  "63464-2": infection # Treponema pallidum Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "11597-2": infection # Treponema pallidum Ab [Units/volume] in Serum
   "47236-5": infection # Treponema pallidum IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay
   "8041-6": infection # Treponema pallidum Ab [Presence] in Serum by Hemagglutination
   "26009-1": infection # Treponema pallidum Ab [Titer] in Serum by Hemagglutination
@@ -160,14 +176,25 @@ codes:
   "24115-8": infection # Epstein Barr virus capsid IgM Ab [Presence] in Serum by Immunoassay
   "5159-9": infection # Epstein Barr virus capsid IgM Ab [Units/volume] in Serum by Immunoassay
   "5156-5": infection # Epstein Barr virus nuclear IgG Ab [Presence] in Serum by Immunoassay
+  "30083-0": infection # Epstein Barr virus nuclear IgG Ab [Units/volume] in Serum by Immunoassay
   "27948-9": infection # Herpes simplex virus 1+2 IgG Ab [Units/volume] in Serum by Immunoassay
+  "41399-7": infection # Herpes simplex virus 1+2 IgM Ab [Units/volume] in Serum by Immunoassay
   "17850-9": infection # Herpes simplex virus 1 IgG Ab [Presence] in Serum
   "17851-7": infection # Herpes simplex virus 2 IgG Ab [Presence] in Serum
+  "25416-9": infection # Herpes virus 6 IgG Ab [Titer] in Serum by Immunofluorescence
+  "25417-7": infection # Herpes virus 6 IgM Ab [Titer] in Serum by Immunofluorescence
+  "25729-5": infection # Parvovirus B19 IgG Ab [Titer] in Serum by Immunofluorescence
+  "25730-3": infection # Parvovirus B19 IgM Ab [Titer] in Serum by Immunofluorescence
   "40677-7": infection # Toxoplasma gondii IgG Ab [Presence] in Serum by Immunoassay
   "8039-0": infection # Toxoplasma gondii IgG Ab [Units/volume] in Serum
+  "5388-4": infection # Toxoplasma gondii IgG Ab [Units/volume] in Serum or Plasma by Immunoassay
   "25542-2": infection # Toxoplasma gondii IgM Ab [Presence] in Serum
   "8040-8": infection # Toxoplasma gondii IgM Ab [Units/volume] in Serum
+  "5390-0": infection # Toxoplasma gondii IgM Ab [Units/volume] in Serum by Immunoassay
+  "10723-5": infection # Toxoplasma gondii IgA Ab [Units/volume] in Serum by Immunoassay
   "21597-0": infection # Varicella zoster virus IgM Ab [Presence] in Serum
+  "8048-1": infection # Varicella zoster virus IgM Ab [Units/volume] in Serum
+  "5404-9": infection # Varicella zoster virus IgM Ab [Units/volume] in Serum by Immunoassay
   "13950-1": infection # Hepatitis A virus IgM Ab [Presence] in Serum or Plasma by Immunoassay
   "14211-7": infection # Hepatitis E virus IgG Ab [Presence] in Serum
   "14212-5": infection # Hepatitis E virus IgM Ab [Presence] in Serum
@@ -196,9 +223,15 @@ codes:
   "16935-9": immunity # Hepatitis B virus surface Ab [Units/volume] in Serum
   "10900-9": immunity # Hepatitis B virus surface Ab [Presence] in Serum by Immunoassay
   "22322-2": immunity # Hepatitis B virus surface Ab [Presence] in Serum
+  "5194-6": immunity # Hepatitis B virus surface Ab [Units/volume] in Serum by Radioimmunoassay (RIA)
+  "39535-0": immunity # Hepatitis B virus surface Ab [Presence] in Serum by Radioimmunoassay (RIA)
+  "75409-3": immunity # Hepatitis B virus surface Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay
   "53935-3": immunity # Clostridium tetani toxoid IgG Ab [Units/volume] in Serum or Plasma by Immunoassay
+  "58770-9": immunity # Clostridium tetani toxoid IgG Ab [Units/volume] in Serum by Immunofluorescence
   "48654-8": immunity # Corynebacterium diphtheriae toxin IgG Ab [Units/volume] in Serum by Immunoassay
+  "49189-4": immunity # Corynebacterium diphtheriae toxin IgG Ab [Units/volume] in Serum
   "13227-4": immunity # Corynebacterium diphtheriae IgG Ab [Units/volume] in Serum
+  "58787-3": immunity # Corynebacterium diphtheriae IgG Ab [Units/volume] in Serum by Immunoassay
   "11257-3": immunity # Haemophilus influenzae B IgG Ab [Mass/volume] in Serum by Immunoassay
   "11256-5": immunity # Haemophilus influenzae B IgG Ab [Mass/volume] in Serum
   "5244-9": immunity # Measles virus IgG Ab [Units/volume] in Serum by Immunoassay
@@ -206,31 +239,42 @@ codes:
   "35275-7": immunity # Measles virus IgG Ab [Presence] in Serum by Immunoassay
   "20479-2": immunity # Measles virus IgG Ab [Presence] in Serum
   "25418-5": immunity # Mumps virus IgG Ab [Units/volume] in Serum by Immunoassay
+  "7966-5": immunity # Mumps virus IgG Ab [Units/volume] in Serum
   "6476-6": immunity # Mumps virus IgG Ab [Presence] in Serum by Immunoassay
   "22415-4": immunity # Mumps virus IgG Ab [Presence] in Serum
   "8014-3": immunity # Rubella virus IgG Ab [Units/volume] in Serum
   "5334-8": immunity # Rubella virus IgG Ab [Units/volume] in Serum or Plasma by Immunoassay
   "25514-1": immunity # Rubella virus IgG Ab [Presence] in Serum
+  "40667-8": immunity # Rubella virus IgG Ab [Presence] in Serum or Plasma by Immunoassay
+  "63462-6": immunity # Rubella virus IgG Ab [Presence] in Serum by Latex agglutination
   "5403-1": immunity # Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay
   "8047-3": immunity # Varicella zoster virus IgG Ab [Units/volume] in Serum
+  "17763-4": immunity # Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunofluorescence
   "15410-4": immunity # Varicella zoster virus IgG Ab [Presence] in Serum by Immunoassay
   "19162-7": immunity # Varicella zoster virus IgG Ab [Presence] in Serum
+  "41512-5": immunity # Varicella zoster virus IgG Ab [Presence] in Serum by Immunofluorescence
   "13951-9": immunity # Hepatitis A virus Ab [Presence] in Serum by Immunoassay
   "20575-7": immunity # Hepatitis A virus Ab [Presence] in Serum
   "32018-4": immunity # Hepatitis A virus IgG Ab [Presence] in Serum
   "40724-7": immunity # Hepatitis A virus IgG Ab [Presence] in Serum by Immunoassay
   "5179-7": immunity # Hepatitis A virus IgG Ab [Units/volume] in Serum by Immunoassay
+  "22313-1": immunity # Hepatitis A virus IgG Ab [Units/volume] in Serum
+  "5180-5": immunity # Hepatitis A virus IgG Ab [Units/volume] in Serum by Radioimmunoassay (RIA)
   "5281-1": immunity # Polio virus 1 neutralizing antibody [Titer] in Serum by Neutralization test
   "5283-7": immunity # Polio virus 2 neutralizing antibody [Titer] in Serum by Neutralization test
   "5285-2": immunity # Polio virus 3 neutralizing antibody [Titer] in Serum by Neutralization test
   "22446-9": immunity # Polio virus 1 Ab [Titer] in Serum
   "22448-5": immunity # Polio virus 2 Ab [Titer] in Serum
   "22450-1": immunity # Polio virus 3 Ab [Titer] in Serum
+  "7985-5": immunity # Polio virus 1 Ab [Units/volume] in Serum
+  "7986-3": immunity # Polio virus 2 Ab [Units/volume] in Serum
+  "7987-1": immunity # Polio virus 3 Ab [Units/volume] in Serum
   "99597-7": immunity # SARS-CoV-2 (COVID-19) S protein IgG Ab [Presence] in Serum or Plasma by Immunoassay
   "98734-7": immunity # SARS-CoV-2 (COVID-19) S protein RBD neutralizing antibody [Units/volume] in Serum or Plasma by Immunoassay
   "43236-9": immunity # Streptococcus pneumoniae IgG Ab [Mass/volume] in Serum by Immunoassay
   "46205-1": immunity # Streptococcus pneumoniae IgG Ab [Mass/volume] in Serum
   "8031-7": immunity # Streptococcus pneumoniae IgG Ab [Units/volume] in Serum
+  "5368-6": immunity # Streptococcus pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay
   # immunity: Pneumococcal serotype IgG
   "85954-6": immunity # Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum
   "86039-5": immunity # Streptococcus pneumoniae Danish serotype 2 IgG Ab [Mass/volume] in Serum
@@ -256,6 +300,30 @@ codes:
   "86052-8": immunity # Streptococcus pneumoniae Danish serotype 22F IgG Ab [Mass/volume] in Serum
   "86064-3": immunity # Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum
   "40969-8": immunity # Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum
+  "85955-3": immunity # Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86038-7": immunity # Streptococcus pneumoniae Danish serotype 2 IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86081-7": immunity # Streptococcus pneumoniae Danish serotype 3 IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86108-8": immunity # Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86129-4": immunity # Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86138-5": immunity # Streptococcus pneumoniae Danish serotype 6A IgG Ab [Mass/volume] in Serum by Immunoassay
+  "40905-2": immunity # Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum by Immunoassay
+  "40911-0": immunity # Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86148-4": immunity # Streptococcus pneumoniae Danish serotype 8 IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86166-6": immunity # Streptococcus pneumoniae Danish serotype 9N IgG Ab [Mass/volume] in Serum by Immunoassay
+  "40926-8": immunity # Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86099-9": immunity # Streptococcus pneumoniae Danish serotype 10A IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86123-7": immunity # Streptococcus pneumoniae Danish serotype 11A IgG Ab [Mass/volume] in Serum by Immunoassay
+  "85974-4": immunity # Streptococcus pneumoniae Danish serotype 12F IgG Ab [Mass/volume] in Serum by Immunoassay
+  "85992-6": immunity # Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum by Immunoassay
+  "47356-1": immunity # Streptococcus pneumoniae Danish serotype 15B IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86010-6": immunity # Streptococcus pneumoniae Danish serotype 17F IgG Ab [Mass/volume] in Serum by Immunoassay
+  "40913-6": immunity # Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum by Immunoassay
+  "40915-1": immunity # Streptococcus pneumoniae Danish serotype 19A IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86021-3": immunity # Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86046-0": immunity # Streptococcus pneumoniae Danish serotype 20A IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86053-6": immunity # Streptococcus pneumoniae Danish serotype 22F IgG Ab [Mass/volume] in Serum by Immunoassay
+  "86061-9": immunity # Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum by Immunoassay
+  "47349-6": immunity # Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum by Immunoassay
   # drugs: Therapeutic drug levels
   "11253-2": drugs # Tacrolimus [Mass/volume] in Blood
   "77348-1": drugs # Tacrolimus [Mass/volume] in Blood --trough

@@ -139,7 +139,8 @@ rate type is needed, as `lifestyle-alcohol-typical-quantity` is grams per drinki
   figure stays in the line's `notes` as printed and in the document. They are the calorie items this page defers
   (§ Deliberately not modelled).
 - **A reader never sums `dailyEnergyValue` over lines** into a day total it then calls a target.
-- A reader prints `kcal`. The legacy mirror gives `energy/kcal` the display symbol `kg·cal`, an upstream oddity.
+- A reader prints `kcal`, the display symbol of `energy/kcal` since 4.94.0 (the Pryv catalogue said `kg·cal` until
+  its 1.6.1).
 - kJ is additive: a new `dailyEnergyUnit` value on a unit type that does not exist yet.
 
 ### One fact, one home

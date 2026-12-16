@@ -175,5 +175,15 @@ describe('[DSET] Display symbols and app settings types', () => {
       assert.deepStrictEqual(offenders, []);
       assert.strictEqual(itemsById['body-weight'].variations.eventType.options[0].label.en, 'kg');
     });
+
+    it('[DSET-SYM-4] energy/kcal prints kcal (pryv/data-types 1.6.1), as the one option that names it', () => {
+      // The symbol is the mirror's (Pryv's catalogue said "kg·cal" until its 1.6.1); nothing in HDS overrides it.
+      const { extras } = require('../src/eventTypes').toBePublished()[0].content;
+      assert.strictEqual(extras['energy/kcal'].symbol, 'kcal');
+      assert.deepStrictEqual(extras['energy/kcal'].name, { en: 'Kilocalories', fr: 'Kilocalories' });
+      assert.strictEqual(hds.extras['energy/kcal'], undefined, 'not redefined in eventTypes-hds.json');
+      const unit = itemsById['nutrition-regimen'].composite.dailyEnergyUnit.options.find((o) => o.value === 'energy/kcal');
+      assert.deepStrictEqual(unit.label, { en: 'kcal', fr: 'kcal' });
+    });
   });
 });

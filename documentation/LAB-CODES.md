@@ -20,13 +20,28 @@ goes to is in § Which coded stream there.
   not listed follows the class rule of BLOOD-CHEMISTRY.md § Which coded stream (MICRO, ABXBACT and their panels: infection; DRUG/TOX, its panel and DRUGDOSE: drugs).
 - **Two rows for one result** (a methodless code and a "by Immunoassay" one): take the methodless code unless the
   report or its source code states the method.
+- **A screen printed as a figure** (an index, S/CO, UA/mL, with or without a verdict) takes the `[Units/volume]`
+  code of its component, never the `[Presence]` one: `value` is the figure, `unit` its unit (`{Index_val}` for an
+  index), and the verdict printed on the same line goes in `valueText` (and `valueCodes`) of the same event: one
+  line, one event. The `[Presence]` code is for a line that prints a verdict and no figure. Where LOINC has no
+  `[Units/volume]` code for the component, the line takes the one of the broader component when it states nothing
+  false (a treponemal IgG + IgM index: `63464-2`), else the `[Presence]` code with `valueText` as printed and no
+  `value`. The HIV screen has figure codes for two tests: `5223-3` (methodless `22357-8`) states antibodies only and
+  is taken only when the report says so (a third-generation test); the index of the combined antigen and antibody
+  test (fourth generation, the usual screen) is `58900-2`.
+- **A figure with no unit printed** takes a quantitative code only when the unit is stated elsewhere for that line:
+  by the report (a column header, the reference or detection limit, a footnote) or by the lab's source code for
+  that date. `unit` is then that unit and `unitText` is omitted. It is never inferred from the size of the figure
+  or from another report: copies/mL and UI/mL are two codes and do not convert. Otherwise the figure is not coded:
+  the line stays in the source document and the importer reports it. A result printed as a word takes the
+  `[Presence]` code.
 - A code missing here is coded only after the same check; until then the result stays in the source document and the
   importer reports the gap.
 
 <!-- theme: infection -->
 ## Infection tests
 
-Theme `infection`, on `body-blood-infection-coded`: 116 codes.
+Theme `infection`, on `body-blood-infection-coded`: 139 codes.
 
 ### Viral loads and quantitative PCR
 
@@ -98,19 +113,31 @@ Theme `infection`, on `body-blood-infection-coded`: 116 codes.
 | Hepatitis B virus surface Ag [Presence] in Serum | Antigène HBs (AgHBs) : négatif / positif | none | `5195-3` | Methodless; the code to use when the report states no method. Rank 287. The surface ANTIGEN states infection; the surface ANTIBODY (anti-HBs) is immunity. |
 | Hepatitis B virus surface Ag [Presence] in Serum or Plasma by Immunoassay | Antigène HBs (CMIA, ECLIA, ELISA) : négatif / positif | none | `5196-1` | When the report states an immunoassay. Rank 289. Listed so that an imported result under either code gets the theme. |
 | Hepatitis B virus surface Ag [Units/volume] in Serum or Plasma by Immunoassay | AgHBs quantitatif, UI/mL | `[IU]/L` | `63557-3` | Quantitative HBsAg. LOINC's example unit is [IU]/L; a result printed in UI/mL stores [IU]/mL. |
+| Hepatitis B virus surface Ag [Units/volume] in Serum | Antigène HBs (AgHBs), index (S/CO) ou UI/mL | `[IU]/L` | `58452-4` | Methodless; the code to use when the report states no method. An index stores {Index_val}; UI/mL stores [IU]/mL. Rank 5053. |
 | Hepatitis B virus core Ab [Presence] in Serum | Anticorps anti-HBc totaux : négatif / positif | none | `16933-4` | Methodless. Anti-HBc states infection history (no vaccine gives it): infection, by the rule. |
 | Hepatitis B virus core Ab [Presence] in Serum or Plasma by Immunoassay | Anticorps anti-HBc totaux (immunoanalyse) | none | `13952-7` | When the report states an immunoassay. Rank 725. |
+| Hepatitis B virus core Ab [Units/volume] in Serum or Plasma by Immunoassay | Anticorps anti-HBc totaux (immunoanalyse), index (S/CO) | `[arb'U]/mL` | `106938-4` | The figure of the anti-HBc screen, when the report states an immunoassay; an index stores {Index_val}. Recent code, unranked: it replaces 5187-0 (in Serum, DEPRECATED as a duplicate, mapped to this code). |
+| Hepatitis B virus core Ab [Units/volume] in Serum | Anticorps anti-HBc totaux, index | `[arb'U]/mL` | `22316-4` | Methodless; the code to use when the report states no method. An index stores {Index_val}. Rank 9343. |
 | Hepatitis B virus core IgM Ab [Presence] in Serum | Anticorps anti-HBc IgM : négatif / positif | none | `31204-1` | Methodless. |
 | Hepatitis B virus core IgM Ab [Presence] in Serum or Plasma by Immunoassay | Anticorps anti-HBc IgM (immunoanalyse) | none | `24113-3` | When the report states an immunoassay. Rank 606. |
+| Hepatitis B virus core IgM Ab [Units/volume] in Serum or Plasma by Immunoassay | Anticorps anti-HBc IgM (immunoanalyse), index | `{Index_val}` | `5185-4` | The figure of the IgM screen, when the report states an immunoassay. Rank 1128. Methodless: 104785-1 (Serum or Plasma), 22319-8 (Serum), not in this table. |
 | Hepatitis B virus e Ag [Presence] in Serum or Plasma by Immunoassay | Antigène HBe (AgHBe) : négatif / positif | none | `13954-3` | The methodless code is 31844-4 (Serum), not in this table. |
+| Hepatitis B virus e Ag [Units/volume] in Serum by Immunoassay | Antigène HBe (AgHBe, immunoanalyse), index (S/CO) ou UI/mL | `[IU]/mL` | `5191-2` | When the report states an immunoassay. An index stores {Index_val}. The system is Serum (the presence code 13954-3 is Serum or Plasma). Rank 2080. |
+| Hepatitis B virus e Ag [Units/volume] in Serum | Antigène HBe (AgHBe), index | `[arb'U]/mL` | `31845-1` | Methodless. An index stores {Index_val}. Rank 11888. |
 | Hepatitis B virus e Ab [Presence] in Serum or Plasma by Immunoassay | Anticorps anti-HBe : négatif / positif | none | `13953-5` | The methodless code is 22320-6 (Serum), not in this table. |
 | Hepatitis C virus Ab [Presence] in Serum | Anticorps anti-HCV (sérologie hépatite C) : négatif / positif | none | `16128-1` | Methodless. Rank 259. |
 | Hepatitis C virus Ab [Presence] in Serum or Plasma by Immunoassay | Anticorps anti-HCV (immunoanalyse) | none | `13955-0` | When the report states an immunoassay. Rank 393. |
-| HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | Sérologie VIH 1+2 (Ac + Ag p24, test combiné de 4e génération) | none | `56888-1` | The 4th-generation screening test. Rank 224. The methodless twin 105080-6 is unranked (not in this table). |
-| HIV 1+2 Ab+HIV1 p24 Ag [Units/volume] in Serum or Plasma by Immunoassay | VIH Ag/Ac combiné, index (S/CO) | `{Index_val}` | `58900-2` | Only when the report prints the index as its own figure; an index printed beside the verdict goes with value + valueText on 56888-1. |
+| Hepatitis C virus Ab [Units/volume] in Serum by Immunoassay | Anticorps anti-HCV (immunoanalyse), index (S/CO) | `{index_val}` | `5198-7` | The figure of the HCV screen, when the report states an immunoassay. LOINC writes this example unit in lower case ({index_val}). An index stores {Index_val}. Rank 1617. |
+| Hepatitis C virus Ab [Units/volume] in Serum | Anticorps anti-HCV, index | `[arb'U]/mL` | `22327-1` | Methodless. An index stores {Index_val}. Rank 4305. |
+| HIV 1+2 Ab+HIV1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | Sérologie VIH 1+2 (Ac + Ag p24, test combiné de 4e génération) | none | `56888-1` | The 4th-generation screening test, for a verdict with no figure. Rank 224. The methodless twin 105080-6 is unranked (not in this table). |
+| HIV 1+2 Ab+HIV1 p24 Ag [Units/volume] in Serum or Plasma by Immunoassay | VIH Ag/Ac combiné, index (S/CO) | `{Index_val}` | `58900-2` | The index of the combined test, printed alone or beside the verdict (value + valueText): the rule of the header. 56888-1 is for a verdict with no figure. LOINC has no methodless [Units/volume] code for the combined test: its index takes this code. |
+| HIV 1+2 Ab [Units/volume] in Serum or Plasma by Immunoassay | Sérologie VIH 1+2, anticorps seuls (test de 3e génération), index | `[arb'U]/mL` | `5223-3` | Antibodies only, no p24 antigen: only when the report states so. The combined Ag/Ab test (4th generation), the usual screen, is 58900-2. An index stores {Index_val}. Rank 10614. |
+| HIV 1+2 Ab [Units/volume] in Serum | Sérologie VIH 1+2 (anticorps seuls), index | `{index_val}` | `22357-8` | Methodless, antibodies only: as 5223-3, only when the report states an antibody-only test. LOINC writes this example unit in lower case ({index_val}). An index stores {Index_val}. Rank 4244. |
 | HIV 1 p24 Ag [Presence] in Serum or Plasma by Immunoassay | Antigène p24 VIH-1 : négatif / positif | none | `18396-2` | The p24 antigen alone. |
 | Treponema pallidum Ab [Presence] in Serum by Immunoassay | Sérologie syphilis, test tréponémique (EIA, CMIA) : négatif / positif | none | `24110-9` | Screening by immunoassay, total antibodies. |
-| Treponema pallidum IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay | Syphilis IgG + IgM (dépistage) | none | `47236-5` | When the report states IgG + IgM. Rank 656. |
+| Treponema pallidum Ab [Units/volume] in Serum or Plasma by Immunoassay | Sérologie syphilis, test tréponémique (EIA, CMIA), index (S/CO) | `{Index_val}` | `63464-2` | The figure of the treponemal screen, total antibodies. LOINC has no [Units/volume] code for IgG + IgM: an IgG + IgM index takes this code (it states less, nothing false). Rank 10288. |
+| Treponema pallidum Ab [Units/volume] in Serum | Sérologie syphilis (test tréponémique), index | `[arb'U]/mL` | `11597-2` | Methodless. An index stores {Index_val}. Rank 11868. |
+| Treponema pallidum IgG+IgM Ab [Presence] in Serum or Plasma by Immunoassay | Syphilis IgG + IgM (dépistage) | none | `47236-5` | When the report states IgG + IgM, for a verdict with no figure: its index takes 63464-2. Rank 656. |
 | Treponema pallidum Ab [Presence] in Serum by Hemagglutination | TPHA : négatif / positif | none | `8041-6` | TPHA only (hemagglutination). |
 | Treponema pallidum Ab [Titer] in Serum by Hemagglutination | TPHA, titre (1:1280) | `{titer}` | `26009-1` | A titre stores valueText as printed (1:1280); value alone loses the form. |
 | Treponema pallidum Ab [Presence] in Serum by Agglutination | TPPA : négatif / positif | none | `24312-1` | TPPA (particle agglutination). |
@@ -127,15 +154,26 @@ Theme `infection`, on `body-blood-infection-coded`: 116 codes.
 | Epstein Barr virus capsid IgG Ab [Units/volume] in Serum by Immunoassay | EBV VCA IgG, U/mL | `[arb'U]/mL` | `5157-3` | Arbitrary units. |
 | Epstein Barr virus capsid IgM Ab [Presence] in Serum by Immunoassay | EBV VCA IgM : négatif / positif | none | `24115-8` |  |
 | Epstein Barr virus capsid IgM Ab [Units/volume] in Serum by Immunoassay | EBV VCA IgM, index ou U/mL | `{Index_val}` | `5159-9` | Index; a result printed in U/mL stores [arb'U]/mL. |
-| Epstein Barr virus nuclear IgG Ab [Presence] in Serum by Immunoassay | EBV EBNA IgG : négatif / positif | none | `5156-5` | Quantitative EBNA IgG is 31374-2 (methodless), not in this table. |
+| Epstein Barr virus nuclear IgG Ab [Presence] in Serum by Immunoassay | EBV EBNA IgG : négatif / positif | none | `5156-5` | Quantitative EBNA IgG is 30083-0 by Immunoassay (next row); the methodless 31374-2 is not in this table. |
+| Epstein Barr virus nuclear IgG Ab [Units/volume] in Serum by Immunoassay | EBV EBNA IgG, U/mL ou index | `[IU]/mL` | `30083-0` | By immunoassay. LOINC's example unit is [IU]/mL; a result printed in U/mL stores [arb'U]/mL, an index {Index_val}. No EBV vaccine: infection history. Rank 1272. The methodless code is 31374-2 (not in this table). |
 | Herpes simplex virus 1+2 IgG Ab [Units/volume] in Serum by Immunoassay | HSV 1+2 IgG, index | `{Index_val}` | `27948-9` | Combined HSV-1 and HSV-2 IgG. Presence by immunoassay is 90461-5, methodless 36921-5 (not in this table). No vaccine: infection. |
+| Herpes simplex virus 1+2 IgM Ab [Units/volume] in Serum by Immunoassay | HSV 1+2 IgM, index | `{Index_val}` | `41399-7` | Combined HSV-1 and HSV-2 IgM. Rank 1881. |
 | Herpes simplex virus 1 IgG Ab [Presence] in Serum | HSV-1 IgG : négatif / positif | none | `17850-9` | Type-specific. |
 | Herpes simplex virus 2 IgG Ab [Presence] in Serum | HSV-2 IgG : négatif / positif | none | `17851-7` | Type-specific. |
+| Herpes virus 6 IgG Ab [Titer] in Serum by Immunofluorescence | HHV-6 IgG, titre (IFI, 1:80) | `{titer}` | `25416-9` | Immunofluorescence only. A titre stores valueText as printed. No vaccine: infection history. Rank 5227. |
+| Herpes virus 6 IgM Ab [Titer] in Serum by Immunofluorescence | HHV-6 IgM, titre (IFI) | `{titer}` | `25417-7` | Immunofluorescence only. Rank 7344. |
+| Parvovirus B19 IgG Ab [Titer] in Serum by Immunofluorescence | Parvovirus B19 IgG, titre (IFI) | `{titer}` | `25729-5` | Immunofluorescence only. No vaccine: infection history. Unranked. |
+| Parvovirus B19 IgM Ab [Titer] in Serum by Immunofluorescence | Parvovirus B19 IgM, titre (IFI) | `{titer}` | `25730-3` | Immunofluorescence only. Unranked. |
 | Toxoplasma gondii IgG Ab [Presence] in Serum by Immunoassay | Toxoplasmose IgG : négatif / positif | none | `40677-7` | No vaccine: infection history, even when read as protection in pregnancy. |
 | Toxoplasma gondii IgG Ab [Units/volume] in Serum | Toxoplasmose IgG, UI/mL | `[arb'U]/mL` | `8039-0` | A result printed in UI/mL stores [IU]/mL. Methodless. |
+| Toxoplasma gondii IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | Toxoplasmose IgG (immunoanalyse), UI/mL | `[arb'U]/mL` | `5388-4` | When the report states an immunoassay; the methodless code is 8039-0. A result printed in UI/mL stores [IU]/mL. Rank 1974. |
 | Toxoplasma gondii IgM Ab [Presence] in Serum | Toxoplasmose IgM : négatif / positif | none | `25542-2` |  |
 | Toxoplasma gondii IgM Ab [Units/volume] in Serum | Toxoplasmose IgM, index | `[arb'U]/mL` | `8040-8` | An index stores {Index_val}. |
+| Toxoplasma gondii IgM Ab [Units/volume] in Serum by Immunoassay | Toxoplasmose IgM (immunoanalyse), index | `{Index_val}` | `5390-0` | When the report states an immunoassay; the methodless code is 8040-8. Rank 3436. |
+| Toxoplasma gondii IgA Ab [Units/volume] in Serum by Immunoassay | Toxoplasmose IgA, index ou UA/mL | `[arb'U]/mL` | `10723-5` | IgA (recent or congenital infection). An index stores {Index_val}. Rank 12788. |
 | Varicella zoster virus IgM Ab [Presence] in Serum | VZV IgM : négatif / positif | none | `21597-0` | IgM counterpart of a vaccine serology: infection, by the rule. VZV IgG is immunity. |
+| Varicella zoster virus IgM Ab [Units/volume] in Serum | VZV IgM, index | `[arb'U]/mL` | `8048-1` | Methodless. IgM: infection. An index stores {Index_val}. Rank 5450. |
+| Varicella zoster virus IgM Ab [Units/volume] in Serum by Immunoassay | VZV IgM (immunoanalyse), index ou UA/mL | `[arb'U]/mL` | `5404-9` | When the report states an immunoassay. IgM: infection. LOINC gives two example units ([arb'U]/mL and {Index_val}); an index stores {Index_val}. Rank 2730. |
 | Hepatitis A virus IgM Ab [Presence] in Serum or Plasma by Immunoassay | Hépatite A IgM (anti-HAV IgM) : négatif / positif | none | `13950-1` | IgM: infection. Hepatitis A IgG or total is immunity. The methodless code is 22314-9 (not in this table). |
 | Hepatitis E virus IgG Ab [Presence] in Serum | Hépatite E IgG : négatif / positif | none | `14211-7` | No vaccine in Europe: infection history. |
 | Hepatitis E virus IgM Ab [Presence] in Serum | Hépatite E IgM : négatif / positif | none | `14212-5` |  |
@@ -167,7 +205,17 @@ Theme `infection`, on `body-blood-infection-coded`: 116 codes.
 <!-- theme: immunity -->
 ## Immunity and vaccine response (the closed list)
 
-Theme `immunity`, on `body-blood-immunity-coded`: 63 codes.
+Theme `immunity`, on `body-blood-immunity-coded`: 104 codes.
+
+A method twin of a listed code (same component, so the same vaccine antigen and antibody class; same property and
+scale; a blood system; another method or none) is listed with it, so that one person's vaccine serology is one
+consent unit whichever code her lab sends. The exception is a method that reads a recent infection and not
+protection (complement fixation), which stays `infection` like an IgM. A twin still missing is reported
+like any other gap. A polio titre by complement fixation (`5282-9`, `5284-5`, `5286-0`) is not listed: it was a test
+of recent infection, not a measure of protection, and stays `infection` by the class rule. Polio antibodies printed
+in UI/mL take the `[Units/volume]` codes `7985-5` / `7986-3` / `7987-1` (one per type, method not stated; UI/mL
+stores `[IU]/mL`); a titre (1:64) takes the titre codes. LOINC has no polio `[Units/volume]` code that states a
+neutralisation.
 
 ### Vaccine serologies
 
@@ -177,47 +225,64 @@ Theme `immunity`, on `body-blood-immunity-coded`: 63 codes.
 | Hepatitis B virus surface Ab [Units/volume] in Serum | Anticorps anti-HBs, mUI/mL | `m[IU]/mL` | `16935-9` | Methodless; the code to use when the report states no method. Rank 376. |
 | Hepatitis B virus surface Ab [Presence] in Serum by Immunoassay | Anticorps anti-HBs : négatif / positif | none | `10900-9` | Verdict only. Rank 538. |
 | Hepatitis B virus surface Ab [Presence] in Serum | Anticorps anti-HBs : négatif / positif | none | `22322-2` | Verdict only, methodless. |
-| Clostridium tetani toxoid IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | Anticorps antitétaniques IgG (anatoxine tétanique), UI/mL | `[arb'U]/mL` | `53935-3` | A result printed in UI/mL stores [IU]/mL. LOINC has no methodless units code for tetanus IgG (only timed --1st/2nd specimen, a mass code 99454-1 and 58770-9 by Immunofluorescence). Rank 2538. |
+| Hepatitis B virus surface Ab [Units/volume] in Serum by Radioimmunoassay (RIA) | Anticorps anti-HBs (RIA), mUI/mL | `{Index_val}` | `5194-6` | Only when the report or its source code states a radioimmunoassay (old records). mUI/mL stores m[IU]/mL. Rank 3333. |
+| Hepatitis B virus surface Ab [Presence] in Serum by Radioimmunoassay (RIA) | Anticorps anti-HBs (RIA) : négatif / positif | none | `39535-0` | Verdict only, radioimmunoassay (old records). Unranked. |
+| Hepatitis B virus surface Ab [Presence] in Serum, Plasma or Blood by Rapid immunoassay | Anticorps anti-HBs, test rapide : négatif / positif | none | `75409-3` | Rapid test only (point of care). Rank 11788. |
+| Clostridium tetani toxoid IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | Anticorps antitétaniques IgG (anatoxine tétanique), UI/mL | `[arb'U]/mL` | `53935-3` | A result printed in UI/mL stores [IU]/mL. LOINC has no methodless units code for tetanus IgG (only timed --1st/2nd specimen codes and a mass code 99454-1, not in this table, and 58770-9 by Immunofluorescence, the next row). Rank 2538. |
+| Clostridium tetani toxoid IgG Ab [Units/volume] in Serum by Immunofluorescence | Anticorps antitétaniques IgG (immunofluorescence), UI/mL | `[IU]/mL` | `58770-9` | Only when the report or its source code states immunofluorescence. Unranked. |
 | Corynebacterium diphtheriae toxin IgG Ab [Units/volume] in Serum by Immunoassay | Anticorps antidiphtériques IgG (anatoxine diphtérique), UI/mL | `[IU]/mL` | `48654-8` | LOINC names the component toxin, not toxoid. Rank 4024. |
+| Corynebacterium diphtheriae toxin IgG Ab [Units/volume] in Serum | Anticorps antidiphtériques IgG (anatoxine), UI/mL | `[arb'U]/mL` | `49189-4` | Methodless twin of 48654-8 (component: toxin). A result printed in UI/mL stores [IU]/mL. Unranked. |
 | Corynebacterium diphtheriae IgG Ab [Units/volume] in Serum | Anticorps antidiphtériques IgG, UI/mL | `[arb'U]/mL` | `13227-4` | Methodless, antigen not qualified. A result printed in UI/mL stores [IU]/mL. Rank 3057. |
+| Corynebacterium diphtheriae IgG Ab [Units/volume] in Serum by Immunoassay | Anticorps antidiphtériques IgG (immunoanalyse), UI/mL | `[arb'U]/mL` | `58787-3` | When the report states an immunoassay and does not qualify the antigen. A result printed in UI/mL stores [IU]/mL. Rank 14504. |
 | Haemophilus influenzae B IgG Ab [Mass/volume] in Serum by Immunoassay | Anticorps anti-Haemophilus influenzae b IgG (anti-PRP), mg/L ou µg/mL | `ug/mL` | `11257-3` | Rank 3944. |
 | Haemophilus influenzae B IgG Ab [Mass/volume] in Serum | Anticorps anti-Haemophilus influenzae b IgG, mg/L | `ng/mL` | `11256-5` | Methodless. LOINC's example unit is ng/mL; a result printed in mg/L stores mg/L. |
 | Measles virus IgG Ab [Units/volume] in Serum by Immunoassay | Rougeole IgG, UA/mL, mUI/mL ou index | `[arb'U]/mL` | `5244-9` | An index stores {Index_val}; mUI/mL stores m[IU]/mL. Rank 1058. |
 | Measles virus IgG Ab [Units/volume] in Serum | Rougeole IgG, UA/mL | `[arb'U]/mL` | `7962-4` | Methodless. |
 | Measles virus IgG Ab [Presence] in Serum by Immunoassay | Rougeole IgG : négatif / positif | none | `35275-7` | Verdict only. Rank 1047. |
 | Measles virus IgG Ab [Presence] in Serum | Rougeole IgG : négatif / positif | none | `20479-2` | Verdict only, methodless. |
-| Mumps virus IgG Ab [Units/volume] in Serum by Immunoassay | Oreillons IgG, index ou UA/mL | `{index_val}` | `25418-5` | LOINC writes this example unit in lower case ({index_val}). Rank 1189. Methodless units: 7966-5 (not in this table). |
+| Mumps virus IgG Ab [Units/volume] in Serum by Immunoassay | Oreillons IgG, index ou UA/mL | `{index_val}` | `25418-5` | LOINC writes this example unit in lower case ({index_val}). An index stores {Index_val}. Rank 1189. Methodless units: 7966-5 (next row). |
+| Mumps virus IgG Ab [Units/volume] in Serum | Oreillons IgG, index ou UA/mL | `{Index_val}` | `7966-5` | Methodless; the code to use when the report states no method. Rank 1576. |
 | Mumps virus IgG Ab [Presence] in Serum by Immunoassay | Oreillons IgG : négatif / positif | none | `6476-6` | Verdict only. |
 | Mumps virus IgG Ab [Presence] in Serum | Oreillons IgG : négatif / positif | none | `22415-4` | Verdict only, methodless. |
 | Rubella virus IgG Ab [Units/volume] in Serum | Rubéole IgG, UI/mL | `[IU]/mL` | `8014-3` | Methodless; the code to use when the report states no method. Rank 664. |
 | Rubella virus IgG Ab [Units/volume] in Serum or Plasma by Immunoassay | Rubéole IgG (immunoanalyse), UI/mL | `[arb'U]/mL` | `5334-8` | A result printed in UI/mL stores [IU]/mL. Rank 534. |
-| Rubella virus IgG Ab [Presence] in Serum | Rubéole IgG : négatif / positif (immunisée / non immunisée) | none | `25514-1` | Verdict only. Rank 499. |
+| Rubella virus IgG Ab [Presence] in Serum | Rubéole IgG : négatif / positif (immunisée / non immunisée) | none | `25514-1` | Verdict only, methodless. Rank 499. |
+| Rubella virus IgG Ab [Presence] in Serum or Plasma by Immunoassay | Rubéole IgG (immunoanalyse) : négatif / positif (immunisée / non immunisée) | none | `40667-8` | Verdict only, when the report states an immunoassay. Rank 1222. |
+| Rubella virus IgG Ab [Presence] in Serum by Latex agglutination | Rubéole IgG (agglutination latex) : négatif / positif | none | `63462-6` | Latex agglutination only (old records). Unranked. |
 | Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunoassay | Varicelle-zona (VZV) IgG, mUI/mL ou index | `[arb'U]/mL` | `5403-1` | VZV IgG is on the whitelist (a vaccine exists), whether the antibody comes from the vaccine or from chickenpox. mUI/mL stores m[IU]/mL. Rank 1163. |
 | Varicella zoster virus IgG Ab [Units/volume] in Serum | VZV IgG, mUI/mL | `[arb'U]/mL` | `8047-3` | Methodless. |
+| Varicella zoster virus IgG Ab [Units/volume] in Serum by Immunofluorescence | VZV IgG (immunofluorescence), index ou UA/mL | `[arb'U]/mL` | `17763-4` | Only when the report or its source code states immunofluorescence. An index stores {Index_val}. Rank 885, above the two other units codes (5403-1 rank 1163, 8047-3 rank 2376). |
 | Varicella zoster virus IgG Ab [Presence] in Serum by Immunoassay | VZV IgG : négatif / positif | none | `15410-4` | Verdict only. Rank 1256. |
 | Varicella zoster virus IgG Ab [Presence] in Serum | VZV IgG : négatif / positif | none | `19162-7` | Verdict only, methodless. Rank 644. |
+| Varicella zoster virus IgG Ab [Presence] in Serum by Immunofluorescence | VZV IgG (immunofluorescence) : négatif / positif | none | `41512-5` | Verdict only, immunofluorescence. Unranked. |
 | Hepatitis A virus Ab [Presence] in Serum by Immunoassay | Anticorps anti-HAV totaux : négatif / positif | none | `13951-9` | Total antibodies (IgG + IgM): on the whitelist as hepatitis A total. Rank 687. The IgM alone is infection. |
 | Hepatitis A virus Ab [Presence] in Serum | Anticorps anti-HAV totaux : négatif / positif | none | `20575-7` | Total antibodies, methodless. |
 | Hepatitis A virus IgG Ab [Presence] in Serum | Hépatite A IgG : négatif / positif | none | `32018-4` | IgG, methodless. Rank 1737. |
 | Hepatitis A virus IgG Ab [Presence] in Serum by Immunoassay | Hépatite A IgG (immunoanalyse) : négatif / positif | none | `40724-7` | IgG by immunoassay. |
 | Hepatitis A virus IgG Ab [Units/volume] in Serum by Immunoassay | Hépatite A IgG, mUI/mL | `[arb'U]/mL` | `5179-7` | mUI/mL stores m[IU]/mL. |
+| Hepatitis A virus IgG Ab [Units/volume] in Serum | Hépatite A IgG, mUI/mL | `[arb'U]/mL` | `22313-1` | Methodless; the code to use when the report states no method. mUI/mL stores m[IU]/mL. Rank 13689. |
+| Hepatitis A virus IgG Ab [Units/volume] in Serum by Radioimmunoassay (RIA) | Hépatite A IgG (RIA), mUI/mL | `[arb'U]/mL` | `5180-5` | Radioimmunoassay only (old records). mUI/mL stores m[IU]/mL. Unranked. |
 | Polio virus 1 neutralizing antibody [Titer] in Serum by Neutralization test | Anticorps neutralisants antipoliovirus type 1, titre (1:64) | `{titer}` | `5281-1` | A titre stores valueText as printed. |
 | Polio virus 2 neutralizing antibody [Titer] in Serum by Neutralization test | Anticorps neutralisants antipoliovirus type 2, titre | `{titer}` | `5283-7` |  |
 | Polio virus 3 neutralizing antibody [Titer] in Serum by Neutralization test | Anticorps neutralisants antipoliovirus type 3, titre | `{titer}` | `5285-2` |  |
 | Polio virus 1 Ab [Titer] in Serum | Anticorps antipoliovirus type 1, titre | `{titer}` | `22446-9` | Method not stated (not said to be a neutralisation). |
 | Polio virus 2 Ab [Titer] in Serum | Anticorps antipoliovirus type 2, titre | `{titer}` | `22448-5` | Method not stated. |
 | Polio virus 3 Ab [Titer] in Serum | Anticorps antipoliovirus type 3, titre | `{titer}` | `22450-1` | Method not stated. |
+| Polio virus 1 Ab [Units/volume] in Serum | Anticorps antipoliovirus type 1, UI/mL | `[arb'U]/mL` | `7985-5` | A figure in units per volume; a titre (1:64) takes 22446-9 or 5281-1. A result printed in UI/mL stores [IU]/mL. Method not stated: LOINC has no polio [Units/volume] code that states a neutralisation or an immunoassay. Rank 16688. |
+| Polio virus 2 Ab [Units/volume] in Serum | Anticorps antipoliovirus type 2, UI/mL | `[arb'U]/mL` | `7986-3` | As type 1 (7985-5). Unranked. |
+| Polio virus 3 Ab [Units/volume] in Serum | Anticorps antipoliovirus type 3, UI/mL | `[arb'U]/mL` | `7987-1` | As type 1 (7985-5). Rank 18078. |
 | SARS-CoV-2 (COVID-19) S protein IgG Ab [Presence] in Serum or Plasma by Immunoassay | SARS-CoV-2 IgG anti-S (anti-spike) : négatif / positif | none | `99597-7` | The only spike-specific IgG code in LOINC 2.83, and it is a verdict. Unranked. A quantitative anti-S IgG has no code of its own. |
 | SARS-CoV-2 (COVID-19) S protein RBD neutralizing antibody [Units/volume] in Serum or Plasma by Immunoassay | SARS-CoV-2 anticorps neutralisants anti-RBD, UI/mL | `[IU]/mL` | `98734-7` | Neutralising antibodies to the spike RBD (surrogate neutralisation by immunoassay), not a binding IgG. Unranked. |
 | Streptococcus pneumoniae IgG Ab [Mass/volume] in Serum by Immunoassay | Anticorps antipneumococciques IgG (23 valences, global), mg/L | `mg/L` | `43236-9` | Pneumococcal IgG with no serotype stated (response to the 23-valent polysaccharide mix), by immunoassay: the usual European result. |
 | Streptococcus pneumoniae IgG Ab [Mass/volume] in Serum | Anticorps antipneumococciques IgG, mg/L | `ug/dL` | `46205-1` | Methodless twin. LOINC's example unit is ug/dL; a result printed in mg/L stores mg/L. Unranked. |
-| Streptococcus pneumoniae IgG Ab [Units/volume] in Serum | Anticorps antipneumococciques IgG, U/mL | `[arb'U]/mL` | `8031-7` | When printed in arbitrary units. |
+| Streptococcus pneumoniae IgG Ab [Units/volume] in Serum | Anticorps antipneumococciques IgG, U/mL | `[arb'U]/mL` | `8031-7` | When printed in arbitrary units. Methodless. |
+| Streptococcus pneumoniae IgG Ab [Units/volume] in Serum by Immunoassay | Anticorps antipneumococciques IgG (immunoanalyse), U/mL | `[arb'U]/mL` | `5368-6` | When the report states an immunoassay and prints arbitrary units. Unranked. |
 
 ### Pneumococcal serotype IgG
 
 | Result (LOINC long common name) | As printed (French reports) | `unit` | LOINC | Note |
 |---|---|---|---|---|
-| Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum | Pneumocoque sérotype 1 IgG, mg/L ou µg/mL | `ug/mL` | `85954-6` | Methodless serotype codes, all MCnc in Serum. Each serotype also has a by Immunoassay twin and --1st/2nd specimen (pre/post vaccine) codes: not in this table. mg/L stores mg/L. |
+| Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum | Pneumocoque sérotype 1 IgG, mg/L ou µg/mL | `ug/mL` | `85954-6` | Methodless serotype codes, all MCnc in Serum: the code to use when the report states no method. Each serotype also has a by Immunoassay twin (the second half of this table) and --1st/2nd specimen (pre/post vaccine) codes, which are not in this table. mg/L stores mg/L. |
 | Streptococcus pneumoniae Danish serotype 2 IgG Ab [Mass/volume] in Serum | Pneumocoque sérotype 2 IgG, mg/L | `ug/mL` | `86039-5` | In the 23-valent vaccine. |
 | Streptococcus pneumoniae Danish serotype 3 IgG Ab [Mass/volume] in Serum | Pneumocoque sérotype 3 IgG, mg/L | `ug/mL` | `86080-9` |  |
 | Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum | Pneumocoque sérotype 4 IgG, mg/L | `ug/mL` | `86107-0` |  |
@@ -241,6 +306,30 @@ Theme `immunity`, on `body-blood-immunity-coded`: 63 codes.
 | Streptococcus pneumoniae Danish serotype 22F IgG Ab [Mass/volume] in Serum | Pneumocoque sérotype 22F IgG, mg/L | `ug/mL` | `86052-8` |  |
 | Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum | Pneumocoque sérotype 23F IgG, mg/L | `ug/mL` | `86064-3` |  |
 | Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum | Pneumocoque sérotype 33F IgG, mg/L | `ug/mL` | `40969-8` |  |
+| Streptococcus pneumoniae Danish serotype 1 IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 1 IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `85955-3` | The by Immunoassay twins, all MCnc in Serum: when the report or its source code states an immunoassay; the methodless code is 85954-6. mg/L stores mg/L. Rank 5865. |
+| Streptococcus pneumoniae Danish serotype 2 IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 2 IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86038-7` | When the report or its source code states an immunoassay; the methodless code is 86039-5. |
+| Streptococcus pneumoniae Danish serotype 3 IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 3 IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86081-7` | When the report or its source code states an immunoassay; the methodless code is 86080-9. |
+| Streptococcus pneumoniae Danish serotype 4 IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 4 IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86108-8` | When the report or its source code states an immunoassay; the methodless code is 86107-0. |
+| Streptococcus pneumoniae Danish serotype 5 IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 5 IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86129-4` | When the report or its source code states an immunoassay; the methodless code is 86130-2. |
+| Streptococcus pneumoniae Danish serotype 6A IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 6A IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86138-5` | When the report or its source code states an immunoassay; the methodless code is 86136-9. |
+| Streptococcus pneumoniae Danish serotype 6B IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 6B IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `40905-2` | When the report or its source code states an immunoassay; the methodless code is 27118-9. |
+| Streptococcus pneumoniae Danish serotype 7F IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 7F IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `40911-0` | When the report or its source code states an immunoassay; the methodless code is 25296-5. |
+| Streptococcus pneumoniae Danish serotype 8 IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 8 IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86148-4` | When the report or its source code states an immunoassay; the methodless code is 86147-6. |
+| Streptococcus pneumoniae Danish serotype 9N IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 9N IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86166-6` | When the report or its source code states an immunoassay; the methodless code is 86169-0. |
+| Streptococcus pneumoniae Danish serotype 9V IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 9V IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `40926-8` | When the report or its source code states an immunoassay; the methodless code is 30153-1. |
+| Streptococcus pneumoniae Danish serotype 10A IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 10A IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86099-9` | When the report or its source code states an immunoassay; the methodless code is 86098-1. |
+| Streptococcus pneumoniae Danish serotype 11A IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 11A IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86123-7` | When the report or its source code states an immunoassay; the methodless code is 86122-9. |
+| Streptococcus pneumoniae Danish serotype 12F IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 12F IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `85974-4` | When the report or its source code states an immunoassay; the methodless code is 85977-7. |
+| Streptococcus pneumoniae Danish serotype 14 IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 14 IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `85992-6` | When the report or its source code states an immunoassay; the methodless code is 85991-8. |
+| Streptococcus pneumoniae Danish serotype 15B IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 15B IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `47356-1` | When the report or its source code states an immunoassay; the methodless code is 40973-0. |
+| Streptococcus pneumoniae Danish serotype 17F IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 17F IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86010-6` | When the report or its source code states an immunoassay; the methodless code is 86009-8. |
+| Streptococcus pneumoniae Danish serotype 18C IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 18C IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `40913-6` | When the report or its source code states an immunoassay; the methodless code is 27395-3. Not 18F (86017-1 by Immunoassay), another serotype. LOINC gives two example units (ug/mL and ng/mL). |
+| Streptococcus pneumoniae Danish serotype 19A IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 19A IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `40915-1` | When the report or its source code states an immunoassay; the methodless code is 40974-8. |
+| Streptococcus pneumoniae Danish serotype 19F IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 19F IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86021-3` | When the report or its source code states an immunoassay; the methodless code is 86024-7. A serotype 19 printed with no subtype: § No code fits. |
+| Streptococcus pneumoniae Danish serotype 20A IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 20 IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86046-0` | When the report or its source code states an immunoassay; the methodless code is 86045-2. A report printing serotype 20 takes this code when it states an immunoassay (the note of 86045-2). |
+| Streptococcus pneumoniae Danish serotype 22F IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 22F IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86053-6` | When the report or its source code states an immunoassay; the methodless code is 86052-8. |
+| Streptococcus pneumoniae Danish serotype 23F IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 23F IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `86061-9` | When the report or its source code states an immunoassay; the methodless code is 86064-3. |
+| Streptococcus pneumoniae Danish serotype 33F IgG Ab [Mass/volume] in Serum by Immunoassay | Pneumocoque sérotype 33F IgG (immunoanalyse), mg/L ou µg/mL | `ug/mL` | `47349-6` | When the report or its source code states an immunoassay; the methodless code is 40969-8. |
 
 <!-- theme: drugs -->
 ## Drug levels and toxicology
@@ -473,6 +562,8 @@ item of their own), on the stream its nature gives it, or stays in the source do
 - **Nilotinib, dasatinib (and ponatinib, ruxolitinib) drug levels**: No code in LOINC 2.83. Imatinib alone has one (57844-3).
 - **SARS-CoV-2 anti-spike IgG, quantitative (BAU/mL)**: No quantitative code that names the spike. Spike-specific codes: 99597-7 S protein IgG [Presence] and the RBD neutralising antibody codes (98734-7 units, 98732-1 titre, 96603-6 presence). The quantitative IgG codes (94505-5, 96742-2 mass) and the total antibody code (94769-7) do not state the antigen.
 - **Pneumococcal serotype 20 IgG (plain 20, as printed for the 23-valent vaccine)**: No plain serotype 20 code: only serotype 20A (86045-2 methodless, 86046-0 by Immunoassay), which a report printing serotype 20 takes: the 23-valent vaccine's serotype 20 is 20A.
+- **Pneumococcal serotype 19 IgG with no subtype printed**: No plain serotype 19 code: LOINC's four are DEPRECATED as ambiguous (22547-4, 9457-3, 27390-4, 27230-2), each mapped to a 19F code, as LOINC maps its other old type numbers (26 to 6B, 51 to 7F, 56 to 18C). Unlike serotype 20, the vaccines have two serotypes 19 (19A and 19F), so the vaccine does not settle it. The line takes 19F (86024-7, 86021-3 by Immunoassay) only when the panel itself settles it: it also prints a 19A line, or it prints the old type numbers LOINC maps (26, 51 or 56). Otherwise it stays in the source document and the importer reports it: coded in the writer's own code system it would be filed as an infection test, apart from the other serotypes of its panel.
+- **CMV or EBV DNA (any viral load) printed as a figure with no unit**: No code is neutral between copies/mL and UI/mL: every quantitative code states the property (CMV in Serum or Plasma: 30247-1 copies, 72493-0 UI; EBV in Blood: 36923-1 copies, 93840-7 UI), and the two methodless CMV codes (105880-9 [Units/volume], 105879-1 [log units/volume], Serum or Plasma, unranked) state units, not "unit unknown". The figure takes a quantitative code only when the report or the lab's source code states the unit (the rule of the header); otherwise it stays in the source document and the importer reports it. A result printed as a word (non détecté, indétectable) takes the [Presence] code.
 - **Lead, mass concentration in blood with the sample not stated**: 5671-3 is DISCOURAGED (mapped to 77307-7 venous and 10368-9 capillary). A plombémie with no sample stated takes the venous code.
 - **Sirolimus or everolimus trough in whole blood, method not stated**: No methodless trough code in Blood (sirolimus: 72676-0 is Plasma; everolimus: 77349-9 is by LC/MS/MS, 72671-1 is Plasma). A trough takes the untimed Blood code (29247-4, 50544-6).
 
