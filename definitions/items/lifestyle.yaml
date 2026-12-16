@@ -176,9 +176,8 @@ lifestyle-alcohol-typical-quantity:
     Reuses the legacy Pryv `mass/g` rather than a new lifestyle-scoped type — a new
     one would be numerically identical, which is the equivalence hazard AGENTS.md
     forbids. `mass/g` itself declares no minimum, so the bound is declared here as
-    the item-level `min: 0`, which the model publishes. Renderers should enforce it;
-    hds-forms-js does not yet (`NumberInput.tsx` ignores it), so a reader should
-    still treat a negative value as invalid.
+    the item-level `min: 0`, which the model publishes. Renderers should enforce it,
+    and a reader should still treat a negative value as invalid.
     SNOMED 896810008 is "estimated intake of ethanol in grams in 24 hours", a daily
     observable; this item is per typical DRINKING day, so the mapping is close but
     not exact.
@@ -289,3 +288,110 @@ lifestyle-diet-restriction:
     allergen), while English "nut-free" is usually read to include them. For a
     restriction recorded by medical need that difference matters. A later split into
     tree-nut-free and peanut-free is additive.
+
+# Work (site-agents#87, documentation/LIFESTYLE.md § Work): three statements at a date, as smoking status is. `time`
+# is when the statement was made, never "since when" ("retired since 2019" is not anchored at 2019).
+
+lifestyle-work-employment-status:
+  version: v1
+  label:
+    en: Employment status
+    fr: Situation professionnelle
+  description:
+    en: Your main work situation.
+    fr: Votre situation professionnelle principale.
+  streamId: lifestyle-work-employment-status
+  eventType: lifestyle/employment-status-v1
+  type: select
+  options:
+    - value: employed
+      label: { en: Employee, fr: Salarié(e) }
+    - value: self-employed
+      label: { en: Self-employed, fr: Indépendant(e) }
+    - value: unemployed
+      label: { en: Unemployed, fr: Sans emploi }
+    - value: student
+      label: { en: Student or in training, fr: En études ou en formation }
+    - value: retired
+      label: { en: Retired, fr: À la retraite }
+    - value: homemaker
+      label: { en: Homemaker, fr: Au foyer }
+    - value: unable-to-work
+      label: { en: Not working because of illness or disability, fr: Ne travaille pas pour raison de maladie ou de handicap }
+    - value: other
+      label: { en: Other, fr: Autre }
+  repeatable: any
+  references:
+    snomed: ["224362002"] # Employment status (observable entity)
+  devNotes: >-
+    Single select, the main situation: a working student or a retired freelancer picks one. Written only when a
+    source states it ("Profession : … indépendant", "retraitée", "au chômage") or the person says it, never inferred
+    ("à l'AI" is not `unable-to-work`). It is the person's standing situation, not a certificate: a person on sick
+    leave is still `employed`, and neither this item nor `function-work-incapacity` is derived from the other.
+    `unable-to-work` is a long illness or disability as her situation; SNOMED CT 440584001 says "permanently" (close,
+    not exact). Unknown and declined stay on `questionnaire/answer-v1`. The per-option SNOMED CT codes are in
+    LIFESTYLE.md. No LOINC reference: 74165-2 has a normative three-value answer list, so eight options cannot export
+    under it; the export code is chosen when a `fhir` block is designed.
+
+lifestyle-work-occupation:
+  version: v1
+  label:
+    en: Occupation
+    fr: Profession
+  description:
+    en: Your job or profession, in a few words.
+    fr: Votre métier ou profession, en quelques mots.
+  streamId: lifestyle-work-occupation
+  eventType: note/txt
+  type: text
+  repeatable: any
+  references:
+    snomed: ["14679004"] # Occupation (occupation)
+  devNotes: >-
+    The job as written or said ("infirmière", "maçon"), never translated, and the job only: never the employer's
+    name (it identifies the person and names a third party). The current or the last job: the employment status says
+    which. The first model item on the legacy `note/txt`: every other text item sits on a string type of its own; the
+    pair `lifestyle-work-occupation:note/txt` is unique, and a reader resolves the item by stream and type, never by
+    the type alone (apps store their own notes on `note/txt` in app streams). The type allows 4 MB and the item sets
+    no cap: a reader truncates. Several jobs are one event, as written; a rate printed beside a title may stay in
+    the text. A coded occupation (ISCO-08, CH-ISCO-19), if ever added, is a twin item
+    `lifestyle-work-occupation-coded` on this same stream. No LOINC code asserted: LOINC has a nominal term
+    (11341-5 History of Occupation) and a narrative one (11340-7 History of Occupation Narrative), and which of the
+    two this text item and a later coded twin export is decided with a `fhir` block.
+
+lifestyle-work-time-share:
+  version: v1
+  label:
+    en: Working time
+    fr: Taux d'activité
+  description:
+    en: How much you usually work, as a percentage of full time, for example 70 %.
+    fr: Votre temps de travail habituel, en pourcentage d'un plein temps, par exemple 70 %.
+  streamId: lifestyle-work-time-share
+  eventType: ratio/proportion
+  type: number
+  min: 0
+  max: 1
+  number:
+    display: { multiplier: 100, suffix: { en: "%", fr: "%" } } # no precision: part-time rates are not always whole (62.5 %)
+  repeatable: any
+  devNotes: >-
+    How much the person usually works at the date of the statement, as a share of full time, as a source states it
+    ("travaille à 70 % comme …", "indépendant à 25 %", "exerce son activité professionnelle à 50 %") or as she says it,
+    stored as a proportion: 0.7 for 70 %, 1 for full time. The Swiss "taux d'activité" (Beschäftigungsgrad, Pensum).
+    Written as printed: a writer does not ask whether the figure is a contract or a lasting reduction. A running
+    certificate never changes it (a person certified 50 % unable to work in an 80 % job still stores 0.8: her usual
+    working time, not the days worked this month). Never computed from `function-work-incapacity`, never an insurer's
+    "capacité de travail exigible", and never the share of a certificate: "en arrêt à 50 %" and "incapacité de travail
+    de 50 %" are `function-work-incapacity`, or nothing.
+    One event per statement. Several jobs are one figure: the total the source states, else the main job's. A writer
+    never adds figures and never writes one event per job; a per-job share has no home in this version and stays in
+    the occupation as written ("<title> à 60 %, <title> à 20 %"). A total above 100 % is not written (the type ends
+    at 1): it stays in its document. Never 0: a person who does not work has a status, not a working time. The
+    status, the occupation and the working time of one source line carry the same `time`, so a reader can pair
+    them. A reader shows the working time with its date, and not as current once a later employment status is
+    neither `employed` nor `self-employed`. A statement at a date, like the status: no duration, a new event when it
+    changes. A stored value above 1 is invalid (a writer stored the percentage): readers refuse it, never divide it.
+    No `references`: nothing in SNOMED CT or LOINC is a share of full time. The neighbours are SNOMED CT 439812008
+    "Number of hours worked per week" and LOINC 74161-1 "Work hours per week" (hours, another number), and SNOMED CT
+    160903007 "Full-time employment" and 160904001 "Part-time employment" (findings with no figure). No `fhir` block.

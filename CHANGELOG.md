@@ -1,5 +1,103 @@
 # Changelog
 
+## [4.92.0] - 2026-12-16
+
+Contract (minor): additive. 5 items on 6 new streams (one group), 2 eventTypes (`nutrition/regimen-v1`,
+`lifestyle/employment-status-v1`), 2 vocabularies, 3 root descriptions (one new text for `lifestyle`). No changed key,
+option, value, eventType or stream; no `fhir` block, so no change to the SMART scope lock nor to the lab result themes
+lock. Plan 158 (site-agents#85, #87). Reviewed by a Fable subagent on the design (build less: a regimen over a span,
+not an order; six fields instead of eleven, no parenteral kind; one certified incapacity item, no conversion of an
+insurer's assessed capacity) and on the diff (go with changes, all applied: one definition of the working time and
+its four open cases; three statements about other repositories' code corrected; `diets` on a diet line only and no
+blank `name` or `notes`, held by the schema; no LOINC code on the occupation; no display precision on the working
+time; the two field labels told apart; tests that pin what the schema holds and what it leaves to the rules).
+Decided by the owner: the name `nutrition-regimen`; the reduced slice; the working time as an item of its own, the
+usual working time as the source states it, under the key `lifestyle-work-time-share`, nothing above 100 %; `diets`
+on a diet line only, in the schema.
+
+### Added: prescribed nutrition (site-agents#85)
+
+A hospital record states dated lines of prescribed nutrition (a base diet, a supplement, tube feeding), and the only
+home was `lifestyle-diet-restriction`, a snapshot of what the person follows, which cannot hold one stated diet
+without asserting that no other is in force.
+
+- **`nutrition-regimen`** "Prescribed nutrition" on the new stream `nutrition-regimen` (under `nutrition`), eventType
+  **`nutrition/regimen-v1`**: one event per line, `kind` (`diet`, `supplement`, `enteral`), `diets` (13 values:
+  `normal`, `high-energy`, `high-protein`, `low-fiber`, `low-fat`, `low-protein`, `low-potassium`, `high-potassium`,
+  `low-sodium`, `low-microbial`, `lactose-free`, `gluten-free`, `alcohol-free`), `name` (as printed: the diet's own
+  name, or the supplement's or formula's product name), `dailyEnergyValue` + `dailyEnergyUnit` (`energy/kcal`),
+  `notes`. A closed object in the portable subset (draft-04 and draft-07). The schema refuses `diets` on a kind
+  other than `diet` (allowing it later stays additive) and a `name` or `notes` of spaces only.
+- **A regimen over a span, the shape of `treatment-*`**, not of a prescription: `time` is the day the line took
+  effect, `duration` how long it was in force; no duration when the end is not known (never read as in force now),
+  `null` only while in force and only from the person's own statement; a new line never ends another one;
+  `hdsTimePrecision: unknown` is not allowed. No stored status.
+- **Vocabularies** `nutrition-regimen-kind` and `nutrition-diet` (labels en / fr, SNOMED CT per value, verified
+  active on 20260201; `gluten-free`, `lactose-free`, `low-sodium` carry the codes of the same lifestyle options).
+- **Refused, each with what covers the need:** extending `lifestyle/diet-restriction-v1` (it stays what the person
+  follows; a prescribed and a followed diet are two events, neither derived from the other); `treatment-*` for a
+  diet or tube feeding (locked under `Procedure`, and it holds no kind, modifier or energy: NUTRITION.md § One fact,
+  one home); **parenteral nutrition as a `kind`** (a medicine: a `medication-intake-*` period, `name` as printed); a
+  **whole-day energy target**, needs and intake (assessments over several lines: the line's `notes` and the
+  document); `product`, a volume, a structured frequency and order-or-advice as fields (`name` and `notes`; each is
+  additive later); an `other` diet value (the diet's `name` alone); a LOINC reference (`81663-7` has another answer
+  list).
+- The `nutrition` root gains a description (a root grant now reads care data), and the leaf says that names and
+  notes can reveal an illness. `consentOptIn` cannot be declared before a `fhir` block exists: an access on the
+  `nutrition` root or on `*` reads the stream from the first event.
+
+### Added: work (site-agents#87)
+
+- **`lifestyle-work`** (group "Work") with three statements at a date, as smoking status:
+  **`lifestyle-work-employment-status`** on the new string enum **`lifestyle/employment-status-v1`** (`employed`,
+  `self-employed`, `unemployed`, `student`, `retired`, `homemaker`, `unable-to-work`, `other`; a single select);
+  **`lifestyle-work-occupation`** (the job as written, a text on the legacy `note/txt`: the first model item on that
+  type, resolved by stream and type); **`lifestyle-work-time-share`** "Working time" (how much the person usually
+  works, as a share of full time, as the source states it; `ratio/proportion` in `[0, 1]`, shown as %).
+- **Working time, the rules:** written as printed (contract or lasting reduction, a writer does not ask); one event
+  per statement, never one per job, and a writer never adds figures; a total above 100 % is not written; never `0`
+  (not working is a status); a running certificate never changes it; a reader shows it with its date, and not as
+  current once a later status is neither `employed` nor `self-employed`.
+- **`function-work-incapacity`** "Work incapacity", flat under `function`: a doctor's certificate of incapacity for
+  the person's own job, the certified share (`ratio/proportion`, `1` is fully unable to work) over its period (a
+  `duration`, `null` only while running and only from the person). A share of her own working time, as the
+  certificate states it.
+- **Refused, each with what covers the need:** an item for an insurer's "capacité de travail exigible" (usual or
+  adapted activity) and the `1 − capacity` conversion onto the incapacity item (another statement: its document; if
+  it ever becomes a value, `function-work-capacity-*`, stored as printed); the disability-pension degree (its
+  document); a composite with a `direction` (two stored forms of one fact); a LOINC reference on the status
+  (`74165-2` has a normative three-value answer list) and on the occupation (LOINC has a nominal `11341-5` and a
+  narrative `11340-7`: chosen with a `fhir` block); the items under `profile` (they change, and a `profile` grant
+  is more common). One conversion is defined: a certificate worded as a remaining capacity for the same job is
+  written as `(100 − p) / 100`.
+- The `function` root gains a description and the `lifestyle` description names work: a grant on either root reads
+  the new children from the first event.
+
+### For consumers
+
+- **hds-lib, to add** (helpers for what the schemas cannot hold; none exists yet): for `nutrition/regimen-v1`, a `diet` line carries `diets` or
+  `name`, `normal` alone, no two opposite values, and the state of a line from its span (in force: `null` or a span
+  covering today; ended; end not known), never from a newer line; a short text for a line. For the two shares, a
+  value above `1` is refused, never divided.
+- **Importers, what goes wrong reading cold:** `time` of a regimen is the day it took effect, not the letter's date;
+  "Nutrition entérale" is never a `treatment-basic`, parenteral nutrition never a regimen line; the whole-day target
+  or a per-bottle figure is never `dailyEnergyValue`; one event per diet, never per modifier; never `duration: null`
+  from a document; "capacité de travail 70 %" is never `0.7` on the incapacity item, nor is the insurer's figure or
+  the pension degree; 50 % is `0.5`, never `50`; a status or an occupation is written only when stated; "retraitée
+  depuis 2019" is a status at the letter's date.
+- **Readers:** a start-only event reads "from <date>, end not stated"; "on a diet now?" and "can she work?" are
+  answered from `null` or a span covering today only; `function-work-incapacity` is never averaged with the three
+  severity items; a gluten-free regimen and the lifestyle snapshot are two facts, each named with its source;
+  `energy/kcal` prints `kcal`.
+- A writer pins this pack before the first write (closed object, new types). No hds-fhir-js release is needed to
+  load this pack. Until the items have a `fhir` block, the generic Observation carries the start date only (no
+  period), the shares as a bare proportion (`0.5`), and no value for a regimen line.
+- es, it, pt-BR and de texts are drafts. Tests `[WKRG-*]` (`tests/workAndRegimen.test.js`), `[STRL-3]` extended.
+  Docs: NUTRITION.md (rewritten), LIFESTYLE.md § Work, FUNCTION.md § Work incapacity, PARTIAL-DATES.md,
+  TREATMENT-PROCEDURE.md § Boundary, MEDICATION.md, AGENTS.md, README.
+- Corrected in passing: the devNotes of `lifestyle-alcohol-typical-quantity` and LIFESTYLE.md § Lower bound no longer
+  say that a form ignores the item's `min` (it does not); the rule for readers is unchanged.
+
 ## [4.91.0] - 2026-12-16
 
 Contract (minor): additive. 14 items on 16 streams, nine of them `consentOptIn`; one new pack key

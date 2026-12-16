@@ -2,11 +2,13 @@
 
 How HDS `lifestyle-*` items map to external systems and clinical terminologies.
 
-The `lifestyle` domain captures **health-related behaviours**: tobacco, alcohol and diet. It corresponds
+The `lifestyle` domain captures **health-related behaviours**: tobacco, alcohol and diet, and since site-agents#87
+the person's **work**: employment status, occupation and working time (§ Work). It corresponds
 to what FHIR files under the `social-history` observation category and what a clinician would call social
 history. It is distinct from:
 
-- **`nutrition-*`** — nutritional state and intake sensation (`nutrition-appetite`). *What the body reports*, not what the person chooses to eat.
+- **`nutrition-*`** — nutritional state and intake sensation (`nutrition-appetite`), and what a care team prescribed (`nutrition-regimen`). *What the body reports* and *what was prescribed*, not what the person chooses to eat (NUTRITION.md).
+- **`function-work-incapacity`** — a period a doctor certified the person unable to work. Health data, a certificate; the work statements here are neither (§ Work).
 - **`activity-*`** — physical activity and exercise sessions.
 - **`condition-*`** — established diagnoses. Alcohol-use disorder is a condition; drinking frequency is not.
 - **`profile-*`** — durable demographic identity.
@@ -28,6 +30,9 @@ two roots for an app reading a social history.
 | `lifestyle-alcohol-binge-frequency` | `lifestyle/frequency-band-v1` | `228326007` Drinking binge | AUDIT-C Q3 |
 | `lifestyle-diet-pattern` | `lifestyle/diet-pattern-v1` | `364828006` Finding of diet followed | Overall dietary pattern |
 | `lifestyle-diet-restriction` | `lifestyle/diet-restriction-v1` | `364828006` Finding of diet followed | Foods avoided |
+| `lifestyle-work-employment-status` | `lifestyle/employment-status-v1` | `224362002` Employment status | Main work situation |
+| `lifestyle-work-occupation` | `note/txt` (legacy) | `14679004` Occupation | The job, as written |
+| `lifestyle-work-time-share` | `ratio/proportion` | — | Working time as a share of full time |
 
 Every SCTID above and below was verified **active** against a SNOMED CT International release using
 `reference/snomed-db` (`npx tsx src/cli.ts verify <id>`). Several obvious candidates are **inactive** and
@@ -142,9 +147,99 @@ populations.
 
 **Lower bound.** `mass/g` itself declares no minimum, so the item declares `min: 0` at its root (the
 `type: number` branch of the item schema carries `min` / `max` / `step` as item properties, alongside the
-`number.display` block). The model publishes it. Renderers should enforce it, and `hds-forms-js` does not
-yet — `NumberInput.tsx` ignores the field — so a reader should still treat a negative grams-of-ethanol
-value as invalid.
+`number.display` block). The model publishes it. Renderers should enforce it, and a reader should still treat
+a negative grams-of-ethanol value as invalid.
+
+## Work (site-agents#87)
+
+Three statements, each at a date, as smoking status is: what a clinician writes in the social or occupational
+history ("Profession : … indépendant", "travaille à 70 % comme …"). `time` is **when the statement was made**, never
+"since when": "retraitée depuis 2019" is a status stated on the letter's date, not an event of 2019. A new event is
+written when the answer changes. Each is written only when a source states it or the person says it, never inferred
+("à l'AI" is not a status).
+
+They sit under `lifestyle`, not `profile`: they change and keep a history, they are social history, and a
+`profile` root grant is more common and already identifying. The cost is that a grant on the `lifestyle` root given
+for tobacco, alcohol and diet also reads the job as free text: the root's description says so, and the three leaves
+let a request take one fact without the others.
+
+### Employment status: `lifestyle/employment-status-v1`
+
+A single select, the main situation: a working student or a retired freelancer picks one.
+
+| value | en | fr | SNOMED CT |
+|---|---|---|---|
+| `employed` | Employee | Salarié(e) | `224363007` Employed (finding) |
+| `self-employed` | Self-employed | Indépendant(e) | `160906004` Self-employed (finding) |
+| `unemployed` | Unemployed | Sans emploi | `73438004` Unemployed (finding) |
+| `student` | Student or in training | En études ou en formation | `65853000` Student (occupation) |
+| `retired` | Retired | À la retraite | `105493001` Retired, life event (finding) |
+| `homemaker` | Homemaker | Au foyer | `444168002` Homemaker (person) |
+| `unable-to-work` | Not working because of illness or disability | Ne travaille pas pour raison de maladie ou de handicap | `440584001` Permanently unable to perform work activities due to medical condition (finding): close, not exact ("permanently") |
+| `other` | Other | Autre | — |
+
+- **Not a certificate.** The status is the person's standing situation. A person on sick leave is still `employed`;
+  the certified period is `function-work-incapacity` ([FUNCTION.md](FUNCTION.md) § Work incapacity). A writer never
+  derives one from the other, and a reader never reads `unable-to-work` as a certificate.
+- `other` is for a form (parental leave, military or civil service, volunteering). Unknown and declined stay on
+  `questionnaire/answer-v1`.
+- The options carry no codes in the item (`references` is item-level): the table above is their mapping. The item
+  asserts no LOINC code: `74165-2` "History of employment status NIOSH" has a normative three-value answer list, so
+  eight options cannot export under it; LOINC `67875-5` "Employment status - current" lists Homemaker, Student,
+  Retired and "unable to work" among its answers, which backs the values. The export code is chosen when a `fhir`
+  block is designed.
+
+### Occupation: `lifestyle-work-occupation`
+
+The job as written or said ("infirmière", "maçon"), in a few words, never translated: a `type: text` item on the
+legacy `note/txt`. The job only, **never the employer's name**: it identifies the person and names a third party.
+The current or the last job: the status says which.
+
+- It is the first model item on `note/txt`. Apps store their own notes on that type in app streams, so a reader
+  resolves the item by stream **and** type (the pair `lifestyle-work-occupation:note/txt`), never by the type alone.
+- The type allows 4 MB and the item sets no cap: a reader truncates.
+- Several jobs are one event, as written; a rate printed beside a title may stay in the text.
+- No LOINC code is asserted. LOINC has two terms, both ACTIVE: `11341-5` "History of Occupation" (scale Nom, a
+  coded value) and `11340-7` "History of Occupation Narrative" (scale Nar, what this item stores). They are
+  cross-references: which of the two the text item and a later coded twin export is decided with a `fhir` block.
+- A coded occupation (ISCO-08, CH-ISCO-19), if ever added, is a twin item `lifestyle-work-occupation-coded` on the
+  same stream, as the `-basic` / `-coded` pairs elsewhere: the stream is named for the fact, not its form.
+
+### Working time: `lifestyle-work-time-share`
+
+How much the person usually works at the date of the statement, as a share of full time, as a source states it
+("travaille à 70 % comme …", "indépendant à 25 %", "exerce son activité professionnelle à 50 %") or as she says it:
+the Swiss *taux d'activité* (Beschäftigungsgrad, Pensum). A `type: number` item on `ratio/proportion` in `[0, 1]`,
+shown as a percentage: `0.7` for 70 %, `1` for full time, `0.625` for 62.5 % (no display precision: part-time rates
+are not always whole). A statement at a date with no duration, like the status; a new event when it changes.
+
+- **Written as printed.** A writer does not ask whether the figure is a contract or a lasting reduction: a hospital
+  letter does not say, and "contract" has no meaning for "indépendant à 25 %".
+- **A running certificate never changes it.** A person certified 50 % unable to work in an 80 % job still stores
+  `0.8` here: her usual working time, not the days worked this month. Never computed from
+  `function-work-incapacity`, never an insurer's "capacité de travail exigible", and never the share of a
+  certificate: "en arrêt à 50 %" and "incapacité de travail de 50 %" are `function-work-incapacity`, or nothing. The
+  certificate's share is a share of her own working time; a writer never multiplies the two.
+- **One event per statement.** Several jobs are one figure: the total the source states, else the main job's. A
+  writer never adds figures and never writes one event per job; a per-job share has no home in this version and
+  stays in the occupation as written ("<title> à 60 %, <title> à 20 %"). The item is one fact about the person (how
+  much she works), not a field of each job: it is stated without a title in most sources, and it can be charted and
+  granted without the free-text job.
+- **A total above 100 % is not written** (the type ends at `1`): it stays in its document, and the status says she
+  works. Clamping to `1` would falsify it, and a type that allowed `1.2` would lose the check that catches a stored
+  `70`.
+- **Never `0`.** A person who does not work has a status, not a working time.
+- **Pairing and staleness.** The status, the occupation and the working time of one source line carry the same
+  `time`, so a reader can pair them. A reader shows the working time with its date, and not as current once a later
+  employment status is neither `employed` nor `self-employed` ("70 %" in 2021, "retraitée" in 2024).
+- A stored value above `1` is invalid (a writer stored the percentage): readers refuse it, never divide it.
+- No `references`: nothing in SNOMED CT or LOINC is a share of full time. The neighbours are SNOMED CT `439812008`
+  "Number of hours worked per week" and LOINC `74161-1` "Work hours per week" (hours, another number), and SNOMED CT
+  `160903007` "Full-time employment" and `160904001` "Part-time employment" (findings with no figure).
+
+No `fhir` block on any of the three. Until they have one, the generic Observation that serves them carries the
+occupation as text and the working time as a bare proportion (`0.7`, no unit, not ×100), under the HDS item key,
+never a `references` code. Industry, employer and hazards (ODH) are not modelled.
 
 ## What v1 does not store, and why
 
@@ -159,7 +254,7 @@ value as invalid.
 
 ## Stream shape
 
-One leaf stream per item, under three group streams. Leaf streams are what D3 walk-up and authorizations
+One leaf stream per item, under four group streams. Leaf streams are what D3 walk-up and authorizations
 grant on, so a study can request drinking frequency without heavy-episode frequency, which is the more
 sensitive of the two. This follows `body-blood-serum-*`, which is one stream per analyte for the same
 reason.
@@ -174,9 +269,13 @@ lifestyle
 │   ├── lifestyle-alcohol-frequency
 │   ├── lifestyle-alcohol-typical-quantity
 │   └── lifestyle-alcohol-binge-frequency
-└── lifestyle-diet
-    ├── lifestyle-diet-pattern
-    └── lifestyle-diet-restriction
+├── lifestyle-diet
+│   ├── lifestyle-diet-pattern
+│   └── lifestyle-diet-restriction
+└── lifestyle-work
+    ├── lifestyle-work-employment-status
+    ├── lifestyle-work-occupation
+    └── lifestyle-work-time-share
 ```
 
 ## Repeatability

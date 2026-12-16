@@ -13,7 +13,7 @@ This page is the convention (site-agents#26). It changes no item, stream or even
 | What | Value |
 |---|---|
 | `time` | The **start of the period**, at **12:00 UTC**: 1999-03-01T12:00:00Z for "March 1999", 1997-01-01T12:00:00Z for "1997". |
-| `duration` | Unchanged meaning: absent for a point event, the length of a span otherwise, and `null` for a span still running, on an item that allows it (an ongoing medication period, treatment or stay: MEDICATION.md § One intake or a period of use, ENCOUNTER.md § Period and status). `condition-coded` never carries `null`: there an absent duration means the abatement is not known (CONDITION.md § status and abatement). **A partial date never becomes a duration**: "March 1999" is a point known to the month, not a 31-day span. |
+| `duration` | Unchanged meaning: absent for a point event, the length of a span otherwise, and `null` for a span still running, on an item that allows it (an ongoing medication period, treatment or stay: MEDICATION.md § One intake or a period of use, ENCOUNTER.md § Period and status; a line of prescribed nutrition, `nutrition-regimen`, NUTRITION.md § `time` and `duration`; a certified work incapacity, `function-work-incapacity`, FUNCTION.md § Work incapacity: on those two, only from the person's own statement). `condition-coded` never carries `null`: there an absent duration means the abatement is not known (CONDITION.md § status and abatement). **A partial date never becomes a duration**: "March 1999" is a point known to the month, not a 31-day span. |
 | `clientData.hdsTimePrecision` | How much of `time` is known: `minute`, `day`, `month`, `year` or `approx`; `unknown` (4.19.0) when the date is not known at all. |
 | `clientData.hdsTimeText` | The whole date expression as the source wrote it, span included (`"03.1999"`, `"spring 1998"`, `"1997 – about 2000"`). **Required when the start or the end is `approx`**, optional otherwise. |
 | `clientData.hdsTimeZone` | IANA zone name (`"Europe/Zurich"`) of the place where an exact time was recorded. Only with `minute`. |
@@ -70,7 +70,7 @@ store the period as a duration). Until 4.11.1 this page said `duration: 0` kept 
 event; the core reads a duration of 0 back as absent, so no stored event could (B-2026-11-13-12). What the event then
 reads as is the item's: `condition-coded` keeps its abated status (CONDITION.md § status and abatement); a medication
 period reads as one intake (MEDICATION.md § One intake or a period of use); a visit, a procedure or a treatment as a
-point event (ENCOUNTER.md § Period and status, FHIR-MAPPING.md § Procedures). A span that is still running
+point event (ENCOUNTER.md § Period and status, FHIR-MAPPING.md § Procedures); a line of prescribed nutrition or a certified work incapacity reads as that period (NUTRITION.md, FUNCTION.md), so a writer that knows both days writes them at `day` precision. A span that is still running
 (`duration: null` on a period item) is unchanged by this page.
 
 ### A date nobody knows (`unknown`, 4.19.0)
@@ -89,7 +89,7 @@ every event needs a `time`, and it says nothing about when the event happened.
   `treatment-basic`, `treatment-coded`, `encounter-visit`, `medication-intake-basic`, `medication-intake-coded` and
   `document`: the person's history; since 4.21.0 also `allergy-coded` and `allergy-basic`. Any other item is an addition to this list, made in a later release. A measured
   value (a lab result, a vital sign, a body measure) with no date cannot be compared with anything: it is not written
-  as an event, and stays with its document or with the importer's review. A prescription is never written with
+  as an event, and stays with its document or with the importer's review. Not `nutrition-regimen` nor `function-work-incapacity`: a prescribed diet or a certified incapacity with no date at all stays in its document. A prescription is never written with
   `unknown`, nor a vaccination (`immunization-coded`, 4.65.0, [IMMUNIZATION.md](IMMUNIZATION.md)): one with no date is
   not stored.
 - **The end may be known, the length never is.** `duration: null` is a span still running (a medication period, a

@@ -5873,6 +5873,76 @@
         "daily-or-almost-daily"
       ]
     },
+    "lifestyle/employment-status-v1": {
+      "description": "The person's main work situation, as a single coded status: a standing statement at a date, not a certified capacity for work (a person on sick leave is still an employee). event.time is when the statement was made, never 'since when'. See documentation/LIFESTYLE.md.",
+      "type": "string",
+      "enum": [
+        "employed",
+        "self-employed",
+        "unemployed",
+        "student",
+        "retired",
+        "homemaker",
+        "unable-to-work",
+        "other"
+      ]
+    },
+    "nutrition/regimen-v1": {
+      "description": "One line of prescribed nutrition: a diet, an oral nutritional supplement or tube feeding that a care team prescribed or advised. One event per line; concurrent lines are separate events and none ends another. event.time is the day the line took effect, event.duration how long it was in force: no duration when the end is not known, null only while it is in force, and only from the person's own statement. See documentation/NUTRITION.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": {
+          "description": "What the line is: a diet eaten by mouth, an oral nutritional supplement, or tube feeding (enteral). Labels and SNOMED CT codes: vocabulary nutrition-regimen-kind.",
+          "type": "string",
+          "enum": ["diet", "supplement", "enteral"]
+        },
+        "diets": {
+          "description": "The diet's types or restrictions, all holding at once within this one line. Only on kind diet (refused on another kind). normal stands alone. Labels and SNOMED CT codes: vocabulary nutrition-diet.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["normal", "high-energy", "high-protein", "low-fiber", "low-fat", "low-protein", "low-potassium", "high-potassium", "low-sodium", "low-microbial", "lactose-free", "gluten-free", "alcohol-free"]
+          }
+        },
+        "name": {
+          "description": "The line's name as written or printed: a diet's own name, or the supplement's or formula's product name. Shown to every reader of the stream.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "dailyEnergyValue": {
+          "description": "Energy this one line provides or is set at, per day, in dailyEnergyUnit. Never a per-serving figure, never a whole-day target over several lines.",
+          "type": "number",
+          "minimum": 0
+        },
+        "dailyEnergyUnit": {
+          "description": "HDS eventType reference for the unit of dailyEnergyValue (per day)",
+          "type": "string",
+          "enum": ["energy/kcal"]
+        },
+        "notes": {
+          "description": "Free text instructions, as written. Shown to every reader of the stream.",
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "dependencies": {
+        "dailyEnergyValue": ["dailyEnergyUnit"],
+        "dailyEnergyUnit": ["dailyEnergyValue"],
+        "diets": {
+          "properties": {
+            "kind": {
+              "enum": ["diet"]
+            }
+          }
+        }
+      }
+    },
     "lab-result/coded-v1": {
       "description": "A laboratory result for an analyte with no item of its own, coded in content and stored as printed. 'analyte' is the coded test (LOINC whenever a verified code exists); the result is a number in its UCUM unit, possibly a limit ('comparator'), and/or the result as printed ('valueText'). Never converted. Maps to FHIR Observation: analyte → code, value/comparator/unit → valueQuantity, valueCodes/valueText → valueCodeableConcept/valueString. See documentation/BLOOD-CHEMISTRY.md.",
       "type": "object",

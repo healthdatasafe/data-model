@@ -1,4 +1,4 @@
-# Nutrition items — dietary and appetite tracking.
+# Nutrition items — nutritional state, and nutrition a care team prescribed. See documentation/NUTRITION.md.
 
 nutrition-appetite:
   version: v1
@@ -25,3 +25,104 @@ nutrition-appetite:
         en: Increased
         fr: Augmenté
   repeatable: P1D
+
+# One line of prescribed nutrition (site-agents#85): a regimen over a span, the shape of `treatment-*` (status from
+# the span), not of `medication-prescription` (a point event with bounds and a status). The option labels are the
+# vocabulary's (definitions/vocabularies/nutrition.yaml), which also carries the SNOMED CT code of each value.
+nutrition-regimen:
+  version: v1
+  label:
+    en: Prescribed nutrition
+    fr: Alimentation prescrite
+  description:
+    en: A diet, a nutritional supplement or tube feeding that a care team prescribed or advised.
+    fr: Un régime, un complément nutritionnel ou une alimentation par sonde, prescrit ou conseillé par une équipe soignante.
+  streamId: nutrition-regimen
+  eventType: nutrition/regimen-v1
+  duration:
+    mandatory: false
+    canBeNull: true
+    maxSeconds: 1576800000 # 50 years, as treatments. UI hint only, not validated. No duration: the end is not known; null: in force now.
+  type: composite
+  composite:
+    kind:
+      label: { en: Kind, fr: Catégorie }
+      type: select
+      options:
+        - value: diet
+          label: { en: Diet, fr: Régime }
+        - value: supplement
+          label: { en: Oral nutritional supplement, fr: Complément nutritionnel oral }
+        - value: enteral
+          label: { en: Tube feeding, fr: Alimentation par sonde }
+    diets:
+      label: { en: Type of diet, fr: Type de régime }
+      type: multi-select
+      canBeNull: true
+      options:
+        - value: normal
+          label: { en: Normal diet, fr: Alimentation normale }
+        - value: high-energy
+          label: { en: High energy, fr: Riche en énergie }
+        - value: high-protein
+          label: { en: High protein, fr: Riche en protéines }
+        - value: low-fiber
+          label: { en: Low fiber, fr: Pauvre en fibres }
+        - value: low-fat
+          label: { en: Low fat, fr: Pauvre en graisses }
+        - value: low-protein
+          label: { en: Low protein, fr: Pauvre en protéines }
+        - value: low-potassium
+          label: { en: Low potassium, fr: Pauvre en potassium }
+        - value: high-potassium
+          label: { en: High potassium, fr: Riche en potassium }
+        - value: low-sodium
+          label: { en: Low sodium, fr: Pauvre en sel }
+        - value: low-microbial
+          label: { en: Low-microbial, fr: Pauvre en germes }
+        - value: lactose-free
+          label: { en: Lactose-free, fr: Sans lactose }
+        - value: gluten-free
+          label: { en: Gluten-free, fr: Sans gluten }
+        - value: alcohol-free
+          label: { en: No alcohol, fr: Sans alcool }
+    name:
+      label: { en: Name, fr: Nom }
+      type: text
+      canBeNull: true
+    dailyEnergyValue:
+      label: { en: Energy per day, fr: Énergie par jour }
+      type: number
+      canBeNull: true
+    dailyEnergyUnit:
+      label: { en: Unit, fr: Unité }
+      type: select
+      canBeNull: true
+      options:
+        - value: energy/kcal
+          label: { en: kcal, fr: kcal }
+    notes:
+      label: { en: Notes, fr: Notes }
+      type: text
+      canBeNull: true
+  repeatable: unlimited
+  references:
+    snomed: ["1217192003"] # History of prescribed diet (situation)
+  devNotes: >-
+    One event per line of prescribed nutrition; concurrent lines (a base diet, a supplement, tube feeding) are
+    separate events and a new line never ends another one. `time` is the day the line took effect, not the day it
+    was written; no `duration` when the end is not known (never read as in force now); `duration: null` only while it
+    is in force, from the person's own statement, never written by an importer of documents; a writer that sees the
+    stop sets the duration. `hdsTimePrecision: unknown` is not allowed.
+    The schema refuses `diets` on a kind other than `diet`, and a `name` or `notes` of spaces only. Rules it cannot
+    hold, for a writer and a reader to apply: a `diet` line carries `diets` or `name`; `normal` is never beside
+    another value; two opposite values (`high-protein` with `low-protein`, `low-potassium` with `high-potassium`) are
+    a writer's error; a diet the list does not cover is `name` alone (no `other`); one event per diet, never one per
+    modifier. `dailyEnergyValue` is the energy of this one line per day: never a
+    per-serving figure, never a whole-day target, need or intake (those stay in `notes` and the document), and a
+    reader never sums it over lines into a target.
+    Parenteral nutrition is a medicine: a `medication-intake-*` period, never a line here. A whole-day figure, a
+    volume, a frequency ("2x/j"), a planned minimum length ("au moins 3 mois") and whether it was ordered or advised
+    go to `notes` as printed. No LOINC reference: 81663-7 "Diet [Type]" has another answer list (NUTRITION.md).
+    No `fhir` block yet: the stream holds this one item so that it can become the grant root of a FHIR
+    NutritionOrder key.

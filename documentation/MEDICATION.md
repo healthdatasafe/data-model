@@ -38,6 +38,11 @@ copied `frequency` stay valid.
 
 A prescription is always a point event (FHIR `MedicationRequest.authoredOn`); its course is `posology.bounds`.
 
+**Nutrition products.** Parenteral nutrition, vitamins, minerals, electrolytes and trace elements are medicines: a
+period of parenteral nutrition is a `medication-intake-*` period, `name` as printed when no code is found. A diet, an
+oral nutritional supplement and tube feeding with a formula are not: they are `nutrition-regimen` lines, a regimen
+over a span with no `bounds` and no `status` (NUTRITION.md § One fact, one home).
+
 ## The regimen: dose, frequency and timing
 
 `intake` (both intake types) and `posology` (both prescription types) are one shape, spelled the same way (plan 114,
