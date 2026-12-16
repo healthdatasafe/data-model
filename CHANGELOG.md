@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation: a Condition's rendered `recordedDate` (B-2026-12-09-20)
+
+- FHIR-MAPPING.md § Import, Time: the rendering's `recordedDate` is the event's `created` (when the record was made in
+  HDS, as its Provenance `recorded`); the source's own `recordedDate` is not kept. Documentation only (hds-fhir-js
+  0.36.0): no key, stream, eventType or schema change.
+
 ## [4.89.0] - 2026-12-15
 
 Contract (minor): an additive, optional select-option field and reworded labels. No key, stream, value, eventType or
