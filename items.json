@@ -21851,6 +21851,56 @@
       ]
     }
   },
+  "function-work-incapacity": {
+    "version": "v1",
+    "label": {
+      "en": "Work incapacity",
+      "fr": "Incapacité de travail",
+      "de": "Arbeitsunfähigkeit",
+      "es": "Incapacidad laboral",
+      "it": "Incapacità al lavoro",
+      "pt-BR": "Incapacidade para o trabalho"
+    },
+    "description": {
+      "en": "A period when a doctor certified you unable to work, fully or in part.",
+      "fr": "Une période pendant laquelle un médecin a attesté que vous ne pouviez pas travailler, en tout ou en partie.",
+      "de": "Ein Zeitraum, für den eine Ärztin oder ein Arzt Ihnen bescheinigt hat, dass Sie ganz oder teilweise nicht arbeiten konnten.",
+      "es": "Un periodo en que un médico certificó que usted no podía trabajar, total o parcialmente.",
+      "it": "Un periodo in cui un medico ha certificato che lei non poteva lavorare, del tutto o in parte.",
+      "pt-BR": "Um período em que um médico atestou que você não podia trabalhar, total ou parcialmente."
+    },
+    "streamId": "function-work-incapacity",
+    "eventType": "ratio/proportion",
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "number": {
+      "display": {
+        "multiplier": 100,
+        "precision": 0,
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "duration": {
+      "mandatory": false,
+      "canBeNull": true,
+      "maxSeconds": 1576800000
+    },
+    "repeatable": "unlimited",
+    "references": {
+      "snomed": [
+        "302119000"
+      ]
+    },
+    "devNotes": "The share a doctor's certificate states for the person's own job, stored as a proportion: 1 is fully unable to work, 0.5 is half. The share is of her own working time or workload, as the certificate states it (a part-time worker certified 100 % stores 1); it is never multiplied by `lifestyle-work-time-share` by a writer. Never an insurer's or an expert's assessment of the capacity that can be demanded of her (\"capacité de travail exigible\", in the usual or an adapted activity), never a disability-pension degree, never a self-estimate: those stay in their document, and no arithmetic turns one into this item. One conversion only: a certificate worded as a remaining capacity for the same job (\"reprise à 50 % dès le\") is written as its complement, computed on the printed whole percent, (100 − p) / 100. Never 0: a return to work is the end of the period. `time` is the first day (12:00 UTC, `hdsTimePrecision: day`); a `duration` to the last day (\"du … au …\", a future end is the certified end); no duration when no end is stated (\"dès le …\": read \"from <date>, end not stated\", never counted as current); `duration: null` only from the person's own statement that it is running now, never from an importer. A new event never ends another one; an extension is a second event. `hdsTimePrecision: unknown` is not allowed. A stored value above 1 is invalid (a writer stored the percentage): readers refuse it, never divide it. No ICF code asserted (d850 \"remunerative employment\" not checked: no local ICF database). SNOMED CT has no concept for a percentage of work incapacity; 302119000 is the observable. No `fhir` block."
+  },
   "genetics-variant": {
     "version": "v1",
     "type": "imported",
@@ -22264,7 +22314,7 @@
         "896810008"
       ]
     },
-    "devNotes": "Grams of ethanol, not standard drinks: a standard drink is 8 g in the UK (one unit), 10 g in Australia and France, and 14 g in the US, so storing drinks makes cross-cohort comparison silently wrong. The app converts from the local standard drink at entry. Reuses the legacy Pryv `mass/g` rather than a new lifestyle-scoped type — a new one would be numerically identical, which is the equivalence hazard AGENTS.md forbids. `mass/g` itself declares no minimum, so the bound is declared here as the item-level `min: 0`, which the model publishes. Renderers should enforce it; hds-forms-js does not yet (`NumberInput.tsx` ignores it), so a reader should still treat a negative value as invalid. SNOMED 896810008 is \"estimated intake of ethanol in grams in 24 hours\", a daily observable; this item is per typical DRINKING day, so the mapping is close but not exact."
+    "devNotes": "Grams of ethanol, not standard drinks: a standard drink is 8 g in the UK (one unit), 10 g in Australia and France, and 14 g in the US, so storing drinks makes cross-cohort comparison silently wrong. The app converts from the local standard drink at entry. Reuses the legacy Pryv `mass/g` rather than a new lifestyle-scoped type — a new one would be numerically identical, which is the equivalence hazard AGENTS.md forbids. `mass/g` itself declares no minimum, so the bound is declared here as the item-level `min: 0`, which the model publishes. Renderers should enforce it, and a reader should still treat a negative value as invalid. SNOMED 896810008 is \"estimated intake of ethanol in grams in 24 hours\", a daily observable; this item is per typical DRINKING day, so the mapping is close but not exact."
   },
   "lifestyle-alcohol-binge-frequency": {
     "version": "v1",
@@ -22517,6 +22567,193 @@
       ]
     },
     "devNotes": "Each event is a complete dated snapshot of the restrictions in force, the same convention as fertility/tracking-method-v1: a restriction that ends simply does not appear in the next snapshot. An empty array is meaningful and means no restriction. `nut-free` is stated as including peanuts on both labels on purpose: EU allergen labelling and French \"fruits à coque\" EXCLUDE peanuts (arachides are a separate allergen), while English \"nut-free\" is usually read to include them. For a restriction recorded by medical need that difference matters. A later split into tree-nut-free and peanut-free is additive."
+  },
+  "lifestyle-work-employment-status": {
+    "version": "v1",
+    "label": {
+      "en": "Employment status",
+      "fr": "Situation professionnelle",
+      "de": "Erwerbssituation",
+      "es": "Situación laboral",
+      "it": "Situazione lavorativa",
+      "pt-BR": "Situação de trabalho"
+    },
+    "description": {
+      "en": "Your main work situation.",
+      "fr": "Votre situation professionnelle principale.",
+      "de": "Ihre hauptsächliche Erwerbssituation.",
+      "es": "Su situación laboral principal.",
+      "it": "La sua situazione lavorativa principale.",
+      "pt-BR": "A sua principal situação de trabalho."
+    },
+    "streamId": "lifestyle-work-employment-status",
+    "eventType": "lifestyle/employment-status-v1",
+    "type": "select",
+    "options": [
+      {
+        "value": "employed",
+        "label": {
+          "en": "Employee",
+          "fr": "Salarié(e)",
+          "de": "Angestellt",
+          "es": "Asalariado(a)",
+          "it": "Dipendente",
+          "pt-BR": "Empregado(a)"
+        }
+      },
+      {
+        "value": "self-employed",
+        "label": {
+          "en": "Self-employed",
+          "fr": "Indépendant(e)",
+          "de": "Selbstständig",
+          "es": "Autónomo(a)",
+          "it": "Indipendente",
+          "pt-BR": "Autônomo(a)"
+        }
+      },
+      {
+        "value": "unemployed",
+        "label": {
+          "en": "Unemployed",
+          "fr": "Sans emploi",
+          "de": "Arbeitslos",
+          "es": "Sin empleo",
+          "it": "Senza lavoro",
+          "pt-BR": "Sem emprego"
+        }
+      },
+      {
+        "value": "student",
+        "label": {
+          "en": "Student or in training",
+          "fr": "En études ou en formation",
+          "de": "In Ausbildung oder Studium",
+          "es": "Estudiante o en formación",
+          "it": "Studente o in formazione",
+          "pt-BR": "Estudante ou em formação"
+        }
+      },
+      {
+        "value": "retired",
+        "label": {
+          "en": "Retired",
+          "fr": "À la retraite",
+          "de": "Pensioniert",
+          "es": "Jubilado(a)",
+          "it": "In pensione",
+          "pt-BR": "Aposentado(a)"
+        }
+      },
+      {
+        "value": "homemaker",
+        "label": {
+          "en": "Homemaker",
+          "fr": "Au foyer",
+          "de": "Hausfrau oder Hausmann",
+          "es": "Labores del hogar",
+          "it": "Casalinga o casalingo",
+          "pt-BR": "Do lar"
+        }
+      },
+      {
+        "value": "unable-to-work",
+        "label": {
+          "en": "Not working because of illness or disability",
+          "fr": "Ne travaille pas pour raison de maladie ou de handicap",
+          "de": "Nicht erwerbstätig wegen Krankheit oder Behinderung",
+          "es": "No trabaja por enfermedad o discapacidad",
+          "it": "Non lavora per malattia o disabilità",
+          "pt-BR": "Não trabalha por doença ou deficiência"
+        }
+      },
+      {
+        "value": "other",
+        "label": {
+          "en": "Other",
+          "fr": "Autre",
+          "de": "Anderes",
+          "es": "Otro",
+          "it": "Altro",
+          "pt-BR": "Outro"
+        }
+      }
+    ],
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "224362002"
+      ]
+    },
+    "devNotes": "Single select, the main situation: a working student or a retired freelancer picks one. Written only when a source states it (\"Profession : … indépendant\", \"retraitée\", \"au chômage\") or the person says it, never inferred (\"à l'AI\" is not `unable-to-work`). It is the person's standing situation, not a certificate: a person on sick leave is still `employed`, and neither this item nor `function-work-incapacity` is derived from the other. `unable-to-work` is a long illness or disability as her situation; SNOMED CT 440584001 says \"permanently\" (close, not exact). Unknown and declined stay on `questionnaire/answer-v1`. The per-option SNOMED CT codes are in LIFESTYLE.md. No LOINC reference: 74165-2 has a normative three-value answer list, so eight options cannot export under it; the export code is chosen when a `fhir` block is designed."
+  },
+  "lifestyle-work-occupation": {
+    "version": "v1",
+    "label": {
+      "en": "Occupation",
+      "fr": "Profession",
+      "de": "Beruf",
+      "es": "Profesión",
+      "it": "Professione",
+      "pt-BR": "Profissão"
+    },
+    "description": {
+      "en": "Your job or profession, in a few words.",
+      "fr": "Votre métier ou profession, en quelques mots.",
+      "de": "Ihre Tätigkeit oder Ihr Beruf, in wenigen Worten.",
+      "es": "Su trabajo o profesión, en pocas palabras.",
+      "it": "Il suo lavoro o la sua professione, in poche parole.",
+      "pt-BR": "Seu trabalho ou profissão, em poucas palavras."
+    },
+    "streamId": "lifestyle-work-occupation",
+    "eventType": "note/txt",
+    "type": "text",
+    "repeatable": "any",
+    "references": {
+      "snomed": [
+        "14679004"
+      ]
+    },
+    "devNotes": "The job as written or said (\"infirmière\", \"maçon\"), never translated, and the job only: never the employer's name (it identifies the person and names a third party). The current or the last job: the employment status says which. The first model item on the legacy `note/txt`: every other text item sits on a string type of its own; the pair `lifestyle-work-occupation:note/txt` is unique, and a reader resolves the item by stream and type, never by the type alone (apps store their own notes on `note/txt` in app streams). The type allows 4 MB and the item sets no cap: a reader truncates. Several jobs are one event, as written; a rate printed beside a title may stay in the text. A coded occupation (ISCO-08, CH-ISCO-19), if ever added, is a twin item `lifestyle-work-occupation-coded` on this same stream. No LOINC code asserted: LOINC has a nominal term (11341-5 History of Occupation) and a narrative one (11340-7 History of Occupation Narrative), and which of the two this text item and a later coded twin export is decided with a `fhir` block."
+  },
+  "lifestyle-work-time-share": {
+    "version": "v1",
+    "label": {
+      "en": "Working time",
+      "fr": "Taux d'activité",
+      "de": "Arbeitspensum",
+      "es": "Porcentaje de jornada",
+      "it": "Grado di occupazione",
+      "pt-BR": "Percentual da jornada"
+    },
+    "description": {
+      "en": "How much you usually work, as a percentage of full time, for example 70 %.",
+      "fr": "Votre temps de travail habituel, en pourcentage d'un plein temps, par exemple 70 %.",
+      "de": "Wie viel Sie üblicherweise arbeiten, in Prozent einer Vollzeitstelle, zum Beispiel 70 %.",
+      "es": "Cuánto trabaja habitualmente, en porcentaje de una jornada completa, por ejemplo el 70 %.",
+      "it": "Quanto lavora abitualmente, in percentuale di un tempo pieno, per esempio il 70 %.",
+      "pt-BR": "Quanto você trabalha habitualmente, em porcentagem de uma jornada integral, por exemplo 70 %."
+    },
+    "streamId": "lifestyle-work-time-share",
+    "eventType": "ratio/proportion",
+    "type": "number",
+    "min": 0,
+    "max": 1,
+    "number": {
+      "display": {
+        "multiplier": 100,
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "repeatable": "any",
+    "devNotes": "How much the person usually works at the date of the statement, as a share of full time, as a source states it (\"travaille à 70 % comme …\", \"indépendant à 25 %\", \"exerce son activité professionnelle à 50 %\") or as she says it, stored as a proportion: 0.7 for 70 %, 1 for full time. The Swiss \"taux d'activité\" (Beschäftigungsgrad, Pensum). Written as printed: a writer does not ask whether the figure is a contract or a lasting reduction. A running certificate never changes it (a person certified 50 % unable to work in an 80 % job still stores 0.8: her usual working time, not the days worked this month). Never computed from `function-work-incapacity`, never an insurer's \"capacité de travail exigible\", and never the share of a certificate: \"en arrêt à 50 %\" and \"incapacité de travail de 50 %\" are `function-work-incapacity`, or nothing. One event per statement. Several jobs are one figure: the total the source states, else the main job's. A writer never adds figures and never writes one event per job; a per-job share has no home in this version and stays in the occupation as written (\"<title> à 60 %, <title> à 20 %\"). A total above 100 % is not written (the type ends at 1): it stays in its document. Never 0: a person who does not work has a status, not a working time. The status, the occupation and the working time of one source line carry the same `time`, so a reader can pair them. A reader shows the working time with its date, and not as current once a later employment status is neither `employed` nor `self-employed`. A statement at a date, like the status: no duration, a new event when it changes. A stored value above 1 is invalid (a writer stored the percentage): readers refuse it, never divide it. No `references`: nothing in SNOMED CT or LOINC is a share of full time. The neighbours are SNOMED CT 439812008 \"Number of hours worked per week\" and LOINC 74161-1 \"Work hours per week\" (hours, another number), and SNOMED CT 160903007 \"Full-time employment\" and 160904001 \"Part-time employment\" (findings with no figure). No `fhir` block."
   },
   "medication-intake-basic": {
     "version": "v5",
@@ -23989,6 +24226,306 @@
       }
     ],
     "repeatable": "P1D"
+  },
+  "nutrition-regimen": {
+    "version": "v1",
+    "label": {
+      "en": "Prescribed nutrition",
+      "fr": "Alimentation prescrite",
+      "de": "Verordnete Ernährung",
+      "es": "Nutrición prescrita",
+      "it": "Nutrizione prescritta",
+      "pt-BR": "Nutrição prescrita"
+    },
+    "description": {
+      "en": "A diet, a nutritional supplement or tube feeding that a care team prescribed or advised.",
+      "fr": "Un régime, un complément nutritionnel ou une alimentation par sonde, prescrit ou conseillé par une équipe soignante.",
+      "de": "Eine Diät, eine Zusatznahrung oder eine Sondenernährung, die ein Behandlungsteam verordnet oder empfohlen hat.",
+      "es": "Una dieta, un suplemento nutricional o una alimentación por sonda que un equipo asistencial prescribió o aconsejó.",
+      "it": "Una dieta, un integratore nutrizionale o un'alimentazione per sonda prescritti o consigliati da un'équipe curante.",
+      "pt-BR": "Uma dieta, um suplemento nutricional ou uma alimentação por sonda que uma equipe de saúde prescreveu ou recomendou."
+    },
+    "streamId": "nutrition-regimen",
+    "eventType": "nutrition/regimen-v1",
+    "duration": {
+      "mandatory": false,
+      "canBeNull": true,
+      "maxSeconds": 1576800000
+    },
+    "type": "composite",
+    "composite": {
+      "kind": {
+        "label": {
+          "en": "Kind",
+          "fr": "Catégorie",
+          "de": "Kategorie",
+          "es": "Categoría",
+          "it": "Categoria",
+          "pt-BR": "Categoria"
+        },
+        "type": "select",
+        "options": [
+          {
+            "value": "diet",
+            "label": {
+              "en": "Diet",
+              "fr": "Régime",
+              "de": "Diät",
+              "es": "Dieta",
+              "it": "Dieta",
+              "pt-BR": "Dieta"
+            }
+          },
+          {
+            "value": "supplement",
+            "label": {
+              "en": "Oral nutritional supplement",
+              "fr": "Complément nutritionnel oral",
+              "de": "Orale Zusatznahrung",
+              "es": "Suplemento nutricional oral",
+              "it": "Integratore nutrizionale orale",
+              "pt-BR": "Suplemento nutricional oral"
+            }
+          },
+          {
+            "value": "enteral",
+            "label": {
+              "en": "Tube feeding",
+              "fr": "Alimentation par sonde",
+              "de": "Sondenernährung",
+              "es": "Alimentación por sonda",
+              "it": "Alimentazione per sonda",
+              "pt-BR": "Alimentação por sonda"
+            }
+          }
+        ]
+      },
+      "diets": {
+        "label": {
+          "en": "Type of diet",
+          "fr": "Type de régime",
+          "de": "Art der Diät",
+          "es": "Tipo de dieta",
+          "it": "Tipo di dieta",
+          "pt-BR": "Tipo de dieta"
+        },
+        "type": "multi-select",
+        "canBeNull": true,
+        "options": [
+          {
+            "value": "normal",
+            "label": {
+              "en": "Normal diet",
+              "fr": "Alimentation normale",
+              "de": "Normalkost",
+              "es": "Dieta normal",
+              "it": "Dieta normale",
+              "pt-BR": "Dieta normal"
+            }
+          },
+          {
+            "value": "high-energy",
+            "label": {
+              "en": "High energy",
+              "fr": "Riche en énergie",
+              "de": "Energiereich",
+              "es": "Rica en energía",
+              "it": "Ricca di energia",
+              "pt-BR": "Rica em energia"
+            }
+          },
+          {
+            "value": "high-protein",
+            "label": {
+              "en": "High protein",
+              "fr": "Riche en protéines",
+              "de": "Eiweissreich",
+              "es": "Rica en proteínas",
+              "it": "Ricca di proteine",
+              "pt-BR": "Rica em proteínas"
+            }
+          },
+          {
+            "value": "low-fiber",
+            "label": {
+              "en": "Low fiber",
+              "fr": "Pauvre en fibres",
+              "de": "Ballaststoffarm",
+              "es": "Baja en fibra",
+              "it": "Povera di fibre",
+              "pt-BR": "Pobre em fibras"
+            }
+          },
+          {
+            "value": "low-fat",
+            "label": {
+              "en": "Low fat",
+              "fr": "Pauvre en graisses",
+              "de": "Fettarm",
+              "es": "Baja en grasas",
+              "it": "Povera di grassi",
+              "pt-BR": "Pobre em gorduras"
+            }
+          },
+          {
+            "value": "low-protein",
+            "label": {
+              "en": "Low protein",
+              "fr": "Pauvre en protéines",
+              "de": "Eiweissarm",
+              "es": "Baja en proteínas",
+              "it": "Povera di proteine",
+              "pt-BR": "Pobre em proteínas"
+            }
+          },
+          {
+            "value": "low-potassium",
+            "label": {
+              "en": "Low potassium",
+              "fr": "Pauvre en potassium",
+              "de": "Kaliumarm",
+              "es": "Baja en potasio",
+              "it": "Povera di potassio",
+              "pt-BR": "Pobre em potássio"
+            }
+          },
+          {
+            "value": "high-potassium",
+            "label": {
+              "en": "High potassium",
+              "fr": "Riche en potassium",
+              "de": "Kaliumreich",
+              "es": "Rica en potasio",
+              "it": "Ricca di potassio",
+              "pt-BR": "Rica em potássio"
+            }
+          },
+          {
+            "value": "low-sodium",
+            "label": {
+              "en": "Low sodium",
+              "fr": "Pauvre en sel",
+              "de": "Natriumarm",
+              "es": "Bajo en sodio",
+              "it": "A basso contenuto di sodio",
+              "pt-BR": "Pouco sódio"
+            }
+          },
+          {
+            "value": "low-microbial",
+            "label": {
+              "en": "Low-microbial",
+              "fr": "Pauvre en germes",
+              "de": "Keimarm",
+              "es": "Baja en gérmenes",
+              "it": "A bassa carica microbica",
+              "pt-BR": "Com baixa carga microbiana"
+            }
+          },
+          {
+            "value": "lactose-free",
+            "label": {
+              "en": "Lactose-free",
+              "fr": "Sans lactose",
+              "de": "Laktosefrei",
+              "es": "Sin lactosa",
+              "it": "Senza lattosio",
+              "pt-BR": "Sem lactose"
+            }
+          },
+          {
+            "value": "gluten-free",
+            "label": {
+              "en": "Gluten-free",
+              "fr": "Sans gluten",
+              "de": "Glutenfrei",
+              "es": "Sin gluten",
+              "it": "Senza glutine",
+              "pt-BR": "Sem glúten"
+            }
+          },
+          {
+            "value": "alcohol-free",
+            "label": {
+              "en": "No alcohol",
+              "fr": "Sans alcool",
+              "de": "Ohne Alkohol",
+              "es": "Sin alcohol",
+              "it": "Senza alcol",
+              "pt-BR": "Sem álcool"
+            }
+          }
+        ]
+      },
+      "name": {
+        "label": {
+          "en": "Name",
+          "fr": "Nom",
+          "de": "Name",
+          "es": "Nombre",
+          "it": "Nome",
+          "pt-BR": "Nome"
+        },
+        "type": "text",
+        "canBeNull": true
+      },
+      "dailyEnergyValue": {
+        "label": {
+          "en": "Energy per day",
+          "fr": "Énergie par jour",
+          "de": "Energie pro Tag",
+          "es": "Energía por día",
+          "it": "Energia al giorno",
+          "pt-BR": "Energia por dia"
+        },
+        "type": "number",
+        "canBeNull": true
+      },
+      "dailyEnergyUnit": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "type": "select",
+        "canBeNull": true,
+        "options": [
+          {
+            "value": "energy/kcal",
+            "label": {
+              "en": "kcal",
+              "fr": "kcal",
+              "de": "kcal",
+              "es": "kcal",
+              "it": "kcal",
+              "pt-BR": "kcal"
+            }
+          }
+        ]
+      },
+      "notes": {
+        "label": {
+          "en": "Notes",
+          "fr": "Notes",
+          "de": "Notizen",
+          "es": "Notas",
+          "it": "Note",
+          "pt-BR": "Notas"
+        },
+        "type": "text",
+        "canBeNull": true
+      }
+    },
+    "repeatable": "unlimited",
+    "references": {
+      "snomed": [
+        "1217192003"
+      ]
+    },
+    "devNotes": "One event per line of prescribed nutrition; concurrent lines (a base diet, a supplement, tube feeding) are separate events and a new line never ends another one. `time` is the day the line took effect, not the day it was written; no `duration` when the end is not known (never read as in force now); `duration: null` only while it is in force, from the person's own statement, never written by an importer of documents; a writer that sees the stop sets the duration. `hdsTimePrecision: unknown` is not allowed. The schema refuses `diets` on a kind other than `diet`, and a `name` or `notes` of spaces only. Rules it cannot hold, for a writer and a reader to apply: a `diet` line carries `diets` or `name`; `normal` is never beside another value; two opposite values (`high-protein` with `low-protein`, `low-potassium` with `high-potassium`) are a writer's error; a diet the list does not cover is `name` alone (no `other`); one event per diet, never one per modifier. `dailyEnergyValue` is the energy of this one line per day: never a per-serving figure, never a whole-day target, need or intake (those stay in `notes` and the document), and a reader never sums it over lines into a target. Parenteral nutrition is a medicine: a `medication-intake-*` period, never a line here. A whole-day figure, a volume, a frequency (\"2x/j\"), a planned minimum length (\"au moins 3 mois\") and whether it was ordered or advised go to `notes` as printed. No LOINC reference: 81663-7 \"Diet [Type]\" has another answer list (NUTRITION.md). No `fhir` block yet: the stream holds this one item so that it can become the grant root of a FHIR NutritionOrder key."
   },
   "other-name": {
     "version": "v1",

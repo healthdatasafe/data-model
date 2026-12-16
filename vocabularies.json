@@ -693,6 +693,202 @@
       }
     }
   },
+  "nutrition-regimen-kind": {
+    "binds": [
+      {
+        "eventType": "nutrition/regimen-v1",
+        "path": "kind"
+      }
+    ],
+    "values": {
+      "diet": {
+        "label": {
+          "en": "Diet",
+          "fr": "Régime",
+          "de": "Diät",
+          "es": "Dieta",
+          "it": "Dieta",
+          "pt-BR": "Dieta"
+        },
+        "snomed": "182922004"
+      },
+      "supplement": {
+        "label": {
+          "en": "Oral nutritional supplement",
+          "fr": "Complément nutritionnel oral",
+          "de": "Orale Zusatznahrung",
+          "es": "Suplemento nutricional oral",
+          "it": "Integratore nutrizionale orale",
+          "pt-BR": "Suplemento nutricional oral"
+        },
+        "snomed": "448556005"
+      },
+      "enteral": {
+        "label": {
+          "en": "Tube feeding",
+          "fr": "Alimentation par sonde",
+          "de": "Sondenernährung",
+          "es": "Alimentación por sonda",
+          "it": "Alimentazione per sonda",
+          "pt-BR": "Alimentação por sonda"
+        },
+        "snomed": "229912004"
+      }
+    }
+  },
+  "nutrition-diet": {
+    "binds": [
+      {
+        "eventType": "nutrition/regimen-v1",
+        "path": "diets"
+      }
+    ],
+    "values": {
+      "normal": {
+        "label": {
+          "en": "Normal diet",
+          "fr": "Alimentation normale",
+          "de": "Normalkost",
+          "es": "Dieta normal",
+          "it": "Dieta normale",
+          "pt-BR": "Dieta normal"
+        },
+        "snomed": "36823005"
+      },
+      "high-energy": {
+        "label": {
+          "en": "High energy",
+          "fr": "Riche en énergie",
+          "de": "Energiereich",
+          "es": "Rica en energía",
+          "it": "Ricca di energia",
+          "pt-BR": "Rica em energia"
+        },
+        "snomed": "68097001"
+      },
+      "high-protein": {
+        "label": {
+          "en": "High protein",
+          "fr": "Riche en protéines",
+          "de": "Eiweissreich",
+          "es": "Rica en proteínas",
+          "it": "Ricca di proteine",
+          "pt-BR": "Rica em proteínas"
+        },
+        "snomed": "14627000"
+      },
+      "low-fiber": {
+        "label": {
+          "en": "Low fiber",
+          "fr": "Pauvre en fibres",
+          "de": "Ballaststoffarm",
+          "es": "Baja en fibra",
+          "it": "Povera di fibre",
+          "pt-BR": "Pobre em fibras"
+        },
+        "snomed": "15108003"
+      },
+      "low-fat": {
+        "label": {
+          "en": "Low fat",
+          "fr": "Pauvre en graisses",
+          "de": "Fettarm",
+          "es": "Baja en grasas",
+          "it": "Povera di grassi",
+          "pt-BR": "Pobre em gorduras"
+        },
+        "snomed": "16208003"
+      },
+      "low-protein": {
+        "label": {
+          "en": "Low protein",
+          "fr": "Pauvre en protéines",
+          "de": "Eiweissarm",
+          "es": "Baja en proteínas",
+          "it": "Povera di proteine",
+          "pt-BR": "Pobre em proteínas"
+        },
+        "snomed": "160673009"
+      },
+      "low-potassium": {
+        "label": {
+          "en": "Low potassium",
+          "fr": "Pauvre en potassium",
+          "de": "Kaliumarm",
+          "es": "Baja en potasio",
+          "it": "Povera di potassio",
+          "pt-BR": "Pobre em potássio"
+        },
+        "snomed": "26041009"
+      },
+      "high-potassium": {
+        "label": {
+          "en": "High potassium",
+          "fr": "Riche en potassium",
+          "de": "Kaliumreich",
+          "es": "Rica en potasio",
+          "it": "Ricca di potassio",
+          "pt-BR": "Rica em potássio"
+        },
+        "snomed": "437391000124102"
+      },
+      "low-sodium": {
+        "label": {
+          "en": "Low sodium",
+          "fr": "Pauvre en sel",
+          "de": "Natriumarm",
+          "es": "Bajo en sodio",
+          "it": "A basso contenuto di sodio",
+          "pt-BR": "Pouco sódio"
+        },
+        "snomed": "386619000"
+      },
+      "low-microbial": {
+        "label": {
+          "en": "Low-microbial",
+          "fr": "Pauvre en germes",
+          "de": "Keimarm",
+          "es": "Baja en gérmenes",
+          "it": "A bassa carica microbica",
+          "pt-BR": "Com baixa carga microbiana"
+        },
+        "snomed": "1255387005"
+      },
+      "lactose-free": {
+        "label": {
+          "en": "Lactose-free",
+          "fr": "Sans lactose",
+          "de": "Laktosefrei",
+          "es": "Sin lactosa",
+          "it": "Senza lattosio",
+          "pt-BR": "Sem lactose"
+        },
+        "snomed": "425458000"
+      },
+      "gluten-free": {
+        "label": {
+          "en": "Gluten-free",
+          "fr": "Sans gluten",
+          "de": "Glutenfrei",
+          "es": "Sin gluten",
+          "it": "Senza glutine",
+          "pt-BR": "Sem glúten"
+        },
+        "snomed": "437651000124104"
+      },
+      "alcohol-free": {
+        "label": {
+          "en": "No alcohol",
+          "fr": "Sans alcool",
+          "de": "Ohne Alkohol",
+          "es": "Sin alcohol",
+          "it": "Senza alcol",
+          "pt-BR": "Sem álcool"
+        },
+        "snomed": "226138001"
+      }
+    }
+  },
   "professional-role": {
     "binds": [
       {

@@ -2264,6 +2264,14 @@
       "it": "Stato funzionale",
       "pt-BR": "Estado funcional"
     },
+    "description": {
+      "en": "Your difficulties with walking, self-care and usual activities, and the periods when a doctor certified you unable to work.",
+      "fr": "Vos difficultés pour marcher, prendre soin de vous et mener vos activités habituelles, et les périodes d'incapacité de travail attestées par un médecin.",
+      "de": "Ihre Schwierigkeiten beim Gehen, bei der Selbstversorgung und bei alltäglichen Tätigkeiten sowie die Zeiträume, für die eine Ärztin oder ein Arzt Ihnen eine Arbeitsunfähigkeit bescheinigt hat.",
+      "es": "Sus dificultades para caminar, para el cuidado personal y para las actividades habituales, y los periodos en que un médico certificó que usted no podía trabajar.",
+      "it": "Le sue difficoltà nel camminare, nella cura di sé e nelle attività abituali, e i periodi in cui un medico ha certificato la sua incapacità al lavoro.",
+      "pt-BR": "Suas dificuldades para caminhar, com o autocuidado e com as atividades habituais, e os períodos em que um médico atestou que você não podia trabalhar."
+    },
     "parentId": null,
     "children": [
       {
@@ -2279,6 +2287,11 @@
       {
         "id": "function-usual-activities",
         "name": "Usual activities",
+        "parentId": "function"
+      },
+      {
+        "id": "function-work-incapacity",
+        "name": "Work incapacity",
         "parentId": "function"
       }
     ]
@@ -2424,12 +2437,12 @@
       "pt-BR": "Estilo de vida"
     },
     "description": {
-      "en": "Your use of tobacco and nicotine, how often and how much alcohol you drink, and your diet, including foods you avoid for reasons of belief or health.",
-      "fr": "Votre consommation de tabac, de nicotine et d'alcool, et votre alimentation, y compris les aliments que vous évitez par conviction ou pour raison de santé.",
-      "de": "Ihr Konsum von Tabak und Nikotin, wie oft und wie viel Alkohol Sie trinken, und Ihre Ernährungsweise, einschliesslich Lebensmitteln, die Sie aus Glaubens- oder Gesundheitsgründen meiden.",
-      "es": "Su consumo de tabaco y nicotina, con qué frecuencia y cuánto alcohol bebe, y su alimentación, incluidos los alimentos que evita por creencias o por motivos de salud.",
-      "it": "Il suo consumo di tabacco e nicotina, con quale frequenza e in che quantità beve alcol, e la sua alimentazione, compresi gli alimenti che evita per convinzione o per motivi di salute.",
-      "pt-BR": "Seu uso de tabaco e nicotina, com que frequência e quanto álcool você bebe, e a sua alimentação, incluindo alimentos que você evita por crença ou por saúde."
+      "en": "Your use of tobacco and nicotine, how often and how much alcohol you drink, your diet, including foods you avoid for reasons of belief or health, and your work: your job, your employment status and how much you work.",
+      "fr": "Votre consommation de tabac, de nicotine et d'alcool, votre alimentation, y compris les aliments que vous évitez par conviction ou pour raison de santé, et votre travail : votre métier, votre situation professionnelle et votre taux d'activité.",
+      "de": "Ihr Konsum von Tabak und Nikotin, wie oft und wie viel Alkohol Sie trinken, Ihre Ernährungsweise, einschliesslich Lebensmitteln, die Sie aus Glaubens- oder Gesundheitsgründen meiden, und Ihre Arbeit: Ihr Beruf, Ihre Erwerbssituation und Ihr Arbeitspensum.",
+      "es": "Su consumo de tabaco y nicotina, con qué frecuencia y cuánto alcohol bebe, su alimentación, incluidos los alimentos que evita por creencias o por motivos de salud, y su trabajo: su profesión, su situación laboral y cuánto trabaja.",
+      "it": "Il suo consumo di tabacco e nicotina, con quale frequenza e in che quantità beve alcol, la sua alimentazione, compresi gli alimenti che evita per convinzione o per motivi di salute, e il suo lavoro: la sua professione, la sua situazione lavorativa e quanto lavora.",
+      "pt-BR": "Seu uso de tabaco e nicotina, com que frequência e quanto álcool você bebe, a sua alimentação, incluindo alimentos que você evita por crença ou por saúde, e o seu trabalho: a sua profissão, a sua situação de trabalho e quanto você trabalha."
     },
     "parentId": null,
     "children": [
@@ -2517,6 +2530,36 @@
           }
         ],
         "parentId": "lifestyle"
+      },
+      {
+        "id": "lifestyle-work",
+        "name": "Work",
+        "label": {
+          "en": "Work",
+          "fr": "Travail",
+          "de": "Arbeit",
+          "es": "Trabajo",
+          "it": "Lavoro",
+          "pt-BR": "Trabalho"
+        },
+        "children": [
+          {
+            "id": "lifestyle-work-employment-status",
+            "name": "Employment status",
+            "parentId": "lifestyle-work"
+          },
+          {
+            "id": "lifestyle-work-occupation",
+            "name": "Occupation",
+            "parentId": "lifestyle-work"
+          },
+          {
+            "id": "lifestyle-work-time-share",
+            "name": "Working time",
+            "parentId": "lifestyle-work"
+          }
+        ],
+        "parentId": "lifestyle"
       }
     ]
   },
@@ -2572,11 +2615,32 @@
       "it": "Nutrizione",
       "pt-BR": "Nutrição"
     },
+    "description": {
+      "en": "Your appetite, and the diets, nutritional supplements and tube feeding a care team prescribed or advised.",
+      "fr": "Votre appétit, et les régimes, compléments nutritionnels et alimentations par sonde prescrits ou conseillés par une équipe soignante.",
+      "de": "Ihr Appetit sowie die Diäten, Zusatznahrungen und Sondenernährungen, die ein Behandlungsteam verordnet oder empfohlen hat.",
+      "es": "Su apetito, y las dietas, los suplementos nutricionales y la alimentación por sonda que un equipo asistencial prescribió o aconsejó.",
+      "it": "Il suo appetito, e le diete, gli integratori nutrizionali e l'alimentazione per sonda prescritti o consigliati da un'équipe curante.",
+      "pt-BR": "Seu apetite, e as dietas, os suplementos nutricionais e a alimentação por sonda que uma equipe de saúde prescreveu ou recomendou."
+    },
     "parentId": null,
     "children": [
       {
         "id": "nutrition-appetite",
         "name": "Appetite",
+        "parentId": "nutrition"
+      },
+      {
+        "id": "nutrition-regimen",
+        "name": "Prescribed nutrition",
+        "description": {
+          "en": "The diets, nutritional supplements and tube feeding a care team prescribed or advised for you, with their names and notes, which can reveal an illness.",
+          "fr": "Les régimes, compléments nutritionnels et alimentations par sonde qu'une équipe soignante vous a prescrits ou conseillés, avec leurs noms et remarques, qui peuvent révéler une maladie.",
+          "de": "Die Diäten, Zusatznahrungen und Sondenernährungen, die ein Behandlungsteam Ihnen verordnet oder empfohlen hat, mit ihren Namen und Notizen, die auf eine Krankheit schliessen lassen können.",
+          "es": "Las dietas, los suplementos nutricionales y la alimentación por sonda que un equipo asistencial le prescribió o aconsejó, con sus nombres y notas, que pueden revelar una enfermedad.",
+          "it": "Le diete, gli integratori nutrizionali e l'alimentazione per sonda che un'équipe curante le ha prescritto o consigliato, con i loro nomi e le note, che possono rivelare una malattia.",
+          "pt-BR": "As dietas, os suplementos nutricionais e a alimentação por sonda que uma equipe de saúde prescreveu ou recomendou a você, com seus nomes e notas, que podem revelar uma doença."
+        },
         "parentId": "nutrition"
       }
     ]
