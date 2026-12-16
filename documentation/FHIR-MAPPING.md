@@ -2411,7 +2411,11 @@ MedicationStatement: `effectiveDateTime`, else `effectivePeriod.start`; an `effe
 `occurrenceString` or no date is refused, never written `unknown`. The event time of a `condition-coded` event is when
 the patient has had the condition from (its onset, or the date of the diagnosis when that is all the source knows),
 not when someone wrote it down, as for the "March 1999" diagnosis of [PARTIAL-DATES.md](PARTIAL-DATES.md); so the
-rendering states it as `onsetDateTime`, and the import prefers the onset. An `onsetPeriod`'s end is not kept (the
+rendering states it as `onsetDateTime`, and the import prefers the onset. The rendering's `recordedDate` is the event's
+`created`, when the record was made in HDS (the same instant as its Provenance `recorded`, which says whether it was
+entered or imported); the source's own `recordedDate` is not kept, so a Condition imported without an onset shows that
+date as its onset and the import moment as `recordedDate` (hds-fhir-js 0.36.0, B-2026-12-09-20; it may later carry the
+source's date for imported records). An `onsetPeriod`'s end is not kept (the
 onset is a moment). An Observation's `effectivePeriod.end` is not kept either, except on a block with `effective: {
 from: span }` (plan 133, physical activity), where it becomes the event `duration`; with `day: true` the period must be
 one day (82800 to 90000 s, exact start and end), and a point or a day-precision period is refused. A missing or unreadable date is rejected (a text onset such as `onsetString` included, and a date element
