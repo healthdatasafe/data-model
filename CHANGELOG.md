@@ -1,13 +1,19 @@
 # Changelog
 
-## [Unreleased]
+## [4.92.0] - 2026-12-16
 
 Contract (minor): additive. 5 items on 6 new streams (one group), 2 eventTypes (`nutrition/regimen-v1`,
 `lifestyle/employment-status-v1`), 2 vocabularies, 3 root descriptions (one new text for `lifestyle`). No changed key,
-option, value, eventType or stream; no `fhir` block, so no change to the SMART scope lock. Plan 158 (site-agents#85,
-#87), built on the design review of a Fable subagent ("build less": a regimen over a span, not an order; six fields
-instead of eleven, no parenteral kind; one certified incapacity item, no conversion of an insurer's assessed
-capacity). The diff review before the version bump is still to run.
+option, value, eventType or stream; no `fhir` block, so no change to the SMART scope lock nor to the lab result themes
+lock. Plan 158 (site-agents#85, #87). Reviewed by a Fable subagent on the design (build less: a regimen over a span,
+not an order; six fields instead of eleven, no parenteral kind; one certified incapacity item, no conversion of an
+insurer's assessed capacity) and on the diff (go with changes, all applied: one definition of the working time and
+its four open cases; three statements about other repositories' code corrected; `diets` on a diet line only and no
+blank `name` or `notes`, held by the schema; no LOINC code on the occupation; no display precision on the working
+time; the two field labels told apart; tests that pin what the schema holds and what it leaves to the rules).
+Decided by the owner: the name `nutrition-regimen`; the reduced slice; the working time as an item of its own, the
+usual working time as the source states it, under the key `lifestyle-work-time-share`, nothing above 100 %; `diets`
+on a diet line only, in the schema.
 
 ### Added: prescribed nutrition (site-agents#85)
 
@@ -89,6 +95,8 @@ without asserting that no other is in force.
 - es, it, pt-BR and de texts are drafts. Tests `[WKRG-*]` (`tests/workAndRegimen.test.js`), `[STRL-3]` extended.
   Docs: NUTRITION.md (rewritten), LIFESTYLE.md § Work, FUNCTION.md § Work incapacity, PARTIAL-DATES.md,
   TREATMENT-PROCEDURE.md § Boundary, MEDICATION.md, AGENTS.md, README.
+- Corrected in passing: the devNotes of `lifestyle-alcohol-typical-quantity` and LIFESTYLE.md § Lower bound no longer
+  say that a form ignores the item's `min` (it does not); the rule for readers is unchanged.
 
 ## [4.91.0] - 2026-12-16
 
