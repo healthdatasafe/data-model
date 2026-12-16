@@ -1,6 +1,6 @@
 {
-  "version": "4.90.0",
-  "publicationDate": "2026-12-16T14:35:46.164Z",
+  "version": "4.91.0",
+  "publicationDate": "2026-12-16T16:07:54.851Z",
   "streams": [
     {
       "id": "activity",
@@ -993,13 +993,78 @@
                 "pt-BR": "Outros resultados de sangue"
               },
               "description": {
-                "en": "Blood test results that have no field of their own, which can include infectious disease tests (such as HIV or hepatitis), viral loads and drug levels.",
-                "fr": "Résultats d'analyses de sang qui n'ont pas de champ dédié, pouvant inclure des analyses de maladies infectieuses (comme le VIH ou les hépatites), des charges virales et des dosages de médicaments.",
-                "de": "Ergebnisse von Bluttests ohne eigenes Feld, darunter etwa Tests auf Infektionskrankheiten (wie HIV oder Hepatitis), Viruslasten und Medikamentenspiegel.",
-                "es": "Resultados de análisis de sangre que no tienen un campo propio, entre los que pueden figurar pruebas de enfermedades infecciosas (como VIH o hepatitis), cargas virales y niveles de medicamentos.",
-                "it": "Risultati di esami del sangue che non hanno un campo proprio, tra cui possono rientrare test per malattie infettive (come HIV o epatite), cariche virali e dosaggi di farmaci.",
-                "pt-BR": "Resultados de exames de sangue que não têm campo próprio, podendo incluir testes de doenças infecciosas (como HIV ou hepatite), cargas virais e dosagens de medicamentos."
+                "en": "Other blood test results that have no field of their own, such as blood gases, immune cell counts or cancer and transplant monitoring; results recorded earlier can include infectious disease tests and drug levels.",
+                "fr": "Autres résultats d'analyses de sang sans champ dédié, comme les gaz du sang, les numérations de cellules immunitaires ou le suivi de cancer et de greffe ; les résultats enregistrés auparavant peuvent inclure des analyses de maladies infectieuses et des dosages de médicaments.",
+                "de": "Weitere Bluttestergebnisse ohne eigenes Feld, etwa Blutgase, Immunzellzahlen oder Krebs- und Transplantationsüberwachung; früher erfasste Ergebnisse können Tests auf Infektionskrankheiten und Medikamentenspiegel enthalten.",
+                "es": "Otros resultados de análisis de sangre sin campo propio, como gases en sangre, recuentos de células inmunitarias o el seguimiento de cáncer y de trasplante; los resultados registrados anteriormente pueden incluir pruebas de enfermedades infecciosas y niveles de medicamentos.",
+                "it": "Altri risultati di esami del sangue senza un campo dedicato, come emogas, conte di cellule immunitarie o il monitoraggio di tumori e trapianti; i risultati registrati in precedenza possono includere esami per malattie infettive e dosaggi di farmaci.",
+                "pt-BR": "Outros resultados de exames de sangue sem campo próprio, como gasometria, contagens de células imunes ou o acompanhamento de câncer e de transplante; os resultados registrados anteriormente podem incluir exames de doenças infecciosas e níveis de medicamentos."
               },
+              "parentId": "body-blood"
+            },
+            {
+              "id": "body-blood-infection-coded",
+              "name": "Infectious disease tests",
+              "label": {
+                "en": "Infectious disease tests",
+                "fr": "Analyses de maladies infectieuses",
+                "de": "Tests auf Infektionskrankheiten",
+                "es": "Pruebas de enfermedades infecciosas",
+                "it": "Esami per malattie infettive",
+                "pt-BR": "Exames de doenças infecciosas"
+              },
+              "description": {
+                "en": "Blood tests that look for an infection, such as HIV, hepatitis, syphilis or herpes viruses, including viral loads.",
+                "fr": "Analyses de sang qui recherchent une infection, comme le VIH, les hépatites, la syphilis ou les virus de l'herpès, charges virales comprises.",
+                "de": "Bluttests, die nach einer Infektion suchen, etwa HIV, Hepatitis, Syphilis oder Herpesviren, einschliesslich Viruslasten.",
+                "es": "Análisis de sangre que buscan una infección, como el VIH, las hepatitis, la sífilis o los virus del herpes, incluidas las cargas virales.",
+                "it": "Esami del sangue che cercano un'infezione, come HIV, epatiti, sifilide o virus erpetici, comprese le cariche virali.",
+                "pt-BR": "Exames de sangue que procuram uma infecção, como HIV, hepatites, sífilis ou vírus do herpes, incluindo cargas virais."
+              },
+              "consentOptIn": true,
+              "parentId": "body-blood"
+            },
+            {
+              "id": "body-blood-immunity-coded",
+              "name": "Immunity and vaccine response",
+              "label": {
+                "en": "Immunity and vaccine response",
+                "fr": "Immunité et réponse vaccinale",
+                "de": "Immunität und Impfantwort",
+                "es": "Inmunidad y respuesta a las vacunas",
+                "it": "Immunità e risposta ai vaccini",
+                "pt-BR": "Imunidade e resposta às vacinas"
+              },
+              "description": {
+                "en": "Antibody levels that show protection after a vaccine or a past illness, such as hepatitis B, tetanus, measles or chickenpox.",
+                "fr": "Taux d'anticorps qui montrent une protection après un vaccin ou une maladie passée, comme l'hépatite B, le tétanos, la rougeole ou la varicelle.",
+                "de": "Antikörperspiegel, die einen Schutz nach einer Impfung oder einer früheren Erkrankung zeigen, etwa gegen Hepatitis B, Tetanus, Masern oder Windpocken.",
+                "es": "Niveles de anticuerpos que muestran protección tras una vacuna o una enfermedad pasada, como la hepatitis B, el tétanos, el sarampión o la varicela.",
+                "it": "Livelli di anticorpi che indicano una protezione dopo un vaccino o una malattia passata, come epatite B, tetano, morbillo o varicella.",
+                "pt-BR": "Níveis de anticorpos que mostram proteção após uma vacina ou uma doença anterior, como hepatite B, tétano, sarampo ou catapora."
+              },
+              "parentId": "body-blood"
+            },
+            {
+              "id": "body-blood-drugs-coded",
+              "name": "Drug levels and toxicology",
+              "label": {
+                "en": "Drug levels and toxicology",
+                "fr": "Dosages de médicaments et toxicologie",
+                "de": "Medikamentenspiegel und Toxikologie",
+                "es": "Niveles de medicamentos y toxicología",
+                "it": "Dosaggi di farmaci e tossicologia",
+                "pt-BR": "Níveis de medicamentos e toxicologia"
+              },
+              "description": {
+                "en": "Blood levels of medicines, such as immunosuppressants, antibiotics, antiepileptics or lithium, and tests for alcohol or other substances.",
+                "fr": "Dosages sanguins de médicaments, comme les immunosuppresseurs, les antibiotiques, les antiépileptiques ou le lithium, et recherches d'alcool ou d'autres substances.",
+                "de": "Blutspiegel von Medikamenten, etwa Immunsuppressiva, Antibiotika, Antiepileptika oder Lithium, sowie Tests auf Alkohol oder andere Substanzen.",
+                "es": "Niveles en sangre de medicamentos, como inmunosupresores, antibióticos, antiepilépticos o litio, y pruebas de alcohol u otras sustancias.",
+                "it": "Livelli nel sangue di farmaci, come immunosoppressori, antibiotici, antiepilettici o litio, e test per alcol o altre sostanze.",
+                "pt-BR": "Níveis no sangue de medicamentos, como imunossupressores, antibióticos, antiepilépticos ou lítio, e testes de álcool ou outras substâncias."
+              },
+              "consentOptIn": true,
               "parentId": "body-blood"
             }
           ],
@@ -1353,13 +1418,57 @@
                 "pt-BR": "Outros resultados de urina"
               },
               "description": {
-                "en": "Urine test results that have no field of their own, which can include infectious disease tests and drug screening.",
-                "fr": "Résultats d'analyses d'urine qui n'ont pas de champ dédié, pouvant inclure des analyses de maladies infectieuses et des dépistages de drogues ou de médicaments.",
-                "de": "Ergebnisse von Urintests ohne eigenes Feld, darunter etwa Tests auf Infektionskrankheiten und Drogenscreenings.",
-                "es": "Resultados de análisis de orina que no tienen un campo propio, entre los que pueden figurar pruebas de enfermedades infecciosas y detección de drogas.",
-                "it": "Risultati di esami delle urine che non hanno un campo proprio, tra cui possono rientrare test per malattie infettive e screening di droghe o farmaci.",
-                "pt-BR": "Resultados de exames de urina que não têm campo próprio, podendo incluir testes de doenças infecciosas e triagem de drogas."
+                "en": "Urine test results that have no field of their own; results recorded earlier can include infectious disease tests and drug screening.",
+                "fr": "Résultats d'analyses d'urine qui n'ont pas de champ dédié ; les résultats enregistrés auparavant peuvent inclure des analyses de maladies infectieuses et des dépistages de drogues ou de médicaments.",
+                "de": "Ergebnisse von Urintests ohne eigenes Feld; früher erfasste Ergebnisse können Tests auf Infektionskrankheiten und Drogenscreenings enthalten.",
+                "es": "Resultados de análisis de orina que no tienen un campo propio; los resultados registrados anteriormente pueden incluir pruebas de enfermedades infecciosas y detección de drogas.",
+                "it": "Risultati di esami delle urine che non hanno un campo proprio; i risultati registrati in precedenza possono includere test per malattie infettive e screening di droghe o farmaci.",
+                "pt-BR": "Resultados de exames de urina que não têm campo próprio; os resultados registrados anteriormente podem incluir testes de doenças infecciosas e triagem de drogas."
               },
+              "parentId": "body-urine"
+            },
+            {
+              "id": "body-urine-infection-coded",
+              "name": "Infectious disease tests on urine",
+              "label": {
+                "en": "Infectious disease tests on urine",
+                "fr": "Analyses de maladies infectieuses dans les urines",
+                "de": "Tests auf Infektionskrankheiten im Urin",
+                "es": "Pruebas de enfermedades infecciosas en orina",
+                "it": "Esami per malattie infettive sulle urine",
+                "pt-BR": "Exames de doenças infecciosas na urina"
+              },
+              "description": {
+                "en": "Urine tests that look for an infection, such as a urinary tract infection, chlamydia or gonorrhea.",
+                "fr": "Analyses d'urine qui recherchent une infection, comme une infection urinaire, la chlamydia ou la gonorrhée.",
+                "de": "Urintests, die nach einer Infektion suchen, etwa einer Harnwegsinfektion, Chlamydien oder Gonorrhö.",
+                "es": "Análisis de orina que buscan una infección, como una infección urinaria, la clamidia o la gonorrea.",
+                "it": "Esami delle urine che cercano un'infezione, come un'infezione urinaria, la clamidia o la gonorrea.",
+                "pt-BR": "Exames de urina que procuram uma infecção, como infecção urinária, clamídia ou gonorreia."
+              },
+              "consentOptIn": true,
+              "parentId": "body-urine"
+            },
+            {
+              "id": "body-urine-drugs-coded",
+              "name": "Drug levels and toxicology in urine",
+              "label": {
+                "en": "Drug levels and toxicology in urine",
+                "fr": "Dosages de médicaments et toxicologie dans les urines",
+                "de": "Medikamentenspiegel und Toxikologie im Urin",
+                "es": "Niveles de medicamentos y toxicología en orina",
+                "it": "Dosaggi di farmaci e tossicologia sulle urine",
+                "pt-BR": "Níveis de medicamentos e toxicologia na urina"
+              },
+              "description": {
+                "en": "Urine tests for medicines, alcohol or other substances, including drug screening.",
+                "fr": "Analyses d'urine qui recherchent des médicaments, de l'alcool ou d'autres substances, dépistages de drogues compris.",
+                "de": "Urintests auf Medikamente, Alkohol oder andere Substanzen, einschliesslich Drogenscreenings.",
+                "es": "Análisis de orina que buscan medicamentos, alcohol u otras sustancias, incluida la detección de drogas.",
+                "it": "Esami delle urine che cercano farmaci, alcol o altre sostanze, compresi gli screening di droghe.",
+                "pt-BR": "Exames de urina que procuram medicamentos, álcool ou outras substâncias, incluindo a triagem de drogas."
+              },
+              "consentOptIn": true,
               "parentId": "body-urine"
             }
           ],
@@ -1389,14 +1498,174 @@
                 "pt-BR": "Resultados do líquido cefalorraquidiano"
               },
               "description": {
-                "en": "Results of a cerebrospinal fluid test, which can include tests for infections.",
-                "fr": "Résultats d'une analyse du liquide céphalorachidien, pouvant inclure la recherche d'infections.",
-                "de": "Ergebnisse einer Liquoruntersuchung, die auch Tests auf Infektionen umfassen können.",
-                "es": "Resultados de un análisis del líquido cefalorraquídeo, que puede incluir pruebas de infecciones.",
-                "it": "Risultati di un esame del liquido cerebrospinale, tra cui possono rientrare test per infezioni.",
-                "pt-BR": "Resultados de um exame do líquido cefalorraquidiano, podendo incluir pesquisa de infecções."
+                "en": "Results of a cerebrospinal fluid test; results recorded earlier can include tests for infections.",
+                "fr": "Résultats d'une analyse du liquide céphalorachidien ; les résultats enregistrés auparavant peuvent inclure la recherche d'infections.",
+                "de": "Ergebnisse einer Liquoruntersuchung; früher erfasste Ergebnisse können Tests auf Infektionen enthalten.",
+                "es": "Resultados de un análisis del líquido cefalorraquídeo; los resultados registrados anteriormente pueden incluir pruebas de infecciones.",
+                "it": "Risultati di un esame del liquido cerebrospinale; i risultati registrati in precedenza possono includere test per infezioni.",
+                "pt-BR": "Resultados de um exame do líquido cefalorraquidiano; os resultados registrados anteriormente podem incluir pesquisa de infecções."
               },
               "parentId": "body-csf"
+            },
+            {
+              "id": "body-csf-infection-coded",
+              "name": "Infectious disease tests on cerebrospinal fluid",
+              "label": {
+                "en": "Infectious disease tests on cerebrospinal fluid",
+                "fr": "Analyses de maladies infectieuses dans le liquide céphalorachidien",
+                "de": "Tests auf Infektionskrankheiten im Liquor",
+                "es": "Pruebas de enfermedades infecciosas en el líquido cefalorraquídeo",
+                "it": "Esami per malattie infettive sul liquido cerebrospinale",
+                "pt-BR": "Exames de doenças infecciosas no líquido cefalorraquidiano"
+              },
+              "description": {
+                "en": "Cerebrospinal fluid tests that look for an infection, such as a virus or bacteria.",
+                "fr": "Analyses du liquide céphalorachidien qui recherchent une infection, comme un virus ou une bactérie.",
+                "de": "Liquortests, die nach einer Infektion suchen, etwa einem Virus oder Bakterien.",
+                "es": "Análisis del líquido cefalorraquídeo que buscan una infección, como un virus o una bacteria.",
+                "it": "Esami del liquido cerebrospinale che cercano un'infezione, come un virus o un batterio.",
+                "pt-BR": "Exames do líquido cefalorraquidiano que procuram uma infecção, como um vírus ou uma bactéria."
+              },
+              "consentOptIn": true,
+              "parentId": "body-csf"
+            }
+          ],
+          "parentId": "body"
+        },
+        {
+          "id": "body-stool",
+          "name": "Stool",
+          "label": {
+            "en": "Stool",
+            "fr": "Selles",
+            "de": "Stuhl",
+            "es": "Heces",
+            "it": "Feci",
+            "pt-BR": "Fezes"
+          },
+          "children": [
+            {
+              "id": "body-stool-coded",
+              "name": "Stool test results",
+              "label": {
+                "en": "Stool test results",
+                "fr": "Résultats d'analyses de selles",
+                "de": "Stuhltestergebnisse",
+                "es": "Resultados de análisis de heces",
+                "it": "Risultati degli esami delle feci",
+                "pt-BR": "Resultados de exames de fezes"
+              },
+              "description": {
+                "en": "Results of a stool test, such as markers of inflammation or digestion.",
+                "fr": "Résultats d'une analyse de selles, comme des marqueurs d'inflammation ou de digestion.",
+                "de": "Ergebnisse eines Stuhltests, etwa Entzündungs- oder Verdauungsmarker.",
+                "es": "Resultados de un análisis de heces, como marcadores de inflamación o de digestión.",
+                "it": "Risultati di un esame delle feci, come indicatori di infiammazione o di digestione.",
+                "pt-BR": "Resultados de um exame de fezes, como marcadores de inflamação ou de digestão."
+              },
+              "parentId": "body-stool"
+            },
+            {
+              "id": "body-stool-infection-coded",
+              "name": "Infectious disease tests on stool",
+              "label": {
+                "en": "Infectious disease tests on stool",
+                "fr": "Analyses de maladies infectieuses dans les selles",
+                "de": "Tests auf Infektionskrankheiten im Stuhl",
+                "es": "Pruebas de enfermedades infecciosas en heces",
+                "it": "Esami per malattie infettive sulle feci",
+                "pt-BR": "Exames de doenças infecciosas nas fezes"
+              },
+              "description": {
+                "en": "Stool tests that look for an infection, such as bacteria, a virus or a parasite.",
+                "fr": "Analyses de selles qui recherchent une infection, comme une bactérie, un virus ou un parasite.",
+                "de": "Stuhltests, die nach einer Infektion suchen, etwa Bakterien, einem Virus oder einem Parasiten.",
+                "es": "Análisis de heces que buscan una infección, como una bacteria, un virus o un parásito.",
+                "it": "Esami delle feci che cercano un'infezione, come un batterio, un virus o un parassita.",
+                "pt-BR": "Exames de fezes que procuram uma infecção, como uma bactéria, um vírus ou um parasita."
+              },
+              "consentOptIn": true,
+              "parentId": "body-stool"
+            }
+          ],
+          "parentId": "body"
+        },
+        {
+          "id": "body-other",
+          "name": "Other samples",
+          "label": {
+            "en": "Other samples",
+            "fr": "Autres prélèvements",
+            "de": "Andere Proben",
+            "es": "Otras muestras",
+            "it": "Altri campioni",
+            "pt-BR": "Outras amostras"
+          },
+          "children": [
+            {
+              "id": "body-other-coded",
+              "name": "Results on other samples",
+              "label": {
+                "en": "Results on other samples",
+                "fr": "Résultats d'autres prélèvements",
+                "de": "Ergebnisse anderer Proben",
+                "es": "Resultados de otras muestras",
+                "it": "Risultati di altri campioni",
+                "pt-BR": "Resultados de outras amostras"
+              },
+              "description": {
+                "en": "Test results on other samples, such as fluid from the lungs, chest, abdomen or a joint, or a tissue sample.",
+                "fr": "Résultats d'analyses sur d'autres prélèvements, comme un liquide des poumons, de la plèvre, de l'abdomen ou d'une articulation, ou un prélèvement de tissu.",
+                "de": "Testergebnisse anderer Proben, etwa Flüssigkeit aus Lunge, Brustraum, Bauchraum oder einem Gelenk, oder einer Gewebeprobe.",
+                "es": "Resultados de análisis de otras muestras, como líquido de los pulmones, del tórax, del abdomen o de una articulación, o una muestra de tejido.",
+                "it": "Risultati di esami su altri campioni, come liquido dei polmoni, del torace, dell'addome o di un'articolazione, o un campione di tessuto.",
+                "pt-BR": "Resultados de exames em outras amostras, como líquido dos pulmões, do tórax, do abdome ou de uma articulação, ou uma amostra de tecido."
+              },
+              "parentId": "body-other"
+            },
+            {
+              "id": "body-other-infection-coded",
+              "name": "Infectious disease tests on other samples",
+              "label": {
+                "en": "Infectious disease tests on other samples",
+                "fr": "Analyses de maladies infectieuses sur d'autres prélèvements",
+                "de": "Tests auf Infektionskrankheiten in anderen Proben",
+                "es": "Pruebas de enfermedades infecciosas en otras muestras",
+                "it": "Esami per malattie infettive su altri campioni",
+                "pt-BR": "Exames de doenças infecciosas em outras amostras"
+              },
+              "description": {
+                "en": "Tests that look for an infection in other samples, such as fluid from the lungs, chest, abdomen or a joint, or a tissue sample.",
+                "fr": "Analyses qui recherchent une infection dans d'autres prélèvements, comme un liquide des poumons, de la plèvre, de l'abdomen ou d'une articulation, ou un prélèvement de tissu.",
+                "de": "Tests, die in anderen Proben nach einer Infektion suchen, etwa in Flüssigkeit aus Lunge, Brustraum, Bauchraum oder einem Gelenk, oder in einer Gewebeprobe.",
+                "es": "Pruebas que buscan una infección en otras muestras, como líquido de los pulmones, del tórax, del abdomen o de una articulación, o una muestra de tejido.",
+                "it": "Esami che cercano un'infezione in altri campioni, come liquido dei polmoni, del torace, dell'addome o di un'articolazione, o un campione di tessuto.",
+                "pt-BR": "Exames que procuram uma infecção em outras amostras, como líquido dos pulmões, do tórax, do abdome ou de uma articulação, ou uma amostra de tecido."
+              },
+              "consentOptIn": true,
+              "parentId": "body-other"
+            },
+            {
+              "id": "body-other-drugs-coded",
+              "name": "Drug levels and toxicology on other samples",
+              "label": {
+                "en": "Drug levels and toxicology on other samples",
+                "fr": "Dosages de médicaments et toxicologie sur d'autres prélèvements",
+                "de": "Medikamentenspiegel und Toxikologie in anderen Proben",
+                "es": "Niveles de medicamentos y toxicología en otras muestras",
+                "it": "Dosaggi di farmaci e tossicologia su altri campioni",
+                "pt-BR": "Níveis de medicamentos e toxicologia em outras amostras"
+              },
+              "description": {
+                "en": "Tests for medicines, alcohol or other substances on other samples, such as saliva or hair.",
+                "fr": "Analyses qui recherchent des médicaments, de l'alcool ou d'autres substances sur d'autres prélèvements, comme la salive ou les cheveux.",
+                "de": "Tests auf Medikamente, Alkohol oder andere Substanzen in anderen Proben, etwa Speichel oder Haaren.",
+                "es": "Pruebas que buscan medicamentos, alcohol u otras sustancias en otras muestras, como la saliva o el cabello.",
+                "it": "Esami che cercano farmaci, alcol o altre sostanze in altri campioni, come la saliva o i capelli.",
+                "pt-BR": "Exames que procuram medicamentos, álcool ou outras substâncias em outras amostras, como a saliva ou o cabelo."
+              },
+              "consentOptIn": true,
+              "parentId": "body-other"
             }
           ],
           "parentId": "body"
@@ -1451,6 +1720,54 @@
             {
               "id": "body-semen-dna-fragmentation",
               "name": "Sperm DNA fragmentation",
+              "parentId": "body-semen"
+            },
+            {
+              "id": "body-semen-count-total",
+              "name": "Total sperm count",
+              "parentId": "body-semen"
+            },
+            {
+              "id": "body-semen-coded",
+              "name": "Other semen results",
+              "label": {
+                "en": "Other semen results",
+                "fr": "Autres résultats du sperme",
+                "de": "Weitere Spermaergebnisse",
+                "es": "Otros resultados de semen",
+                "it": "Altri risultati del liquido seminale",
+                "pt-BR": "Outros resultados do sêmen"
+              },
+              "description": {
+                "en": "Semen analysis results that have no field of their own, such as detailed shape and movement measures.",
+                "fr": "Résultats d'analyses du sperme sans champ dédié, comme les mesures détaillées de forme et de mobilité.",
+                "de": "Ergebnisse der Spermaanalyse ohne eigenes Feld, etwa detaillierte Form- und Beweglichkeitsmessungen.",
+                "es": "Resultados de análisis de semen sin campo propio, como medidas detalladas de forma y movilidad.",
+                "it": "Risultati di analisi del liquido seminale senza un campo dedicato, come misure dettagliate di forma e motilità.",
+                "pt-BR": "Resultados de análise do sêmen sem campo próprio, como medidas detalhadas de forma e motilidade."
+              },
+              "parentId": "body-semen"
+            },
+            {
+              "id": "body-semen-infection-coded",
+              "name": "Infectious disease tests on semen",
+              "label": {
+                "en": "Infectious disease tests on semen",
+                "fr": "Analyses de maladies infectieuses dans le sperme",
+                "de": "Tests auf Infektionskrankheiten im Sperma",
+                "es": "Pruebas de enfermedades infecciosas en semen",
+                "it": "Esami per malattie infettive sul liquido seminale",
+                "pt-BR": "Exames de doenças infecciosas no sêmen"
+              },
+              "description": {
+                "en": "Semen tests that look for an infection, such as bacteria or a virus.",
+                "fr": "Analyses du sperme qui recherchent une infection, comme une bactérie ou un virus.",
+                "de": "Spermatests, die nach einer Infektion suchen, etwa Bakterien oder einem Virus.",
+                "es": "Análisis de semen que buscan una infección, como una bacteria o un virus.",
+                "it": "Esami del liquido seminale che cercano un'infezione, come un batterio o un virus.",
+                "pt-BR": "Exames do sêmen que procuram uma infecção, como uma bactéria ou um vírus."
+              },
+              "consentOptIn": true,
               "parentId": "body-semen"
             }
           ],
@@ -7766,6 +8083,58 @@
           "system": "https://hds.ngo/fhir/CodeSystem/item",
           "code": "body-semen-tmc",
           "display": "Total motile count"
+        },
+        "value": {
+          "kind": "quantity",
+          "units": {
+            "count/mega": "10*6"
+          }
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-semen-count-total": {
+      "version": "v1",
+      "label": {
+        "en": "Total sperm count",
+        "fr": "Nombre total de spermatozoïdes",
+        "de": "Gesamtspermienzahl",
+        "es": "Recuento total de espermatozoides",
+        "it": "Numero totale di spermatozoi",
+        "pt-BR": "Contagem total de espermatozoides"
+      },
+      "description": {
+        "en": "Total number of spermatozoa in one ejaculate.",
+        "fr": "Nombre total de spermatozoïdes dans un éjaculat.",
+        "de": "Gesamtzahl der Spermien in einem Ejakulat.",
+        "es": "Número total de espermatozoides en un eyaculado.",
+        "it": "Numero totale di spermatozoi in un eiaculato.",
+        "pt-BR": "Número total de espermatozoides em um ejaculado."
+      },
+      "streamId": "body-semen-count-total",
+      "eventType": "count/mega",
+      "type": "number",
+      "repeatable": "any",
+      "referenceRange": null,
+      "references": {
+        "snomed": [
+          "167804000"
+        ],
+        "loinc": [
+          "107184-4"
+        ]
+      },
+      "devNotes": "Total sperm number per ejaculate (concentration × volume), a WHO core parameter, stored on `count/mega` (10⁶ spermatozoa) as labs print it (site-agents#83). Not the total motile count (`body-semen-tmc`). Stored only when the report prints it, never computed from concentration and volume.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "system": "http://loinc.org",
+          "code": "107184-4",
+          "display": "Spermatozoa [#] in Semen"
         },
         "value": {
           "kind": "quantity",
@@ -20959,6 +21328,123 @@
         }
       }
     },
+    "body-blood-infection-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Infectious disease tests",
+        "fr": "Analyses de maladies infectieuses",
+        "de": "Tests auf Infektionskrankheiten",
+        "es": "Pruebas de enfermedades infecciosas",
+        "it": "Esami per malattie infettive",
+        "pt-BR": "Exames de doenças infecciosas"
+      },
+      "description": {
+        "en": "Blood tests that look for an infection.",
+        "fr": "Analyses de sang qui recherchent une infection.",
+        "de": "Bluttests, die nach einer Infektion suchen.",
+        "es": "Análisis de sangre que buscan una infección.",
+        "it": "Esami del sangue che cercano un'infezione.",
+        "pt-BR": "Exames de sangue que procuram uma infecção."
+      },
+      "streamId": "body-blood-infection-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-blood-coded, for a result that looks for a pathogen or an infection (nucleic acids, antigens, IgM, antibodies that state an infection history): the theme `infection` of the pack table `labResultThemes` (BLOOD-CHEMISTRY.md § Which coded stream). Its stream is `consentOptIn`.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-blood-immunity-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Immunity and vaccine response",
+        "fr": "Immunité et réponse vaccinale",
+        "de": "Immunität und Impfantwort",
+        "es": "Inmunidad y respuesta a las vacunas",
+        "it": "Immunità e risposta ai vaccini",
+        "pt-BR": "Imunidade e resposta às vacinas"
+      },
+      "description": {
+        "en": "Antibody levels that show protection after a vaccine or a past illness.",
+        "fr": "Taux d'anticorps qui montrent une protection après un vaccin ou une maladie passée.",
+        "de": "Antikörperspiegel, die einen Schutz nach einer Impfung oder einer früheren Erkrankung zeigen.",
+        "es": "Niveles de anticuerpos que muestran protección tras una vacuna o una enfermedad pasada.",
+        "it": "Livelli di anticorpi che indicano una protezione dopo un vaccino o una malattia passata.",
+        "pt-BR": "Níveis de anticorpos que mostram proteção após uma vacina ou uma doença anterior."
+      },
+      "streamId": "body-blood-immunity-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-blood-coded, for an antibody to a vaccine antigen read as protection. A closed list: only a code the pack table `labResultThemes` gives the theme `immunity` is written here; any other infection serology goes to body-blood-infection-coded (BLOOD-CHEMISTRY.md § Which coded stream).",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-blood-drugs-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Drug levels and toxicology",
+        "fr": "Dosages de médicaments et toxicologie",
+        "de": "Medikamentenspiegel und Toxikologie",
+        "es": "Niveles de medicamentos y toxicología",
+        "it": "Dosaggi di farmaci e tossicologia",
+        "pt-BR": "Níveis de medicamentos e toxicologia"
+      },
+      "description": {
+        "en": "Blood levels of medicines, and tests for alcohol or other substances.",
+        "fr": "Dosages sanguins de médicaments, et recherches d'alcool ou d'autres substances.",
+        "de": "Blutspiegel von Medikamenten sowie Tests auf Alkohol oder andere Substanzen.",
+        "es": "Niveles en sangre de medicamentos, y pruebas de alcohol u otras sustancias.",
+        "it": "Livelli nel sangue di farmaci, e test per alcol o altre sostanze.",
+        "pt-BR": "Níveis no sangue de medicamentos, e testes de álcool ou outras substâncias."
+      },
+      "streamId": "body-blood-drugs-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-blood-coded, for a therapeutic drug level or a toxicology result (the LOINC DRUG/TOX class): the theme `drugs` of the pack table `labResultThemes` (BLOOD-CHEMISTRY.md § Which coded stream). Its stream is `consentOptIn`.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
     "body-urine-chemistry-creatinine": {
       "version": "v1",
       "label": {
@@ -21575,6 +22061,84 @@
         }
       }
     },
+    "body-urine-infection-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Infectious disease tests on urine",
+        "fr": "Analyses de maladies infectieuses dans les urines",
+        "de": "Tests auf Infektionskrankheiten im Urin",
+        "es": "Pruebas de enfermedades infecciosas en orina",
+        "it": "Esami per malattie infettive sulle urine",
+        "pt-BR": "Exames de doenças infecciosas na urina"
+      },
+      "description": {
+        "en": "Urine tests that look for an infection.",
+        "fr": "Analyses d'urine qui recherchent une infection.",
+        "de": "Urintests, die nach einer Infektion suchen.",
+        "es": "Análisis de orina que buscan una infección.",
+        "it": "Esami delle urine che cercano un'infezione.",
+        "pt-BR": "Exames de urina que procuram uma infecção."
+      },
+      "streamId": "body-urine-infection-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-urine-coded, for a result of the theme `infection` of the pack table `labResultThemes` (it looks for a pathogen or an infection). Its stream is `consentOptIn`.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-urine-drugs-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Drug levels and toxicology in urine",
+        "fr": "Dosages de médicaments et toxicologie dans les urines",
+        "de": "Medikamentenspiegel und Toxikologie im Urin",
+        "es": "Niveles de medicamentos y toxicología en orina",
+        "it": "Dosaggi di farmaci e tossicologia sulle urine",
+        "pt-BR": "Níveis de medicamentos e toxicologia na urina"
+      },
+      "description": {
+        "en": "Urine tests for medicines, alcohol or other substances.",
+        "fr": "Analyses d'urine qui recherchent des médicaments, de l'alcool ou d'autres substances.",
+        "de": "Urintests auf Medikamente, Alkohol oder andere Substanzen.",
+        "es": "Análisis de orina que buscan medicamentos, alcohol u otras sustancias.",
+        "it": "Esami delle urine che cercano farmaci, alcol o altre sostanze.",
+        "pt-BR": "Exames de urina que procuram medicamentos, álcool ou outras substâncias."
+      },
+      "streamId": "body-urine-drugs-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-urine-coded, for a result of the theme `drugs` of the pack table `labResultThemes` (a drug level or a toxicology result). Its stream is `consentOptIn`.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
     "body-csf-coded": {
       "version": "v1",
       "type": "imported",
@@ -21598,6 +22162,318 @@
       "eventType": "lab-result/coded-v1",
       "repeatable": "unlimited",
       "devNotes": "As body-blood-coded, for a cerebrospinal fluid specimen.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-csf-infection-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Infectious disease tests on cerebrospinal fluid",
+        "fr": "Analyses de maladies infectieuses dans le liquide céphalorachidien",
+        "de": "Tests auf Infektionskrankheiten im Liquor",
+        "es": "Pruebas de enfermedades infecciosas en el líquido cefalorraquídeo",
+        "it": "Esami per malattie infettive sul liquido cerebrospinale",
+        "pt-BR": "Exames de doenças infecciosas no líquido cefalorraquidiano"
+      },
+      "description": {
+        "en": "Cerebrospinal fluid tests that look for an infection.",
+        "fr": "Analyses du liquide céphalorachidien qui recherchent une infection.",
+        "de": "Liquortests, die nach einer Infektion suchen.",
+        "es": "Análisis del líquido cefalorraquídeo que buscan una infección.",
+        "it": "Esami del liquido cerebrospinale che cercano un'infezione.",
+        "pt-BR": "Exames do líquido cefalorraquidiano que procuram uma infecção."
+      },
+      "streamId": "body-csf-infection-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-csf-coded, for a result of the theme `infection` of the pack table `labResultThemes` (it looks for a pathogen or an infection). Its stream is `consentOptIn`.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-semen-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Other semen results",
+        "fr": "Autres résultats du sperme",
+        "de": "Weitere Spermaergebnisse",
+        "es": "Otros resultados de semen",
+        "it": "Altri risultati del liquido seminale",
+        "pt-BR": "Outros resultados do sêmen"
+      },
+      "description": {
+        "en": "Semen analysis results that have no field of their own.",
+        "fr": "Résultats d'analyses du sperme qui n'ont pas de champ dédié.",
+        "de": "Ergebnisse der Spermaanalyse, für die es kein eigenes Feld gibt.",
+        "es": "Resultados de análisis de semen que no tienen campo propio.",
+        "it": "Risultati di analisi del liquido seminale che non hanno un campo dedicato.",
+        "pt-BR": "Resultados de análise do sêmen que não têm campo próprio."
+      },
+      "streamId": "body-semen-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-blood-coded, for a semen specimen: what the WHO core items do not cover (detailed morphology, motility grades, kinematics, MAR test, round cells, leukocytes, viscosity, pH).",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-semen-infection-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Infectious disease tests on semen",
+        "fr": "Analyses de maladies infectieuses dans le sperme",
+        "de": "Tests auf Infektionskrankheiten im Sperma",
+        "es": "Pruebas de enfermedades infecciosas en semen",
+        "it": "Esami per malattie infettive sul liquido seminale",
+        "pt-BR": "Exames de doenças infecciosas no sêmen"
+      },
+      "description": {
+        "en": "Semen tests that look for an infection.",
+        "fr": "Analyses du sperme qui recherchent une infection.",
+        "de": "Spermatests, die nach einer Infektion suchen.",
+        "es": "Análisis de semen que buscan una infección.",
+        "it": "Esami del liquido seminale che cercano un'infezione.",
+        "pt-BR": "Exames do sêmen que procuram uma infecção."
+      },
+      "streamId": "body-semen-infection-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-semen-coded, for a result of the theme `infection` of the pack table `labResultThemes` (it looks for a pathogen or an infection). Its stream is `consentOptIn`.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-stool-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Stool test results",
+        "fr": "Résultats d'analyses de selles",
+        "de": "Stuhltestergebnisse",
+        "es": "Resultados de análisis de heces",
+        "it": "Risultati degli esami delle feci",
+        "pt-BR": "Resultados de exames de fezes"
+      },
+      "description": {
+        "en": "Results of a stool test.",
+        "fr": "Résultats d'une analyse de selles.",
+        "de": "Ergebnisse eines Stuhltests.",
+        "es": "Resultados de un análisis de heces.",
+        "it": "Risultati di un esame delle feci.",
+        "pt-BR": "Resultados de um exame de fezes."
+      },
+      "streamId": "body-stool-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-blood-coded, for a stool specimen (calprotectin, elastase, occult blood; a pathogen test goes to body-stool-infection-coded). A result in μg/g is stored as printed (UCUM `ug/g`): no item and no eventType yet.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-stool-infection-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Infectious disease tests on stool",
+        "fr": "Analyses de maladies infectieuses dans les selles",
+        "de": "Tests auf Infektionskrankheiten im Stuhl",
+        "es": "Pruebas de enfermedades infecciosas en heces",
+        "it": "Esami per malattie infettive sulle feci",
+        "pt-BR": "Exames de doenças infecciosas nas fezes"
+      },
+      "description": {
+        "en": "Stool tests that look for an infection.",
+        "fr": "Analyses de selles qui recherchent une infection.",
+        "de": "Stuhltests, die nach einer Infektion suchen.",
+        "es": "Análisis de heces que buscan una infección.",
+        "it": "Esami delle feci che cercano un'infezione.",
+        "pt-BR": "Exames de fezes que procuram uma infecção."
+      },
+      "streamId": "body-stool-infection-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-stool-coded, for a result of the theme `infection` of the pack table `labResultThemes` (it looks for a pathogen or an infection). Its stream is `consentOptIn`.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-other-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Results on other samples",
+        "fr": "Résultats d'autres prélèvements",
+        "de": "Ergebnisse anderer Proben",
+        "es": "Resultados de otras muestras",
+        "it": "Risultati di altri campioni",
+        "pt-BR": "Resultados de outras amostras"
+      },
+      "description": {
+        "en": "Test results on other samples.",
+        "fr": "Résultats d'analyses sur d'autres prélèvements.",
+        "de": "Testergebnisse anderer Proben.",
+        "es": "Resultados de análisis de otras muestras.",
+        "it": "Risultati di esami su altri campioni.",
+        "pt-BR": "Resultados de exames em outras amostras."
+      },
+      "streamId": "body-other-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-blood-coded, for a specimen with no branch of its own (bronchoalveolar lavage, pleural, peritoneal or synovial fluid, tissue, saliva, a swab): the LOINC System axis of the code carries the specimen. Never blood, urine, cerebrospinal fluid, semen or stool, which have their stream.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-other-infection-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Infectious disease tests on other samples",
+        "fr": "Analyses de maladies infectieuses sur d'autres prélèvements",
+        "de": "Tests auf Infektionskrankheiten in anderen Proben",
+        "es": "Pruebas de enfermedades infecciosas en otras muestras",
+        "it": "Esami per malattie infettive su altri campioni",
+        "pt-BR": "Exames de doenças infecciosas em outras amostras"
+      },
+      "description": {
+        "en": "Tests that look for an infection in other samples.",
+        "fr": "Analyses qui recherchent une infection dans d'autres prélèvements.",
+        "de": "Tests, die in anderen Proben nach einer Infektion suchen.",
+        "es": "Pruebas que buscan una infección en otras muestras.",
+        "it": "Esami che cercano un'infezione in altri campioni.",
+        "pt-BR": "Exames que procuram uma infecção em outras amostras."
+      },
+      "streamId": "body-other-infection-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-other-coded, for a result that looks for a pathogen or an infection (the theme `infection` of the pack table `labResultThemes`). Its stream is `consentOptIn`.",
+      "fhir": {
+        "resourceType": "Observation",
+        "category": "laboratory",
+        "code": {
+          "from": "concept",
+          "field": "analyte"
+        },
+        "value": {
+          "kind": "lab-result"
+        },
+        "profiles": {
+          "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+          "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+        }
+      }
+    },
+    "body-other-drugs-coded": {
+      "version": "v1",
+      "type": "imported",
+      "label": {
+        "en": "Drug levels and toxicology on other samples",
+        "fr": "Dosages de médicaments et toxicologie sur d'autres prélèvements",
+        "de": "Medikamentenspiegel und Toxikologie in anderen Proben",
+        "es": "Niveles de medicamentos y toxicología en otras muestras",
+        "it": "Dosaggi di farmaci e tossicologia su altri campioni",
+        "pt-BR": "Níveis de medicamentos e toxicologia em outras amostras"
+      },
+      "description": {
+        "en": "Tests for medicines, alcohol or other substances on other samples.",
+        "fr": "Analyses qui recherchent des médicaments, de l'alcool ou d'autres substances sur d'autres prélèvements.",
+        "de": "Tests auf Medikamente, Alkohol oder andere Substanzen in anderen Proben.",
+        "es": "Pruebas que buscan medicamentos, alcohol u otras sustancias en otras muestras.",
+        "it": "Esami che cercano farmaci, alcol o altre sostanze in altri campioni.",
+        "pt-BR": "Exames que procuram medicamentos, álcool ou outras substâncias em outras amostras."
+      },
+      "streamId": "body-other-drugs-coded",
+      "eventType": "lab-result/coded-v1",
+      "repeatable": "unlimited",
+      "devNotes": "As body-other-coded, for a result of the theme `drugs` of the pack table `labResultThemes` (a drug level or a toxicology result on saliva, hair, meconium, gastric fluid…). Its stream is `consentOptIn`.",
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
@@ -43216,9 +44092,12 @@
       "body-blood-coagulation-prothrombin-time",
       "body-blood-coagulation-thrombin-time",
       "body-blood-coded",
+      "body-blood-drugs-coded",
       "body-blood-esr",
       "body-blood-glucose-capillary",
       "body-blood-hba1c",
+      "body-blood-immunity-coded",
+      "body-blood-infection-coded",
       "body-blood-rbc-folate",
       "body-blood-rbc-magnesium",
       "body-blood-serum-17-oh-progesterone",
@@ -43322,14 +44201,23 @@
       "body-blood-serum-vitamin-d-25oh",
       "body-blood-serum-zinc",
       "body-csf-coded",
+      "body-csf-infection-coded",
+      "body-other-coded",
+      "body-other-drugs-coded",
+      "body-other-infection-coded",
+      "body-semen-coded",
       "body-semen-concentration",
+      "body-semen-count-total",
       "body-semen-dna-fragmentation",
+      "body-semen-infection-coded",
       "body-semen-morphology-normal",
       "body-semen-motility-progressive",
       "body-semen-motility-total",
       "body-semen-tmc",
       "body-semen-vitality",
       "body-semen-volume",
+      "body-stool-coded",
+      "body-stool-infection-coded",
       "body-urine-chemistry-albumin",
       "body-urine-chemistry-calcium",
       "body-urine-chemistry-chloride",
@@ -43340,11 +44228,13 @@
       "body-urine-chemistry-sodium",
       "body-urine-chemistry-urea",
       "body-urine-coded",
+      "body-urine-drugs-coded",
       "body-urine-hormones-e3g",
       "body-urine-hormones-fsh",
       "body-urine-hormones-hcg",
       "body-urine-hormones-lh",
       "body-urine-hormones-pdg",
+      "body-urine-infection-coded",
       "fertility-test-opk",
       "fertility-test-pregnancy"
     ],
@@ -58924,6 +59814,288 @@
         "timeBasis": "creation",
         "stream": "documents-clinical"
       }
+    }
+  },
+  "labResultThemes": {
+    "system": "http://loinc.org",
+    "themes": {
+      "infection": {
+        "closed": false
+      },
+      "immunity": {
+        "closed": true
+      },
+      "drugs": {
+        "closed": false
+      }
+    },
+    "streams": {
+      "body-blood-coded": {
+        "infection": "body-blood-infection-coded",
+        "immunity": "body-blood-immunity-coded",
+        "drugs": "body-blood-drugs-coded"
+      },
+      "body-urine-coded": {
+        "infection": "body-urine-infection-coded",
+        "drugs": "body-urine-drugs-coded"
+      },
+      "body-csf-coded": {
+        "infection": "body-csf-infection-coded"
+      },
+      "body-semen-coded": {
+        "infection": "body-semen-infection-coded"
+      },
+      "body-stool-coded": {
+        "infection": "body-stool-infection-coded"
+      },
+      "body-other-coded": {
+        "infection": "body-other-infection-coded",
+        "drugs": "body-other-drugs-coded"
+      }
+    },
+    "codes": {
+      "20447-9": "infection",
+      "29541-0": "infection",
+      "62469-2": "infection",
+      "42595-9": "infection",
+      "48398-2": "infection",
+      "29615-2": "infection",
+      "11011-4": "infection",
+      "38180-6": "infection",
+      "72493-0": "infection",
+      "72494-8": "infection",
+      "30247-1": "infection",
+      "100675-8": "infection",
+      "100676-6": "infection",
+      "29604-6": "infection",
+      "36923-1": "infection",
+      "93840-7": "infection",
+      "93841-5": "infection",
+      "47982-4": "infection",
+      "43730-1": "infection",
+      "41479-7": "infection",
+      "32284-2": "infection",
+      "44805-0": "infection",
+      "49345-2": "infection",
+      "49334-6": "infection",
+      "49341-1": "infection",
+      "49392-4": "infection",
+      "49391-6": "infection",
+      "47003-9": "infection",
+      "49434-4": "infection",
+      "74420-1": "infection",
+      "69961-1": "infection",
+      "25835-0": "infection",
+      "29610-3": "infection",
+      "11259-9": "infection",
+      "30246-3": "infection",
+      "4996-5": "infection",
+      "107925-0": "infection",
+      "5002-1": "infection",
+      "32362-6": "infection",
+      "108108-2": "infection",
+      "21055-9": "infection",
+      "86511-3": "infection",
+      "107346-9": "infection",
+      "33941-6": "infection",
+      "44518-9": "infection",
+      "34451-5": "infection",
+      "16953-2": "infection",
+      "16959-9": "infection",
+      "8049-9": "infection",
+      "29248-2": "infection",
+      "9572-9": "infection",
+      "50348-2": "infection",
+      "90460-7": "infection",
+      "5195-3": "infection",
+      "5196-1": "infection",
+      "63557-3": "infection",
+      "16933-4": "infection",
+      "13952-7": "infection",
+      "31204-1": "infection",
+      "24113-3": "infection",
+      "13954-3": "infection",
+      "13953-5": "infection",
+      "16128-1": "infection",
+      "13955-0": "infection",
+      "56888-1": "infection",
+      "58900-2": "infection",
+      "18396-2": "infection",
+      "24110-9": "infection",
+      "47236-5": "infection",
+      "8041-6": "infection",
+      "26009-1": "infection",
+      "24312-1": "infection",
+      "71793-4": "infection",
+      "20507-0": "infection",
+      "31147-2": "infection",
+      "5292-8": "infection",
+      "50690-7": "infection",
+      "13949-3": "infection",
+      "5124-3": "infection",
+      "24119-0": "infection",
+      "5126-8": "infection",
+      "24114-1": "infection",
+      "5157-3": "infection",
+      "24115-8": "infection",
+      "5159-9": "infection",
+      "5156-5": "infection",
+      "27948-9": "infection",
+      "17850-9": "infection",
+      "17851-7": "infection",
+      "40677-7": "infection",
+      "8039-0": "infection",
+      "25542-2": "infection",
+      "8040-8": "infection",
+      "21597-0": "infection",
+      "13950-1": "infection",
+      "14211-7": "infection",
+      "14212-5": "infection",
+      "22128-3": "infection",
+      "22135-8": "infection",
+      "21503-8": "infection",
+      "24116-6": "infection",
+      "22418-8": "infection",
+      "94505-5": "infection",
+      "94769-7": "infection",
+      "71773-6": "infection",
+      "64084-7": "infection",
+      "88517-8": "infection",
+      "71774-4": "infection",
+      "44357-2": "infection",
+      "44099-0": "infection",
+      "27440-7": "infection",
+      "16539-9": "infection",
+      "26636-1": "infection",
+      "42176-8": "infection",
+      "31790-9": "infection",
+      "40768-4": "infection",
+      "5193-8": "immunity",
+      "16935-9": "immunity",
+      "10900-9": "immunity",
+      "22322-2": "immunity",
+      "53935-3": "immunity",
+      "48654-8": "immunity",
+      "13227-4": "immunity",
+      "11257-3": "immunity",
+      "11256-5": "immunity",
+      "5244-9": "immunity",
+      "7962-4": "immunity",
+      "35275-7": "immunity",
+      "20479-2": "immunity",
+      "25418-5": "immunity",
+      "6476-6": "immunity",
+      "22415-4": "immunity",
+      "8014-3": "immunity",
+      "5334-8": "immunity",
+      "25514-1": "immunity",
+      "5403-1": "immunity",
+      "8047-3": "immunity",
+      "15410-4": "immunity",
+      "19162-7": "immunity",
+      "13951-9": "immunity",
+      "20575-7": "immunity",
+      "32018-4": "immunity",
+      "40724-7": "immunity",
+      "5179-7": "immunity",
+      "5281-1": "immunity",
+      "5283-7": "immunity",
+      "5285-2": "immunity",
+      "22446-9": "immunity",
+      "22448-5": "immunity",
+      "22450-1": "immunity",
+      "99597-7": "immunity",
+      "98734-7": "immunity",
+      "43236-9": "immunity",
+      "46205-1": "immunity",
+      "8031-7": "immunity",
+      "85954-6": "immunity",
+      "86039-5": "immunity",
+      "86080-9": "immunity",
+      "86107-0": "immunity",
+      "86130-2": "immunity",
+      "86136-9": "immunity",
+      "27118-9": "immunity",
+      "25296-5": "immunity",
+      "86147-6": "immunity",
+      "86169-0": "immunity",
+      "30153-1": "immunity",
+      "86098-1": "immunity",
+      "86122-9": "immunity",
+      "85977-7": "immunity",
+      "85991-8": "immunity",
+      "40973-0": "immunity",
+      "86009-8": "immunity",
+      "27395-3": "immunity",
+      "40974-8": "immunity",
+      "86024-7": "immunity",
+      "86045-2": "immunity",
+      "86052-8": "immunity",
+      "86064-3": "immunity",
+      "40969-8": "immunity",
+      "11253-2": "drugs",
+      "77348-1": "drugs",
+      "3520-4": "drugs",
+      "53828-0": "drugs",
+      "32997-9": "drugs",
+      "29247-4": "drugs",
+      "50544-6": "drugs",
+      "23905-3": "drugs",
+      "14836-1": "drugs",
+      "3793-7": "drugs",
+      "15363-5": "drugs",
+      "20578-1": "drugs",
+      "4092-3": "drugs",
+      "4090-7": "drugs",
+      "35668-3": "drugs",
+      "3665-7": "drugs",
+      "3663-2": "drugs",
+      "35669-1": "drugs",
+      "3321-7": "drugs",
+      "3319-1": "drugs",
+      "35670-9": "drugs",
+      "4059-2": "drugs",
+      "4057-6": "drugs",
+      "4043-6": "drugs",
+      "34379-8": "drugs",
+      "38370-3": "drugs",
+      "73676-9": "drugs",
+      "53731-6": "drugs",
+      "10989-2": "drugs",
+      "18337-6": "drugs",
+      "10987-6": "drugs",
+      "106687-7": "drugs",
+      "4086-5": "drugs",
+      "14946-8": "drugs",
+      "30471-7": "drugs",
+      "48347-9": "drugs",
+      "6948-4": "drugs",
+      "25458-1": "drugs",
+      "3432-2": "drugs",
+      "14639-9": "drugs",
+      "3968-5": "drugs",
+      "14877-5": "drugs",
+      "3948-7": "drugs",
+      "14874-2": "drugs",
+      "59297-2": "drugs",
+      "14334-7": "drugs",
+      "10535-3": "drugs",
+      "14698-5": "drugs",
+      "4049-3": "drugs",
+      "3330-8": "drugs",
+      "57844-3": "drugs",
+      "5643-2": "drugs",
+      "5640-8": "drugs",
+      "14719-9": "drugs",
+      "15120-9": "drugs",
+      "3298-7": "drugs",
+      "14581-3": "drugs",
+      "4024-6": "drugs",
+      "14909-6": "drugs",
+      "77307-7": "drugs",
+      "10368-9": "drugs",
+      "14807-2": "drugs",
+      "10365-5": "drugs"
     }
   },
   "datasources": {

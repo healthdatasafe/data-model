@@ -1,9 +1,9 @@
 {
-  "commit": "3bcf0f34984f6d2ec83e5449d0e26cea95b9229d",
-  "commitShort": "3bcf0f3",
+  "commit": "b6942ac646ea20094533ce93720da5bc384cd73a",
+  "commitShort": "b6942ac",
   "branch": "main",
-  "buildDate": "2026-12-16T14:35:54Z",
-  "publicationDate": "2026-12-16T14:35:46.164Z",
+  "buildDate": "2026-12-16T16:08:03Z",
+  "publicationDate": "2026-12-16T16:07:54.851Z",
   "files": [
     {
       "title": "Pack items & streams",
@@ -28,6 +28,10 @@
     {
       "title": "Json Schema Document kinds",
       "file": "json-schemas/documentKinds.json"
+    },
+    {
+      "title": "Json Schema Lab result themes",
+      "file": "json-schemas/labResultThemes.json"
     },
     {
       "title": "Json Schema clientData.hdsSourceAnchor",
@@ -108,6 +112,10 @@
     {
       "title": "Document kinds",
       "file": "documentKinds.json"
+    },
+    {
+      "title": "Lab result themes",
+      "file": "labResultThemes.json"
     },
     {
       "title": "Datasources dictionnary",
@@ -202,7 +210,7 @@
       "file": "converters/mood/l10n-pt-BR.json"
     }
   ],
-  "version": "4.90.0",
+  "version": "4.91.0",
   "license": "CC-BY-4.0",
-  "attribution": "HDS Data Model 4.90.0, © Health Data Safe, https://model.datasafe.dev, CC BY 4.0. Third-party code systems excluded: see https://model.datasafe.dev/LICENSE.txt"
+  "attribution": "HDS Data Model 4.91.0, © Health Data Safe, https://model.datasafe.dev, CC BY 4.0. Third-party code systems excluded: see https://model.datasafe.dev/LICENSE.txt"
 }

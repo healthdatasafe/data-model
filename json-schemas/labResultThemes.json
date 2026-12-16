@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Lab result themes",
+  "type": "object",
+  "required": [
+    "system",
+    "themes",
+    "streams",
+    "codes"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "system": {
+      "const": "http://loinc.org"
+    },
+    "themes": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "closed"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "closed": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "streams": {
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "propertyNames": {
+          "pattern": "^[a-z][a-z0-9-]*$"
+        },
+        "additionalProperties": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]*$"
+        }
+      }
+    },
+    "codes": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[0-9]{1,7}-[0-9]$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9-]*$"
+      }
+    }
+  }
+}
