@@ -1,5 +1,120 @@
 # Changelog
 
+## [4.94.0] - 2026-12-16
+
+Contract (minor): additive. 64 LOINC codes added to `pack.labResultThemes.codes` (23 `infection`, 41 `immunity`; 242
+to 306) and to the lab result themes lock; two import-only LOINC codes on `body-semen-tmc`; the display symbol and
+English name of `energy/kcal`. No new item, stream, eventType, key or option; no change to the SMART scope lock; no
+exported code changes. Plan 158, round 3: the gaps the health-files importer reported after routing a real hospital
+archive with the 4.91.0 table. Each code checked in loinc-db (LOINC 2.83): ACTIVE, not replaced, component, property
+and system read, owned by no item. Reviewed by a Fable subagent on the diff (go with changes, all applied: the three
+polio complement-fixation titres left out of the closed list; the method-twin rule worded once, with
+its exception, in the four places that state it; the serotype 19 entry held to what loinc-db shows; "no
+`[Units/volume]` code that states a neutralisation" said of polio only; the reversal of the earlier choice on
+`107482-2` said as one, with its method twin `81282-6`; one spelling of the index unit; three statements about other
+repositories' code corrected; tests on the names of the closed theme and on the rule's wording, no pinned totals).
+Decided by the owner: the three complement-fixation titres stay unlisted; the 41 immunity additions, a consent
+change; `107482-2` and `81282-6` on import only; an index goes under the `[Units/volume]` code; a serotype 19 with no
+subtype takes 19F in two cases only.
+
+### Added: coded lab results, round 3
+
+- **`infection`, 23 codes** (116 to 139), all infection serology:
+  - the figure of a screen, `[Units/volume]`: HBsAg `58452-4`; anti-HBc `106938-4`, `22316-4`; anti-HBc IgM
+    `5185-4`; HBeAg `5191-2`, `31845-1`; anti-HCV `5198-7`, `22327-1`; HIV 1+2 antibodies only `5223-3`, `22357-8`;
+    treponemal antibodies `63464-2`, `11597-2`; VZV IgM `5404-9`, `8048-1` (a "by Immunoassay" code and, for the
+    seven screens of the rule below, its methodless twin; anti-HBc IgM has the immunoassay code only);
+  - EBV EBNA IgG `30083-0`, HSV 1+2 IgM `41399-7`, toxoplasma IgG `5388-4`, IgM `5390-0`, IgA `10723-5`
+    (`[Units/volume]` by immunoassay); HHV-6 IgG `25416-9`, IgM `25417-7` and parvovirus B19 IgG `25729-5`, IgM
+    `25730-3` (titres by immunofluorescence).
+
+  The class rule already filed each of them as `infection`: no result changes stream.
+- **`immunity`, 41 codes** (63 to 104): the closed list held one method per vaccine antigen where labs send several,
+  so one person's vaccine serology was split over two consent units by her lab's choice of code.
+  - **the method twins of the listed codes, 38** (same component, so the same vaccine antigen and antibody class;
+    same property and scale; a blood system; another method or none): the 24 pneumococcal serotype IgG codes "by
+    Immunoassay" (`85955-3`, `86038-7`, `86081-7`, `86108-8`, `86129-4`, `86138-5`, `40905-2`, `40911-0`, `86148-4`,
+    `86166-6`, `40926-8`, `86099-9`, `86123-7`, `85974-4`, `85992-6`, `47356-1`, `86010-6`, `40913-6`, `40915-1`,
+    `86021-3`, `86046-0`, `86053-6`, `86061-9`, `47349-6`); anti-HBs `5194-6`, `39535-0` (RIA), `75409-3` (rapid
+    test); tetanus IgG `58770-9`; diphtheria IgG `49189-4`, `58787-3`; mumps IgG `7966-5`; rubella IgG `40667-8`,
+    `63462-6`; VZV IgG `17763-4`, `41512-5`; hepatitis A IgG `22313-1`, `5180-5`; pneumococcal IgG `5368-6`;
+  - **polio antibodies in units per volume, 3**: `7985-5`, `7986-3`, `7987-1` (one per type, method not stated).
+
+  **Not listed:** the polio titres by complement fixation (`5282-9`, `5284-5`, `5286-0`), method twins by the
+  letter: a complement-fixation titre was a test of recent infection, not a measure of protection, so they stay
+  `infection` by the class rule, like an IgM. The rule says so wherever it is stated (the table's header,
+  LAB-CODES.md, BLOOD-CHEMISTRY.md § Which coded stream, AGENTS.md).
+
+  **A consent change**, as every `immunity` addition: new results of these 41 codes go to
+  `body-blood-immunity-coded`, a ticked row of a SMART consent, where the class rule sent them to
+  `body-blood-infection-coded`, an unticked one. After an importer's move, every grant already given on the immunity
+  stream reads those results; no new consent is asked.
+- **LAB-CODES.md, four rules:**
+  - **a screen printed as a figure** (an index, S/CO, UA/mL, with or without a verdict) takes the `[Units/volume]`
+    code of its component, never the `[Presence]` one: the figure in `value`, its unit in `unit` (`{Index_val}` for an
+    index, in that spelling whatever LOINC's example), the verdict of the same line in `valueText` (and `valueCodes`)
+    of the same event. **This reverses the note 4.91.0 gave `58900-2`** ("an index printed beside the verdict goes
+    with value + valueText on 56888-1"), which put a number under a code whose LOINC scale is ordinal. `5223-3` /
+    `22357-8` state HIV antibodies only (third generation), taken only when the report says so; the index of the
+    combined antigen and antibody test is `58900-2`;
+  - **a figure with no unit printed** (a CMV or EBV viral load) takes a quantitative code only when the report or
+    the lab's source code states the unit; never inferred from the size of the figure;
+  - **a pneumococcal serotype 19 printed with no subtype** has no code (LOINC's four are DEPRECATED as ambiguous);
+    it takes 19F only when the panel itself settles it (it also prints a 19A line, or it prints the old type numbers
+    LOINC maps: 26, 51 or 56);
+  - **polio antibodies printed in UI/mL** take the `[Units/volume]` code of their type; a titre takes a titre code.
+    LOINC has no polio `[Units/volume]` code that states a neutralisation.
+- **`body-semen-tmc` owns LOINC `107482-2`** "Spermatozoa Motile [#] in Semen" **and its method twin `81282-6`** "by
+  Automated count" **on import only** (`references.loincMethod`, `fhir.alsoMatch`): a result coded with one imports
+  into the item instead of staying a coded result on `body-semen-coded`. The export is unchanged, the HDS item
+  coding: the codes state all motile spermatozoa, and labs compute a total motile count from the total or from the
+  progressive motility, which the event does not say. This reverses the earlier choice to leave `107482-2` unowned
+  (B-2026-11-14-6): the item's label and description ("moving spermatozoa") are what the code states, and the item
+  already holds counts computed either way. One-way for data: an item event carries no code, so a figure imported
+  under either code can no longer be told from a progressive-based one. Only a figure in `10*6` imports; a plain
+  count in `{#}` (the example unit LOINC gives `107482-2`) is not the block's unit and stays a coded result on
+  `body-semen-coded`. `81319-6` (progressive, by automated count) stays unowned. AGENTS.md's `loincMethod`
+  definition names this case (one of two readings the item does not tell apart).
+- Docs: LAB-CODES.md (rows, counts, the four rules, § No code fits), BLOOD-CHEMISTRY.md (§ Which coded stream: the
+  method-twin rule; § Verified codes, round 2: 393 codes checked, 139, 104 and 63 themed, 87 with no theme),
+  FHIR-MAPPING.md (the total motile count), AGENTS.md.
+- **For consumers:**
+  - a writer of coded results reads the new table and writes each new result of these codes on the stream it gives;
+  - **an importer that filed the 41 `immunity` codes by the class rule** (on `body-blood-infection-coded`) moves its
+    own events to `body-blood-immunity-coded` with `events.update` (the stream only: same id, same `sourceKey`,
+    contribute on both streams, `hdsCuration: null` when the event carries one; BLOOD-CHEMISTRY.md § Which coded
+    stream). Until it does, a grant on the immunity stream does not read them, and hds-lib `labSeriesKey` shows one
+    analyte as two series. The 23 `infection` codes need no move;
+  - an importer that wrote an index under a `[Presence]` code writes new lines under the `[Units/volume]` code; a
+    series already written is another code, so a reader shows two series unless the importer rewrites its own events;
+  - no released library holds writers to the closed theme yet; one that does must read this table, since the 4.91.0
+    table does not list these codes;
+  - an importer that stored a `107482-2` or `81282-6` result in `10*6` as a coded result on `body-semen-coded` moves
+    it to the item (BLOOD-CHEMISTRY.md § Moving a result to its item); hds-lib `checkLabResultCoded` reports such an
+    event `owned-by-item` once it reads this pack;
+  - hds-fhir-js: its `check:pack` is red until its lab mappings are synced with the `alsoMatch` of `body-semen-tmc`
+    (its release follows this publish); an older importer ignores the import keys and accepts less.
+- Tests `[LABT-R3-1]` to `[LABT-R3-7]`; `[LABT-7]` holds the page, the table and the printed counts equal.
+
+### Changed: `energy/kcal` prints `kcal`
+
+- The display symbol of `energy/kcal` is **`kcal`** (was `kg·cal`) and its English name **"Kilocalories"** (was
+  "Kilogram-calories"): `pack.eventTypes.extras`. Display data only, no schema change. The one field that names the
+  unit, `dailyEnergyUnit` of `nutrition-regimen`, already printed `kcal` from its option label.
+- **Not a mirror refresh.** The two values are those of pryv/data-types 1.6.1 (commit
+  `316dbe7cbf684da9e9b4d3ddd0989585dbf705d8`, 2026-12-16, branch `publish/transfer-free`, "Merge master (1.6.1:
+  energy/kcal symbol kcal) into the transfer-free catalogue"; published document fetched 2026-12-16 at
+  `pryv.github.io/event-types/flat.json`, byte-identical to `api.pryv.com/event-types/flat.json` after its redirect:
+  sha256 `c91cd05fc2e567cb4a933c2c2e34785b868e61702bc8ce462f0c9ace640023ca`, 185,527 bytes, `last-modified` 16 Dec
+  2026 17:53:01 GMT, etag `"6b22cffd-2d4b7"`), written by hand into `eventTypes-legacy.json`. The published 1.6.1
+  also differs from the mirror by its `version` field and by one description that changed upstream on 2026-12-10
+  with no version bump (`audit-log/account`, `record.trigger` lists `creation-undone`; `dd4fec9`, merged `9dcfa26`):
+  neither is taken here, so that nothing rides in that this release did not review. Until the next ordinary refresh
+  the file says `1.6.0` and is byte-identical to no published document (sha256
+  `efaffd35c2337248b6c6502598182512e77ce04cfd593fcd8911c8e640a7c3a0`, 185,508 bytes); AGENTS.md records the
+  exception.
+- NUTRITION.md no longer calls the symbol an upstream oddity. Test `[DSET-SYM-4]`.
+
 ## [4.93.0] - 2026-12-16
 
 Contract (minor): additive. One reason code on `message/hds-conversation-v1` `proposed-value`; no new eventType, item,

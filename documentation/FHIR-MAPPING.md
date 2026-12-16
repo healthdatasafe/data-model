@@ -71,7 +71,12 @@ shared by two eventTypes (below); production sees neither until the facade is re
   `{ratio}`, is refused, and only a figure in `%` imports; a true actual/normal ratio printed in `%` would import as
   a Quick %, the bet `references.loincMethod` already makes), sperm DNA fragmentation (one code, by flow cytometry)
   and the total motile count (none asserted; SNOMED CT `167806003` is the procedure, which no lab block codes an
-  Observation with).
+  Observation with; LOINC `107482-2` "Spermatozoa Motile [#] in Semen" and its method twin `81282-6` "by Automated
+  count" are import only, `references.loincMethod`, 4.94.0: they state all motile spermatozoa, while labs compute a
+  total motile count from the total or from the progressive motility and the event does not say which. **The unit
+  is the guard** here too: the block's only unit is `10*6`, so a plain count sent in `{#}`, the example unit LOINC
+  gives `107482-2`, does not import into the item: it stays a coded result on `body-semen-coded`, the interim of a
+  unit the owner lacks, [Import](#import)).
 - **INR** (`6301-6`) is stored `{ value, relativeTo: 1 }` on `ratio/generic`: the new `ratio-quantity` kind renders
   `value` in UCUM `{INR}` ([value kinds](#value-kinds)). `38875-1` (PPP or blood, same method) is import only
   (`references.loincMethod`, 4.10.0); the specimen it leaves open is not kept, and the export says `6301-6`.
@@ -436,7 +441,8 @@ content (`from: concept`, a lab result with no item of its own, and a vaccinatio
   the generic rendering gives an unmapped item, here with a real UCUM unit, the category and the lab profiles (urine
   E3G and PdG, 4.0.0). It is a code like any other for the import keys and the lock. The same holds when codes exist
   but **none states what the item stores**: every one names a method or a reaction direction the item
-  does not keep (LDH, sperm DNA fragmentation), or means something else (Quick %). The item then asserts no
+  does not keep (LDH, sperm DNA fragmentation), means something else (Quick %), or states one of two readings the
+  item does not tell apart (the total motile count: `107482-2` and `81282-6` count all motile spermatozoa). The item then asserts no
   `references.loinc`, owns those codes in `references.loincMethod`, and its block lists them as `alsoMatch`: a result
   coded with one imports into the item, and the export never claims a method the event does not state. Look for a
   method-neutral code first: eGFR has one (`69405-9`), so it exports that and keeps its per-equation codes as

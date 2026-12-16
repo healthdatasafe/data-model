@@ -624,7 +624,11 @@ infection tests, and a drug level tells the treatment as surely as the prescript
 - **`immunity` is closed.** Only a code listed under it is ever written to an immunity stream: an unlisted serology
   is `infection`. The rule is the antigen, not the antibody class: an IgG to an agent with no vaccine (CMV, EBV, HSV,
   toxoplasma) states an infection history, and so do anti-HBc, any IgM, the HIV and HCV screens, syphilis serology and
-  an IGRA. The hepatitis B panel therefore splits: anti-HBs is `immunity`, HBsAg and anti-HBc are `infection`. For an
+  an IGRA. The hepatitis B panel therefore splits: anti-HBs is `immunity`, HBsAg and anti-HBc are `infection`.
+  A method twin of a listed code (same component, so the same vaccine antigen and antibody class; same property and
+  scale; a blood system; another method or none) is listed with it, so that one person's vaccine serology is one
+  consent unit whichever code her lab sends. The exception is a method that reads a recent infection and not
+  protection (complement fixation), which stays `infection` like an IgM. For an
   enforcer, `closed` means: an event on a stream of a closed theme must carry a LOINC code listed under that theme; an
   event on any other coded stream must not carry a code the table sends elsewhere.
 - **`drugs` is the whole DRUG/TOX class** (except the trace elements an item owns), not therapeutic levels only: a
@@ -652,15 +656,20 @@ infection tests, and a drug level tells the treatment as surely as the prescript
 
 ### Verified codes, round 2 (4.91.0)
 
-The families a hospital record adds (site-agents#81) are in [LAB-CODES.md](LAB-CODES.md): 329 LOINC codes checked
+The families a hospital record adds (site-agents#81) are in [LAB-CODES.md](LAB-CODES.md): 393 LOINC codes checked
 the same way (loinc-db 2.83, 2026-12-16), each with its printed form, its unit and what a writer must check before
-using it. 116 infection tests (viral loads, PCR, serology, antigens), 63 vaccine
-antibodies (the closed `immunity` list, pneumococcal serotypes included) and 63 drug levels and toxicology
+using it. 139 infection tests (viral loads, PCR, serology, antigens), 104 vaccine
+antibodies (the closed `immunity` list: pneumococcal serotypes and the method twins of the listed codes included)
+and 63 drug levels and toxicology
 results are `pack.labResultThemes.codes`, so their stream follows from the code (§ Which coded stream); 87
 have no theme and stay on `body-blood-coded`: blood gases and analyser results (arterial, venous, capillary), free
 light chains, fusion transcripts and allele burdens, lymphocyte subsets beyond CD3 / CD4 / CD8 (CD19 `8117-4` /
 `8116-6`, NK `8112-5` / `9728-7`). The page also lists what no code fits (Th17, donor chimerism, Candida mannan in
-pg/mL) and the constitutional genetic tests that are never coded on a lab stream.
+pg/mL) and the constitutional genetic tests that are never coded on a lab stream. Round 3 (an importer's report on a
+hospital archive, 4.94.0) added 64 of the themed codes: 23 infection codes, most of them the `[Units/volume]` code of
+a screen printed as an index, and 41 immunity codes, the method twins of the listed ones and polio antibodies in
+units per volume. The page's header says which code a screen printed as a figure takes, and what a figure with no unit
+printed does.
 
 ### Qualitative results: curated result codes (4.50.0)
 

@@ -4241,10 +4241,10 @@
     },
     "energy/kcal": {
       "name": {
-        "en": "Kilogram-calories",
+        "en": "Kilocalories",
         "fr": "Kilocalories"
       },
-      "symbol": "kg·cal"
+      "symbol": "kcal"
     },
     "energy/ws": {
       "name": {
