@@ -22,13 +22,13 @@ it.
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| Items | **429** (359 active, 70 deprecated) | Health data point definitions (body, fertility, lifestyle, treatment, procedure, …) |
-| Streams | **30** top-level, **421** at all levels | Hierarchical data categories |
-| Event types (HDS) | **105** | Custom Pryv event type schemas |
+| Items | **430** (360 active, 70 deprecated) | Health data point definitions (body, fertility, lifestyle, treatment, procedure, …) |
+| Streams | **31** top-level, **422** at all levels | Hierarchical data categories |
+| Event types (HDS) | **106** | Custom Pryv event type schemas |
 | Event types (legacy) | **366** | Standard Pryv measurement types (mirror of pryv/data-types) |
 | Converters | 2 | Cross-method conversion engines (cervical-fluid, mood) |
 
-> Counts are as of 2026-12-16 (4.92.0). A **deprecated** item stays in the pack as a resolvable alias
+> Counts are as of 2026-12-18 (4.95.0). A **deprecated** item stays in the pack as a resolvable alias
 > so consumers pinned to the old key keep working — see `AGENTS.md` on item-key renames — so "active" is
 > the number that matters when reading the vocabulary, and the total is what a consumer can still
 > resolve.
@@ -53,6 +53,7 @@ definitions/
     finding.yaml           1 / 1    coded clinical finding
     function.yaml          4 / 4    mobility, self-care, usual activities (ICF/EQ-5D), certified work incapacity
     genetics.yaml          1 / 1    genetic test results (`type: imported`)
+    health-links.yaml      1 / 1    SMART Health Links the person made (`type: system`, not user input)
     immunization.yaml      1 / 1    vaccinations (`type: imported`)
     lifestyle.yaml        11 / 11   tobacco, alcohol, diet, work (status, occupation, working time)
     medication.yaml        4 / 4    intake basic and coded, prescription coded and basic
@@ -88,6 +89,7 @@ In-depth notes on specific subdomains live in `documentation/`:
 - `LAB-CODES.md` — the verified LOINC codes of coded lab results a hospital record adds (drug levels, viral loads, serologies, blood gases, fusion transcripts, lymphocyte subsets), by theme: the themed ones are `pack.labResultThemes`, which decides the coded stream of a result (4.91.0).
 - `PROFILE.md`, `CONDITION.md`, `FINDING.md`, `NUTRITION.md`, `FAMILY.md` — the five smaller domains. `NUTRITION.md` also holds prescribed nutrition (`nutrition-regimen`: one event per diet, supplement or tube-feeding line, over the period it was in force) and its boundary with `lifestyle-diet`, `treatment` and `medication`; `FUNCTION.md` the certified work incapacity. `FINDING.md` records an **open question**: the `finding` root's scope is undecided, and the doc says so rather than inventing one.
 - `CONSENTS.md` — the account-level consent record: the non-clinical `consents` root, the `type: system` item `consent-record` and the `consent/record-v1` eventType (plan 91).
+- `HEALTH-LINKS.md`: the SMART Health Links the person made (plan 133): the non-clinical `health-links` root, the `type: system` item `health-link`, the `health-link/shl-v1` eventType, the encrypted summary as attachments, who writes the record and who may read it.
 - `SYNC-STATUS.md` — connector status: the non-clinical `sync-status` root, one `role: context` leaf per connector, the `type: system` item and the `sync-status/connector-v1` eventType, and how it differs from the writer-private `sync` watermark.
 - `DOCUMENTS.md` — medical documents: the `documents` root, the `file/xds-v1` eventType and the `type: attachments` item `document` (XDS DocumentEntry / FHIR DocumentReference metadata, site-agents#23), and the `document-shares` root for sharing one document in a conversation.
 - `ENCOUNTER.md` — care visits and providers: the `encounter` root and its three leaves (one FHIR resourceType each), `encounter/visit-v1`, `provider/practitioner-v1`, `provider/organization-v1`, the Swiss identifiers (GLN, ZSR, UIDB, BER) and provider deduplication (`clientData.hdsGln`, `hdsZsr`), site-agents#24.

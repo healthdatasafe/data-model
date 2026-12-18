@@ -5402,6 +5402,136 @@
         }
       }
     },
+    "health-link/shl-v1": {
+      "description": "One SMART Health Link the person made: its label, expiry and contents, its passcode verifier and attempts left, the accesses behind it and when it was opened. Times are Unix seconds. The encrypted files are attachments (ips.jwe, api.jwe), never content. See documentation/HEALTH-LINKS.md.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "exp",
+        "scopeKeys",
+        "demographics",
+        "accessId"
+      ],
+      "properties": {
+        "label": {
+          "description": "The name the person gave the link, shown in the link payload and in her list.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "exp": {
+          "description": "When the link expires (Unix seconds); the link's access is created to expire at the same time (its expires).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000000
+        },
+        "scopeKeys": {
+          "description": "The data-model fhirScopes keys the snapshot holds (and the API access reads, on an API link).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "demographics": {
+          "description": "Whether the snapshot holds the person's name and birth date.",
+          "type": "boolean"
+        },
+        "passcode": {
+          "description": "The verifier of the link's passcode, made by the link service; absent when the link has no passcode. Never the passcode itself.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "kid",
+            "salt",
+            "iter",
+            "verifier"
+          ],
+          "properties": {
+            "kid": {
+              "type": "string",
+              "minLength": 1
+            },
+            "salt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "iter": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "verifier": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "attempts": {
+          "description": "Wrong passcode tries allowed over the link's life and left; present with passcode only. left 0 is locked; left never exceeds max, which is never rewritten.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "max",
+            "left"
+          ],
+          "properties": {
+            "max": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "left": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "accessId": {
+          "description": "The id of the link's shared access.",
+          "type": "string",
+          "minLength": 1
+        },
+        "apiAccessId": {
+          "description": "The id of the API access, on an API link only.",
+          "type": "string",
+          "minLength": 1
+        },
+        "opened": {
+          "description": "How often the link was opened, when last, and the recipient name the last viewer gave.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "count",
+            "lastAt"
+          ],
+          "properties": {
+            "count": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "lastAt": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000000
+            },
+            "lastRecipient": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        }
+      },
+      "dependencies": {
+        "passcode": [
+          "attempts"
+        ],
+        "attempts": [
+          "passcode"
+        ]
+      }
+    },
     "research/eligibility-band-v1": {
       "description": "The result a person chose to send for the eligibility test of a study: the request and the band of her score (below 50, or 50 and more), nothing else. The test runs on her device. One event per request, updated when she sends again. See documentation/ELIGIBILITY.md.",
       "type": "object",

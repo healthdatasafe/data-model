@@ -122,7 +122,7 @@ describe('[ONM] other names', () => {
       assert.ok(profile.includes('`{ streamId: \'other-names\', level: \'none\' }`'), 'the sweep before the first write');
       const [a, b, c] = ['**(a)**', '**(b)**', '**(c)**'].map((s) => profile.indexOf(s));
       assert.ok(a > 0 && a < b && b < c, 'minters, then the sweep, then the webapp');
-      assert.ok(read('GENETICS.md').includes('**Six roots carry it:**'), 'other-names among them (4.72.0 adds reader-checks)');
+      assert.ok(read('GENETICS.md').includes('**Seven roots carry it:**'), 'other-names among them (4.72.0 adds reader-checks, 4.95.0 health-links)');
       assert.ok(read('GENETICS.md').includes('`other-names` (4.47.0, plan 128'));
       const conv = read('CONVERSATION.md');
       assert.ok(conv.includes('`other-name` event of hers (`contact/other-name-v1`, on the `other-names` root'));
