@@ -32,7 +32,7 @@ describe('[SHL] Shared health links: health-links (plan 133)', () => {
   const { eventTypesById } = require('../src/eventTypes');
 
   describe('[SHL-STR] stream', () => {
-    it('[SHL-STR-1] health-links is a root with no children, localised, not explicitGrantOnly', () => {
+    it('[SHL-STR-1] health-links is a root with no children, localised and explicitGrantOnly', () => {
       const root = streams.streamsById['health-links'];
       assert.ok(root, 'health-links must exist');
       assert.strictEqual(root.parentId, null);
@@ -41,7 +41,7 @@ describe('[SHL] Shared health links: health-links (plan 133)', () => {
       assert.strictEqual(root.name, 'Shared health links');
       assert.strictEqual(root.label.en, root.name);
       assert.ok(root.label.fr && root.description.en && root.description.fr);
-      assert.notStrictEqual(root.explicitGrantOnly, true);
+      assert.strictEqual(root.explicitGrantOnly, true, 'no * grant reaches the records');
       const de = require('../src/l10n').loadLocales().locales.de['streamsTree.json'];
       assert.ok(de['[id="health-links"]/label'] && de['[id="health-links"]/description']);
     });
@@ -85,7 +85,7 @@ describe('[SHL] Shared health links: health-links (plan 133)', () => {
     it('[SHL-ET-1] accepts a full and a minimal record', () => {
       assert.ok(validate(FULL), JSON.stringify(validate.errors));
       assert.ok(validate(MINIMAL), JSON.stringify(validate.errors));
-      assert.ok(validate({ ...MINIMAL, opened: {} }), JSON.stringify(validate.errors));
+      assert.ok(validate({ ...MINIMAL, opened: { count: 0, lastAt: 1766620800 } }), JSON.stringify(validate.errors));
       assert.ok(validate({ ...MINIMAL, label: 'x'.repeat(80) }));
     });
 
@@ -98,7 +98,9 @@ describe('[SHL] Shared health links: health-links (plan 133)', () => {
       for (const key of ['k', 'id', 'token', 'flags', 'files', 'disabled', 'v', 'families']) {
         assert.ok(!validate({ ...MINIMAL, [key]: 'x' }), `${key} must be refused`);
       }
-      assert.ok(!validate({ ...MINIMAL, opened: { count: 1, recipient: 'x' } }));
+      assert.ok(!validate({ ...MINIMAL, opened: { count: 1, lastAt: 1766620800, recipient: 'x' } }));
+      assert.ok(!validate({ ...MINIMAL, opened: {} }), 'opened needs count and lastAt');
+      assert.ok(!validate({ ...MINIMAL, opened: { count: 1 } }));
     });
 
     it('[SHL-ET-3] refuses an empty or too-long label and bad scope keys', () => {
@@ -107,7 +109,7 @@ describe('[SHL] Shared health links: health-links (plan 133)', () => {
       assert.ok(!validate({ ...MINIMAL, scopeKeys: [] }));
       assert.ok(!validate({ ...MINIMAL, scopeKeys: ['Immunization', 'Immunization'] }));
       assert.ok(!validate({ ...MINIMAL, scopeKeys: [''] }));
-      assert.ok(!validate({ ...MINIMAL, opened: { lastRecipient: 'x'.repeat(81) } }));
+      assert.ok(!validate({ ...MINIMAL, opened: { count: 1, lastAt: 1766620800, lastRecipient: 'x'.repeat(81) } }));
     });
 
     it('[SHL-ET-4] refuses a bad passcode or attempts object', () => {
@@ -119,12 +121,21 @@ describe('[SHL] Shared health links: health-links (plan 133)', () => {
       assert.ok(!validate({ ...MINIMAL, attempts, passcode: { ...passcode, passcode: '123456' } }));
       assert.ok(!validate({ ...MINIMAL, passcode, attempts: { max: 10, left: -1 } }));
       assert.ok(!validate({ ...MINIMAL, passcode, attempts: { max: 10 } }));
+      assert.ok(!validate({ ...MINIMAL, passcode, attempts: { max: 0, left: 0 } }), 'max is at least 1');
       assert.ok(validate({ ...MINIMAL, passcode, attempts: { max: 10, left: 0 } }), 'a locked link is a valid record');
     });
 
     it('[SHL-ET-5] passcode and attempts come together', () => {
       assert.ok(!validate({ ...MINIMAL, passcode: FULL.passcode }));
       assert.ok(!validate({ ...MINIMAL, attempts: FULL.attempts }));
+    });
+
+    it('[SHL-ET-7] times are Unix seconds: a string, a negative or a millisecond time is refused', () => {
+      assert.ok(!validate({ ...MINIMAL, exp: '1767225600' }));
+      assert.ok(!validate({ ...MINIMAL, exp: -1 }));
+      assert.ok(!validate({ ...MINIMAL, exp: 1767225600000 }), 'millisecond exp');
+      assert.ok(!validate({ ...MINIMAL, opened: { count: 1, lastAt: 1766620800000 } }), 'millisecond lastAt');
+      assert.ok(validate({ ...MINIMAL, exp: 100000000000 }));
     });
 
     it('[SHL-ET-6] uses no if/then (the cores compile draft-04)', () => {

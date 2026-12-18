@@ -5421,8 +5421,10 @@
           "maxLength": 80
         },
         "exp": {
-          "description": "When the link expires (Unix seconds); also the expiry of the link's access.",
-          "type": "number"
+          "description": "When the link expires (Unix seconds); the link's access is created to expire at the same time (its expires).",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100000000000
         },
         "scopeKeys": {
           "description": "The data-model fhirScopes keys the snapshot holds (and the API access reads, on an API link).",
@@ -5468,7 +5470,7 @@
           }
         },
         "attempts": {
-          "description": "Wrong passcode tries allowed over the link's life and left; present with passcode only. left 0 is locked.",
+          "description": "Wrong passcode tries allowed over the link's life and left; present with passcode only. left 0 is locked; left never exceeds max, which is never rewritten.",
           "type": "object",
           "additionalProperties": false,
           "required": [
@@ -5478,7 +5480,7 @@
           "properties": {
             "max": {
               "type": "integer",
-              "minimum": 0
+              "minimum": 1
             },
             "left": {
               "type": "integer",
@@ -5500,13 +5502,19 @@
           "description": "How often the link was opened, when last, and the recipient name the last viewer gave.",
           "type": "object",
           "additionalProperties": false,
+          "required": [
+            "count",
+            "lastAt"
+          ],
           "properties": {
             "count": {
               "type": "integer",
               "minimum": 0
             },
             "lastAt": {
-              "type": "number"
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000000000
             },
             "lastRecipient": {
               "type": "string",

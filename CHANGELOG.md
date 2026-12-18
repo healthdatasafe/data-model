@@ -4,27 +4,31 @@
 
 Contract (minor): additive. One root, one item, one eventType; no change to an existing key, stream or option, nor to
 the SMART scope lock. Plan 133 Part D (SMART Health Links), step 2: the record a link service reads to answer a
-viewer. Not yet reviewed by Fable on the diff.
+viewer. Fable-reviewed (ship with fixes, applied).
 
 ### Added: `health-links` root, `health-link` item, `health-link/shl-v1` eventType
 
 - **Root `health-links`** ("Shared health links" / "Liens de santé partagés"; de, es, it, pt-BR as drafts), a
   non-clinical root like `consents`, with **no children**: every record sits on the root, so no undeclared stream
-  reaches hds-lib's `forEvent`. Not `explicitGrantOnly`: an app the person gave `*` read sees the records, which hold no
-  health data and no usable secret.
+  reaches hds-lib's `forEvent`. **`explicitGrantOnly`** (the seventh marked root): no `*` grant and no grant on another
+  root reaches it, so a `*` access at contribute or manage cannot reset a link's passcode budget or delete a record
+  before its accesses. Before the first production link: the minters of `*` accesses load 4.95.0, then the existing
+  `*` accesses are masked or the residual accepted (HEALTH-LINKS.md § Before the first write); the mask makes the core
+  create the stream, so the webapp tolerates it existing. `[GEN-STR-2]` lists the new root.
 - **Item `health-link`** on that root, `type: system`, `repeatable: any`, eventType `health-link/shl-v1`. Never in a
   `fhir` block or `fhirScopes`.
 - **EventType `health-link/shl-v1`**: a closed object, draft-04, times in Unix seconds. Required `label` (1 to 80
-  characters), `exp`, `scopeKeys` (data-model `fhirScopes` keys, at least one, unique), `demographics`, `accessId`;
-  optional `passcode` `{ kid, salt, iter, verifier }`, `attempts` `{ max, left }`, `apiAccessId`, `opened`
-  `{ count, lastAt, lastRecipient }`. `passcode` and `attempts` require each other (`dependencies`, no `if`/`then`).
+  characters), `exp` (seconds, 0 to 10^11: a millisecond time is refused), `scopeKeys` (data-model `fhirScopes` keys,
+  at least one, unique), `demographics`, `accessId`; optional `passcode` `{ kid, salt, iter, verifier }`, `attempts`
+  `{ max (at least 1), left }`, `apiAccessId`, `opened` `{ count, lastAt, lastRecipient? }`. `passcode` and `attempts` require each other (`dependencies`, no `if`/`then`).
   The encrypted files are attachments by name (`ips.jwe`, `api.jwe`, `application/jose`); the key, the link id, the
   link's token and the passcode are never stored.
 - **Writer rule:** the person's app creates the record (with its attachments) and afterwards only deletes it; the link
   service is the only updater (`attempts`, `opened`), sending the whole content under its per-link lock. No app requests
   access to the root: only the person's own apps and each link's shared access (`contribute` on the root) name it.
-- Docs: `documentation/HEALTH-LINKS.md` (new), AGENTS.md (eight non-clinical roots besides `profile`, the system items,
-  counts), README (counts, files, docs). Tests: `tests/healthLinks.test.js` (`[SHL-*]`).
+- Docs: `documentation/HEALTH-LINKS.md` (new), GENETICS.md (seven marked roots, the `health-links` sweep), AGENTS.md
+  (eight non-clinical roots besides `profile`, the marked roots, the system items, counts), README (counts, files,
+  docs). Tests: `tests/healthLinks.test.js` (`[SHL-*]`).
 
 Consumers hide it through the generic `type: system` marker, as they hide `sync-status` and `consent-record`: no
 consumer names those by key to hide them (HEALTH-LINKS.md § Consumers).

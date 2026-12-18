@@ -49,14 +49,14 @@ Closed object (`additionalProperties: false`), draft-04, shape only. All times a
 | field | required | meaning |
 |---|---|---|
 | `label` | yes | The name the person gave the link, 1 to 80 characters. Shown in the link payload and in her list. |
-| `exp` | yes | When the link expires. Also the expiry of the link's access (`expireAfter`). |
+| `exp` | yes | When the link expires, from 0 to 10^11 (a millisecond time is refused). The link's access is created to expire at the same time (its `expires`). |
 | `scopeKeys` | yes | The data-model `fhirScopes` keys (`pack.fhirScopes`) whose data the snapshot holds; on an API link, also what the API access reads. At least one, no duplicate. |
 | `demographics` | yes | Whether the snapshot holds the person's name and birth date. |
 | `passcode` | | `{ kid, salt, iter, verifier }`, all four required: the verifier of the passcode, made by the link service (salt chosen by the service, PBKDF2, then a keyed hash with the service's key `kid`). Absent: the link has no passcode. Never the passcode itself. |
-| `attempts` | | `{ max, left }`, integers from 0: wrong passcode tries allowed over the link's life, and those left. `left` 0 means **locked**. |
+| `attempts` | | `{ max, left }`, both required: wrong passcode tries allowed over the link's life (`max`, at least 1), and those left (`left`, from 0). `left` 0 means **locked**. `left <= max` is the writer's rule (draft-04 cannot compare two fields), and `max` is never rewritten after creation. |
 | `accessId` | yes | The id of the link's shared access. |
 | `apiAccessId` | | The id of the API access, on an API link only (one that also lets the recipient's app read the chosen data live). |
-| `opened` | | `{ count, lastAt, lastRecipient }`, all optional: how often the link was opened, when last, and the recipient name the last viewer gave (at most 80 characters, control characters stripped by the service). |
+| `opened` | | `{ count, lastAt, lastRecipient }`, `count` and `lastAt` required (`lastAt` in seconds, as `exp`): how often the link was opened, when last, and the recipient name the last viewer gave (optional, at most 80 characters, control characters stripped by the service). Absent until the first opening. |
 
 `passcode` and `attempts` come together: the schema's `dependencies` require each when the other is present, which
 draft-04 expresses with no `if`/`then`.
@@ -79,10 +79,13 @@ the account. The link's id is only in the link; the token is derived from it by 
 
 1. **No app requests access to `health-links`.** Only two kinds of access name it: the person's own apps (her
    personal token), and each link's shared access, created by her app with `contribute` on this root and the link's
-   expiry, which the link service uses. A consent request for another app never lists it. The root is **not**
-   `explicitGrantOnly`: an app the person gave `*` read (or `*` with a higher level) sees the records. They hold no
-   health data and no usable secret (the ciphertext needs the key in the link; the verifier needs the service's key),
-   but they show each link's label, the kinds of data shared, its expiry and the name a viewer gave.
+   expiry, which the link service uses. A consent request for another app never lists it. The root is
+   **`explicitGrantOnly`** ([GENETICS.md § `explicitGrantOnly`](GENETICS.md#explicitgrantonly)): no `*` grant and no
+   grant on another root reaches it. Without the marker, a `*` access at contribute or manage could reset a link's
+   passcode budget (`attempts.left`) or delete a record before its accesses (rule 3). An own app of the person that
+   holds an app access with `*` (not her personal token) must name the root to reach it. The records hold no health
+   data and no usable secret (the ciphertext needs the key in the link; the verifier needs the service's key), but
+   they show each link's label, the kinds of data shared, its expiry and the name a viewer gave.
 2. **Writers.** The person's app creates the record with one `events.create` carrying `ips.jwe` (and adds `api.jwe`
    once with `events.addAttachment` on an API link); afterwards it only deletes it. **The link service is the only
    updater**: it writes `attempts` and `opened`, always sends the whole content it read (`events.update` replaces
@@ -98,16 +101,43 @@ the account. The link's id is only in the link; the token is derived from it by 
    actually enforce"); only this repo's tests and a client that compiles the schema enforce it. A new field is a model
    release.
 
+## Before the first write
+
+In this order (an access minted with `*` covers a stream created later,
+[GENETICS.md § Before the first write](GENETICS.md#before-the-first-write)), as for `other-names`
+([PROFILE.md § Other names](PROFILE.md#other-names-4460)):
+
+- **(a)** every minter of `*` accesses loads a pack of 4.95.0 or later, so it masks or leaves out the new root:
+  app-web-user-account (`maskExplicitGrantOnly`), hds-mcp-js and hds-lib's CMC `*` expansion;
+- **(b)** then the existing `*` accesses at contribute or manage on the production cores ch1 and us1 are swept with
+  `mask-star-accesses`, each getting `{ streamId: 'health-links', level: 'none' }` (or re-minted), or the residual is
+  accepted: an unswept `*` read access sees only each link's label, scope keys, expiry and the recipient name, the
+  residual the design accepts (no health data, no usable secret). Record the outcome in GENETICS.md § Before the
+  first write;
+- **(c)** only then may hds-webapp write a link on production.
+
+A mask given at sign-in carries a `defaultName`, so the core **creates the masked stream**: the webapp must tolerate
+`health-links` already existing when it creates it before its first link (`item-already-exists` is a normal outcome).
+
 ## Consumers that must tolerate it
 
 Introduced in 4.95.0. The `type: system` marker is generic, so the consumers that hide `sync-status` and
-`consent-record` hide `health-link` with no change:
+`consent-record` hide `health-link` with no change. Checked in each repository's source at the 4.95.0 change (none
+names `sync-status` or `consent-record` by key to hide it); paths are given for the public ones:
 
-- **hds-lib**: `HDSItemDef.isSystem`; `itemsDefs.getAllActive()` keeps enterable items only; form specs report a
-  system item as unsupported; conversations, corrections and eligibility tests refuse it.
-- **hds-webapp**: the diary, the timeline, the "everything" view and the trash skip system events; pickers read
-  `getAllActive()`.
-- **hds-forms-js**: pickers and builders offer enterable types only; a form section skips a system item.
-- **doctor-dashboard**: data views and completion panels skip system items and events.
-- **hds-mcp-js**: lists the root among the model roots, and its "all data" connection names every root that is not
-  `explicitGrantOnly`, so such a connection reaches `health-links` (rule 1).
+- **hds-lib**: `HDSItemDef.isSystem` (`ts/HDSModel/HDSItemDef.ts`); `itemsDefs.getAllActive()` keeps enterable items
+  only (`ts/HDSModel/HDSModel-ItemsDefs.ts`); form specs report a system item as unsupported (`ts/cmc/formSpec.ts`,
+  reason `system`); conversations, corrections and eligibility tests refuse it (`ts/cmc/conversation.ts`,
+  `ts/HDSModel/corrections.ts`, `ts/research/eligibility.ts`).
+- **hds-webapp**: one helper resolves an item key or an event through `forKey` / `forEvent` and reads `isSystem`; the
+  diary, the timeline, the "everything" view, the trash basket, contacts and add-data skip system items with it;
+  pickers read `getAllActive()`.
+- **hds-forms-js**: pickers offer enterable types only (`src/components/ItemSearchPicker.tsx`); builders read
+  `getAllActive()` (`src/components/FormBuilder.tsx`, `src/components/QuestionnaireBuilder.tsx`); a form section
+  skips a system item (`src/components/HDSFormSection.tsx`).
+- **doctor-dashboard**: data views skip system events (`forEvent`, then `isSystem`); completion panels skip system
+  items.
+- **hds-mcp-js**: lists the root among the model roots (`src/tools/listModelStreams.ts`). Its "all data" connection
+  names every root that is not `explicitGrantOnly` (`src/tools/connect.ts`, `allDataPermissions`), so on a 4.95.0
+  pack it leaves `health-links` out; its HTTP connector asks `*` and relies on the platform's mask
+  (`src/http/raw.ts`). It has no system-item filter: a session that names the root sees the records as they are.

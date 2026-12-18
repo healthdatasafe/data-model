@@ -1,12 +1,14 @@
 # SMART Health Links the person made to share a summary of her health data. One record per link, on the root (no
 # child: a record on an undeclared child would not resolve to its item). Written by the person's own app with her
 # personal token, updated by the link service only. No app requests access to it: the only accesses that name it are
-# the person's own apps and each link's shared access (`contribute` on this root). Not `explicitGrantOnly`: an app the
-# person gave `*` read sees the records, which hold no usable secret. No `fhir` block reaches it. See
-# documentation/HEALTH-LINKS.md.
+# the person's own apps and each link's shared access (`contribute` on this root). `explicitGrantOnly`: no `*` grant
+# and no grant on another root reaches it, so a `*` access at contribute or manage cannot reset a link's passcode
+# budget or delete a record before its accesses. Existing `*` accesses are covered only once masked (GENETICS.md §
+# Before the first write). No `fhir` block reaches it. See documentation/HEALTH-LINKS.md.
 id: health-links
 name: Shared health links
 parentId: null
+explicitGrantOnly: true
 label:
   en: Shared health links
   fr: Liens de santé partagés

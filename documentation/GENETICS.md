@@ -36,13 +36,15 @@ The root carries consent-screen names (`label` / `description`, en and fr, 3.38.
 covers this root only when it names it, or one of its children, explicitly.** A `*` grant, or a grant on another root,
 never reaches it. The pack publishes the streams tree as written, so the marker is in `pack.streams`.
 
-**Six roots carry it:** `genetics` (3.43.0), `questionnaire` (4.12.0, plan 115, perki 2026-11-16),
+**Seven roots carry it:** `genetics` (3.43.0), `questionnaire` (4.12.0, plan 115, perki 2026-11-16),
 `conversation-items` (4.22.0, plan 128), `hds-research` (the research relationship: chosen topics and score ranges
 say something about health by inference, [RESEARCH.md](RESEARCH.md)), `other-names` (4.47.0, plan 128: a birth or
-former name can say a marriage, a divorce or a change of gender, [PROFILE.md](PROFILE.md#other-names-4460)) and
+former name can say a marriage, a divorce or a change of gender, [PROFILE.md](PROFILE.md#other-names-4460)),
 `reader-checks` (4.72.0, plan 128 D70: on a professional's account, the record of each chart checked for another person
 with HDS Reader, which names that person; written by apps, no item, no child; a partner app names it in its access
-request). The second is not a special category by itself: its answer stream is a
+request) and `health-links` (4.95.0, plan 133: non-clinical, the SMART Health Links the person made; a `*` access at
+contribute or manage could reset a link's passcode budget or delete a record before its accesses,
+[HEALTH-LINKS.md](HEALTH-LINKS.md)). The second is not a special category by itself: its answer stream is a
 cross-topic sink, where a yes on a question about a genetic test says that such a result exists (QUESTIONNAIRE.md §
 Where the events live). Without the marker there, the promise made for `genetics` would hold for the records and not
 for the fact that they exist. The third holds what documents print, read for one contact only (a name and birth date
@@ -104,6 +106,10 @@ the first write. Not done yet: record it here when it is.
 `mask-star-accesses` on ch1 and us1 (demo unswept), then the first production write (hds-webapp's check is demo-only
 until then). Not done yet: record it here when it is. The marker covers the record only: the chart copy sits on
 `documents-clinical` and stays readable by the professional's other grants on that stream (B-2026-12-01-16).
+
+**`health-links` (4.95.0): the same sweep, in order** ([HEALTH-LINKS.md § Before the first write](HEALTH-LINKS.md#before-the-first-write)):
+every minter of `*` accesses on a pack of 4.95.0 or later, then `mask-star-accesses` on ch1 and us1 (or the residual
+accepted), then the first production link. Not done yet: record it here when it is.
 
 ## `genetic-variant/coded-v1`
 
