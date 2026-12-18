@@ -89,7 +89,9 @@ the account. The link's id is only in the link; the token is derived from it by 
 2. **Writers.** The person's app creates the record with one `events.create` carrying `ips.jwe` (and adds `api.jwe`
    once with `events.addAttachment` on an API link); afterwards it only deletes it. **The link service is the only
    updater**: it writes `attempts` and `opened`, always sends the whole content it read (`events.update` replaces
-   `content`), and does so under its per-link lock. It writes `opened` at most once a minute.
+   `content`), and does so under its per-link lock. On a link with a passcode it writes `opened`
+   before answering every successful opening (a guess is never answered without a write); on a link without one, at
+   most once a minute.
 3. **Revoke order.** The app deletes the API access, then the link's access, then the record. A failure at either
    access is shown as "not revoked"; deleting the record first would leave a working access. Pryv's `events.delete`
    trashes first and removes on a second call: a trashed record is already a dead link (rule 4), but its ciphertext
