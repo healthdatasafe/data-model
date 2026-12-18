@@ -1,0 +1,20 @@
+health-link:
+  version: v1
+  type: system
+  label:
+    en: Shared health link
+    fr: Lien de santé partagé
+  description:
+    en: A link you made to share a summary of your health data.
+    fr: Un lien que vous avez créé pour partager un résumé de vos données de santé.
+  streamId: health-links
+  eventType: health-link/shl-v1
+  repeatable: any
+  devNotes: >-
+    One event per SMART Health Link, on the health-links root (no child stream). Writer rule: the person's app
+    (hds-webapp) creates it with one events.create carrying ips.jwe (api.jwe added once with events.addAttachment for
+    an API link) and afterwards only deletes it (revoke: delete the API access, then the link access, then the record).
+    The link service (hds-shl) is the only updater (attempts, opened) and always sends the whole content it read, under
+    its per-link lock. No app requests access to health-links: only the person's own apps and the link's shared access
+    (contribute on this root) name it. Never in a fhir block or fhirScopes, never offered in a SMART or MCP consent.
+    Never stored: the key k, the link id, the link token, the passcode. See documentation/HEALTH-LINKS.md.

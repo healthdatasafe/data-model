@@ -1,5 +1,34 @@
 # Changelog
 
+## [4.95.0] - 2026-12-18
+
+Contract (minor): additive. One root, one item, one eventType; no change to an existing key, stream or option, nor to
+the SMART scope lock. Plan 133 Part D (SMART Health Links), step 2: the record a link service reads to answer a
+viewer. Not yet reviewed by Fable on the diff.
+
+### Added: `health-links` root, `health-link` item, `health-link/shl-v1` eventType
+
+- **Root `health-links`** ("Shared health links" / "Liens de santé partagés"; de, es, it, pt-BR as drafts), a
+  non-clinical root like `consents`, with **no children**: every record sits on the root, so no undeclared stream
+  reaches hds-lib's `forEvent`. Not `explicitGrantOnly`: an app the person gave `*` read sees the records, which hold no
+  health data and no usable secret.
+- **Item `health-link`** on that root, `type: system`, `repeatable: any`, eventType `health-link/shl-v1`. Never in a
+  `fhir` block or `fhirScopes`.
+- **EventType `health-link/shl-v1`**: a closed object, draft-04, times in Unix seconds. Required `label` (1 to 80
+  characters), `exp`, `scopeKeys` (data-model `fhirScopes` keys, at least one, unique), `demographics`, `accessId`;
+  optional `passcode` `{ kid, salt, iter, verifier }`, `attempts` `{ max, left }`, `apiAccessId`, `opened`
+  `{ count, lastAt, lastRecipient }`. `passcode` and `attempts` require each other (`dependencies`, no `if`/`then`).
+  The encrypted files are attachments by name (`ips.jwe`, `api.jwe`, `application/jose`); the key, the link id, the
+  link's token and the passcode are never stored.
+- **Writer rule:** the person's app creates the record (with its attachments) and afterwards only deletes it; the link
+  service is the only updater (`attempts`, `opened`), sending the whole content under its per-link lock. No app requests
+  access to the root: only the person's own apps and each link's shared access (`contribute` on the root) name it.
+- Docs: `documentation/HEALTH-LINKS.md` (new), AGENTS.md (eight non-clinical roots besides `profile`, the system items,
+  counts), README (counts, files, docs). Tests: `tests/healthLinks.test.js` (`[SHL-*]`).
+
+Consumers hide it through the generic `type: system` marker, as they hide `sync-status` and `consent-record`: no
+consumer names those by key to hide them (HEALTH-LINKS.md § Consumers).
+
 ## [4.94.0] - 2026-12-16
 
 Contract (minor): additive. 64 LOINC codes added to `pack.labResultThemes.codes` (23 `infection`, 41 `immunity`; 242

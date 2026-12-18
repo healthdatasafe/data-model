@@ -410,6 +410,16 @@
       "text": "Permite que a equipe do Health Data Safe troque mensagens com você. Não contém nenhum dado seu.",
       "status": "draft"
     },
+    "[id=\"health-links\"]/label": {
+      "en": "Shared health links",
+      "text": "Links de saúde compartilhados",
+      "status": "draft"
+    },
+    "[id=\"health-links\"]/description": {
+      "en": "The links you made to share a summary of your health data: their name, what they include, when they expire and when they were opened. Each summary is stored encrypted and cannot be read without its link.",
+      "text": "Os links que você criou para compartilhar um resumo dos seus dados de saúde: o nome, o conteúdo, a validade e quando foram abertos. Cada resumo é guardado criptografado e não pode ser lido sem o seu link.",
+      "status": "draft"
+    },
     "[id=\"immunization\"]/label": {
       "en": "Vaccinations",
       "text": "Vacinas",
@@ -4390,6 +4400,16 @@
     "consent-record/description": {
       "en": "Your consents, your choices and the notices you acknowledged, and when.",
       "text": "Seus consentimentos, suas escolhas e os avisos de que você tomou ciência, e quando.",
+      "status": "draft"
+    },
+    "health-link/label": {
+      "en": "Shared health link",
+      "text": "Link de saúde compartilhado",
+      "status": "draft"
+    },
+    "health-link/description": {
+      "en": "A link you made to share a summary of your health data.",
+      "text": "Um link que você criou para compartilhar um resumo dos seus dados de saúde.",
       "status": "draft"
     },
     "document/label": {
