@@ -1,6 +1,6 @@
 {
-  "version": "4.94.0",
-  "publicationDate": "2026-12-16T18:28:05.092Z",
+  "version": "4.95.0",
+  "publicationDate": "2026-12-18T12:55:00.402Z",
   "streams": [
     {
       "id": "activity",
@@ -2413,6 +2413,28 @@
         "es": "Permite que el equipo de Health Data Safe intercambie mensajes con usted. No contiene ninguno de sus datos.",
         "it": "Permette al team di Health Data Safe di scambiare messaggi con lei. Non contiene nessuno dei suoi dati.",
         "pt-BR": "Permite que a equipe do Health Data Safe troque mensagens com você. Não contém nenhum dado seu."
+      }
+    },
+    {
+      "id": "health-links",
+      "name": "Shared health links",
+      "parentId": null,
+      "explicitGrantOnly": true,
+      "label": {
+        "en": "Shared health links",
+        "fr": "Liens de santé partagés",
+        "de": "Geteilte Gesundheitslinks",
+        "es": "Enlaces de salud compartidos",
+        "it": "Link sanitari condivisi",
+        "pt-BR": "Links de saúde compartilhados"
+      },
+      "description": {
+        "en": "The links you made to share a summary of your health data: their name, what they include, when they expire and when they were opened. Each summary is stored encrypted and cannot be read without its link.",
+        "fr": "Les liens que vous avez créés pour partager un résumé de vos données de santé : leur nom, leur contenu, leur expiration et quand ils ont été ouverts. Chaque résumé est stocké chiffré et ne peut être lu sans son lien.",
+        "de": "Die Links, die Sie erstellt haben, um eine Zusammenfassung Ihrer Gesundheitsdaten zu teilen: ihr Name, ihr Inhalt, ihr Ablaufdatum und wann sie geöffnet wurden. Jede Zusammenfassung ist verschlüsselt gespeichert und kann ohne ihren Link nicht gelesen werden.",
+        "es": "Los enlaces que usted creó para compartir un resumen de sus datos de salud: su nombre, su contenido, su vencimiento y cuándo se abrieron. Cada resumen se guarda cifrado y no puede leerse sin su enlace.",
+        "it": "I link che ha creato per condividere un riepilogo dei suoi dati sanitari: il nome, il contenuto, la scadenza e quando sono stati aperti. Ogni riepilogo è conservato cifrato e non può essere letto senza il suo link.",
+        "pt-BR": "Os links que você criou para compartilhar um resumo dos seus dados de saúde: o nome, o conteúdo, a validade e quando foram abertos. Cada resumo é guardado criptografado e não pode ser lido sem o seu link."
       }
     },
     {
@@ -25528,6 +25550,30 @@
       "eventType": "genetic-variant/coded-v1",
       "repeatable": "unlimited",
       "devNotes": "Written by importers from a genetic test report, never entered in a form. One event per tested variant;\nevent `time` = the sample collection date, no duration.\nA panel of several variants is several events. Writes wait for the consumers to honour the root's\n`explicitGrantOnly` marker (documentation/GENETICS.md § Before the first write)."
+    },
+    "health-link": {
+      "version": "v1",
+      "type": "system",
+      "label": {
+        "en": "Shared health link",
+        "fr": "Lien de santé partagé",
+        "de": "Geteilter Gesundheitslink",
+        "es": "Enlace de salud compartido",
+        "it": "Link sanitario condiviso",
+        "pt-BR": "Link de saúde compartilhado"
+      },
+      "description": {
+        "en": "A link you made to share a summary of your health data.",
+        "fr": "Un lien que vous avez créé pour partager un résumé de vos données de santé.",
+        "de": "Ein Link, den Sie erstellt haben, um eine Zusammenfassung Ihrer Gesundheitsdaten zu teilen.",
+        "es": "Un enlace que usted creó para compartir un resumen de sus datos de salud.",
+        "it": "Un link che ha creato per condividere un riepilogo dei suoi dati sanitari.",
+        "pt-BR": "Um link que você criou para compartilhar um resumo dos seus dados de saúde."
+      },
+      "streamId": "health-links",
+      "eventType": "health-link/shl-v1",
+      "repeatable": "any",
+      "devNotes": "One event per SMART Health Link, on the health-links root (no child stream). Writer rule: the person's app (hds-webapp) creates it with one events.create carrying ips.jwe (api.jwe added once with events.addAttachment for an API link) and afterwards only deletes it (revoke: delete the API access, then the link access, then the record). The link service (hds-shl) is the only updater (attempts, opened) and always sends the whole content it read, under its per-link lock. No app requests access to health-links: only the person's own apps and the link's shared access (contribute on this root) name it. Never in a fhir block or fhirScopes, never offered in a SMART or MCP consent. Never stored: the key k, the link id, the link token, the passcode. See documentation/HEALTH-LINKS.md."
     },
     "immunization-coded": {
       "version": "v1",
@@ -54344,6 +54390,136 @@
               "button"
             ]
           }
+        }
+      },
+      "health-link/shl-v1": {
+        "description": "One SMART Health Link the person made: its label, expiry and contents, its passcode verifier and attempts left, the accesses behind it and when it was opened. Times are Unix seconds. The encrypted files are attachments (ips.jwe, api.jwe), never content. See documentation/HEALTH-LINKS.md.",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "exp",
+          "scopeKeys",
+          "demographics",
+          "accessId"
+        ],
+        "properties": {
+          "label": {
+            "description": "The name the person gave the link, shown in the link payload and in her list.",
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          },
+          "exp": {
+            "description": "When the link expires (Unix seconds); the link's access is created to expire at the same time (its expires).",
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100000000000
+          },
+          "scopeKeys": {
+            "description": "The data-model fhirScopes keys the snapshot holds (and the API access reads, on an API link).",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "demographics": {
+            "description": "Whether the snapshot holds the person's name and birth date.",
+            "type": "boolean"
+          },
+          "passcode": {
+            "description": "The verifier of the link's passcode, made by the link service; absent when the link has no passcode. Never the passcode itself.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "kid",
+              "salt",
+              "iter",
+              "verifier"
+            ],
+            "properties": {
+              "kid": {
+                "type": "string",
+                "minLength": 1
+              },
+              "salt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "iter": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "verifier": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "attempts": {
+            "description": "Wrong passcode tries allowed over the link's life and left; present with passcode only. left 0 is locked; left never exceeds max, which is never rewritten.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "max",
+              "left"
+            ],
+            "properties": {
+              "max": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "left": {
+                "type": "integer",
+                "minimum": 0
+              }
+            }
+          },
+          "accessId": {
+            "description": "The id of the link's shared access.",
+            "type": "string",
+            "minLength": 1
+          },
+          "apiAccessId": {
+            "description": "The id of the API access, on an API link only.",
+            "type": "string",
+            "minLength": 1
+          },
+          "opened": {
+            "description": "How often the link was opened, when last, and the recipient name the last viewer gave.",
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "count",
+              "lastAt"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "lastAt": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 100000000000
+              },
+              "lastRecipient": {
+                "type": "string",
+                "maxLength": 80
+              }
+            }
+          }
+        },
+        "dependencies": {
+          "passcode": [
+            "attempts"
+          ],
+          "attempts": [
+            "passcode"
+          ]
         }
       },
       "research/eligibility-band-v1": {

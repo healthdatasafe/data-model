@@ -21941,6 +21941,30 @@
     "repeatable": "unlimited",
     "devNotes": "Written by importers from a genetic test report, never entered in a form. One event per tested variant;\nevent `time` = the sample collection date, no duration.\nA panel of several variants is several events. Writes wait for the consumers to honour the root's\n`explicitGrantOnly` marker (documentation/GENETICS.md § Before the first write)."
   },
+  "health-link": {
+    "version": "v1",
+    "type": "system",
+    "label": {
+      "en": "Shared health link",
+      "fr": "Lien de santé partagé",
+      "de": "Geteilter Gesundheitslink",
+      "es": "Enlace de salud compartido",
+      "it": "Link sanitario condiviso",
+      "pt-BR": "Link de saúde compartilhado"
+    },
+    "description": {
+      "en": "A link you made to share a summary of your health data.",
+      "fr": "Un lien que vous avez créé pour partager un résumé de vos données de santé.",
+      "de": "Ein Link, den Sie erstellt haben, um eine Zusammenfassung Ihrer Gesundheitsdaten zu teilen.",
+      "es": "Un enlace que usted creó para compartir un resumen de sus datos de salud.",
+      "it": "Un link che ha creato per condividere un riepilogo dei suoi dati sanitari.",
+      "pt-BR": "Um link que você criou para compartilhar um resumo dos seus dados de saúde."
+    },
+    "streamId": "health-links",
+    "eventType": "health-link/shl-v1",
+    "repeatable": "any",
+    "devNotes": "One event per SMART Health Link, on the health-links root (no child stream). Writer rule: the person's app (hds-webapp) creates it with one events.create carrying ips.jwe (api.jwe added once with events.addAttachment for an API link) and afterwards only deletes it (revoke: delete the API access, then the link access, then the record). The link service (hds-shl) is the only updater (attempts, opened) and always sends the whole content it read, under its per-link lock. No app requests access to health-links: only the person's own apps and the link's shared access (contribute on this root) name it. Never in a fhir block or fhirScopes, never offered in a SMART or MCP consent. Never stored: the key k, the link id, the link token, the passcode. See documentation/HEALTH-LINKS.md."
+  },
   "immunization-coded": {
     "version": "v1",
     "type": "imported",

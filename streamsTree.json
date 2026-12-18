@@ -2413,6 +2413,28 @@
     }
   },
   {
+    "id": "health-links",
+    "name": "Shared health links",
+    "parentId": null,
+    "explicitGrantOnly": true,
+    "label": {
+      "en": "Shared health links",
+      "fr": "Liens de santé partagés",
+      "de": "Geteilte Gesundheitslinks",
+      "es": "Enlaces de salud compartidos",
+      "it": "Link sanitari condivisi",
+      "pt-BR": "Links de saúde compartilhados"
+    },
+    "description": {
+      "en": "The links you made to share a summary of your health data: their name, what they include, when they expire and when they were opened. Each summary is stored encrypted and cannot be read without its link.",
+      "fr": "Les liens que vous avez créés pour partager un résumé de vos données de santé : leur nom, leur contenu, leur expiration et quand ils ont été ouverts. Chaque résumé est stocké chiffré et ne peut être lu sans son lien.",
+      "de": "Die Links, die Sie erstellt haben, um eine Zusammenfassung Ihrer Gesundheitsdaten zu teilen: ihr Name, ihr Inhalt, ihr Ablaufdatum und wann sie geöffnet wurden. Jede Zusammenfassung ist verschlüsselt gespeichert und kann ohne ihren Link nicht gelesen werden.",
+      "es": "Los enlaces que usted creó para compartir un resumen de sus datos de salud: su nombre, su contenido, su vencimiento y cuándo se abrieron. Cada resumen se guarda cifrado y no puede leerse sin su enlace.",
+      "it": "I link che ha creato per condividere un riepilogo dei suoi dati sanitari: il nome, il contenuto, la scadenza e quando sono stati aperti. Ogni riepilogo è conservato cifrato e non può essere letto senza il suo link.",
+      "pt-BR": "Os links que você criou para compartilhar um resumo dos seus dados de saúde: o nome, o conteúdo, a validade e quando foram abertos. Cada resumo é guardado criptografado e não pode ser lido sem o seu link."
+    }
+  },
+  {
     "id": "immunization",
     "name": "Vaccinations",
     "label": {
