@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### Documentation
+- **HEALTH-LINKS.md, the link-making app** (plan 133 Part D v2, "Share FHIR data", app id `fhir-share`): rule 1 now
+  allows that one app access, exactly `contribute` on `health-links` (hds-shl 0.1.2 accepts no other app access on
+  `/links`; the core does not enforce it, her consent does), and states its two consequences: removing it ends every
+  link it made (the core cascades to the link accesses it created), and it could rewrite or delete any record,
+  removing a passcode included (accepted residual). Rule 2 names both writers (API links: the person's app only),
+  rule 3 who may revoke what, rule 4 adds a deleted access; the summary may be assembled by the FHIR server
+  (`$summary`, facade 0.35.0) before the browser encrypts it. Pack content unchanged. Fable review applied.
+
 ## [4.95.1] - 2026-12-21
 
 Documentation only; pack content unchanged. Two writer-guard notes catch up with the libraries that now hold them, and
