@@ -474,7 +474,9 @@ false`): a misspelt `comparitor` fails validation instead of silently dropping i
   codes (LOINC 2.83): corrected calcium `46099-8` (mg/dL) / `29265-6` (mmol/L), corrected for albumin; anion gap
   `33037-3` "by calculation" (`1863-0` with potassium, `10466-1` without); calculated osmolality `18182-6` (UCUM
   `mosm/kg`); a measured osmolality is `2692-2`; total/HDL cholesterol `9830-1`, LDL/HDL `11054-4` (UCUM `{ratio}`).
-- hds-lib `checkLabResultCoded` warns about `owned-by-item`, `no-loinc` and `invalid-loinc` (check digit).
+- hds-lib `checkLabResultCoded` warns about `owned-by-item`, `no-loinc` and `invalid-loinc` (check digit), and since
+  2.137.0 about the theme table (§ Which coded stream): `wrong-theme-stream`, `owned-on-theme-stream`,
+  `themes-conflict`, `closed-theme-unlisted`.
 
 ### Verified codes for frequent coded results
 
@@ -591,8 +593,11 @@ infection tests, and a drug level tells the treatment as surely as the prescript
   of each theme beside it; and `codes`, one theme per LOINC code, permanent. **A writer picks the specimen's coded
   stream as before (`body-blood-coded`), then takes `streams[<that stream>][<theme of the result>]` when there is one**
   (`src/labResultThemes.js` `codedStreamFor`, for the listed codes). The table names no specimen of its own: the coded
-  stream is the specimen family, as it always was. hds-lib `checkLabResultCoded` and the hds-fhir-js importer are to
-  hold writers to it (their releases after 4.91.0).
+  stream is the specimen family, as it always was. hds-lib (2.137.0) holds writers to it for the listed codes:
+  `codedStreamFor` picks the stream, `checkLabResultCoded` reports a listed code on the wrong one. The hds-fhir-js
+  importer (0.41.0) refuses a result with a listed code on the wrong coded item when the caller passes the table
+  (`ImportContext.labResultThemes`); without it, nothing is checked. Neither checks the class rule below: an unlisted
+  code is the writer's.
 - **What the table does not list** follows one rule, the model's too, so that two writers never file one result on two
   streams:
   - **A LOINC code that is not in `codes`**: class `MICRO`, `ABXBACT`, `PANEL.MICRO` or `PANEL.ABXBACT` →
@@ -604,7 +609,8 @@ infection tests, and a drug level tells the treatment as surely as the prescript
     other specimen an infection test or a drug screen is filed by this rule. `SERO` is autoimmune serology (ANA,
     rheumatoid factor, anti-TPO): no theme.
   - **A result with no LOINC code** (the writer's own code system) takes the theme the definitions above give it
-    (`infection` or `drugs`), never `immunity`; `codedStreamFor` answers for the table only.
+    (`infection` or `drugs`), never `immunity`; data-model's `codedStreamFor` answers for the table only (hds-lib's
+    takes the writer's class theme as `classTheme`).
   - **Several LOINC codings on one analyte**: the theme of a result is the theme of any of its LOINC codings; codings
     of two different themes are refused; a themed coding beside an unthemed one gives the theme.
   - **A code an item owns** is no coded result: it goes to the item, and its interim place (a unit the item lacks,

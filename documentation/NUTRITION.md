@@ -112,8 +112,10 @@ on a day, its course in `posology.bounds`, its end in `status`): the sources sta
 The schema holds two rules: `diets` only on `kind: diet` (a supplement or tube-feeding line with `diets` is refused;
 allowing modifiers on another kind later stays an additive change), and a `name` or `notes` that is not spaces only.
 
-Rules the schema cannot hold. An hds-lib helper will apply them (`checkNutritionRegimen`, not written yet); until
-then no writer or form checks them:
+Rules the schema cannot hold. hds-lib `checkNutritionRegimen` (2.137.0) reports the first three (`diet-says-nothing`,
+`normal-not-alone`, `opposite-diets`); it also reports `unknown-time-precision` (§ above) and `diets-not-on-diet`,
+which the schema refuses too. A writer or form calls it before writing. The next two are the writer's own, since no
+check can see them:
 
 - a `diet` line carries `diets` or `name`: a diet with neither says nothing;
 - `normal` is never beside another value;
