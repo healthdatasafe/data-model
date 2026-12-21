@@ -8,8 +8,11 @@ has one) opens an encrypted summary in any SHL viewer.
 
 The design in plain words:
 
-- **The key never reaches a server.** The person's app encrypts the summary in her browser with a fresh key `k`, puts
-  the ciphertext in her account and the key only in the link. No server, Pryv included, can read the summary.
+- **The key never reaches a server.** The app that makes the link encrypts the summary in her browser with a fresh key
+  `k`, puts the ciphertext in her account and the key only in the link. No server, Pryv included, can read the stored
+  summary. The summary itself is assembled either in her browser from her records (the person's app) or, for the
+  link-making app (rule 1), by her FHIR server from her SMART grant (`$summary`), in clear and transiently, then
+  encrypted in her browser.
 - **The summary is a snapshot** (an International Patient Summary, a FHIR `document` Bundle) made when the link is
   created. It does not follow later changes; a new link is cheap.
 - **A link service** (hds-shl, one per core) answers the viewer's manifest request and streams the ciphertext. It
@@ -77,27 +80,40 @@ the account. The link's id is only in the link; the token is derived from it by 
 
 ## Rules
 
-1. **No app requests access to `health-links`.** Only two kinds of access name it: the person's own apps (her
-   personal token), and each link's shared access, created by her app with `contribute` on this root and the link's
-   expiry, which the link service uses. A consent request for another app never lists it. The root is
+1. **One third-party-facing app only is granted `health-links`.** Three kinds of access name it: the person's own apps
+   (her personal token); the **link-making app** "Share FHIR data" (app id `fhir-share`), whose `app` access she grants
+   from her app with exactly `contribute` on this root and nothing else; and each link's shared access, created by one
+   of those two with `contribute` on this root and the link's expiry, which the link service uses. On its `/links`
+   routes the link service accepts an app access only under a name in `SHL_LINK_APPS` and with exactly that
+   permission; the core itself enforces neither, her consent does. A consent request for any other app never lists
+   it; her own tools (hds-mcp-js) reach it only when she names the root herself. Two consequences of the link-making
+   app's access. Removing it ends every link it made: the core deletes every link access it created, its records are
+   then dead (rule 4) and removed by the person's app on its next load. And, holding `contribute` on the root, it could
+   rewrite or delete any record, those of links made by the person's app included: reset `attempts.left`, alter
+   `opened`, remove `passcode` (the link service then serves that link without a passcode), or trash a record (a dead
+   link, rule 4). It cannot delete a link access it did not create, nor read a summary (no key). This residual is
+   accepted for this one first-party app: the access is long-lived, its token is readable only with her personal
+   token, and it reaches the app in a URL fragment, kept there in session storage only. The root is
    **`explicitGrantOnly`** ([GENETICS.md § `explicitGrantOnly`](GENETICS.md#explicitgrantonly)): no `*` grant and no
    grant on another root reaches it. Without the marker, a `*` access at contribute or manage could reset a link's
    passcode budget (`attempts.left`) or delete a record before its accesses (rule 3). An own app of the person that
    holds an app access with `*` (not her personal token) must name the root to reach it. The records hold no health
    data and no usable secret (the ciphertext needs the key in the link; the verifier needs the service's key), but
    they show each link's label, the kinds of data shared, its expiry and the name a viewer gave.
-2. **Writers.** The person's app creates the record with one `events.create` carrying `ips.jwe` (and adds `api.jwe`
-   once with `events.addAttachment` on an API link); afterwards it only deletes it. **The link service is the only
-   updater**: it writes `attempts` and `opened`, always sends the whole content it read (`events.update` replaces
+2. **Writers.** The app that makes the link (the person's app or the link-making app) creates the record with one
+   `events.create` carrying `ips.jwe` (and adds `api.jwe` once with `events.addAttachment` on an API link);
+   afterwards it only deletes it. API links are made by the person's app only (an access holding only `contribute` on
+   this root cannot create one that reads health data). **The link service is the only updater**: it writes `attempts` and `opened`, always sends the whole content it read (`events.update` replaces
    `content`), and does so under its per-link lock. On a link with a passcode it writes `opened`
    before answering every successful opening (a guess is never answered without a write); on a link without one, at
    most once a minute.
-3. **Revoke order.** The app deletes the API access, then the link's access, then the record. A failure at either
+3. **Revoke order.** The revoking app (the person's app for any link; the link-making app only for the links it made)
+   deletes the API access, then the link's access, then the record. A failure at either
    access is shown as "not revoked"; deleting the record first would leave a working access. Pryv's `events.delete`
    trashes first and removes on a second call: a trashed record is already a dead link (rule 4), but its ciphertext
    stays in the account until the second call, so the app makes both. Expired links are cleaned up the same way. No
    history of revoked links is kept.
-4. **A record the service cannot use is a dead link.** Missing, trashed, past `exp` or its access's expiry, or
+4. **A record the service cannot use is a dead link.** Missing, trashed, past `exp`, its access expired or deleted, or
    `attempts.left` 0: the viewer gets the same "not found".
 5. **The schema is advisory.** The cores accept any content for `health-link/shl-v1` (AGENTS.md, "What the cores
    actually enforce"); only this repo's tests and a client that compiles the schema enforce it. A new field is a model
@@ -116,7 +132,7 @@ In this order (an access minted with `*` covers a stream created later,
   accepted: an unswept `*` read access sees only each link's label, scope keys, expiry and the recipient name, the
   residual the design accepts (no health data, no usable secret). Record the outcome in GENETICS.md § Before the
   first write;
-- **(c)** only then may hds-webapp write a link on production.
+- **(c)** only then may hds-webapp or the link-making app write a link on production.
 
 A mask given at sign-in carries a `defaultName`, so the core **creates the masked stream**: the webapp must tolerate
 `health-links` already existing when it creates it before its first link (`item-already-exists` is a normal outcome).
