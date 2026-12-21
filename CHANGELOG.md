@@ -1,5 +1,24 @@
 # Changelog
 
+## [4.95.1] - 2026-12-21
+
+Documentation only; pack content unchanged. Two writer-guard notes catch up with the libraries that now hold them, and
+the HEALTH-LINKS.md change of 2026-12-18 (`8fdcfe90`, after 4.95.0) is recorded.
+
+### Documentation
+- **NUTRITION.md § Fields:** the rules the schema cannot hold are no longer "not written yet". hds-lib
+  `checkNutritionRegimen` (2.137.0) reports the first three (`diet-says-nothing`, `normal-not-alone`,
+  `opposite-diets`), plus `unknown-time-precision` and `diets-not-on-diet`; the two rules no check can see stay the
+  writer's own.
+- **BLOOD-CHEMISTRY.md § Which coded stream:** hds-lib (2.137.0) holds writers to `pack.labResultThemes` for the
+  listed codes (`codedStreamFor`, `checkLabResultCoded`). The hds-fhir-js importer (0.41.0) refuses a result with a
+  listed code on the wrong coded item only when the caller passes `ImportContext.labResultThemes`. Neither checks the
+  class rule: an unlisted code is the writer's. The two `codedStreamFor` functions (data-model's, hds-lib's with
+  `classTheme`) are told apart. § Codes lists the four new `checkLabResultCoded` issues.
+- **HEALTH-LINKS.md** (2026-12-18, hds-shl security review): on a link with a passcode, the link service writes
+  `opened` before it answers every successful opening, so a guess is never answered without a write. On a link without
+  one, it still writes at most once a minute.
+
 ## [4.95.0] - 2026-12-18
 
 Contract (minor): additive. One root, one item, one eventType; no change to an existing key, stream or option, nor to
