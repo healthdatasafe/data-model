@@ -109,7 +109,12 @@ until then). Not done yet: record it here when it is. The marker covers the reco
 
 **`health-links` (4.95.0): the same sweep, in order** ([HEALTH-LINKS.md § Before the first write](HEALTH-LINKS.md#before-the-first-write)):
 every minter of `*` accesses on a pack of 4.95.0 or later, then `mask-star-accesses` on ch1 and us1 (or the residual
-accepted), then the first production link. Not done yet: record it here when it is.
+accepted), then the first production link. **Done 2026-12-21** (plan 133 step 14): (a) the three minters
+(app-web-user-account `maskExplicitGrantOnly`, hds-mcp-js `connect`, hds-lib's CMC `*` expansion) resolve the marker
+from the loaded pack at runtime, and the published pack (4.95.1) lists `health-links`; (b) `mask-star-accesses` masked
+every non-personal `*` access on ch1, any level (4, all `manage`: 3 app, 1 shared; integrity ok before and after, none
+left unmasked) and found none on us1; demo unswept. Out of order: two throwaway accounts (one per core, no `*` access
+on either) each got one passcode-less canary link minutes before the sweep; no real data.
 
 ## `genetic-variant/coded-v1`
 
