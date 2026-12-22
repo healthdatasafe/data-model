@@ -7758,8 +7758,33 @@
       "status": "draft"
     },
     "symptom-pain-severity/description": {
-      "en": "Overall pain or discomfort.",
-      "text": "Dolore o fastidio complessivo.",
+      "en": "How strong your pain is overall.",
+      "text": "L'intensità complessiva del suo dolore.",
+      "status": "draft"
+    },
+    "symptom-pain-severity/options[value=0]/label": {
+      "en": "No pain",
+      "text": "Nessun dolore",
+      "status": "draft"
+    },
+    "symptom-pain-severity/options[value=0.25]/label": {
+      "en": "Mild pain",
+      "text": "Dolore lieve",
+      "status": "draft"
+    },
+    "symptom-pain-severity/options[value=0.5]/label": {
+      "en": "Moderate pain",
+      "text": "Dolore moderato",
+      "status": "draft"
+    },
+    "symptom-pain-severity/options[value=0.75]/label": {
+      "en": "Severe pain",
+      "text": "Dolore grave",
+      "status": "draft"
+    },
+    "symptom-pain-severity/options[value=1]/label": {
+      "en": "Very severe pain",
+      "text": "Dolore molto grave",
       "status": "draft"
     },
     "symptom-pain-headache-severity/label": {
@@ -8535,6 +8560,31 @@
     "wellbeing-mental-distress/description": {
       "en": "Anxiety and low mood, combined.",
       "text": "Ansia e umore basso, combinati.",
+      "status": "draft"
+    },
+    "wellbeing-mental-distress/options[value=0]/label": {
+      "en": "No anxiety or low mood",
+      "text": "Né ansia né umore basso",
+      "status": "draft"
+    },
+    "wellbeing-mental-distress/options[value=0.25]/label": {
+      "en": "Mild anxiety or low mood",
+      "text": "Ansia o umore basso lievi",
+      "status": "draft"
+    },
+    "wellbeing-mental-distress/options[value=0.5]/label": {
+      "en": "Moderate anxiety or low mood",
+      "text": "Ansia o umore basso moderati",
+      "status": "draft"
+    },
+    "wellbeing-mental-distress/options[value=0.75]/label": {
+      "en": "Severe anxiety or low mood",
+      "text": "Ansia o umore basso gravi",
+      "status": "draft"
+    },
+    "wellbeing-mental-distress/options[value=1]/label": {
+      "en": "Very severe anxiety or low mood",
+      "text": "Ansia o umore basso molto gravi",
       "status": "draft"
     },
     "wellbeing-mental-distress-anxiety/label": {
