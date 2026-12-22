@@ -182,27 +182,29 @@ wellbeing-mental-distress:
   streamId: wellbeing-mental-distress
   eventType: ratio/proportion
   type: select
+  # HDS's own wording (4.95.2). Until 4.95.1 the options copied the EQ-5D-5L answers almost word for word; the
+  # EuroQol text stays in the form template that asks EQ-5D-5L (itemCustomizations.labels), never here.
   options:
     - value: 0.0
       label:
-        en: Not anxious or depressed
-        fr: Ni anxieux ni déprimé
+        en: No anxiety or low mood
+        fr: Ni anxiété ni humeur basse
     - value: 0.25
       label:
-        en: Slightly anxious or depressed
-        fr: Légèrement anxieux ou déprimé
+        en: Mild anxiety or low mood
+        fr: Anxiété ou humeur basse légère
     - value: 0.5
       label:
-        en: Moderately anxious or depressed
-        fr: Modérément anxieux ou déprimé
+        en: Moderate anxiety or low mood
+        fr: Anxiété ou humeur basse modérée
     - value: 0.75
       label:
-        en: Severely anxious or depressed
-        fr: Sévèrement anxieux ou déprimé
+        en: Severe anxiety or low mood
+        fr: Anxiété ou humeur basse sévère
     - value: 1.0
       label:
-        en: Extremely anxious or depressed
-        fr: Extrêmement anxieux ou déprimé
+        en: Very severe anxiety or low mood
+        fr: Anxiété ou humeur basse très sévère
   repeatable: unlimited
   references:
     snomed: ["48694002", "366979004"]

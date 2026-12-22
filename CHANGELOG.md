@@ -1,5 +1,27 @@
 # Changelog
 
+## [4.95.2] - 2026-12-22
+
+Display text only (patch, as 3.49.1 for the EQ VAS anchors): same keys, streams, eventTypes, option values and order,
+same five-level meaning. Fable-reviewed. The options of
+two items copied the EQ-5D-5L answers almost word for word; the data model is published under CC BY 4.0, and EuroQol
+licenses its wording "or parts thereof". They now carry HDS's own wording. The EuroQol text stays only in the form
+template that asks EQ-5D-5L (`itemCustomizations.labels`, AGENTS.md § 6b): the doctor-dashboard `eq5d5l` preset
+overrides every option of these items in en and fr, so the questionnaire shows the same text as before.
+
+### Changed
+- **`symptom-pain-severity` options** (0 / 0.25 / 0.5 / 0.75 / 1): "No pain", "Mild pain", "Moderate pain", "Severe
+  pain", "Very severe pain" (were "No / Slight / Moderate / Severe / Extreme pain or discomfort"); fr "Pas de douleur",
+  "Douleur légère", "Douleur modérée", "Douleur sévère", "Douleur très sévère". The description is now "How strong
+  your pain is overall." / "L'intensité globale de votre douleur." (was "Overall pain or discomfort."); its es, it,
+  pt-BR and de drafts follow.
+- **`wellbeing-mental-distress` options** (same values): "No anxiety or low mood", "Mild / Moderate / Severe / Very
+  severe anxiety or low mood" (were "Not / Slightly / Moderately / Severely / Extremely anxious or depressed"); fr "Ni
+  anxiété ni humeur basse", "Anxiété ou humeur basse légère / modérée / sévère / très sévère". The words follow the
+  item's own description ("Anxiety and low mood, combined.").
+- **Translations:** the ten option labels leave `definitions/l10n/do-not-translate.json`: they are no longer a
+  licensed instrument's text. es, it, pt-BR and de carry them as drafts.
+
 ## [4.95.1] - 2026-12-21
 
 Documentation only; pack content unchanged. Two writer-guard notes catch up with the libraries that now hold them, and

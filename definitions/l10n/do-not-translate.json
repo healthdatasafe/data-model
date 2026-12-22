@@ -171,56 +171,6 @@
   },
   {
     "file": "items.json",
-    "path": "symptom-pain-severity/options[value=0]/label",
-    "reason": "licensed or validated questionnaire: official wording needed"
-  },
-  {
-    "file": "items.json",
-    "path": "symptom-pain-severity/options[value=0.25]/label",
-    "reason": "licensed or validated questionnaire: official wording needed"
-  },
-  {
-    "file": "items.json",
-    "path": "symptom-pain-severity/options[value=0.5]/label",
-    "reason": "licensed or validated questionnaire: official wording needed"
-  },
-  {
-    "file": "items.json",
-    "path": "symptom-pain-severity/options[value=0.75]/label",
-    "reason": "licensed or validated questionnaire: official wording needed"
-  },
-  {
-    "file": "items.json",
-    "path": "symptom-pain-severity/options[value=1]/label",
-    "reason": "licensed or validated questionnaire: official wording needed"
-  },
-  {
-    "file": "items.json",
-    "path": "wellbeing-mental-distress/options[value=0]/label",
-    "reason": "licensed or validated questionnaire: official wording needed"
-  },
-  {
-    "file": "items.json",
-    "path": "wellbeing-mental-distress/options[value=0.25]/label",
-    "reason": "licensed or validated questionnaire: official wording needed"
-  },
-  {
-    "file": "items.json",
-    "path": "wellbeing-mental-distress/options[value=0.5]/label",
-    "reason": "licensed or validated questionnaire: official wording needed"
-  },
-  {
-    "file": "items.json",
-    "path": "wellbeing-mental-distress/options[value=0.75]/label",
-    "reason": "licensed or validated questionnaire: official wording needed"
-  },
-  {
-    "file": "items.json",
-    "path": "wellbeing-mental-distress/options[value=1]/label",
-    "reason": "licensed or validated questionnaire: official wording needed"
-  },
-  {
-    "file": "items.json",
     "path": "wellbeing-self-rated-health/label",
     "reason": "licensed or validated questionnaire: official wording needed"
   },

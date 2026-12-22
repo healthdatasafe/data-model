@@ -7758,8 +7758,33 @@
       "status": "draft"
     },
     "symptom-pain-severity/description": {
-      "en": "Overall pain or discomfort.",
-      "text": "Schmerzen oder Beschwerden insgesamt.",
+      "en": "How strong your pain is overall.",
+      "text": "Wie stark Ihre Schmerzen insgesamt sind.",
+      "status": "draft"
+    },
+    "symptom-pain-severity/options[value=0]/label": {
+      "en": "No pain",
+      "text": "Keine Schmerzen",
+      "status": "draft"
+    },
+    "symptom-pain-severity/options[value=0.25]/label": {
+      "en": "Mild pain",
+      "text": "Leichte Schmerzen",
+      "status": "draft"
+    },
+    "symptom-pain-severity/options[value=0.5]/label": {
+      "en": "Moderate pain",
+      "text": "Mässige Schmerzen",
+      "status": "draft"
+    },
+    "symptom-pain-severity/options[value=0.75]/label": {
+      "en": "Severe pain",
+      "text": "Starke Schmerzen",
+      "status": "draft"
+    },
+    "symptom-pain-severity/options[value=1]/label": {
+      "en": "Very severe pain",
+      "text": "Sehr starke Schmerzen",
       "status": "draft"
     },
     "symptom-pain-headache-severity/label": {
@@ -8535,6 +8560,31 @@
     "wellbeing-mental-distress/description": {
       "en": "Anxiety and low mood, combined.",
       "text": "Angst und gedrückte Stimmung, kombiniert.",
+      "status": "draft"
+    },
+    "wellbeing-mental-distress/options[value=0]/label": {
+      "en": "No anxiety or low mood",
+      "text": "Weder Angst noch gedrückte Stimmung",
+      "status": "draft"
+    },
+    "wellbeing-mental-distress/options[value=0.25]/label": {
+      "en": "Mild anxiety or low mood",
+      "text": "Leichte Angst oder gedrückte Stimmung",
+      "status": "draft"
+    },
+    "wellbeing-mental-distress/options[value=0.5]/label": {
+      "en": "Moderate anxiety or low mood",
+      "text": "Mässige Angst oder gedrückte Stimmung",
+      "status": "draft"
+    },
+    "wellbeing-mental-distress/options[value=0.75]/label": {
+      "en": "Severe anxiety or low mood",
+      "text": "Starke Angst oder gedrückte Stimmung",
+      "status": "draft"
+    },
+    "wellbeing-mental-distress/options[value=1]/label": {
+      "en": "Very severe anxiety or low mood",
+      "text": "Sehr starke Angst oder gedrückte Stimmung",
       "status": "draft"
     },
     "wellbeing-mental-distress-anxiety/label": {
