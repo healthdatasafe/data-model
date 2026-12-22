@@ -21686,11 +21686,19 @@
     "version": "v1",
     "label": {
       "en": "Mobility (walking)",
-      "fr": "Mobilité (marche)"
+      "fr": "Mobilité (marche)",
+      "de": "Mobilität (Gehen)",
+      "es": "Movilidad (caminar)",
+      "it": "Mobilità (camminare)",
+      "pt-BR": "Mobilidade (caminhar)"
     },
     "description": {
-      "en": "Problems with walking.",
-      "fr": "Difficultés pour marcher."
+      "en": "How hard it is for you to walk.",
+      "fr": "À quel point il vous est difficile de marcher.",
+      "de": "Wie schwer Ihnen das Gehen fällt.",
+      "es": "Cuánto le cuesta caminar.",
+      "it": "Quanto le è difficile camminare.",
+      "pt-BR": "O quanto é difícil para você caminhar."
     },
     "streamId": "function-mobility",
     "eventType": "ratio/proportion",
@@ -21699,36 +21707,56 @@
       {
         "value": 0,
         "label": {
-          "en": "No problems",
-          "fr": "Aucun problème"
+          "en": "No difficulty",
+          "fr": "Aucune difficulté",
+          "de": "Keine Schwierigkeiten",
+          "es": "Ninguna dificultad",
+          "it": "Nessuna difficoltà",
+          "pt-BR": "Nenhuma dificuldade"
         }
       },
       {
         "value": 0.25,
         "label": {
-          "en": "Slight problems",
-          "fr": "Légers problèmes"
+          "en": "Mild difficulty",
+          "fr": "Difficulté légère",
+          "de": "Leichte Schwierigkeiten",
+          "es": "Dificultad leve",
+          "it": "Difficoltà lieve",
+          "pt-BR": "Dificuldade leve"
         }
       },
       {
         "value": 0.5,
         "label": {
-          "en": "Moderate problems",
-          "fr": "Problèmes modérés"
+          "en": "Moderate difficulty",
+          "fr": "Difficulté modérée",
+          "de": "Mässige Schwierigkeiten",
+          "es": "Dificultad moderada",
+          "it": "Difficoltà moderata",
+          "pt-BR": "Dificuldade moderada"
         }
       },
       {
         "value": 0.75,
         "label": {
-          "en": "Severe problems",
-          "fr": "Problèmes sévères"
+          "en": "Severe difficulty",
+          "fr": "Difficulté sévère",
+          "de": "Grosse Schwierigkeiten",
+          "es": "Dificultad grave",
+          "it": "Difficoltà grave",
+          "pt-BR": "Dificuldade grave"
         }
       },
       {
         "value": 1,
         "label": {
-          "en": "Unable",
-          "fr": "Incapable"
+          "en": "Not possible",
+          "fr": "Impossible",
+          "de": "Nicht möglich",
+          "es": "Imposible",
+          "it": "Impossibile",
+          "pt-BR": "Impossível"
         }
       }
     ],
@@ -21746,11 +21774,19 @@
     "version": "v1",
     "label": {
       "en": "Self-care (washing, dressing)",
-      "fr": "Soins personnels (se laver, s'habiller)"
+      "fr": "Soins personnels (se laver, s'habiller)",
+      "de": "Selbstversorgung (Waschen, Anziehen)",
+      "es": "Cuidado personal (lavarse, vestirse)",
+      "it": "Cura di sé (lavarsi, vestirsi)",
+      "pt-BR": "Autocuidado (lavar-se, vestir-se)"
     },
     "description": {
-      "en": "Problems washing or dressing yourself.",
-      "fr": "Difficultés pour vous laver ou vous habiller."
+      "en": "How hard it is for you to care for yourself, such as bathing or getting dressed.",
+      "fr": "À quel point il vous est difficile de prendre soin de vous, par exemple pour vous laver ou vous habiller.",
+      "de": "Wie schwer es Ihnen fällt, für sich selbst zu sorgen, zum Beispiel sich zu waschen oder anzuziehen.",
+      "es": "Cuánto le cuesta su cuidado personal, por ejemplo bañarse o vestirse.",
+      "it": "Quanto le è difficile prendersi cura di sé, ad esempio lavarsi o vestirsi.",
+      "pt-BR": "O quanto é difícil para você cuidar de si, por exemplo tomar banho ou se vestir."
     },
     "streamId": "function-self-care",
     "eventType": "ratio/proportion",
@@ -21759,36 +21795,56 @@
       {
         "value": 0,
         "label": {
-          "en": "No problems",
-          "fr": "Aucun problème"
+          "en": "No difficulty",
+          "fr": "Aucune difficulté",
+          "de": "Keine Schwierigkeiten",
+          "es": "Ninguna dificultad",
+          "it": "Nessuna difficoltà",
+          "pt-BR": "Nenhuma dificuldade"
         }
       },
       {
         "value": 0.25,
         "label": {
-          "en": "Slight problems",
-          "fr": "Légers problèmes"
+          "en": "Mild difficulty",
+          "fr": "Difficulté légère",
+          "de": "Leichte Schwierigkeiten",
+          "es": "Dificultad leve",
+          "it": "Difficoltà lieve",
+          "pt-BR": "Dificuldade leve"
         }
       },
       {
         "value": 0.5,
         "label": {
-          "en": "Moderate problems",
-          "fr": "Problèmes modérés"
+          "en": "Moderate difficulty",
+          "fr": "Difficulté modérée",
+          "de": "Mässige Schwierigkeiten",
+          "es": "Dificultad moderada",
+          "it": "Difficoltà moderata",
+          "pt-BR": "Dificuldade moderada"
         }
       },
       {
         "value": 0.75,
         "label": {
-          "en": "Severe problems",
-          "fr": "Problèmes sévères"
+          "en": "Severe difficulty",
+          "fr": "Difficulté sévère",
+          "de": "Grosse Schwierigkeiten",
+          "es": "Dificultad grave",
+          "it": "Difficoltà grave",
+          "pt-BR": "Dificuldade grave"
         }
       },
       {
         "value": 1,
         "label": {
-          "en": "Unable",
-          "fr": "Incapable"
+          "en": "Not possible",
+          "fr": "Impossible",
+          "de": "Nicht möglich",
+          "es": "Imposible",
+          "it": "Impossibile",
+          "pt-BR": "Impossível"
         }
       }
     ],
@@ -21807,11 +21863,19 @@
     "version": "v1",
     "label": {
       "en": "Usual activities",
-      "fr": "Activités courantes"
+      "fr": "Activités courantes",
+      "de": "Alltägliche Tätigkeiten",
+      "es": "Actividades habituales",
+      "it": "Attività abituali",
+      "pt-BR": "Atividades habituais"
     },
     "description": {
-      "en": "Problems doing your usual activities — work, study, housework, family, leisure.",
-      "fr": "Difficultés pour vos activités habituelles — travail, études, tâches ménagères, famille, loisirs."
+      "en": "How hard it is for you to do what you usually do day to day, at work, at home or in your free time.",
+      "fr": "À quel point il vous est difficile de faire ce que vous faites d'habitude au quotidien, au travail, à la maison ou pendant vos loisirs.",
+      "de": "Wie schwer es Ihnen fällt, Ihren gewohnten Alltag zu bewältigen, bei der Arbeit, zu Hause oder in der Freizeit.",
+      "es": "Cuánto le cuesta hacer lo que hace habitualmente en su día a día, en el trabajo, en casa o en su tiempo libre.",
+      "it": "Quanto le è difficile fare ciò che fa di solito ogni giorno, al lavoro, a casa o nel tempo libero.",
+      "pt-BR": "O quanto é difícil para você fazer o que costuma fazer no dia a dia, no trabalho, em casa ou no tempo livre."
     },
     "streamId": "function-usual-activities",
     "eventType": "ratio/proportion",
@@ -21820,36 +21884,56 @@
       {
         "value": 0,
         "label": {
-          "en": "No problems",
-          "fr": "Aucun problème"
+          "en": "No difficulty",
+          "fr": "Aucune difficulté",
+          "de": "Keine Schwierigkeiten",
+          "es": "Ninguna dificultad",
+          "it": "Nessuna difficoltà",
+          "pt-BR": "Nenhuma dificuldade"
         }
       },
       {
         "value": 0.25,
         "label": {
-          "en": "Slight problems",
-          "fr": "Légers problèmes"
+          "en": "Mild difficulty",
+          "fr": "Difficulté légère",
+          "de": "Leichte Schwierigkeiten",
+          "es": "Dificultad leve",
+          "it": "Difficoltà lieve",
+          "pt-BR": "Dificuldade leve"
         }
       },
       {
         "value": 0.5,
         "label": {
-          "en": "Moderate problems",
-          "fr": "Problèmes modérés"
+          "en": "Moderate difficulty",
+          "fr": "Difficulté modérée",
+          "de": "Mässige Schwierigkeiten",
+          "es": "Dificultad moderada",
+          "it": "Difficoltà moderata",
+          "pt-BR": "Dificuldade moderada"
         }
       },
       {
         "value": 0.75,
         "label": {
-          "en": "Severe problems",
-          "fr": "Problèmes sévères"
+          "en": "Severe difficulty",
+          "fr": "Difficulté sévère",
+          "de": "Grosse Schwierigkeiten",
+          "es": "Dificultad grave",
+          "it": "Difficoltà grave",
+          "pt-BR": "Dificuldade grave"
         }
       },
       {
         "value": 1,
         "label": {
-          "en": "Unable",
-          "fr": "Incapable"
+          "en": "Not possible",
+          "fr": "Impossible",
+          "de": "Nicht möglich",
+          "es": "Imposible",
+          "it": "Impossibile",
+          "pt-BR": "Impossível"
         }
       }
     ],
@@ -40414,7 +40498,7 @@
       "de": "Angst und gedrückte Stimmung, kombiniert.",
       "es": "Ansiedad y bajo estado de ánimo, combinados.",
       "it": "Ansia e umore basso, combinati.",
-      "pt-BR": "Ansiedade e humor deprimido, combinados."
+      "pt-BR": "Ansiedade e humor baixo, combinados."
     },
     "streamId": "wellbeing-mental-distress",
     "eventType": "ratio/proportion",
@@ -40509,9 +40593,9 @@
       {
         "value": 0,
         "label": {
-          "en": "Not anxious",
-          "fr": "Pas anxieux",
-          "de": "Nicht ängstlich",
+          "en": "No anxiety",
+          "fr": "Pas d'anxiété",
+          "de": "Keine Angst",
           "es": "Sin ansiedad",
           "it": "Nessuna ansia",
           "pt-BR": "Sem ansiedade"
@@ -40520,9 +40604,9 @@
       {
         "value": 0.25,
         "label": {
-          "en": "Slightly anxious",
-          "fr": "Légèrement anxieux",
-          "de": "Leicht ängstlich",
+          "en": "Mild anxiety",
+          "fr": "Anxiété légère",
+          "de": "Leichte Angst",
           "es": "Ansiedad leve",
           "it": "Ansia lieve",
           "pt-BR": "Ansiedade leve"
@@ -40531,9 +40615,9 @@
       {
         "value": 0.5,
         "label": {
-          "en": "Moderately anxious",
-          "fr": "Modérément anxieux",
-          "de": "Mässig ängstlich",
+          "en": "Moderate anxiety",
+          "fr": "Anxiété modérée",
+          "de": "Mässige Angst",
           "es": "Ansiedad moderada",
           "it": "Ansia moderata",
           "pt-BR": "Ansiedade moderada"
@@ -40542,9 +40626,9 @@
       {
         "value": 0.75,
         "label": {
-          "en": "Severely anxious",
-          "fr": "Sévèrement anxieux",
-          "de": "Stark ängstlich",
+          "en": "Severe anxiety",
+          "fr": "Anxiété sévère",
+          "de": "Starke Angst",
           "es": "Ansiedad grave",
           "it": "Ansia grave",
           "pt-BR": "Ansiedade grave"
@@ -40553,12 +40637,12 @@
       {
         "value": 1,
         "label": {
-          "en": "Extremely anxious",
-          "fr": "Extrêmement anxieux",
-          "de": "Extrem ängstlich",
-          "es": "Ansiedad extrema",
-          "it": "Ansia estrema",
-          "pt-BR": "Ansiedade extrema"
+          "en": "Very severe anxiety",
+          "fr": "Anxiété très sévère",
+          "de": "Sehr starke Angst",
+          "es": "Ansiedad muy grave",
+          "it": "Ansia molto grave",
+          "pt-BR": "Ansiedade muito grave"
         }
       }
     ],
@@ -40594,9 +40678,9 @@
       {
         "value": 0,
         "label": {
-          "en": "Not depressed",
-          "fr": "Pas déprimé",
-          "de": "Nicht depressiv",
+          "en": "No depression",
+          "fr": "Pas de dépression",
+          "de": "Keine Depression",
           "es": "Sin depresión",
           "it": "Nessun sintomo depressivo",
           "pt-BR": "Sem depressão"
@@ -40605,9 +40689,9 @@
       {
         "value": 0.25,
         "label": {
-          "en": "Slightly depressed",
-          "fr": "Légèrement déprimé",
-          "de": "Leicht depressiv",
+          "en": "Mild depression",
+          "fr": "Dépression légère",
+          "de": "Leichte Depression",
           "es": "Depresión leve",
           "it": "Sintomi depressivi lievi",
           "pt-BR": "Depressão leve"
@@ -40616,9 +40700,9 @@
       {
         "value": 0.5,
         "label": {
-          "en": "Moderately depressed",
-          "fr": "Modérément déprimé",
-          "de": "Mässig depressiv",
+          "en": "Moderate depression",
+          "fr": "Dépression modérée",
+          "de": "Mittelgradige Depression",
           "es": "Depresión moderada",
           "it": "Sintomi depressivi moderati",
           "pt-BR": "Depressão moderada"
@@ -40627,9 +40711,9 @@
       {
         "value": 0.75,
         "label": {
-          "en": "Severely depressed",
-          "fr": "Sévèrement déprimé",
-          "de": "Stark depressiv",
+          "en": "Severe depression",
+          "fr": "Dépression sévère",
+          "de": "Schwere Depression",
           "es": "Depresión grave",
           "it": "Sintomi depressivi gravi",
           "pt-BR": "Depressão grave"
@@ -40638,12 +40722,12 @@
       {
         "value": 1,
         "label": {
-          "en": "Extremely depressed",
-          "fr": "Extrêmement déprimé",
-          "de": "Extrem depressiv",
-          "es": "Depresión extrema",
-          "it": "Sintomi depressivi estremi",
-          "pt-BR": "Depressão extrema"
+          "en": "Very severe depression",
+          "fr": "Dépression très sévère",
+          "de": "Sehr schwere Depression",
+          "es": "Depresión muy grave",
+          "it": "Sintomi depressivi molto gravi",
+          "pt-BR": "Depressão muito grave"
         }
       }
     ],
@@ -40917,11 +41001,19 @@
     "version": "v1",
     "label": {
       "en": "Self-rated health",
-      "fr": "Auto-évaluation de la santé"
+      "fr": "Auto-évaluation de la santé",
+      "de": "Selbst eingeschätzte Gesundheit",
+      "es": "Salud autopercibida",
+      "it": "Salute autovalutata",
+      "pt-BR": "Saúde autoavaliada"
     },
     "description": {
       "en": "How you rate your health overall.",
-      "fr": "Comment vous évaluez votre santé dans l'ensemble."
+      "fr": "Comment vous évaluez votre santé dans l'ensemble.",
+      "de": "Wie Sie Ihre Gesundheit insgesamt einschätzen.",
+      "es": "Cómo valora su salud en general.",
+      "it": "Come valuta la sua salute nel complesso.",
+      "pt-BR": "Como você avalia sua saúde de modo geral."
     },
     "streamId": "wellbeing-self-rated-health",
     "eventType": "ratio/proportion",
@@ -40935,28 +41027,48 @@
         "precision": 0,
         "suffix": {
           "en": "/100",
-          "fr": "/100"
+          "fr": "/100",
+          "de": "/100",
+          "es": "/100",
+          "it": "/100",
+          "pt-BR": "/100"
         }
       },
       "labels": {
         "0": {
           "label": {
             "en": "Very poor",
-            "fr": "Très mauvaise"
+            "fr": "Très mauvaise",
+            "de": "Sehr schlecht",
+            "es": "Muy mala",
+            "it": "Molto scarsa",
+            "pt-BR": "Muito ruim"
           },
           "description": {
             "en": "Very poor health",
-            "fr": "Santé très mauvaise"
+            "fr": "Santé très mauvaise",
+            "de": "Sehr schlechte Gesundheit",
+            "es": "Salud muy mala",
+            "it": "Salute molto scarsa",
+            "pt-BR": "Saúde muito ruim"
           }
         },
         "1": {
           "label": {
             "en": "Excellent",
-            "fr": "Excellente"
+            "fr": "Excellente",
+            "de": "Ausgezeichnet",
+            "es": "Excelente",
+            "it": "Eccellente",
+            "pt-BR": "Excelente"
           },
           "description": {
             "en": "Excellent health",
-            "fr": "Santé excellente"
+            "fr": "Santé excellente",
+            "de": "Ausgezeichnete Gesundheit",
+            "es": "Salud excelente",
+            "it": "Salute eccellente",
+            "pt-BR": "Saúde excelente"
           }
         }
       }
