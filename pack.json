@@ -1,6 +1,6 @@
 {
-  "version": "4.95.1",
-  "publicationDate": "2026-12-21T08:45:23.340Z",
+  "version": "4.95.2",
+  "publicationDate": "2026-12-22T12:29:42.884Z",
   "streams": [
     {
       "id": "activity",
@@ -39043,12 +39043,12 @@
         "pt-BR": "Intensidade geral da dor"
       },
       "description": {
-        "en": "Overall pain or discomfort.",
-        "fr": "Douleur ou inconfort global.",
-        "de": "Schmerzen oder Beschwerden insgesamt.",
-        "es": "Dolor o molestia global.",
-        "it": "Dolore o fastidio complessivo.",
-        "pt-BR": "Dor ou desconforto em geral."
+        "en": "How strong your pain is overall.",
+        "fr": "L'intensité globale de votre douleur.",
+        "de": "Wie stark Ihre Schmerzen insgesamt sind.",
+        "es": "La intensidad general de su dolor.",
+        "it": "L'intensità complessiva del suo dolore.",
+        "pt-BR": "A intensidade geral da sua dor."
       },
       "streamId": "symptom-pain-severity",
       "eventType": "ratio/proportion",
@@ -39057,36 +39057,56 @@
         {
           "value": 0,
           "label": {
-            "en": "No pain or discomfort",
-            "fr": "Aucune douleur ni inconfort"
+            "en": "No pain",
+            "fr": "Pas de douleur",
+            "de": "Keine Schmerzen",
+            "es": "Sin dolor",
+            "it": "Nessun dolore",
+            "pt-BR": "Sem dor"
           }
         },
         {
           "value": 0.25,
           "label": {
-            "en": "Slight pain or discomfort",
-            "fr": "Légère douleur ou inconfort"
+            "en": "Mild pain",
+            "fr": "Douleur légère",
+            "de": "Leichte Schmerzen",
+            "es": "Dolor leve",
+            "it": "Dolore lieve",
+            "pt-BR": "Dor leve"
           }
         },
         {
           "value": 0.5,
           "label": {
-            "en": "Moderate pain or discomfort",
-            "fr": "Douleur ou inconfort modéré"
+            "en": "Moderate pain",
+            "fr": "Douleur modérée",
+            "de": "Mässige Schmerzen",
+            "es": "Dolor moderado",
+            "it": "Dolore moderato",
+            "pt-BR": "Dor moderada"
           }
         },
         {
           "value": 0.75,
           "label": {
-            "en": "Severe pain or discomfort",
-            "fr": "Douleur ou inconfort sévère"
+            "en": "Severe pain",
+            "fr": "Douleur sévère",
+            "de": "Starke Schmerzen",
+            "es": "Dolor grave",
+            "it": "Dolore grave",
+            "pt-BR": "Dor grave"
           }
         },
         {
           "value": 1,
           "label": {
-            "en": "Extreme pain or discomfort",
-            "fr": "Douleur ou inconfort extrême"
+            "en": "Very severe pain",
+            "fr": "Douleur très sévère",
+            "de": "Sehr starke Schmerzen",
+            "es": "Dolor muy grave",
+            "it": "Dolore molto grave",
+            "pt-BR": "Dor muito grave"
           }
         }
       ],
@@ -44013,36 +44033,56 @@
         {
           "value": 0,
           "label": {
-            "en": "Not anxious or depressed",
-            "fr": "Ni anxieux ni déprimé"
+            "en": "No anxiety or low mood",
+            "fr": "Ni anxiété ni humeur basse",
+            "de": "Weder Angst noch gedrückte Stimmung",
+            "es": "Sin ansiedad ni bajo estado de ánimo",
+            "it": "Né ansia né umore basso",
+            "pt-BR": "Sem ansiedade nem humor baixo"
           }
         },
         {
           "value": 0.25,
           "label": {
-            "en": "Slightly anxious or depressed",
-            "fr": "Légèrement anxieux ou déprimé"
+            "en": "Mild anxiety or low mood",
+            "fr": "Anxiété ou humeur basse légère",
+            "de": "Leichte Angst oder gedrückte Stimmung",
+            "es": "Ansiedad o bajo estado de ánimo leves",
+            "it": "Ansia o umore basso lievi",
+            "pt-BR": "Ansiedade ou humor baixo leves"
           }
         },
         {
           "value": 0.5,
           "label": {
-            "en": "Moderately anxious or depressed",
-            "fr": "Modérément anxieux ou déprimé"
+            "en": "Moderate anxiety or low mood",
+            "fr": "Anxiété ou humeur basse modérée",
+            "de": "Mässige Angst oder gedrückte Stimmung",
+            "es": "Ansiedad o bajo estado de ánimo moderados",
+            "it": "Ansia o umore basso moderati",
+            "pt-BR": "Ansiedade ou humor baixo moderados"
           }
         },
         {
           "value": 0.75,
           "label": {
-            "en": "Severely anxious or depressed",
-            "fr": "Sévèrement anxieux ou déprimé"
+            "en": "Severe anxiety or low mood",
+            "fr": "Anxiété ou humeur basse sévère",
+            "de": "Starke Angst oder gedrückte Stimmung",
+            "es": "Ansiedad o bajo estado de ánimo graves",
+            "it": "Ansia o umore basso gravi",
+            "pt-BR": "Ansiedade ou humor baixo graves"
           }
         },
         {
           "value": 1,
           "label": {
-            "en": "Extremely anxious or depressed",
-            "fr": "Extrêmement anxieux ou déprimé"
+            "en": "Very severe anxiety or low mood",
+            "fr": "Anxiété ou humeur basse très sévère",
+            "de": "Sehr starke Angst oder gedrückte Stimmung",
+            "es": "Ansiedad o bajo estado de ánimo muy graves",
+            "it": "Ansia o umore basso molto gravi",
+            "pt-BR": "Ansiedade ou humor baixo muito graves"
           }
         }
       ],
