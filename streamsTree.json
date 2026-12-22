@@ -413,6 +413,11 @@
                 "parentId": "body-blood-serum"
               },
               {
+                "id": "body-blood-serum-vitamin-e",
+                "name": "Vitamin E",
+                "parentId": "body-blood-serum"
+              },
+              {
                 "id": "body-blood-serum-homocysteine",
                 "name": "Homocysteine",
                 "parentId": "body-blood-serum"
@@ -430,6 +435,11 @@
               {
                 "id": "body-blood-serum-cholesterol-ldl",
                 "name": "LDL cholesterol",
+                "parentId": "body-blood-serum"
+              },
+              {
+                "id": "body-blood-serum-cholesterol-ldl-small-dense",
+                "name": "Small dense LDL cholesterol",
                 "parentId": "body-blood-serum"
               },
               {
@@ -959,6 +969,16 @@
                 "id": "body-blood-rbc-folate",
                 "name": "Folate (RBC)",
                 "parentId": "body-blood-rbc"
+              },
+              {
+                "id": "body-blood-rbc-fatty-acids-omega-3-total",
+                "name": "Total omega-3 fatty acids (RBC)",
+                "parentId": "body-blood-rbc"
+              },
+              {
+                "id": "body-blood-rbc-fatty-acids-omega-6-total",
+                "name": "Total omega-6 fatty acids (RBC)",
+                "parentId": "body-blood-rbc"
               }
             ],
             "parentId": "body-blood"
@@ -976,6 +996,11 @@
           {
             "id": "body-blood-esr",
             "name": "ESR",
+            "parentId": "body-blood"
+          },
+          {
+            "id": "body-blood-histamine",
+            "name": "Histamine (whole blood)",
             "parentId": "body-blood"
           },
           {

@@ -12758,6 +12758,124 @@
       }
     }
   },
+  "body-blood-rbc-fatty-acids-omega-3-total": {
+    "version": "v1",
+    "label": {
+      "en": "Total omega-3 fatty acids (RBC)",
+      "fr": "Acides gras oméga-3 totaux (globules rouges)",
+      "de": "Omega-3-Fettsäuren gesamt (Erythrozyten)",
+      "es": "Ácidos grasos omega-3 totales (glóbulos rojos)",
+      "it": "Acidi grassi omega-3 totali (globuli rossi)",
+      "pt-BR": "Ácidos graxos ômega-3 totais (hemácias)"
+    },
+    "description": {
+      "en": "All the omega-3 fats together, as a share of the fats in the membranes of your red blood cells.",
+      "fr": "L'ensemble des graisses oméga-3, en part des graisses de la membrane de vos globules rouges.",
+      "de": "Alle Omega-3-Fette zusammen, als Anteil der Fette in der Membran Ihrer roten Blutkörperchen.",
+      "es": "Todas las grasas omega-3 juntas, como proporción de las grasas de la membrana de sus glóbulos rojos.",
+      "it": "Tutti i grassi omega-3 insieme, come quota dei grassi nella membrana dei suoi globuli rossi.",
+      "pt-BR": "Todas as gorduras ômega-3 juntas, como proporção das gorduras na membrana das suas hemácias."
+    },
+    "streamId": "body-blood-rbc-fatty-acids-omega-3-total",
+    "eventType": "ratio/proportion",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "multiplier": 100,
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "devNotes": "All omega-3 (n-3) fatty acids of the red-cell membrane (alpha-linolenic, EPA, DPA, DHA), as a share of its total fatty acids, stored 0..1. Not the Omega-3 Index (EPA + DHA only, a smaller share of the same total): a report that prints both gives two results, and the index has no item yet. No LOINC code states this share in red cells (LOINC 2.83: 99620-7 is a molar concentration in RBC lysate; 90911-9 is EPA + DPA + DHA in whole blood; 88998-0, the EPA + DHA index, is serum or plasma), so none is asserted or owned. The omega-6/omega-3 ratio is a derived index: kept coded only when printed (90910-1 is whole blood, 48382-6 serum or plasma).",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "https://hds.ngo/fhir/CodeSystem/item",
+        "code": "body-blood-rbc-fatty-acids-omega-3-total",
+        "display": "Total omega-3 fatty acids (RBC)"
+      },
+      "value": {
+        "kind": "scaled-quantity",
+        "units": {
+          "ratio/proportion": {
+            "unit": "%",
+            "factor": 100
+          }
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-rbc-fatty-acids-omega-6-total": {
+    "version": "v1",
+    "label": {
+      "en": "Total omega-6 fatty acids (RBC)",
+      "fr": "Acides gras oméga-6 totaux (globules rouges)",
+      "de": "Omega-6-Fettsäuren gesamt (Erythrozyten)",
+      "es": "Ácidos grasos omega-6 totales (glóbulos rojos)",
+      "it": "Acidi grassi omega-6 totali (globuli rossi)",
+      "pt-BR": "Ácidos graxos ômega-6 totais (hemácias)"
+    },
+    "description": {
+      "en": "All the omega-6 fats together, as a share of the fats in the membranes of your red blood cells.",
+      "fr": "L'ensemble des graisses oméga-6, en part des graisses de la membrane de vos globules rouges.",
+      "de": "Alle Omega-6-Fette zusammen, als Anteil der Fette in der Membran Ihrer roten Blutkörperchen.",
+      "es": "Todas las grasas omega-6 juntas, como proporción de las grasas de la membrana de sus glóbulos rojos.",
+      "it": "Tutti i grassi omega-6 insieme, come quota dei grassi nella membrana dei suoi globuli rossi.",
+      "pt-BR": "Todas as gorduras ômega-6 juntas, como proporção das gorduras na membrana das suas hemácias."
+    },
+    "streamId": "body-blood-rbc-fatty-acids-omega-6-total",
+    "eventType": "ratio/proportion",
+    "type": "number",
+    "repeatable": "any",
+    "number": {
+      "display": {
+        "multiplier": 100,
+        "suffix": {
+          "en": "%",
+          "fr": "%",
+          "de": "%",
+          "es": "%",
+          "it": "%",
+          "pt-BR": "%"
+        }
+      }
+    },
+    "devNotes": "All omega-6 (n-6) fatty acids of the red-cell membrane (linoleic, gamma-linolenic, dihomo-gamma-linolenic, arachidonic and the others), as a share of its total fatty acids, stored 0..1. No LOINC code states this share in red cells (LOINC 2.83: 99621-5 is a molar concentration in RBC lysate; 90915-0 is arachidonate + linoleate in whole blood), so none is asserted or owned. A single fatty acid (arachidonic acid alone) is not this item.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "system": "https://hds.ngo/fhir/CodeSystem/item",
+        "code": "body-blood-rbc-fatty-acids-omega-6-total",
+        "display": "Total omega-6 fatty acids (RBC)"
+      },
+      "value": {
+        "kind": "scaled-quantity",
+        "units": {
+          "ratio/proportion": {
+            "unit": "%",
+            "factor": 100
+          }
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
   "body-blood-serum-selenium": {
     "version": "v1",
     "label": {
@@ -13641,6 +13759,117 @@
       }
     }
   },
+  "body-blood-serum-vitamin-e": {
+    "version": "v1",
+    "label": {
+      "en": "Vitamin E",
+      "fr": "Vitamine E",
+      "de": "Vitamin E",
+      "es": "Vitamina E",
+      "it": "Vitamina E",
+      "pt-BR": "Vitamina E"
+    },
+    "description": {
+      "en": "Vitamin E in your blood.",
+      "fr": "La vitamine E dans votre sang.",
+      "de": "Vitamin E in Ihrem Blut.",
+      "es": "La vitamina E en su sangre.",
+      "it": "La vitamina E nel suo sangue.",
+      "pt-BR": "A vitamina E no seu sangue."
+    },
+    "streamId": "body-blood-serum-vitamin-e",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/mg-l",
+            "label": {
+              "en": "mg/L",
+              "fr": "mg/L",
+              "de": "mg/L",
+              "es": "mg/L",
+              "it": "mg/L",
+              "pt-BR": "mg/L"
+            },
+            "loinc": "1823-4"
+          },
+          {
+            "value": "concentration/umol-l",
+            "label": {
+              "en": "μmol/L",
+              "fr": "μmol/L",
+              "de": "μmol/L",
+              "es": "μmol/L",
+              "it": "μmol/L",
+              "pt-BR": "μmol/L"
+            },
+            "loinc": "14590-4"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/mg-l",
+          "to": "concentration/umol-l",
+          "factor": 2.322,
+          "molarMass": 430.72,
+          "source": "Molar mass of alpha-tocopherol (serum vitamin E is measured as alpha-tocopherol), C29H50O2, 430.72 g/mol (PubChem CID 14985; IUPAC standard atomic weights)"
+        }
+      ]
+    },
+    "references": {
+      "snomed": [
+        "270991001"
+      ],
+      "loinc": [
+        "1823-4",
+        "14590-4"
+      ]
+    },
+    "devNotes": "Alpha-tocopherol in serum or plasma, the analyte LOINC and the reports call vitamin E. Total tocopherols (47791-9, 29747-3), gamma tocopherol (63370-1, 59205-5), beta+gamma (11038-7), the tocopherol/cholesterol ratio (59250-1) and red-cell tocopherol (74513-3) are other observations and stay `lab-result/coded-v1`. µg/mL is the same number as mg/L. A result printed in mg/dL is the mass code too: it stays coded until a third unit is appended, never inserted.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "from": "eventType",
+        "codings": {
+          "concentration/mg-l": {
+            "system": "http://loinc.org",
+            "code": "1823-4",
+            "display": "Alpha tocopherol [Mass/volume] in Serum or Plasma"
+          },
+          "concentration/umol-l": {
+            "system": "http://loinc.org",
+            "code": "14590-4",
+            "display": "Alpha tocopherol [Moles/volume] in Serum or Plasma"
+          }
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mg-l": "mg/L",
+          "concentration/umol-l": "umol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
   "body-blood-serum-homocysteine": {
     "version": "v1",
     "label": {
@@ -14093,6 +14322,114 @@
             "display": "Cholesterol in LDL [Moles/volume] in Serum or Plasma by calculation"
           }
         ]
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/mg-dl": "mg/dL",
+          "concentration/mmol-l": "mmol/L"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-serum-cholesterol-ldl-small-dense": {
+    "version": "v1",
+    "label": {
+      "en": "Small dense LDL cholesterol",
+      "fr": "Cholestérol des LDL petites et denses",
+      "de": "Small-dense-LDL-Cholesterin",
+      "es": "Colesterol de las LDL pequeñas y densas",
+      "it": "Colesterolo delle LDL piccole e dense",
+      "pt-BR": "Colesterol das LDL pequenas e densas"
+    },
+    "description": {
+      "en": "The cholesterol carried by the smallest, densest LDL particles.",
+      "fr": "Le cholestérol transporté par les particules de LDL les plus petites et les plus denses.",
+      "de": "Das Cholesterin in den kleinsten und dichtesten LDL-Partikeln.",
+      "es": "El colesterol que transportan las partículas de LDL más pequeñas y densas.",
+      "it": "Il colesterolo trasportato dalle particelle di LDL più piccole e dense.",
+      "pt-BR": "O colesterol transportado pelas partículas de LDL menores e mais densas."
+    },
+    "streamId": "body-blood-serum-cholesterol-ldl-small-dense",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/mg-dl",
+            "label": {
+              "en": "mg/dL",
+              "fr": "mg/dL",
+              "de": "mg/dL",
+              "es": "mg/dL",
+              "it": "mg/dL",
+              "pt-BR": "mg/dL"
+            },
+            "loinc": "90364-1"
+          },
+          {
+            "value": "concentration/mmol-l",
+            "label": {
+              "en": "mmol/L",
+              "fr": "mmol/L",
+              "de": "mmol/L",
+              "es": "mmol/L",
+              "it": "mmol/L",
+              "pt-BR": "mmol/L"
+            },
+            "loinc": "96959-2"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/mg-dl",
+          "to": "concentration/mmol-l",
+          "factor": 0.02586,
+          "molarMass": 386.66,
+          "source": "Molar mass of cholesterol, C27H46O, 386.66 g/mol (PubChem CID 5997; IUPAC standard atomic weights)"
+        }
+      ]
+    },
+    "references": {
+      "loinc": [
+        "90364-1",
+        "96959-2"
+      ]
+    },
+    "devNotes": "sdLDL-C: the cholesterol in the small dense LDL subfraction, measured by its own assay. A part of the cholesterol `body-blood-serum-cholesterol-ldl` stores, and a separate observation: never derived from it, nor subtracted from it. An LDL particle count or size (NMR, ion mobility) is another observation and stays `lab-result/coded-v1`.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "from": "eventType",
+        "codings": {
+          "concentration/mg-dl": {
+            "system": "http://loinc.org",
+            "code": "90364-1",
+            "display": "Cholesterol.in LDL.small dense [Mass/volume] in Serum or Plasma"
+          },
+          "concentration/mmol-l": {
+            "system": "http://loinc.org",
+            "code": "96959-2",
+            "display": "Cholesterol.in LDL.small dense [Moles/volume] in Serum or Plasma"
+          }
+        }
       },
       "value": {
         "kind": "quantity",
@@ -15677,6 +16014,117 @@
         "kind": "quantity",
         "units": {
           "rate/mm-h": "mm/h"
+        }
+      },
+      "profiles": {
+        "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab",
+        "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips"
+      }
+    }
+  },
+  "body-blood-histamine": {
+    "version": "v1",
+    "label": {
+      "en": "Histamine (whole blood)",
+      "fr": "Histamine (sang total)",
+      "de": "Histamin (Vollblut)",
+      "es": "Histamina (sangre total)",
+      "it": "Istamina (sangue intero)",
+      "pt-BR": "Histamina (sangue total)"
+    },
+    "description": {
+      "en": "Histamine, a substance released in allergic reactions, measured in your blood.",
+      "fr": "L'histamine, une substance libérée lors des réactions allergiques, mesurée dans votre sang.",
+      "de": "Histamin, ein bei allergischen Reaktionen freigesetzter Stoff, gemessen in Ihrem Blut.",
+      "es": "La histamina, una sustancia que se libera en las reacciones alérgicas, medida en su sangre.",
+      "it": "L'istamina, una sostanza rilasciata nelle reazioni allergiche, misurata nel suo sangue.",
+      "pt-BR": "A histamina, uma substância liberada nas reações alérgicas, medida no seu sangue."
+    },
+    "streamId": "body-blood-histamine",
+    "type": "number",
+    "repeatable": "any",
+    "variations": {
+      "eventType": {
+        "label": {
+          "en": "Unit",
+          "fr": "Unité",
+          "de": "Einheit",
+          "es": "Unidad",
+          "it": "Unità",
+          "pt-BR": "Unidade"
+        },
+        "options": [
+          {
+            "value": "concentration/ug-l",
+            "label": {
+              "en": "ng/mL",
+              "fr": "ng/mL",
+              "de": "ng/mL",
+              "es": "ng/mL",
+              "it": "ng/mL",
+              "pt-BR": "ng/mL"
+            },
+            "loinc": "2415-8"
+          },
+          {
+            "value": "concentration/nmol-l",
+            "label": {
+              "en": "nmol/L",
+              "fr": "nmol/L",
+              "de": "nmol/L",
+              "es": "nmol/L",
+              "it": "nmol/L",
+              "pt-BR": "nmol/L"
+            },
+            "loinc": "46436-2"
+          }
+        ]
+      }
+    },
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "concentration/ug-l",
+          "to": "concentration/nmol-l",
+          "factor": 8.997,
+          "molarMass": 111.15,
+          "source": "Molar mass of histamine, C5H9N3, 111.15 g/mol (PubChem CID 774; IUPAC standard atomic weights)"
+        }
+      ]
+    },
+    "references": {
+      "snomed": [
+        "28846007"
+      ],
+      "loinc": [
+        "2415-8",
+        "46436-2"
+      ]
+    },
+    "devNotes": "Whole blood (LOINC System Bld). Serum or plasma histamine (2416-6, 34316-0) and urine histamine (2417-4, 33290-8, the 24-hour codes, N-methylhistamine) are other specimens: they stay `lab-result/coded-v1`. A histamine release test (… triggered histamine release, ALLERGY class) is not this item. The molar code 46436-2 is class DRUG/TOX in LOINC: the item owns it, so a result coded that way lands here, never on a drugs stream.",
+    "fhir": {
+      "resourceType": "Observation",
+      "category": "laboratory",
+      "code": {
+        "from": "eventType",
+        "codings": {
+          "concentration/ug-l": {
+            "system": "http://loinc.org",
+            "code": "2415-8",
+            "display": "Histamine [Mass/volume] in Blood"
+          },
+          "concentration/nmol-l": {
+            "system": "http://loinc.org",
+            "code": "46436-2",
+            "display": "Histamine [Moles/volume] in Blood"
+          }
+        }
+      },
+      "value": {
+        "kind": "quantity",
+        "units": {
+          "concentration/ug-l": "ug/L",
+          "concentration/nmol-l": "nmol/L"
         }
       },
       "profiles": {
