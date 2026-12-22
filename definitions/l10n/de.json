@@ -8527,6 +8527,41 @@
       "text": "Auf die Zukunft gerichtet",
       "status": "draft"
     },
+    "wellbeing-self-rated-health/label": {
+      "en": "Self-rated health",
+      "text": "Selbst eingeschätzte Gesundheit",
+      "status": "draft"
+    },
+    "wellbeing-self-rated-health/description": {
+      "en": "How you rate your health overall.",
+      "text": "Wie Sie Ihre Gesundheit insgesamt einschätzen.",
+      "status": "draft"
+    },
+    "wellbeing-self-rated-health/slider/display/suffix": {
+      "en": "/100",
+      "text": "/100",
+      "status": "draft"
+    },
+    "wellbeing-self-rated-health/slider/labels/0/label": {
+      "en": "Very poor",
+      "text": "Sehr schlecht",
+      "status": "draft"
+    },
+    "wellbeing-self-rated-health/slider/labels/0/description": {
+      "en": "Very poor health",
+      "text": "Sehr schlechte Gesundheit",
+      "status": "draft"
+    },
+    "wellbeing-self-rated-health/slider/labels/1/label": {
+      "en": "Excellent",
+      "text": "Ausgezeichnet",
+      "status": "draft"
+    },
+    "wellbeing-self-rated-health/slider/labels/1/description": {
+      "en": "Excellent health",
+      "text": "Ausgezeichnete Gesundheit",
+      "status": "draft"
+    },
     "wellbeing-sex-drive/label": {
       "en": "Sex drive",
       "text": "Libido",
@@ -8598,28 +8633,28 @@
       "status": "draft"
     },
     "wellbeing-mental-distress-anxiety/options[value=0]/label": {
-      "en": "Not anxious",
-      "text": "Nicht ängstlich",
+      "en": "No anxiety",
+      "text": "Keine Angst",
       "status": "draft"
     },
     "wellbeing-mental-distress-anxiety/options[value=0.25]/label": {
-      "en": "Slightly anxious",
-      "text": "Leicht ängstlich",
+      "en": "Mild anxiety",
+      "text": "Leichte Angst",
       "status": "draft"
     },
     "wellbeing-mental-distress-anxiety/options[value=0.5]/label": {
-      "en": "Moderately anxious",
-      "text": "Mässig ängstlich",
+      "en": "Moderate anxiety",
+      "text": "Mässige Angst",
       "status": "draft"
     },
     "wellbeing-mental-distress-anxiety/options[value=0.75]/label": {
-      "en": "Severely anxious",
-      "text": "Stark ängstlich",
+      "en": "Severe anxiety",
+      "text": "Starke Angst",
       "status": "draft"
     },
     "wellbeing-mental-distress-anxiety/options[value=1]/label": {
-      "en": "Extremely anxious",
-      "text": "Extrem ängstlich",
+      "en": "Very severe anxiety",
+      "text": "Sehr starke Angst",
       "status": "draft"
     },
     "wellbeing-mental-distress-depression/label": {
@@ -8633,28 +8668,28 @@
       "status": "draft"
     },
     "wellbeing-mental-distress-depression/options[value=0]/label": {
-      "en": "Not depressed",
-      "text": "Nicht depressiv",
+      "en": "No depression",
+      "text": "Keine Depression",
       "status": "draft"
     },
     "wellbeing-mental-distress-depression/options[value=0.25]/label": {
-      "en": "Slightly depressed",
-      "text": "Leicht depressiv",
+      "en": "Mild depression",
+      "text": "Leichte Depression",
       "status": "draft"
     },
     "wellbeing-mental-distress-depression/options[value=0.5]/label": {
-      "en": "Moderately depressed",
-      "text": "Mässig depressiv",
+      "en": "Moderate depression",
+      "text": "Mittelgradige Depression",
       "status": "draft"
     },
     "wellbeing-mental-distress-depression/options[value=0.75]/label": {
-      "en": "Severely depressed",
-      "text": "Stark depressiv",
+      "en": "Severe depression",
+      "text": "Schwere Depression",
       "status": "draft"
     },
     "wellbeing-mental-distress-depression/options[value=1]/label": {
-      "en": "Extremely depressed",
-      "text": "Extrem depressiv",
+      "en": "Very severe depression",
+      "text": "Sehr schwere Depression",
       "status": "draft"
     },
     "wellbeing-mental-distress-stress/label": {
@@ -9440,6 +9475,111 @@
     "body-semen-count-total/description": {
       "en": "Total number of spermatozoa in one ejaculate.",
       "text": "Gesamtzahl der Spermien in einem Ejakulat.",
+      "status": "draft"
+    },
+    "function-mobility/label": {
+      "en": "Mobility (walking)",
+      "text": "Mobilität (Gehen)",
+      "status": "draft"
+    },
+    "function-mobility/description": {
+      "en": "How hard it is for you to walk.",
+      "text": "Wie schwer Ihnen das Gehen fällt.",
+      "status": "draft"
+    },
+    "function-mobility/options[value=0]/label": {
+      "en": "No difficulty",
+      "text": "Keine Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-mobility/options[value=0.25]/label": {
+      "en": "Mild difficulty",
+      "text": "Leichte Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-mobility/options[value=0.5]/label": {
+      "en": "Moderate difficulty",
+      "text": "Mässige Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-mobility/options[value=0.75]/label": {
+      "en": "Severe difficulty",
+      "text": "Grosse Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-mobility/options[value=1]/label": {
+      "en": "Not possible",
+      "text": "Nicht möglich",
+      "status": "draft"
+    },
+    "function-self-care/label": {
+      "en": "Self-care (washing, dressing)",
+      "text": "Selbstversorgung (Waschen, Anziehen)",
+      "status": "draft"
+    },
+    "function-self-care/description": {
+      "en": "How hard it is for you to care for yourself, such as bathing or getting dressed.",
+      "text": "Wie schwer es Ihnen fällt, für sich selbst zu sorgen, zum Beispiel sich zu waschen oder anzuziehen.",
+      "status": "draft"
+    },
+    "function-self-care/options[value=0]/label": {
+      "en": "No difficulty",
+      "text": "Keine Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-self-care/options[value=0.25]/label": {
+      "en": "Mild difficulty",
+      "text": "Leichte Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-self-care/options[value=0.5]/label": {
+      "en": "Moderate difficulty",
+      "text": "Mässige Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-self-care/options[value=0.75]/label": {
+      "en": "Severe difficulty",
+      "text": "Grosse Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-self-care/options[value=1]/label": {
+      "en": "Not possible",
+      "text": "Nicht möglich",
+      "status": "draft"
+    },
+    "function-usual-activities/label": {
+      "en": "Usual activities",
+      "text": "Alltägliche Tätigkeiten",
+      "status": "draft"
+    },
+    "function-usual-activities/description": {
+      "en": "How hard it is for you to do what you usually do day to day, at work, at home or in your free time.",
+      "text": "Wie schwer es Ihnen fällt, Ihren gewohnten Alltag zu bewältigen, bei der Arbeit, zu Hause oder in der Freizeit.",
+      "status": "draft"
+    },
+    "function-usual-activities/options[value=0]/label": {
+      "en": "No difficulty",
+      "text": "Keine Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-usual-activities/options[value=0.25]/label": {
+      "en": "Mild difficulty",
+      "text": "Leichte Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-usual-activities/options[value=0.5]/label": {
+      "en": "Moderate difficulty",
+      "text": "Mässige Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-usual-activities/options[value=0.75]/label": {
+      "en": "Severe difficulty",
+      "text": "Grosse Schwierigkeiten",
+      "status": "draft"
+    },
+    "function-usual-activities/options[value=1]/label": {
+      "en": "Not possible",
+      "text": "Nicht möglich",
       "status": "draft"
     },
     "function-work-incapacity/label": {
