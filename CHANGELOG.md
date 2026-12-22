@@ -1,5 +1,42 @@
 # Changelog
 
+## [4.96.0] - 2026-12-22
+
+Contract (minor): additive. Five items on five new streams, no new eventType, no change to an existing key, stream,
+option or code owner; the SMART scope lock gains the five streams under `Observation|laboratory`. site-agents#90: five
+analytes printed on a reproductive-health clinic's laboratory panels. Each LOINC code checked in loinc-db (LOINC 2.83):
+ACTIVE, not replaced, component, property and system read, owned by no item before; each SNOMED CT code checked active
+in snomed-db (International Edition 20260201). Reviewed by a Fable subagent (approve with changes, applied: the omega
+keys and labels say "total", the sdLDL French label, the µg/mL note on vitamin E).
+
+### Added
+- **`body-blood-serum-cholesterol-ldl-small-dense`** ("Small dense LDL cholesterol" / "Cholestérol des LDL petites et
+  denses"), a sibling of `body-blood-serum-cholesterol-ldl` under `body-blood-serum`: mg/dL (`90364-1`) then mmol/L
+  (`96959-2`), the cholesterol factor 0.02586. No SNOMED CT measurement concept exists.
+- **`body-blood-serum-vitamin-e`** ("Vitamin E" / "Vitamine E"), the alpha-tocopherol assay: mg/L (`1823-4`) then
+  μmol/L (`14590-4`), factor 2.322 (alpha-tocopherol, 430.72 g/mol); SNOMED CT `270991001` Serum vitamin E measurement.
+- **`body-blood-histamine`** ("Histamine (whole blood)" / "Histamine (sang total)"), a leaf under `body-blood` like
+  HbA1c: ng/mL on `concentration/ug-l` (`2415-8`) then nmol/L (`46436-2`), factor 8.997 (111.15 g/mol); SNOMED CT
+  `28846007` Histamine measurement (none for whole blood). `46436-2` is class DRUG/TOX: owned by the item, a result
+  coded with it no longer falls to `body-blood-drugs-coded` by the class rule.
+- **`body-blood-rbc-fatty-acids-omega-3-total`**, **`body-blood-rbc-fatty-acids-omega-6-total`** ("Total omega-3 /
+  omega-6 fatty acids (RBC)" / "Acides gras oméga-3 / oméga-6 totaux (globules rouges)") under `body-blood-rbc`: all
+  the fatty acids of each family together, as a share of the red-cell membrane's total fatty acids, `ratio/proportion`
+  0..1 shown in %. No LOINC code states either share in red cells, so they assert none and export the HDS item coding;
+  no SNOMED CT concept. The Omega-3 Index (EPA + DHA) is a separate twin, not modelled yet.
+- **Translations:** es, it, pt-BR and de drafts of the five items' texts.
+
+### Not added
+- **Iodine, 24-hour urine:** no item. A timed urine collection stays `lab-result/coded-v1`, and no eventType holds a
+  mass per 24 hours. Stored on `body-urine-coded` as printed: `2492-7` (µg/24 h, UCUM `ug/(24.h)`) or `25449-0`
+  (μmol/24 h, `umol/(24.h)`); no theme.
+- The omega-6/omega-3 ratio (a printed index, kept coded) and the Omega-3 Index (EPA + DHA; no item yet).
+
+### Documentation
+- BLOOD-CHEMISTRY.md: § Round 3 (the five analytes, the iodine pointer and its codes), the stream tree, four items owning
+  DRUG/TOX codes, the ng/mL row, "Deliberately absent". AGENTS.md and README: counts. Tests:
+  `tests/labAnalytes90.test.js` (`[LAB90-*]`); `[FHIR-SCOPE-11]` counts 198 lab blocks on 187 streams.
+
 ## [4.95.3] - 2026-12-22
 
 Display text only (patch, as 4.95.2): same keys, streams, eventTypes, codes, option values and order, same five-level

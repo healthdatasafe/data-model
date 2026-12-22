@@ -145,6 +145,9 @@ children:
             name: Vitamin B6
           - id: body-blood-serum-vitamin-c
             name: Vitamin C
+          # site-agents#90
+          - id: body-blood-serum-vitamin-e
+            name: Vitamin E
           # Methylation
           - id: body-blood-serum-homocysteine
             name: Homocysteine
@@ -155,6 +158,9 @@ children:
             name: HDL cholesterol
           - id: body-blood-serum-cholesterol-ldl
             name: LDL cholesterol
+          # A sibling of body-blood-serum-cholesterol-ldl, not its child (site-agents#90)
+          - id: body-blood-serum-cholesterol-ldl-small-dense
+            name: Small dense LDL cholesterol
           - id: body-blood-serum-triglycerides
             name: Triglycerides
           # Inflammation
@@ -376,6 +382,11 @@ children:
             name: Magnesium (RBC)
           - id: body-blood-rbc-folate
             name: "Folate (RBC)"
+          # Membrane fatty acids, a share of the total (site-agents#90)
+          - id: body-blood-rbc-fatty-acids-omega-3-total
+            name: "Total omega-3 fatty acids (RBC)"
+          - id: body-blood-rbc-fatty-acids-omega-6-total
+            name: "Total omega-6 fatty acids (RBC)"
       - id: body-blood-hba1c
         name: HbA1c
       # Capillary whole blood, read on a glucose meter (site-agents#84)
@@ -384,6 +395,9 @@ children:
       # Whole blood — erythrocyte sedimentation rate (not a serum assay)
       - id: body-blood-esr
         name: ESR
+      # Whole blood, not serum or plasma (site-agents#90) — placed like HbA1c
+      - id: body-blood-histamine
+        name: "Histamine (whole blood)"
       # Results with no item of their own (lab-result/coded-v1), see BLOOD-CHEMISTRY.md
       - id: body-blood-coded
         name: Other blood results

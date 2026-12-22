@@ -2488,9 +2488,10 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       // Plan 133 fertility adds the two home tests (OPK, pregnancy), one stream each. 4.90.0 (site-agents#80, #82, #84)
       // adds 37 items on 36 streams (the immature granulocytes hold the percentage and the count).
       // 4.91.0 (site-agents#79, #83): thirteen coded items and the total sperm count, one stream each.
-      assert.strictEqual(labBlocks.length, 193);
+      // 4.96.0 (site-agents#90): five items, one stream each.
+      assert.strictEqual(labBlocks.length, 198);
       const lab = [...new Set(labBlocks.map(([, i]) => i.streamId))].sort();
-      assert.strictEqual(lab.length, 182);
+      assert.strictEqual(lab.length, 187);
       const symptomRoots = Object.entries(itemsById).filter(([, i]) => i.fhir?.category === 'symptom').map(([, i]) => i.streamId);
       assert.deepStrictEqual(fhirScopes, {
         AllergyIntolerance: ['allergy'],

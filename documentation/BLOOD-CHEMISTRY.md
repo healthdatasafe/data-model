@@ -16,10 +16,11 @@ body/
     body-blood-serum/          ← serum / plasma analytes (most of the domain), "Serum or plasma"
     body-blood-cbc/            ← whole blood — complete blood count, % and absolute counts
     body-blood-coagulation/    ← citrated plasma — PT, Quick %, aPTT, fibrinogen (3.32.0), INR (3.33.0)
-    body-blood-rbc/            ← erythrocyte specimen (RBC magnesium, RBC folate)
+    body-blood-rbc/            ← erythrocyte specimen (RBC magnesium, RBC folate; membrane omega-3 and omega-6, 4.96.0)
     body-blood-hba1c           ← whole blood, not serum — hence the direct placement
     body-blood-glucose-capillary ← capillary whole blood on a glucose meter (4.90.0) — placed like HbA1c
     body-blood-esr             ← whole blood, erythrocyte sedimentation rate (first hour) — placed like HbA1c
+    body-blood-histamine       ← whole-blood histamine (4.96.0) — placed like HbA1c
     body-blood-coded           ← results with no item of their own (lab-result/coded-v1)
     body-blood-infection-coded ← … that look for an infection (4.91.0, consentOptIn)
     body-blood-immunity-coded  ← … antibodies to a vaccine antigen, read as protection (4.91.0)
@@ -104,6 +105,34 @@ extras and four coagulation items:
   μg/L → nmol/L is 0.1307 (7648.7 g/mol); red-cell folate takes the serum folate factor. Troponin I and CTX are
   printed in μg/L (ng/mL) or ng/L (pg/mL): two options of one mass code, an exact factor of 1000.
 
+**Round 3 (4.96.0, site-agents#90).** Five analytes of a reproductive-health clinic's panels; four are items, one stays
+coded:
+- **Small dense LDL cholesterol** (`body-blood-serum-cholesterol-ldl-small-dense`): mg/dL (`90364-1`) then mmol/L
+  (`96959-2`), the cholesterol factor. A sibling of `body-blood-serum-cholesterol-ldl`, not its child, like the
+  reticulocyte streams (§ Siblings that look like children): a grant on LDL cholesterol does not read it. It is a part of
+  the LDL cholesterol, measured by its own assay, and never derived from it or subtracted from it.
+- **Vitamin E** (`body-blood-serum-vitamin-e`): the alpha-tocopherol assay, mg/L (`1823-4`) then μmol/L (`14590-4`),
+  2.322 (430.72 g/mol). Total tocopherols, gamma tocopherol and red-cell tocopherol stay coded. A result printed in
+  mg/dL takes the mass code and stays coded until a third unit is appended.
+- **Histamine, whole blood** (`body-blood-histamine`): a leaf under `body-blood` like HbA1c (LOINC System `Bld`), ng/mL
+  on `concentration/ug-l` (`2415-8`) then nmol/L (`46436-2`), 8.997 (111.15 g/mol). The molar code is class DRUG/TOX
+  in LOINC: the item owns it, so a result coded with it lands on the item, never on `body-blood-drugs-coded` (§ Which
+  coded stream). Serum or plasma histamine and urine histamine are other specimens and stay coded.
+- **Total omega-3 and total omega-6 fatty acids of the red-cell membrane** (`body-blood-rbc-fatty-acids-omega-3-total`,
+  `-omega-6-total`): all the fatty acids of each family together, as a share of the membrane's total fatty acids, a
+  part of a whole, so `ratio/proportion` 0..1 shown in % (§ Units). LOINC 2.83 has no code for either share in red
+  cells (`99620-7` / `99621-5` are molar concentrations in RBC lysate; `90911-9` and `90915-0` are sums of named fatty
+  acids in whole blood), so the items assert none and export the HDS item coding (FHIR-MAPPING.md § code).
+  **The Omega-3 Index** (EPA + DHA only, a smaller share of the same total) is a separate twin, not modelled yet: it
+  never goes to the total item, and the `-total` keys leave room for it. The omega-6/omega-3 ratio is a printed index,
+  kept coded when printed (`90910-1` whole blood, `48382-6` serum or plasma).
+- **Iodine, 24-hour urine: no item.** A timed collection stays coded (§ Urine chemistry, above), and no eventType
+  holds a mass per 24 hours: an item would need a new unit eventType, which a single analyte does not justify (AGENTS.md
+  § When adding a new eventType). It is stored on `body-urine-coded` as printed, with no theme: µg/24 h is `2492-7`
+  "Iodine [Mass/time] in 24 hour Urine", UCUM `ug/(24.h)` (mg/24 h `mg/(24.h)`, same code); μmol/24 h is `25449-0`,
+  `umol/(24.h)`. A concentration printed for the 24-hour sample is `26842-5` (µg/L, `ug/L`) or `25936-6` (μmol/L), and
+  a spot urine iodine `2495-0` (mass) or `34320-2` (moles): each its own result, all coded, none owned by an item.
+
 ### ⚠️ `body-blood-pressure` is not part of this domain
 
 It is a **vital sign**, a direct child of `body`, and it holds the `body-blood-*` prefix — so it *looks*
@@ -170,7 +199,7 @@ no value. Every analyte stores the number as the lab prints it.
 | **Cell counts** | `concentration/megacount-ml` (10⁶/mL) carries WBC and platelets — × 10⁹/L is × 10⁶/mL, so 3.4–10.8 and 150–400 store as printed. RBC is × 10¹²/L ≡ × 10⁹/mL, which would be 4300–4800 on that unit, so **`concentration/gigacount-ml`** exists for it: 4.3–4.8. The mixed-unit panel *mirrors the report*, which genuinely prints RBC in × 10¹²/L and WBC in × 10⁹/L. The display symbols follow the report too: `megacount-ml` shows `G/L`, `gigacount-ml` shows `T/L`. |
 | **Absolute counts in /μL** | US reports print some counts as cells per μL (4500/μL for 4.5 × 10⁹/L). That is not the number `megacount-ml` stores, so **`concentration/count-ul`** (symbol `/μL`) exists for it, as option 2 of the eight `-count` items (nine with the immature granulocytes, 4.90.0); 10⁹/L is option 1, as on WBC; the factor is × 1000, exact. `count-ml` (#/mL) would store 4 500 000. **Per mm³ is per μL** (1 mm³ = 1 μL): French reports print counts per mm³ (6 500/mm³, 250 000/mm³), stored as printed on `count-ul`, whose options read "/μL (/mm³)". Since 4.30.0 the WBC, platelet and RBC items offer it too, as option 2 (site-agents#60): WBC and platelets × 1000 from 10⁹/L, RBC × 10⁶ from 10¹²/L (4 500 000/mm³ is 4.5 × 10¹²/L). **Only a full count goes to `count-ul`:** a scaled count is option 1's number, so 6,5 10³/mm³ (or G/L) stores 6.5 on `megacount-ml`, and 4,50 10⁶/mm³ (or M/mm³, T/L) stores 4.5 on `gigacount-ml`. Keying on "/mm³" alone stores 6.5 per μL, 1000 times too low. |
 | **Percentages** | Lab percentages are genuine fractions (HbA1c is the glycated fraction of total hemoglobin; hematocrit the packed-cell fraction), so they store `0..1` on `ratio/proportion` and render via `number.display.multiplier: 100`. The `0..1` bound is enforced, and fractions match Apple HealthKit's `HKUnit.percent()`. FHIR/LOINC export applies the × 100 in the mapper. **The rule: a part of a whole is `ratio/proportion`, 0..1; a ratio to a reference, which can exceed 100 %, is the legacy `ratio/percent`, stored as printed** (plan 114 Q16): Quick % (`body-blood-coagulation-prothrombin-activity`, up to about 130 %), nucleated red cells per 100 white cells and, since 4.90.0, the factor VIII, IX and XI activities. `ratio/percent` has no symbol, so every item on it declares `number.display.suffix` (`[LAB27-PCT-1]`). |
-| **ng/mL** | Not a unit here: **1 ng/mL = 1 μg/L**, so ferritin, folate, 25-OH-D, C-peptide, AMH, thyroglobulin, progesterone, prolactin and total testosterone (its third option) use the legacy `concentration/ug-l` with the identical stored number. Adding `ng-ml` would have split one measurement across two type names. See the no-equivalent-types rule in `AGENTS.md`. Likewise **1 ng/L = 1 pg/mL**: a PTH printed in ng/L stores its number unchanged on `concentration/pg-ml`. |
+| **ng/mL** | Not a unit here: **1 ng/mL = 1 μg/L**, so ferritin, folate, 25-OH-D, C-peptide, AMH, thyroglobulin, progesterone, prolactin, whole-blood histamine (4.96.0) and total testosterone (its third option) use the legacy `concentration/ug-l` with the identical stored number. Adding `ng-ml` would have split one measurement across two type names. See the no-equivalent-types rule in `AGENTS.md`. Likewise **1 ng/L = 1 pg/mL**: a PTH printed in ng/L stores its number unchanged on `concentration/pg-ml`. |
 | **SI units as variations** | An analyte that labs print in two units offers both as `variations.eventType` options, conventional unit first (the unit the item had), SI unit second: `body-blood-serum-glucose-fasting` from the start; since the lab-units release (3.21.0) the lipids, calcium, creatinine, the reproductive, adrenal and thyroid hormones, vitamin D (both forms), B12 and folate (site-agents#20); since 3.30.0 magnesium, total bilirubin, iron, TIBC, zinc, copper, vitamin A, C-peptide, PTH (pmol/L), hemoglobin, albumin, total protein and globulin (g/L), hs-CRP (mg/dL), ceruloplasmin (mg/L) and urea on `body-blood-serum-bun` (below); the items added in 3.32.0
 are two-unit from the start, US conventional first (untimed glucose, direct bilirubin, phosphate, haptoglobin, IgG,
 IgA, IgM, CRP, MCHC, fibrinogen; plan 114 Q15). The writer picks the option matching the **printed** unit; nothing is converted at write time. One type was added for it, `concentration/pmol-l` (no pryv type exists; it is a decade apart from `nmol-l`, so not an equivalent twin). On a `ug-l` item the option label reads **ng/mL**, how those analytes are printed (selenium and vitamin B6 read **μg/L**, as reports print them; the number is the same); such items no longer carry an item-level `number.display.suffix`, which renderers apply whatever the unit and would put "ng/mL" on a pmol/L value (`[UCNV-VAR-3]`). Since 4.74.0 selenium, vitamin B6, vitamin C, aldosterone, ACTH and red-cell magnesium offer their SI unit second, and homocysteine its mass unit (mg/L) second: its SI unit was the one it had. A third unit is appended after the two, never inserted before them: total testosterone offers ng/dL, nmol/L, then ng/mL; C-peptide ng/mL, nmol/L, then pmol/L; ceruloplasmin mg/dL, mg/L, then g/L; haptoglobin mg/dL, g/L, then mg/L (3.33.0, as importers print it). |
@@ -614,8 +643,8 @@ infection tests, and a drug level tells the treatment as surely as the prescript
   - **Several LOINC codings on one analyte**: the theme of a result is the theme of any of its LOINC codings; codings
     of two different themes are refused; a themed coding beside an unthemed one gives the theme.
   - **A code an item owns** is no coded result: it goes to the item, and its interim place (a unit the item lacks,
-    § Moving a result to its item) is the specimen's residual stream, never a theme stream. Three items own DRUG/TOX
-    codes (serum zinc, copper and selenium).
+    § Moving a result to its item) is the specimen's residual stream, never a theme stream. Four items own DRUG/TOX
+    codes (serum zinc, copper and selenium; whole-blood histamine's molar code `46436-2`, 4.96.0).
   - **A writer whose access does not reach the theme stream** keeps the result aside and reports it; it never falls
     back to the residual stream.
   - **Which specimen** for a code that names none or two: a code whose system is `XXX`, `Isolate` or a specimen
@@ -802,7 +831,8 @@ Note the schema's `variations` block supports **`eventType` only**. The `measure
   from the analytes; recompute rather than store. (Transferrin saturation is the grey zone — labs
   universally print it.) When the lab printed one, it is kept in `lab-result/coded-v1` (§ Results with no item of
   their own).
-- **Non-blood markers as items** — stool (elastase, calprotectin), saliva (diurnal cortisol), 24-hr urine iodine.
+- **Non-blood markers as items** — stool (elastase, calprotectin), saliva (diurnal cortisol), 24-hr urine iodine
+  (kept coded on `body-urine-coded`: § Round 3, 4.96.0).
   Since 4.91.0 a stool result is kept coded on `body-stool-coded` (calprotectin and elastase are printed in μg/g,
   for which no eventType exists: UCUM `ug/g`, as printed), and a result on another specimen (saliva, a swab, sweat
   included) on `body-other-coded`. Items for them: demand exists, out of scope here.
