@@ -100,12 +100,25 @@ a second row).
 
 **`other-names` (4.47.0): the same sweep, in order** ([PROFILE.md § Other names](PROFILE.md#other-names-4460)): every
 minter of `*` accesses on a pack of 4.47.0 or later, then `mask-star-accesses` on ch1 and us1 (demo unswept), then
-the first write. Not done yet: record it here when it is.
+the first write. **Minters and mask done** (recorded 2026-12-22, B-2026-12-21-12): (a) the minters (the three named
+for `health-links` below, and sample-datasets' `createAccount` since B-2026-11-27-17) resolve the marker from the
+loaded pack at runtime, and the published pack (4.95.1) lists `other-names`; (b) `mask-star-accesses` masked the 4
+non-personal `*` accesses on ch1, any level, on 2026-11-27 (B-2026-11-27-16, integrity ok before and after);
+`audit-star-accesses` on 2026-12-22: ch1 4 `*` accesses (all `manage`: 3 app, 1 shared), 0 unmasked, us1 none; no
+account on either core has an `other-names` stream; demo unswept. First write: none yet, no longer blocked by the
+sweep.
 
 **`reader-checks` (4.72.0): the same sweep, in order**: every minter of `*` accesses on a pack of 4.72.0 or later, then
 `mask-star-accesses` on ch1 and us1 (demo unswept), then the first production write (hds-webapp's check is demo-only
-until then). Not done yet: record it here when it is. The marker covers the record only: the chart copy sits on
-`documents-clinical` and stays readable by the professional's other grants on that stream (B-2026-12-01-16).
+until then). **Minters and mask done 2026-12-22** (B-2026-12-21-12): (a) the minters (the three named for
+`health-links` below, and sample-datasets' `createAccount` since B-2026-11-27-17) resolve the marker from the loaded
+pack at runtime, and the published pack (4.95.1) lists `reader-checks`; (b) `mask-star-accesses` masked every
+non-personal `*` access on ch1, any level (4, all `manage`: 3 app, 1 shared; none masked before; integrity ok before
+and after, none left unmasked) and found none on us1, checked with `audit-star-accesses` before and after; no account
+on either core has a `reader-checks` stream; demo unswept. First production write: not yet, hds-webapp's check is
+still demo-only; lifting that gate is no longer blocked by the sweep. The marker covers the record
+only: the chart copy sits on `documents-clinical` and stays readable by the professional's other grants on that stream
+(B-2026-12-01-16).
 
 **`health-links` (4.95.0): the same sweep, in order** ([HEALTH-LINKS.md § Before the first write](HEALTH-LINKS.md#before-the-first-write)):
 every minter of `*` accesses on a pack of 4.95.0 or later, then `mask-star-accesses` on ch1 and us1 (or the residual
