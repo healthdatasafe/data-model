@@ -1,5 +1,35 @@
 # Changelog
 
+## [4.95.3] - 2026-12-22
+
+Display text only (patch, as 4.95.2): same keys, streams, eventTypes, codes, option values and order, same five-level
+meaning. The follow-up of 4.95.2: the three self-rated `function-*` severities and the split anxiety and depression
+items still followed the EQ-5D-5L wording. The doctor-dashboard `eq5d5l` preset overrides the question and every
+option of `function-mobility`, `function-self-care` and `function-usual-activities` in en and fr, so the questionnaire
+shows the same text as before; it does not override their descriptions, which it now shows in HDS's wording.
+
+### Changed
+- **`function-mobility`, `function-self-care`, `function-usual-activities` options** (0 / 0.25 / 0.5 / 0.75 / 1): "No
+  difficulty", "Mild difficulty", "Moderate difficulty", "Severe difficulty", "Not possible" (were "No problems /
+  Slight / Moderate / Severe problems / Unable"); fr "Aucune difficulté", "Difficulté légère / modérée / sévère",
+  "Impossible". Same five levels as the ICF generic qualifier; the wording is HDS's own (FUNCTION.md).
+- **Their descriptions:** "How hard it is for you to walk." (was "Problems with walking."); "How hard it is for you to
+  care for yourself, such as bathing or getting dressed." (was "Problems washing or dressing yourself."); "How hard it
+  is for you to do what you usually do day to day, at work, at home or in your free time." (was "Problems doing your
+  usual activities — work, study, housework, family, leisure.", the EQ-5D-5L example list); fr to match. The labels
+  are unchanged.
+- **`wellbeing-mental-distress-anxiety` options:** "No anxiety", "Mild / Moderate / Severe / Very severe anxiety"
+  (were "Not / Slightly / Moderately / Severely / Extremely anxious"); fr "Pas d'anxiété", "Anxiété légère / modérée /
+  sévère / très sévère".
+- **`wellbeing-mental-distress-depression` options:** "No depression", "Mild / Moderate / Severe / Very severe
+  depression" (were "Not / Slightly / Moderately / Severely / Extremely depressed"); fr "Pas de dépression",
+  "Dépression légère / modérée / sévère / très sévère".
+- **Translations:** 28 texts leave `definitions/l10n/do-not-translate.json`, the 21 of the three `function-*`
+  severities (label, description, options) and the 7 of `wellbeing-self-rated-health` (generic since 3.49.1). es, it,
+  pt-BR and de carry them as drafts. The es, it, pt-BR and de drafts of the split anxiety and depression options follow
+  the new English; the pt-BR `wellbeing-mental-distress` description reads "humor baixo", as its options.
+- FUNCTION.md: the ICF qualifier table and design decision 4 carry the new wording.
+
 ## [4.95.2] - 2026-12-22
 
 Display text only (patch, as 3.49.1 for the EQ VAS anchors): same keys, streams, eventTypes, option values and order,

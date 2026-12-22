@@ -223,24 +223,24 @@ wellbeing-mental-distress-anxiety:
   options:
     - value: 0.0
       label:
-        en: Not anxious
-        fr: Pas anxieux
+        en: No anxiety
+        fr: Pas d'anxiété
     - value: 0.25
       label:
-        en: Slightly anxious
-        fr: Légèrement anxieux
+        en: Mild anxiety
+        fr: Anxiété légère
     - value: 0.5
       label:
-        en: Moderately anxious
-        fr: Modérément anxieux
+        en: Moderate anxiety
+        fr: Anxiété modérée
     - value: 0.75
       label:
-        en: Severely anxious
-        fr: Sévèrement anxieux
+        en: Severe anxiety
+        fr: Anxiété sévère
     - value: 1.0
       label:
-        en: Extremely anxious
-        fr: Extrêmement anxieux
+        en: Very severe anxiety
+        fr: Anxiété très sévère
   repeatable: unlimited
   references:
     snomed: ["48694002"]
@@ -261,24 +261,24 @@ wellbeing-mental-distress-depression:
   options:
     - value: 0.0
       label:
-        en: Not depressed
-        fr: Pas déprimé
+        en: No depression
+        fr: Pas de dépression
     - value: 0.25
       label:
-        en: Slightly depressed
-        fr: Légèrement déprimé
+        en: Mild depression
+        fr: Dépression légère
     - value: 0.5
       label:
-        en: Moderately depressed
-        fr: Modérément déprimé
+        en: Moderate depression
+        fr: Dépression modérée
     - value: 0.75
       label:
-        en: Severely depressed
-        fr: Sévèrement déprimé
+        en: Severe depression
+        fr: Dépression sévère
     - value: 1.0
       label:
-        en: Extremely depressed
-        fr: Extrêmement déprimé
+        en: Very severe depression
+        fr: Dépression très sévère
   repeatable: unlimited
   references:
     snomed: ["366979004"]
@@ -329,8 +329,8 @@ wellbeing-mental-distress-stress:
 # with no grade had nowhere correct to write: 0 contradicts the report, any
 # positive value fabricates a grade the subject never gave, and skipping loses
 # the report. bridge-mira wrote 0.25 — which on the graded item is literally the
-# option "Slightly anxious", so an ungraded report was stored indistinguishably
-# from a real one.
+# option "Slightly anxious" (since 4.95.3 "Mild anxiety"), so an ungraded report
+# was stored indistinguishably from a real one.
 #
 # Keyed `<streamId>-presence`, NOT at the base key as the other twin pairs
 # are. That pattern is an artefact of order: in 3.2.0 the presence items already

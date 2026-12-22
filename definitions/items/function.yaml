@@ -1,5 +1,7 @@
 # Functional-status items — ICF-aligned "Activities and Participation" domain.
 # 5-level severity on ratio/proportion with canonical hooks 0.0/0.25/0.5/0.75/1.0.
+# HDS's own wording (4.95.3): until 4.95.2 the descriptions and options of the three severities followed the
+# EQ-5D-5L text; the EuroQol text stays in the form template that asks EQ-5D-5L (itemCustomizations.labels).
 # See documentation/FUNCTION.md for the construct discussion and cross-system mapping.
 # See documentation/DESIGN-NOTES.md → "Scale hook placement" for the governing rule.
 
@@ -9,32 +11,32 @@ function-mobility:
     en: Mobility (walking)
     fr: Mobilité (marche)
   description:
-    en: Problems with walking.
-    fr: Difficultés pour marcher.
+    en: How hard it is for you to walk.
+    fr: À quel point il vous est difficile de marcher.
   streamId: function-mobility
   eventType: ratio/proportion
   type: select
   options:
     - value: 0.0
       label:
-        en: No problems
-        fr: Aucun problème
+        en: No difficulty
+        fr: Aucune difficulté
     - value: 0.25
       label:
-        en: Slight problems
-        fr: Légers problèmes
+        en: Mild difficulty
+        fr: Difficulté légère
     - value: 0.5
       label:
-        en: Moderate problems
-        fr: Problèmes modérés
+        en: Moderate difficulty
+        fr: Difficulté modérée
     - value: 0.75
       label:
-        en: Severe problems
-        fr: Problèmes sévères
+        en: Severe difficulty
+        fr: Difficulté sévère
     - value: 1.0
       label:
-        en: Unable
-        fr: Incapable
+        en: Not possible
+        fr: Impossible
   repeatable: unlimited
   references:
     icf: ["d450"]
@@ -46,32 +48,32 @@ function-self-care:
     en: Self-care (washing, dressing)
     fr: Soins personnels (se laver, s'habiller)
   description:
-    en: Problems washing or dressing yourself.
-    fr: Difficultés pour vous laver ou vous habiller.
+    en: How hard it is for you to care for yourself, such as bathing or getting dressed.
+    fr: À quel point il vous est difficile de prendre soin de vous, par exemple pour vous laver ou vous habiller.
   streamId: function-self-care
   eventType: ratio/proportion
   type: select
   options:
     - value: 0.0
       label:
-        en: No problems
-        fr: Aucun problème
+        en: No difficulty
+        fr: Aucune difficulté
     - value: 0.25
       label:
-        en: Slight problems
-        fr: Légers problèmes
+        en: Mild difficulty
+        fr: Difficulté légère
     - value: 0.5
       label:
-        en: Moderate problems
-        fr: Problèmes modérés
+        en: Moderate difficulty
+        fr: Difficulté modérée
     - value: 0.75
       label:
-        en: Severe problems
-        fr: Problèmes sévères
+        en: Severe difficulty
+        fr: Difficulté sévère
     - value: 1.0
       label:
-        en: Unable
-        fr: Incapable
+        en: Not possible
+        fr: Impossible
   repeatable: unlimited
   references:
     icf: ["d510", "d540"]
@@ -83,32 +85,32 @@ function-usual-activities:
     en: Usual activities
     fr: Activités courantes
   description:
-    en: Problems doing your usual activities — work, study, housework, family, leisure.
-    fr: Difficultés pour vos activités habituelles — travail, études, tâches ménagères, famille, loisirs.
+    en: How hard it is for you to do what you usually do day to day, at work, at home or in your free time.
+    fr: À quel point il vous est difficile de faire ce que vous faites d'habitude au quotidien, au travail, à la maison ou pendant vos loisirs.
   streamId: function-usual-activities
   eventType: ratio/proportion
   type: select
   options:
     - value: 0.0
       label:
-        en: No problems
-        fr: Aucun problème
+        en: No difficulty
+        fr: Aucune difficulté
     - value: 0.25
       label:
-        en: Slight problems
-        fr: Légers problèmes
+        en: Mild difficulty
+        fr: Difficulté légère
     - value: 0.5
       label:
-        en: Moderate problems
-        fr: Problèmes modérés
+        en: Moderate difficulty
+        fr: Difficulté modérée
     - value: 0.75
       label:
-        en: Severe problems
-        fr: Problèmes sévères
+        en: Severe difficulty
+        fr: Difficulté sévère
     - value: 1.0
       label:
-        en: Unable
-        fr: Incapable
+        en: Not possible
+        fr: Impossible
   repeatable: unlimited
   references:
     icf: ["d630", "d640", "d845", "d859", "d920"]

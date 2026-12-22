@@ -101,11 +101,13 @@ The ICF `Generic Qualifier` scale is a 5-level severity applicable to every ICF 
 
 | ICF qualifier | HDS ratio value | HDS label |
 |---|---|---|
-| 0 NO problem | 0.0 | No problems |
-| 1 MILD problem | 0.25 | Slight problems |
-| 2 MODERATE problem | 0.5 | Moderate problems |
-| 3 SEVERE problem | 0.75 | Severe problems |
-| 4 COMPLETE problem | 1.0 | Unable |
+| 0 NO problem | 0.0 | No difficulty |
+| 1 MILD problem | 0.25 | Mild difficulty |
+| 2 MODERATE problem | 0.5 | Moderate difficulty |
+| 3 SEVERE problem | 0.75 | Severe difficulty |
+| 4 COMPLETE problem | 1.0 | Not possible |
+
+Same five levels as the ICF generic qualifier; the wording is HDS's own (the ICF says "problem", HDS says "difficulty").
 
 **This is the canonical axis.** WHODAS 2.0, EQ-5D-5L, and PROMIS Physical Function all derive their 5-level Likert scales from this ICF qualifier.
 
@@ -124,7 +126,7 @@ Six domains × 5-level Likert — direct structural match. Each WHODAS domain ma
 
 ### EQ-5D-5L dimensions 1–3
 
-Plan 44 introduces these items to serve EQ-5D-5L D1 (Mobility), D2 (Self-care), D3 (Usual activities). The EuroQol wording ("I have no problems walking" etc.) is carried at the form-template level via `itemCustomizations.labels` in `doctor-dashboard`'s preset — **not** in the item definition, preserving item reusability across other PROs.
+Plan 44 introduces these items to serve EQ-5D-5L D1 (Mobility), D2 (Self-care), D3 (Usual activities). The EuroQol wording ("I have no problems walking" etc.) is carried at the form-template level via `itemCustomizations.labels` in `doctor-dashboard`'s preset — **not** in the item definition, preserving item reusability across other PROs. The data model is published under CC BY 4.0 and EuroQol licenses its wording "or parts thereof", so the items' own descriptions and options are HDS's wording, not a paraphrase of the EuroQol text (4.95.3).
 
 ### PROMIS Physical Function / Social Roles Short Forms
 
@@ -159,7 +161,7 @@ Finer-grained SNOMED concepts (unable to walk, uses walker, needs assistance for
 1. **New top-level `function/` domain.** Distinct from `symptom-*` (sensation), `wellbeing-*` (psychological / subjective), and `body-*` (physiological). Mirrors the ICF "Activities and Participation" component.
 2. **Three items at launch.** `function-mobility`, `function-self-care`, `function-usual-activities` — matches EQ-5D-5L D1–D3 directly and covers the most widely-used PROMIS / SF-36 / WHODAS / Katz / Barthel subscales. Future extensions (cognition, communication, stair-climbing, fine motor, etc.) add sibling items as real use cases land.
 3. **Shared severity scale.** 5-level `ratio/proportion` hooks `0.0 / 0.25 / 0.5 / 0.75 / 1.0`. Matches the severity family across `symptom-pain-severity`, `wellbeing-mental-distress*`, and the ICF qualifier. One scale, one reader, one converter.
-4. **Generic wording in the item.** "No problems / Slight / Moderate / Severe / Unable" at the item level; instrument-specific phrasings (EuroQol's first-person sentences, WHODAS's frequency framing, etc.) live at the form-template level via the label-override mechanism in `hds-forms-js`.
+4. **Generic wording in the item.** "No difficulty / Mild / Moderate / Severe difficulty / Not possible" at the item level (4.95.3; until 4.95.2 "No problems / Slight / Moderate / Severe problems / Unable", the EQ-5D-5L level wording, and descriptions that followed the EQ-5D-5L text); instrument-specific phrasings (EuroQol's first-person sentences, WHODAS's frequency framing, etc.) live at the form-template level via the label-override mechanism in `hds-forms-js`.
 
 ## Open extensions (future items, not in this plan)
 
