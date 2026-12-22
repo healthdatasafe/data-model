@@ -3647,6 +3647,31 @@
       "text": "μmol/L",
       "status": "draft"
     },
+    "body-blood-serum-vitamin-e/label": {
+      "en": "Vitamin E",
+      "text": "Vitamina E",
+      "status": "draft"
+    },
+    "body-blood-serum-vitamin-e/description": {
+      "en": "Vitamin E in your blood.",
+      "text": "La vitamina E nel suo sangue.",
+      "status": "draft"
+    },
+    "body-blood-serum-vitamin-e/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Unità",
+      "status": "draft"
+    },
+    "body-blood-serum-vitamin-e/variations/eventType/options[value=\"concentration/mg-l\"]/label": {
+      "en": "mg/L",
+      "text": "mg/L",
+      "status": "draft"
+    },
+    "body-blood-serum-vitamin-e/variations/eventType/options[value=\"concentration/umol-l\"]/label": {
+      "en": "μmol/L",
+      "text": "μmol/L",
+      "status": "draft"
+    },
     "body-blood-serum-homocysteine/label": {
       "en": "Homocysteine",
       "text": "Omocisteina",
@@ -3747,6 +3772,31 @@
       "text": "mmol/L",
       "status": "draft"
     },
+    "body-blood-serum-cholesterol-ldl-small-dense/label": {
+      "en": "Small dense LDL cholesterol",
+      "text": "Colesterolo delle LDL piccole e dense",
+      "status": "draft"
+    },
+    "body-blood-serum-cholesterol-ldl-small-dense/description": {
+      "en": "The cholesterol carried by the smallest, densest LDL particles.",
+      "text": "Il colesterolo trasportato dalle particelle di LDL più piccole e dense.",
+      "status": "draft"
+    },
+    "body-blood-serum-cholesterol-ldl-small-dense/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Unità",
+      "status": "draft"
+    },
+    "body-blood-serum-cholesterol-ldl-small-dense/variations/eventType/options[value=\"concentration/mg-dl\"]/label": {
+      "en": "mg/dL",
+      "text": "mg/dL",
+      "status": "draft"
+    },
+    "body-blood-serum-cholesterol-ldl-small-dense/variations/eventType/options[value=\"concentration/mmol-l\"]/label": {
+      "en": "mmol/L",
+      "text": "mmol/L",
+      "status": "draft"
+    },
     "body-blood-serum-triglycerides/label": {
       "en": "Triglycerides",
       "text": "Trigliceridi",
@@ -3830,6 +3880,31 @@
     "body-blood-esr/description": {
       "en": "How fast your red blood cells settle — a general sign of inflammation.",
       "text": "Quanto velocemente i suoi globuli rossi sedimentano — un segno generale di infiammazione.",
+      "status": "draft"
+    },
+    "body-blood-histamine/label": {
+      "en": "Histamine (whole blood)",
+      "text": "Istamina (sangue intero)",
+      "status": "draft"
+    },
+    "body-blood-histamine/description": {
+      "en": "Histamine, a substance released in allergic reactions, measured in your blood.",
+      "text": "L'istamina, una sostanza rilasciata nelle reazioni allergiche, misurata nel suo sangue.",
+      "status": "draft"
+    },
+    "body-blood-histamine/variations/eventType/label": {
+      "en": "Unit",
+      "text": "Unità",
+      "status": "draft"
+    },
+    "body-blood-histamine/variations/eventType/options[value=\"concentration/ug-l\"]/label": {
+      "en": "ng/mL",
+      "text": "ng/mL",
+      "status": "draft"
+    },
+    "body-blood-histamine/variations/eventType/options[value=\"concentration/nmol-l\"]/label": {
+      "en": "nmol/L",
+      "text": "nmol/L",
       "status": "draft"
     },
     "body-blood-serum-free-t4/label": {
@@ -9080,6 +9155,36 @@
     "body-blood-rbc-folate/variations/eventType/options[value=\"concentration/nmol-l\"]/label": {
       "en": "nmol/L",
       "text": "nmol/L",
+      "status": "draft"
+    },
+    "body-blood-rbc-fatty-acids-omega-3-total/label": {
+      "en": "Total omega-3 fatty acids (RBC)",
+      "text": "Acidi grassi omega-3 totali (globuli rossi)",
+      "status": "draft"
+    },
+    "body-blood-rbc-fatty-acids-omega-3-total/description": {
+      "en": "All the omega-3 fats together, as a share of the fats in the membranes of your red blood cells.",
+      "text": "Tutti i grassi omega-3 insieme, come quota dei grassi nella membrana dei suoi globuli rossi.",
+      "status": "draft"
+    },
+    "body-blood-rbc-fatty-acids-omega-3-total/number/display/suffix": {
+      "en": "%",
+      "text": "%",
+      "status": "draft"
+    },
+    "body-blood-rbc-fatty-acids-omega-6-total/label": {
+      "en": "Total omega-6 fatty acids (RBC)",
+      "text": "Acidi grassi omega-6 totali (globuli rossi)",
+      "status": "draft"
+    },
+    "body-blood-rbc-fatty-acids-omega-6-total/description": {
+      "en": "All the omega-6 fats together, as a share of the fats in the membranes of your red blood cells.",
+      "text": "Tutti i grassi omega-6 insieme, come quota dei grassi nella membrana dei suoi globuli rossi.",
+      "status": "draft"
+    },
+    "body-blood-rbc-fatty-acids-omega-6-total/number/display/suffix": {
+      "en": "%",
+      "text": "%",
       "status": "draft"
     },
     "body-blood-glucose-capillary/label": {

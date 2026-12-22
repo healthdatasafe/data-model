@@ -407,6 +407,13 @@
         "body-blood-hba1c"
       ]
     },
+    "body-blood-histamine": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood",
+      "items": [
+        "body-blood-histamine"
+      ]
+    },
     "body-blood-immunity-coded": {
       "pair": "Observation|laboratory",
       "parent": "body-blood",
@@ -426,6 +433,20 @@
       "parent": "body",
       "items": [
         "body-blood-pressure"
+      ]
+    },
+    "body-blood-rbc-fatty-acids-omega-3-total": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-rbc",
+      "items": [
+        "body-blood-rbc-fatty-acids-omega-3-total"
+      ]
+    },
+    "body-blood-rbc-fatty-acids-omega-6-total": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-rbc",
+      "items": [
+        "body-blood-rbc-fatty-acids-omega-6-total"
       ]
     },
     "body-blood-rbc-folate": {
@@ -615,6 +636,13 @@
       "parent": "body-blood-serum",
       "items": [
         "body-blood-serum-cholesterol-ldl"
+      ]
+    },
+    "body-blood-serum-cholesterol-ldl-small-dense": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-cholesterol-ldl-small-dense"
       ]
     },
     "body-blood-serum-cholesterol-total": {
@@ -1133,6 +1161,13 @@
       "parent": "body-blood-serum",
       "items": [
         "body-blood-serum-vitamin-d-25oh"
+      ]
+    },
+    "body-blood-serum-vitamin-e": {
+      "pair": "Observation|laboratory",
+      "parent": "body-blood-serum",
+      "items": [
+        "body-blood-serum-vitamin-e"
       ]
     },
     "body-blood-serum-zinc": {
