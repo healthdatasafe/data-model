@@ -1,5 +1,20 @@
 # Changelog
 
+## [4.98.3] - 2026-12-23
+
+Contract (patch): display data only, no key, schema, item or option change. Pryv mirror
+(`eventTypes-legacy.json`) refreshed to pryv/data-types **1.6.2** (B-2026-12-23-1, typo part).
+
+### Changed
+- **`concentration/ug-l`**: description "Micrograms per liter" (was "Microrams per liter") and English name
+  "Micrograms/liter" (was "Micorgrams/liter"); symbol `µg/L` and schema unchanged. Nothing else differs (types, extras,
+  classes and sets deep-compared).
+- **Provenance:** `https://pryv.github.io/event-types/flat.json` (`https://api.pryv.com/event-types/flat.json`
+  redirects to it), fetched 2026-12-23 ~17:30Z: sha256 `4fdfdd43808880e47c241fc221b0a03b19248e733cb888b109f42e1604f74574`,
+  185528 bytes, etag `"6b2bfb31-2d4b8"`, last-modified Wed, 23 Dec 2026 16:47:45 GMT (pryv.github.io `7cfa6e82`). It
+  matches no branch's `dist/flat.json`: `publish/transfer-free` (`316dbe7`) still holds 1.6.1, and `master`
+  (`026d02d`, the 1.6.2 fix) carries the account-transfer fields the published catalogue leaves out.
+
 ## [4.98.2] - 2026-12-23
 
 Contract (patch): texts only, no key, stream, eventType, option value or schema change. The last English-only item
