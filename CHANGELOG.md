@@ -1,5 +1,31 @@
 # Changelog
 
+## [4.99.0] - 2026-12-23
+
+Contract (minor): additive. `number.plausible` envelopes on two more existing items (`body-blood-serum-dhea-s`,
+`body-blood-serum-free-t4`); fourteen items carry it. New published advisory data, as in 4.97.0; no change to an
+existing key, stream, schema, eventType, option, factor or code. site-agents#94, the two maxima deferred in 4.97.0, now
+quoted from the full texts by PRH. Reviewed by a Fable subagent (approve with changes, applied: K181233 document named,
+LoD wording, PRH-quoted maximum marked, Varma cross-check dropped, release wording).
+
+### Added
+- **DHEA-S envelope** (`body-blood-serum-dhea-s`): authored on μg/dL, 0.22 (CDC Method 1036, Table 12 LOD) – 4060
+  (Babaya N et al., J Endocr Soc 2021;5(11):bvab143, PMC8423427, Table 1, plasma or serum, oncocytic adrenocortical
+  carcinoma; checked against the PMC full text). μmol/L derived 0.00597 – 110.2. The 1007 µg/dL first offered
+  (Endocrine Abstracts 2022;85:P51) is not used.
+- **Free T4 envelope** (`body-blood-serum-free-t4`): authored on ng/dL, 0.04 (FDA 510(k) K181233, Elecsys FT4 III,
+  510(k) Summary, Table 1: LoD 0.04 ng/dL, 0.5 pmol/L as printed; the decision summary's 0.05 ng/dL, highest of 3
+  lots, is not taken) – 14.42 (Jung Y et al., Korean J Med 2015;88(3):313-317, PDF p. 2, massive levothyroxine
+  intoxication; immunoassay, dilution not stated). The maximum is the one bound not checked by us: quoted from the full
+  text by PRH on site-agents#94 (full text not readable by us; cross-checked against Ito 2020). pmol/L derived
+  0.5148 – 185.6. Cross-check: Ito Y et al., Thyroid Res 2020;13:4, PMC7193347, 160.0 pmol/L by ultrafiltration
+  LC-MS/MS, inside.
+
+### Documentation
+- BLOOD-CHEMISTRY.md § Plausible range: both rows in the table, their anchor and source notes (the free T4 minimum's
+  rounding against K181233's 0.5 pmol/L, the ng/dL-as-pmol/L error the envelope cannot catch), removed from "Not
+  covered". Tests: `[PLAUS-ITEMS-*]` cover both, `[PLAUS-ITEMS-7]` the Ito cross-check.
+
 ## [4.98.3] - 2026-12-23
 
 Contract (patch): display data only, no key, schema, item or option change. Pryv mirror

@@ -341,9 +341,11 @@ The derived bounds are the factor's arithmetic, not a second source: a lab that 
 other unit, rounded to fewer figures, can land one rounding step outside (El-Koofy's 1844 mg/dL is printed 47.7 mmol/L;
 the derived mmol/L maximum is 47.69). That is the advisory flag doing its job on a once-in-the-literature value.
 
-### The analytes (ten in 4.97.0, 17-OH progesterone in 4.98.0)
+### The analytes (ten in 4.97.0, 17-OH progesterone in 4.98.0, DHEA-S and free T4 in 4.99.0)
 
-Eleven analytes on twelve items. Each bound was checked against its source: the value and unit in the document.
+Thirteen analytes on fourteen items. Each bound was checked against its source: the value and unit in the document,
+except the free T4 maximum, quoted from the full text by PRH on site-agents#94 (full text not readable by us;
+cross-checked against Ito 2020).
 
 | Item | Anchor | Min | Source of the min | Max | Source of the max | Derived |
 |---|---|---|---|---|---|---|
@@ -358,6 +360,8 @@ Eleven analytes on twelve items. Each bound was checked against its source: the 
 | `body-blood-serum-androstenedione` | ng/dL | 0.82 | CDC Method 1036, Table 12: LOD 0.82 ng/dL | 3110 | Ferreira F et al., J Med Case Rep 2013, doi:10.1186/1752-1947-7-39 (31.1 ng/mL after cosyntropin) | nmol/L 0.02862 – 108.6 |
 | `body-blood-serum-total-t3` | ng/dL | 10 | NHANES 2011-2012, Total T3, Beckman Access 2: analytical range from 10 ng/dL | 14982.6 | He ZH et al., Drugs Context 2020, doi:10.7573/dic.2019-8-4 (liothyronine overdose, Table 1, case 1) | nmol/L 0.1536 – 230.2 |
 | `body-blood-serum-17-oh-progesterone` (4.98.0) | nmol/L | 0.012 | CDC Method 1036, Table 12: LOD 0.012 nmol/L (0.41 ng/dL) | 4406 | O'Sullivan J et al., Arch Dis Child 2007, doi:10.1136/adc.2006.112029, PMID 17449515 (Table 1, patient 22: boy aged 13 days, salt-wasting CAH, at presentation) | ng/dL 0.3965 – 145700 |
+| `body-blood-serum-dhea-s` (4.99.0) | μg/dL | 0.22 | CDC Method 1036, Table 12: LOD 0.22 µg/dL | 4060 | Babaya N et al., J Endocr Soc 2021, doi:10.1210/jendso/bvab143, PMID 34514280, PMC8423427 (Table 1, plasma or serum: oncocytic adrenocortical carcinoma) | μmol/L 0.00597 – 110.2 |
+| `body-blood-serum-free-t4` (4.99.0) | ng/dL | 0.04 | FDA 510(k) K181233 (Roche Elecsys FT4 III), 510(k) Summary, Table 1 (candidate device): LoD 0.04 ng/dL (0.5 pmol/L) | 14.42 | Jung Y et al., Korean J Med 2015, doi:10.3904/kjm.2015.88.3.313 (PDF p. 2, hospital day 4, massive levothyroxine intoxication; value as quoted by PRH, site-agents#94) | pmol/L 0.5148 – 185.6 |
 
 The full citation strings, with URLs, are in the definitions (`definitions/items/body.yaml`). Two choices of anchor:
 **cortisol** is authored on nmol/L, where both bounds are documented (the lowest assay limit the 510(k) states, from
@@ -373,15 +377,24 @@ or the assay. The value may be from a neonatal blood spot or a plasma immunoassa
 in neonates, rather than serum. The bound is still the highest 17-OHP value found in a cited source, and the
 envelope is advisory.
 
+**DHEA-S** is authored on μg/dL, where both bounds are printed. Its maximum, 4060 µg/dL, replaces the 1007 µg/dL
+first offered (Endocrine Abstracts 2022;85:P51, never read at value level); the table heads "plasma or serum" without
+saying which, and states no assay. **Free T4** is authored on ng/dL, where the case report prints the maximum. The
+K181233 510(k) Summary, Table 1 (candidate device), states for Elecsys FT4 III LoB 0.02 ng/dL (0.3 pmol/L), LoD 0.04
+ng/dL (0.5 pmol/L) and LoQ 0.101 ng/dL (1.3 pmol/L); the minimum is the lowest detection limit stated (the LoD; the
+LoB is a blank statistic, not a detectable concentration), not the LoQ, as for cortisol. The FDA decision summary for
+the same number prints LoD 0.05 ng/dL (highest of 3 lots); the lower stated LoD, the Summary's 0.04 ng/dL, is taken.
+The maximum, quoted by PRH (we could not read the full text), is an immunoassay value above the usual measuring range,
+dilution not stated; an ultrafiltration LC-MS/MS value in another massive overdose, 160.0 pmol/L (≈ 12.43 ng/dL, Ito Y
+et al., Thyroid Res 2020;13:4, PMC7193347), sits inside the envelope. The two minima were set when the maxima were
+deferred (4.97.0); PRH confirmed both on site-agents#94 with the maxima quoted from the full texts. Rounding note: the
+Summary prints the LoD as 0.04 ng/dL (0.5 pmol/L), each rounded; the derived pmol/L minimum is 0.5148, so a value
+stored as exactly 0.5 pmol/L is flagged. Such a value is below the assay's measuring range (from 1.3 pmol/L). A free
+T4 in ng/dL mislabelled as pmol/L (0.8–1.8) sits inside the pmol/L envelope, so that direction of unit error is not
+caught.
+
 ### Not covered (yet)
 
-- **DHEA-S and free T4: deferred.** Their maxima (DHEA-S 1007 µg/dL, de Silva UAMD et al., Endocrine Abstracts
-  2022;85:P51, doi:10.1530/endoabs.85.P51; free T4 14.42 ng/dL, Jung Y et al., Korean J Med 2015;88(3):313-317,
-  doi:10.3904/kjm.2015.88.3.313) could not be confirmed in their documents (only the reference was). They ship in a
-  patch once the value is confirmed from the source or by PRH on site-agents#94. Their minima are ready: DHEA-S LOD
-  0.22 µg/dL (CDC Method 1036, Table 12); free T4: K181233 states for Elecsys FT4 III LoB 0.02 ng/dL (0.3 pmol/L),
-  LoD 0.04 ng/dL (0.5 pmol/L), LoQ 0.101 ng/dL (1.3 pmol/L), so the minimum is 0.04 ng/dL (the lowest limit stated,
-  as for cortisol), not the LoQ.
 - **Reverse T3: out.** The only maximum offered was the highest value of an 89-patient series, not an envelope.
 - Every other item: no envelope until one is authored with sources. An item with none publishes no `plausible`, and a
   reader treats every value as unchecked, not as plausible.
