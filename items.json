@@ -16483,6 +16483,21 @@
         }
       ]
     },
+    "number": {
+      "plausible": {
+        "concentration/ng-dl": {
+          "min": 0.04,
+          "max": 14.42,
+          "minSource": "FDA 510(k) K181233, Roche Elecsys FT4 III, 510(k) Summary, Table 1 (candidate device): limit of detection 0.04 ng/dL (0.5 pmol/L); LoB 0.02 ng/dL (0.3 pmol/L), LoQ 0.101 ng/dL (1.3 pmol/L). The FDA decision summary for the same number prints LoD 0.05 ng/dL (highest of 3 lots)",
+          "maxSource": "Jung Y et al. Korean J Med. 2015;88(3):313-317. doi:10.3904/kjm.2015.88.3.313 (PDF p. 2: free T4 14.42 ng/dL on hospital day 4, massive levothyroxine intoxication after total thyroidectomy; immunoassay, dilution not stated; value as quoted by PRH, site-agents#94)"
+        },
+        "concentration/pmol-l": {
+          "min": 0.5148,
+          "max": 185.6,
+          "derivedFrom": "concentration/ng-dl"
+        }
+      }
+    },
     "references": {
       "snomed": [
         "313837000"
@@ -17632,6 +17647,21 @@
           "source": "Molar mass of dehydroepiandrosterone sulfate, C19H28O5S, 368.49 g/mol (PubChem CID 12594; IUPAC standard atomic weights)"
         }
       ]
+    },
+    "number": {
+      "plausible": {
+        "concentration/mcg-dl": {
+          "min": 0.22,
+          "max": 4060,
+          "minSource": "CDC Panel of Steroid Hormones in Serum by ID LC-MS/MS, Method 1036 (NHANES 2017-2018), Table 12: LOD 0.22 µg/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/SSTST-J-MET-HormonePanel-508.pdf",
+          "maxSource": "Babaya N et al. J Endocr Soc. 2021;5(11):bvab143. doi:10.1210/jendso/bvab143, PMID 34514280, PMC8423427 (Table 1, endocrinological data, plasma or serum: DHEA-S 4060 µg/dL, reference 18-391; oncocytic adrenocortical carcinoma)"
+        },
+        "concentration/umol-l": {
+          "min": 0.00597,
+          "max": 110.2,
+          "derivedFrom": "concentration/mcg-dl"
+        }
+      }
     },
     "references": {
       "snomed": [
