@@ -1,6 +1,6 @@
 {
-  "version": "4.98.1",
-  "publicationDate": "2026-12-23T15:37:23.081Z",
+  "version": "4.98.2",
+  "publicationDate": "2026-12-23T15:49:30.731Z",
   "streams": [
     {
       "id": "activity",
@@ -6454,10 +6454,20 @@
       "version": "v1",
       "deprecated": true,
       "label": {
-        "en": "Cervical Fluid Stretch"
+        "en": "Cervical fluid stretch",
+        "fr": "Filance de la glaire cervicale",
+        "de": "Spinnbarkeit des Zervixschleims",
+        "es": "Extensibilidad del moco cervical",
+        "it": "Elasticità del muco cervicale",
+        "pt-BR": "Elasticidade do muco cervical"
       },
       "description": {
-        "en": "Deprecated. Record cervical-fluid observations with Cervical fluid observation instead."
+        "en": "Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.",
+        "fr": "Obsolète. Utilisez plutôt l'observation de la glaire cervicale.",
+        "de": "Veraltet. Erfassen Sie Beobachtungen des Zervixschleims stattdessen mit «Beobachtung des Zervixschleims».",
+        "es": "Obsoleto. Registre las observaciones del moco cervical con la observación del moco cervical.",
+        "it": "Obsoleto. Registri invece le osservazioni del muco cervicale con l'osservazione del muco cervicale.",
+        "pt-BR": "Obsoleto. Use a observação do muco cervical para registrar as observações."
       },
       "streamId": "body-vulva-mucus-stretch",
       "eventType": "ratio/generic",
@@ -6466,19 +6476,34 @@
         {
           "value": 0,
           "label": {
-            "en": "No stretch"
+            "en": "No stretch",
+            "fr": "Aucune filance",
+            "de": "Keine Spinnbarkeit",
+            "es": "Sin elasticidad",
+            "it": "Nessuna elasticità",
+            "pt-BR": "Sem elasticidade"
           }
         },
         {
           "value": 1,
           "label": {
-            "en": "Short"
+            "en": "Short",
+            "fr": "Courte",
+            "de": "Kurz",
+            "es": "Corta",
+            "it": "Corta",
+            "pt-BR": "Curta"
           }
         },
         {
           "value": 2,
           "label": {
-            "en": "Long"
+            "en": "Long",
+            "fr": "Longue",
+            "de": "Lang",
+            "es": "Larga",
+            "it": "Lunga",
+            "pt-BR": "Longa"
           }
         }
       ],
@@ -6489,10 +6514,20 @@
       "version": "v1",
       "deprecated": true,
       "label": {
-        "en": "Vulva Wetness feeling"
+        "en": "Vulva wetness feeling",
+        "fr": "Sensation d'humidité vulvaire",
+        "de": "Feuchtigkeitsempfinden an der Vulva",
+        "es": "Sensación de humedad vulvar",
+        "it": "Sensazione di umidità vulvare",
+        "pt-BR": "Sensação de umidade vulvar"
       },
       "description": {
-        "en": "Deprecated. Record cervical-fluid observations with Cervical fluid observation instead."
+        "en": "Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.",
+        "fr": "Obsolète. Utilisez plutôt l'observation de la glaire cervicale.",
+        "de": "Veraltet. Erfassen Sie Beobachtungen des Zervixschleims stattdessen mit «Beobachtung des Zervixschleims».",
+        "es": "Obsoleto. Registre las observaciones del moco cervical con la observación del moco cervical.",
+        "it": "Obsoleto. Registri invece le osservazioni del muco cervicale con l'osservazione del muco cervicale.",
+        "pt-BR": "Obsoleto. Use a observação do muco cervical para registrar as observações."
       },
       "streamId": "body-vulva-wetness-feeling",
       "eventType": "ratio/generic",
@@ -6501,19 +6536,34 @@
         {
           "value": 0,
           "label": {
-            "en": "Dry"
+            "en": "Dry",
+            "fr": "Sèche",
+            "de": "Trocken",
+            "es": "Seco",
+            "it": "Asciutto",
+            "pt-BR": "Seco"
           }
         },
         {
           "value": 1,
           "label": {
-            "en": "Wet"
+            "en": "Wet",
+            "fr": "Humide",
+            "de": "Nass",
+            "es": "Mojado",
+            "it": "Bagnato",
+            "pt-BR": "Molhado"
           }
         },
         {
           "value": 2,
           "label": {
-            "en": "Very wet"
+            "en": "Very wet",
+            "fr": "Très humide",
+            "de": "Sehr nass",
+            "es": "Muy mojado",
+            "it": "Molto bagnato",
+            "pt-BR": "Muito molhado"
           }
         }
       ],
@@ -6546,19 +6596,34 @@
         {
           "value": 0,
           "label": {
-            "en": "Dry"
+            "en": "Dry",
+            "fr": "Sèche",
+            "de": "Trocken",
+            "es": "Seco",
+            "it": "Asciutto",
+            "pt-BR": "Seco"
           }
         },
         {
           "value": 1,
           "label": {
-            "en": "Wet"
+            "en": "Wet",
+            "fr": "Humide",
+            "de": "Nass",
+            "es": "Mojado",
+            "it": "Bagnato",
+            "pt-BR": "Molhado"
           }
         },
         {
           "value": 2,
           "label": {
-            "en": "Very wet"
+            "en": "Very wet",
+            "fr": "Très humide",
+            "de": "Sehr nass",
+            "es": "Muy mojado",
+            "it": "Molto bagnato",
+            "pt-BR": "Muito molhado"
           }
         }
       ],
@@ -23766,10 +23831,20 @@
       "version": "temporary",
       "deprecated": true,
       "label": {
-        "en": "Nb of charted cycles"
+        "en": "Number of charted cycles",
+        "fr": "Nombre de cycles observés",
+        "de": "Anzahl beobachteter Zyklen",
+        "es": "Número de ciclos registrados",
+        "it": "Numero di cicli registrati",
+        "pt-BR": "Número de ciclos registrados"
       },
       "description": {
-        "en": "Number of total charted cycles at this date"
+        "en": "Deprecated. Total number of cycles charted up to this date; the charted cycles themselves now carry this.",
+        "fr": "Obsolète. Nombre total de cycles observés jusqu'à cette date ; les cycles observés eux-mêmes portent désormais cette information.",
+        "de": "Veraltet. Gesamtzahl der bis zu diesem Datum beobachteten Zyklen; diese Angabe ergibt sich nun aus den beobachteten Zyklen selbst.",
+        "es": "Obsoleto. Número total de ciclos registrados hasta esta fecha; los propios ciclos registrados contienen ahora esta información.",
+        "it": "Obsoleto. Numero totale di cicli registrati fino a questa data; ora questa informazione è data dai cicli registrati stessi.",
+        "pt-BR": "Obsoleto. Número total de ciclos registrados até esta data; os próprios ciclos registrados agora trazem essa informação."
       },
       "streamId": "fertility-cycles-charted-estimation",
       "eventType": "count/generic",
