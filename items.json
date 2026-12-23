@@ -17694,6 +17694,21 @@
         }
       ]
     },
+    "number": {
+      "plausible": {
+        "concentration/ng-dl": {
+          "min": 0.3965,
+          "max": 145700,
+          "derivedFrom": "concentration/nmol-l"
+        },
+        "concentration/nmol-l": {
+          "min": 0.012,
+          "max": 4406,
+          "minSource": "CDC Panel of Steroid Hormones in Serum by ID LC-MS/MS, Method 1036 (NHANES 2017-2018), Table 12: LOD 0.012 nmol/L (0.41 ng/dL). https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/SSTST-J-MET-HormonePanel-508.pdf",
+          "maxSource": "O'Sullivan J et al. Arch Dis Child. 2007;92(8):690-692. doi:10.1136/adc.2006.112029, PMID 17449515 (Table 1, patient 22: 4406 nmol/L at presentation, boy aged 13 days, salt-wasting CAH; specimen and assay not stated)"
+        }
+      }
+    },
     "references": {
       "snomed": [
         "41668001"
@@ -21312,7 +21327,7 @@
     },
     "streamId": "fertility-pregnancies",
     "eventType": "pregnancy/detailed",
-    "devNotes": "One per fetus (can be multiple events sharing the same `time` for multifetal pregnancies).\nThe value of `event.time` is the patient's LMP (last menstrual period) date for this\npregnancy — standard OB/GYN dating convention. Derivations:\n  - estimated conception ≈ time + 14 days\n  - estimated delivery   ≈ time + 280 days (40 weeks)\n  - outcome date          = time + duration\nWhen content value is 'ongoing', `event.duration` must be `null`.\nFor any other value, `event.duration` is the elapsed time from LMP to outcome.\nUse 'very-early-loss' for losses with `duration < 6 weeks` (biochemical / pre-clinical\npregnancies, typically detected only by hCG without ultrasound confirmation —\nclinically distinct from miscarriage per ESHRE 2022 RPL guideline).\nUse 'miscarriage' for clinically-confirmed losses ≥ 6 weeks.\nWhen the outcome is 'livebirth' or 'stillbirth', one\n`fertility-delivery` event exists per baby, timed at the delivery date.",
+    "devNotes": "One per fetus (can be multiple events sharing the same `time` for multifetal pregnancies).\nThe value of `event.time` is the patient's LMP (last menstrual period) date for this\npregnancy — standard OB/GYN dating convention — stated, or derived from the conception date (see Dating\nbelow). Derivations:\n  - estimated conception ≈ time + 14 days (unless a `fertility-conception` event is linked)\n  - estimated delivery   ≈ time + 280 days (40 weeks)\n  - outcome date          = time + duration\nWhen content value is 'ongoing', `event.duration` must be `null`.\nFor any other value, `event.duration` is the elapsed time from LMP to outcome.\nUse 'very-early-loss' for losses with `duration < 6 weeks` (biochemical / pre-clinical\npregnancies, typically detected only by hCG without ultrasound confirmation —\nclinically distinct from miscarriage per ESHRE 2022 RPL guideline).\nUse 'miscarriage' for clinically-confirmed losses ≥ 6 weeks.\nWhen the outcome is 'livebirth' or 'stillbirth', one\n`fertility-delivery` event exists per baby, timed at the delivery date.\nDating (4.98.0, MENSTRUAL-CYCLE.md § Pregnancy dating): `clientData.hdsBasis` says what `time` comes from.\n'lmp' = a stated LMP; 'conception' = derived from the estimated conception date (`fertility-conception`,\nlinked by `clientData.related`); absent = not stated (events written before 4.98.0). When only the conception\ndate is known, `time` is derived from it: at `day` precision, time = conception − 14 days; at month, year or\napprox precision, the conception's time, `hdsTimePrecision` and `hdsTimeText` are copied unchanged. A writer\nsets 'lmp' explicitly whenever the LMP is stated: clientData merges one level deep, so an in-place update cannot\nrely on removing the key. When the LMP becomes known later, update `time` in place and set `hdsBasis: 'lmp'`.",
     "type": "select",
     "repeatable": "any",
     "options": [
@@ -21605,6 +21620,84 @@
       }
     },
     "devNotes": "One event per baby, in the woman's account. Siblings of a multifetal pregnancy share `event.time` (the delivery date) and usually share `mode`, while per-baby attributes vary: birth weight, sex, APGAR, NICU stay, neonatal death. Used together with `fertility-pregnancy`, whose `event.time` is the LMP. A delivery event exists only when the corresponding `fertility-pregnancy.outcome` is 'livebirth' or 'stillbirth'. Field vocabularies align to LOINC 73762-7 (mode), 8339-4 (birth weight), 76689-9 (sex assigned at birth) and 9274-2 (5-minute APGAR)."
+  },
+  "fertility-conception": {
+    "version": "v1",
+    "label": {
+      "en": "Estimated conception date",
+      "fr": "Date de conception estimée",
+      "de": "Geschätztes Empfängnisdatum",
+      "es": "Fecha estimada de concepción",
+      "it": "Data stimata del concepimento",
+      "pt-BR": "Data estimada da concepção"
+    },
+    "description": {
+      "en": "When a pregnancy was conceived, as estimated.",
+      "fr": "Quand une grossesse a été conçue, selon l'estimation.",
+      "de": "Wann eine Schwangerschaft entstanden ist, gemäss Schätzung.",
+      "es": "Cuándo se concibió un embarazo, según la estimación.",
+      "it": "Quando è stata concepita una gravidanza, secondo la stima.",
+      "pt-BR": "Quando uma gravidez foi concebida, segundo a estimativa."
+    },
+    "streamId": "fertility-conceptions",
+    "eventType": "pregnancy/conception-v1",
+    "type": "composite",
+    "repeatable": "any",
+    "composite": {
+      "basis": {
+        "label": {
+          "en": "Dated by",
+          "fr": "Datée par",
+          "de": "Datiert nach",
+          "es": "Fechada por",
+          "it": "Datata in base a",
+          "pt-BR": "Datada por"
+        },
+        "type": "select",
+        "canBeNull": true,
+        "options": [
+          {
+            "value": "ovulation-markers",
+            "label": {
+              "en": "Ovulation markers",
+              "fr": "Marqueurs d'ovulation",
+              "de": "Ovulationsmarker",
+              "es": "Marcadores de ovulación",
+              "it": "Marcatori di ovulazione",
+              "pt-BR": "Marcadores de ovulação"
+            }
+          },
+          {
+            "value": "ultrasound",
+            "label": {
+              "en": "Ultrasound",
+              "fr": "Échographie",
+              "de": "Ultraschall",
+              "es": "Ecografía",
+              "it": "Ecografia",
+              "pt-BR": "Ultrassom"
+            }
+          },
+          {
+            "value": "assisted-reproduction",
+            "label": {
+              "en": "Assisted reproduction",
+              "fr": "Procréation médicalement assistée",
+              "de": "Assistierte Reproduktion",
+              "es": "Reproducción asistida",
+              "it": "Procreazione medicalmente assistita",
+              "pt-BR": "Reprodução assistida"
+            }
+          }
+        ]
+      }
+    },
+    "references": {
+      "loinc": [
+        "33067-0"
+      ]
+    },
+    "devNotes": "`event.time` is the estimated conception date as the source states it: noon UTC with\n`clientData.hdsTimePrecision` day, month, year or approx (documentation/PARTIAL-DATES.md); no duration.\nIt MUST carry `clientData.related.<eventId>: true` for each `fertility-pregnancy` event of the pregnancy (one per\nfetus); a reader ignores an unlinked conception. One conception event per pregnancy, updated in place when a\nbetter estimate arrives: there is no precedence rule between estimates, the latest written stands.\nA conception that is only the LMP + 14 days is not stored: it follows from the pregnancy's own time.\nThe writer never writes `fertility-cycles-start` nor `fertility-cycles-ovulation` from it: a conception date is\nnot an ovulation the person charted. When only the conception date is known, the pregnancy's `time` is derived from\nit (`fertility-pregnancy` devNotes, MENSTRUAL-CYCLE.md § Pregnancy dating).\nA source's LOINC 33067-0 \"Conception date\" lands here, linked to its pregnancy, never on\n`fertility-cycles-ovulation` (which takes 11976-8 \"Ovulation date\"). FHIR import has no route to it yet (no fhir\nblock); an importer that reads the code from a document writes it here."
   },
   "body-urine-hormones-fsh": {
     "version": "v2",
@@ -25474,7 +25567,7 @@
         "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips"
       }
     },
-    "devNotes": "Examples: laparoscopy, HSG, polypectomy. The uncoded twin of procedure-coded: a name no code was found for, never a coded event with codes: []. Same stream, so one consent unit covers both. `findings` (eventType procedure/basic) is not a form field: it is an open-vocabulary array of objects, which no composite field type holds; a form preset that needs it writes it itself (TREATMENT-PROCEDURE.md § Procedure findings). Not rendered to FHIR. `robotAssisted` (4.8.0): a form writes `true` when ticked and `false` only after an untick; untouched, the key is absent. Readers treat absent and `false` alike unless they need the distinction (same as medication `asNeeded`)."
+    "devNotes": "Examples: laparoscopy, HSG, polypectomy. The uncoded twin of procedure-coded: a name no code was found for, never a coded event with codes: []. Same stream, so one consent unit covers both. `findings` (eventType procedure/basic) is not a form field: it is an open-vocabulary array of objects, which no composite field type holds; a form preset that needs it writes it itself (TREATMENT-PROCEDURE.md § Procedure findings). Not rendered to FHIR. `robotAssisted` (4.8.0): a form writes `true` when ticked and `false` only after an untick; untouched, the key is absent. Readers treat absent and `false` alike unless they need the distinction (same as medication `asNeeded`). `contrast` (4.98.0, eventType procedure/basic): the contrast medium as the source states it, `medium` (oil-based, water-soluble) and/or a coded `agent` from the medication datasets; absent = not stated. Not a form field yet (TREATMENT-PROCEDURE.md § Contrast). Not rendered to FHIR."
   },
   "procedure-coded": {
     "version": "v1",
@@ -25509,7 +25602,8 @@
         "us": "http://hl7.org/fhir/us/core/StructureDefinition/us-core-procedure",
         "ips": "http://hl7.org/fhir/uv/ips/StructureDefinition/Procedure-uv-ips"
       }
-    }
+    },
+    "devNotes": "`contrast` (4.98.0, eventType procedure/coded-v1): the contrast medium as the source states it, `medium` (oil-based, water-soluble) and/or a coded `agent` from the medication datasets; absent = not stated. Not a form field yet (TREATMENT-PROCEDURE.md § Contrast). Not rendered to FHIR."
   },
   "profile-addresscountry": {
     "version": "temporary",
