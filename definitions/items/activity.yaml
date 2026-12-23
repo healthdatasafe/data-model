@@ -19,8 +19,13 @@
 ## Yoga
 activity-yoga:
   version: v1
-  label: Yoga
-  description: Presence marker for sources that record occurrence only (no grade); use activity-yoga-intensity when an intensity is known.
+  label:
+    en: Yoga
+    fr: Yoga
+  description:
+    en: "Yoga session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level."
+    fr: "Séance de yoga. Sans niveau d'intensité, pour les sources qui notent seulement que l'activité a eu lieu. Quand le niveau d'intensité est connu, utilisez la version avec niveau d'intensité."
+  devNotes: "Presence twin of `activity-yoga-intensity` (same stream). Written only when the source gives no intensity; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: activity-yoga
   eventType: activity/plain
@@ -83,8 +88,13 @@ activity-yoga-intensity:
 ## Stretching
 activity-stretching:
   version: v1
-  label: Stretching
-  description: Presence marker for sources that record occurrence only (no grade); use activity-stretching-intensity when an intensity is known.
+  label:
+    en: Stretching
+    fr: "Étirements"
+  description:
+    en: "Stretching or flexibility exercises. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level."
+    fr: "Étirements ou exercices d'assouplissement. Sans niveau d'intensité, pour les sources qui notent seulement que l'activité a eu lieu. Quand le niveau d'intensité est connu, utilisez la version avec niveau d'intensité."
+  devNotes: "Presence twin of `activity-stretching-intensity` (same stream). Written only when the source gives no intensity; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: activity-stretching
   eventType: activity/plain
@@ -151,8 +161,13 @@ activity-stretching-intensity:
 ## Pilates
 activity-pilates:
   version: v1
-  label: Pilates
-  description: Presence marker for sources that record occurrence only (no grade); use activity-pilates-intensity when an intensity is known.
+  label:
+    en: Pilates
+    fr: Pilates
+  description:
+    en: "Pilates session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level."
+    fr: "Séance de Pilates. Sans niveau d'intensité, pour les sources qui notent seulement que l'activité a eu lieu. Quand le niveau d'intensité est connu, utilisez la version avec niveau d'intensité."
+  devNotes: "Presence twin of `activity-pilates-intensity` (same stream). Written only when the source gives no intensity; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: activity-pilates
   eventType: activity/plain
@@ -215,8 +230,13 @@ activity-pilates-intensity:
 ## HIIT
 activity-hiit:
   version: v1
-  label: HIIT
-  description: Presence marker for sources that record occurrence only (no grade); use activity-hiit-intensity when an intensity is known.
+  label:
+    en: HIIT
+    fr: HIIT
+  description:
+    en: "High-intensity interval training session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level."
+    fr: "Séance d'entraînement fractionné de haute intensité. Sans niveau d'intensité, pour les sources qui notent seulement que l'activité a eu lieu. Quand le niveau d'intensité est connu, utilisez la version avec niveau d'intensité."
+  devNotes: "Presence twin of `activity-hiit-intensity` (same stream). Written only when the source gives no intensity; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: activity-hiit
   eventType: activity/plain
@@ -279,8 +299,13 @@ activity-hiit-intensity:
 ## Weights
 activity-weights:
   version: v1
-  label: Weights
-  description: Presence marker for sources that record occurrence only (no grade); use activity-weights-intensity when an intensity is known.
+  label:
+    en: Weights
+    fr: Musculation
+  description:
+    en: "Strength or weight training session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level."
+    fr: "Séance de musculation. Sans niveau d'intensité, pour les sources qui notent seulement que l'activité a eu lieu. Quand le niveau d'intensité est connu, utilisez la version avec niveau d'intensité."
+  devNotes: "Presence twin of `activity-weights-intensity` (same stream). Written only when the source gives no intensity; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: activity-weights
   eventType: activity/plain
@@ -349,8 +374,13 @@ activity-weights-intensity:
 ## Swimming
 activity-swimming:
   version: v1
-  label: Swimming
-  description: Presence marker for sources that record occurrence only (no grade); use activity-swimming-intensity when an intensity is known.
+  label:
+    en: Swimming
+    fr: Natation
+  description:
+    en: "Swimming session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level."
+    fr: "Séance de natation. Sans niveau d'intensité, pour les sources qui notent seulement que l'activité a eu lieu. Quand le niveau d'intensité est connu, utilisez la version avec niveau d'intensité."
+  devNotes: "Presence twin of `activity-swimming-intensity` (same stream). Written only when the source gives no intensity; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: activity-swimming
   eventType: activity/plain
@@ -415,8 +445,13 @@ activity-swimming-intensity:
 ## Cycling
 activity-cycling:
   version: v1
-  label: Cycling
-  description: Presence marker for sources that record occurrence only (no grade); use activity-cycling-intensity when an intensity is known.
+  label:
+    en: Cycling
+    fr: Cyclisme
+  description:
+    en: "Cycling or biking session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level."
+    fr: "Séance de vélo. Sans niveau d'intensité, pour les sources qui notent seulement que l'activité a eu lieu. Quand le niveau d'intensité est connu, utilisez la version avec niveau d'intensité."
+  devNotes: "Presence twin of `activity-cycling-intensity` (same stream). Written only when the source gives no intensity; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: activity-cycling
   eventType: activity/plain
@@ -481,8 +516,13 @@ activity-cycling-intensity:
 ## Jogging
 activity-jogging:
   version: v1
-  label: Jogging
-  description: Presence marker for sources that record occurrence only (no grade); use activity-jogging-intensity when an intensity is known.
+  label:
+    en: Jogging
+    fr: Jogging
+  description:
+    en: "Jogging or running session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level."
+    fr: "Séance de jogging ou de course. Sans niveau d'intensité, pour les sources qui notent seulement que l'activité a eu lieu. Quand le niveau d'intensité est connu, utilisez la version avec niveau d'intensité."
+  devNotes: "Presence twin of `activity-jogging-intensity` (same stream). Written only when the source gives no intensity; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: activity-jogging
   eventType: activity/plain
@@ -551,8 +591,13 @@ activity-jogging-intensity:
 ## Hiking
 activity-hiking:
   version: v1
-  label: Hiking
-  description: Presence marker for sources that record occurrence only (no grade); use activity-hiking-intensity when an intensity is known.
+  label:
+    en: Hiking
+    fr: Randonnée
+  description:
+    en: "Hiking or trail walking session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level."
+    fr: "Randonnée ou marche. Sans niveau d'intensité, pour les sources qui notent seulement que l'activité a eu lieu. Quand le niveau d'intensité est connu, utilisez la version avec niveau d'intensité."
+  devNotes: "Presence twin of `activity-hiking-intensity` (same stream). Written only when the source gives no intensity; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: activity-hiking
   eventType: activity/plain
@@ -621,8 +666,13 @@ activity-hiking-intensity:
 # distance on foot is activity-distance-walking-running, and a hike is activity-hiking.
 activity-walking:
   version: v1
-  label: Walking
-  description: Presence marker for sources that record occurrence only (no grade); use activity-walking-intensity when an intensity is known.
+  label:
+    en: Walking
+    fr: Marche
+  description:
+    en: "Walking session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level."
+    fr: "Séance de marche. Sans niveau d'intensité, pour les sources qui notent seulement que l'activité a eu lieu. Quand le niveau d'intensité est connu, utilisez la version avec niveau d'intensité."
+  devNotes: "Presence twin of `activity-walking-intensity` (same stream). Written only when the source gives no intensity; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: activity-walking
   eventType: activity/plain

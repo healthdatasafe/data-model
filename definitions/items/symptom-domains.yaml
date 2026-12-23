@@ -21,8 +21,9 @@ symptom-respiratory-cough:
     en: Cough
     fr: Toux
   description:
-    en: "Coughing. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-cough-severity when a severity is known."
-    fr: "Toux. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-respiratory-cough-severity lorsqu'une sévérité est connue."
+    en: "Coughing. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Toux. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-respiratory-cough-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-respiratory-cough
   eventType: activity/plain
@@ -123,8 +124,9 @@ symptom-respiratory-dyspnea:
     en: Shortness of breath
     fr: Essoufflement
   description:
-    en: "Difficulty breathing or shortness of breath. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-dyspnea-severity when a severity is known."
-    fr: "Difficulté à respirer ou essoufflement. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-respiratory-dyspnea-severity lorsqu'une sévérité est connue."
+    en: "Difficulty breathing or shortness of breath. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Difficulté à respirer ou essoufflement. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-respiratory-dyspnea-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-respiratory-dyspnea
   eventType: activity/plain
@@ -183,8 +185,9 @@ symptom-respiratory-wheezing:
     en: Wheezing
     fr: Respiration sifflante
   description:
-    en: "Whistling sound while breathing. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-wheezing-severity when a severity is known."
-    fr: "Sifflement lors de la respiration. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-respiratory-wheezing-severity lorsqu'une sévérité est connue."
+    en: "Whistling sound while breathing. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Sifflement lors de la respiration. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-respiratory-wheezing-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-respiratory-wheezing
   eventType: activity/plain
@@ -243,8 +246,9 @@ symptom-respiratory-nasal-congestion:
     en: Nasal congestion
     fr: Congestion nasale
   description:
-    en: "Blocked or stuffy nose. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-nasal-congestion-severity when a severity is known."
-    fr: "Nez bouché ou congestionné. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-respiratory-nasal-congestion-severity lorsqu'une sévérité est connue."
+    en: "Blocked or stuffy nose. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Nez bouché ou congestionné. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-respiratory-nasal-congestion-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-respiratory-nasal-congestion
   eventType: activity/plain
@@ -303,8 +307,9 @@ symptom-respiratory-sore-throat:
     en: Sore throat
     fr: Mal de gorge
   description:
-    en: "Throat pain or irritation. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-sore-throat-severity when a severity is known."
-    fr: "Douleur ou irritation de la gorge. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-respiratory-sore-throat-severity lorsqu'une sévérité est connue."
+    en: "Throat pain or irritation. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Douleur ou irritation de la gorge. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-respiratory-sore-throat-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-respiratory-sore-throat
   eventType: activity/plain
@@ -367,8 +372,9 @@ symptom-respiratory-rhinorrhea:
     en: Runny nose
     fr: Écoulement nasal
   description:
-    en: "Runny nose or nasal discharge. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-rhinorrhea-severity when a severity is known."
-    fr: "Nez qui coule ou écoulement nasal. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-respiratory-rhinorrhea-severity lorsqu'une sévérité est connue."
+    en: "Runny nose or nasal discharge. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Nez qui coule ou écoulement nasal. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-respiratory-rhinorrhea-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-respiratory-rhinorrhea
   eventType: activity/plain
@@ -429,8 +435,9 @@ symptom-cardiac-palpitations:
     en: Palpitations
     fr: Palpitations
   description:
-    en: "Rapid, pounding, or fluttering heartbeat. Presence marker for sources that record occurrence only (no grade); use symptom-cardiac-palpitations-severity when a severity is known."
-    fr: "Battements rapides, forts ou irréguliers du cœur. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-cardiac-palpitations-severity lorsqu'une sévérité est connue."
+    en: "Rapid, pounding, or fluttering heartbeat. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Battements rapides, forts ou irréguliers du cœur. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-cardiac-palpitations-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-cardiac-palpitations
   eventType: activity/plain
@@ -489,8 +496,9 @@ symptom-cardiac-skipped-beat:
     en: Skipped heartbeat
     fr: Battements manqués
   description:
-    en: "Sensation of a skipped or missed heartbeat. Presence marker for sources that record occurrence only (no grade); use symptom-cardiac-skipped-beat-severity when a severity is known."
-    fr: "Sensation de battement manqué. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-cardiac-skipped-beat-severity lorsqu'une sévérité est connue."
+    en: "Sensation of a skipped or missed heartbeat. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Sensation de battement manqué. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-cardiac-skipped-beat-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-cardiac-skipped-beat
   eventType: activity/plain
@@ -551,8 +559,9 @@ symptom-thermoregulation-chills:
     en: Chills
     fr: Frissons
   description:
-    en: "Feeling cold with shivering. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-chills-severity when a severity is known."
-    fr: "Sensation de froid avec frissons. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-thermoregulation-chills-severity lorsqu'une sévérité est connue."
+    en: "Feeling cold with shivering. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Sensation de froid avec frissons. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-thermoregulation-chills-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-thermoregulation-chills
   eventType: activity/plain
@@ -611,8 +620,9 @@ symptom-thermoregulation-hot-flashes:
     en: Hot flashes
     fr: Bouffées de chaleur
   description:
-    en: "Sudden feeling of heat. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-hot-flashes-severity when a severity is known."
-    fr: "Sensation soudaine de chaleur. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-thermoregulation-hot-flashes-severity lorsqu'une sévérité est connue."
+    en: "Sudden feeling of heat. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Sensation soudaine de chaleur. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-thermoregulation-hot-flashes-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-thermoregulation-hot-flashes
   eventType: activity/plain
@@ -675,8 +685,9 @@ symptom-thermoregulation-night-sweats:
     en: Night sweats
     fr: Sueurs nocturnes
   description:
-    en: "Excessive sweating during sleep. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-night-sweats-severity when a severity is known."
-    fr: "Transpiration excessive pendant le sommeil. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-thermoregulation-night-sweats-severity lorsqu'une sévérité est connue."
+    en: "Excessive sweating during sleep. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Transpiration excessive pendant le sommeil. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-thermoregulation-night-sweats-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-thermoregulation-night-sweats
   eventType: activity/plain
@@ -735,8 +746,9 @@ symptom-thermoregulation-excessive-sweating:
     en: Excessive sweating
     fr: Transpiration excessive
   description:
-    en: "Excessive sweating (hyperhidrosis). Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-excessive-sweating-severity when a severity is known."
-    fr: "Transpiration excessive (hyperhidrose). Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-thermoregulation-excessive-sweating-severity lorsqu'une sévérité est connue."
+    en: "Excessive sweating (hyperhidrosis). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Transpiration excessive (hyperhidrose). Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-thermoregulation-excessive-sweating-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-thermoregulation-excessive-sweating
   eventType: activity/plain
@@ -795,8 +807,9 @@ symptom-thermoregulation-cold-extremities:
     en: Cold extremities
     fr: Extrémités froides
   description:
-    en: "Cold hands or feet. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-cold-extremities-severity when a severity is known."
-    fr: "Mains ou pieds froids. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-thermoregulation-cold-extremities-severity lorsqu'une sévérité est connue."
+    en: "Cold hands or feet. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Mains ou pieds froids. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-thermoregulation-cold-extremities-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-thermoregulation-cold-extremities
   eventType: activity/plain
@@ -863,8 +876,9 @@ symptom-vision-blurred-vision:
     en: Blurred vision
     fr: Vision floue
   description:
-    en: "Blurred or unclear vision. Presence marker for sources that record occurrence only (no grade); use symptom-vision-blurred-vision-severity when a severity is known."
-    fr: "Vision floue ou trouble. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-vision-blurred-vision-severity lorsqu'une sévérité est connue."
+    en: "Blurred or unclear vision. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Vision floue ou trouble. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-vision-blurred-vision-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-vision-blurred-vision
   eventType: activity/plain
@@ -927,8 +941,9 @@ symptom-vision-visual-disturbance:
     en: Visual disturbance
     fr: Troubles visuels
   description:
-    en: "Visual disturbance (spots, flashes, changes). Presence marker for sources that record occurrence only (no grade); use symptom-vision-visual-disturbance-severity when a severity is known."
-    fr: "Troubles visuels (taches, éclairs, changements). Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-vision-visual-disturbance-severity lorsqu'une sévérité est connue."
+    en: "Visual disturbance (spots, flashes, changes). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Troubles visuels (taches, éclairs, changements). Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-vision-visual-disturbance-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-vision-visual-disturbance
   eventType: activity/plain
@@ -987,8 +1002,9 @@ symptom-vision-hearing-difficulty:
     en: Hearing difficulty
     fr: Difficulté auditive
   description:
-    en: "Difficulty hearing or change in hearing. Presence marker for sources that record occurrence only (no grade); use symptom-vision-hearing-difficulty-severity when a severity is known."
-    fr: "Difficulté à entendre ou changement d'audition. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-vision-hearing-difficulty-severity lorsqu'une sévérité est connue."
+    en: "Difficulty hearing or change in hearing. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Difficulté à entendre ou changement d'audition. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-vision-hearing-difficulty-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-vision-hearing-difficulty
   eventType: activity/plain
@@ -1049,8 +1065,9 @@ symptom-hydration-excessive-thirst:
     en: Excessive thirst
     fr: Soif excessive
   description:
-    en: "Excessive thirst (polydipsia). Presence marker for sources that record occurrence only (no grade); use symptom-hydration-excessive-thirst-severity when a severity is known."
-    fr: "Soif excessive (polydipsie). Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-hydration-excessive-thirst-severity lorsqu'une sévérité est connue."
+    en: "Excessive thirst (polydipsia). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Soif excessive (polydipsie). Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-hydration-excessive-thirst-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-hydration-excessive-thirst
   eventType: activity/plain
@@ -1109,8 +1126,9 @@ symptom-hydration-frequent-urination:
     en: Frequent urination
     fr: Mictions fréquentes
   description:
-    en: "Increased frequency of urination. Presence marker for sources that record occurrence only (no grade); use symptom-hydration-frequent-urination-severity when a severity is known."
-    fr: "Augmentation de la fréquence des mictions. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-hydration-frequent-urination-severity lorsqu'une sévérité est connue."
+    en: "Increased frequency of urination. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Augmentation de la fréquence des mictions. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-hydration-frequent-urination-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-hydration-frequent-urination
   eventType: activity/plain
@@ -1171,8 +1189,9 @@ symptom-bleeding-nosebleed:
     en: Nosebleed
     fr: Saignement de nez
   description:
-    en: "Nosebleed (epistaxis). Presence marker for sources that record occurrence only (no grade); use symptom-bleeding-nosebleed-severity when a severity is known."
-    fr: "Saignement de nez (épistaxis). Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-bleeding-nosebleed-severity lorsqu'une sévérité est connue."
+    en: "Nosebleed (epistaxis). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Saignement de nez (épistaxis). Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-bleeding-nosebleed-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-bleeding-nosebleed
   eventType: activity/plain
@@ -1231,8 +1250,9 @@ symptom-bleeding-bleeding-gums:
     en: Bleeding gums
     fr: Saignement des gencives
   description:
-    en: "Bleeding from the gums. Presence marker for sources that record occurrence only (no grade); use symptom-bleeding-bleeding-gums-severity when a severity is known."
-    fr: "Saignement des gencives. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-bleeding-bleeding-gums-severity lorsqu'une sévérité est connue."
+    en: "Bleeding from the gums. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Saignement des gencives. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-bleeding-bleeding-gums-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-bleeding-bleeding-gums
   eventType: activity/plain
@@ -1291,8 +1311,9 @@ symptom-bleeding-easy-bruising:
     en: Easy bruising
     fr: Ecchymoses faciles
   description:
-    en: "Bruising easily or without clear cause. Presence marker for sources that record occurrence only (no grade); use symptom-bleeding-easy-bruising-severity when a severity is known."
-    fr: "Ecchymoses faciles ou sans cause évidente. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-bleeding-easy-bruising-severity lorsqu'une sévérité est connue."
+    en: "Bruising easily or without clear cause. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Ecchymoses faciles ou sans cause évidente. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-bleeding-easy-bruising-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-bleeding-easy-bruising
   eventType: activity/plain
@@ -1353,8 +1374,9 @@ symptom-neurological-paresthesia:
     en: Tingling / numbness
     fr: Fourmillements / engourdissements
   description:
-    en: "Tingling or numbness (paresthesia). Presence marker for sources that record occurrence only (no grade); use symptom-neurological-paresthesia-severity when a severity is known."
-    fr: "Fourmillements ou engourdissements (paresthésie). Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-neurological-paresthesia-severity lorsqu'une sévérité est connue."
+    en: "Tingling or numbness (paresthesia). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Fourmillements ou engourdissements (paresthésie). Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-neurological-paresthesia-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-neurological-paresthesia
   eventType: activity/plain
@@ -1417,8 +1439,9 @@ symptom-neurological-tremor:
     en: Tremor
     fr: Tremblements
   description:
-    en: "Involuntary shaking or tremor. Presence marker for sources that record occurrence only (no grade); use symptom-neurological-tremor-severity when a severity is known."
-    fr: "Tremblements involontaires. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-neurological-tremor-severity lorsqu'une sévérité est connue."
+    en: "Involuntary shaking or tremor. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Tremblements involontaires. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-neurological-tremor-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-neurological-tremor
   eventType: activity/plain
@@ -1477,8 +1500,9 @@ symptom-neurological-restless-legs:
     en: Restless legs
     fr: Jambes sans repos
   description:
-    en: "Urge to move the legs, especially at rest. Presence marker for sources that record occurrence only (no grade); use symptom-neurological-restless-legs-severity when a severity is known."
-    fr: "Besoin de bouger les jambes, surtout au repos. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-neurological-restless-legs-severity lorsqu'une sévérité est connue."
+    en: "Urge to move the legs, especially at rest. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Besoin de bouger les jambes, surtout au repos. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-neurological-restless-legs-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-neurological-restless-legs
   eventType: activity/plain
@@ -1537,8 +1561,9 @@ symptom-neurological-twitching:
     en: Muscle twitching
     fr: Spasmes musculaires
   description:
-    en: "Muscle twitching or spasms. Presence marker for sources that record occurrence only (no grade); use symptom-neurological-twitching-severity when a severity is known."
-    fr: "Contractions ou spasmes musculaires. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-neurological-twitching-severity lorsqu'une sévérité est connue."
+    en: "Muscle twitching or spasms. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Contractions ou spasmes musculaires. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-neurological-twitching-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-neurological-twitching
   eventType: activity/plain
@@ -1599,8 +1624,9 @@ symptom-dermatological-rash:
     en: Rash
     fr: Éruption cutanée
   description:
-    en: "Skin rash or eruption. Presence marker for sources that record occurrence only (no grade); use symptom-dermatological-rash-severity when a severity is known."
-    fr: "Éruption cutanée. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-dermatological-rash-severity lorsqu'une sévérité est connue."
+    en: "Skin rash or eruption. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Éruption cutanée. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-dermatological-rash-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-dermatological-rash
   eventType: activity/plain
@@ -1659,8 +1685,9 @@ symptom-dermatological-hives:
     en: Hives
     fr: Urticaire
   description:
-    en: "Hives (urticaria). Presence marker for sources that record occurrence only (no grade); use symptom-dermatological-hives-severity when a severity is known."
-    fr: "Urticaire. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-dermatological-hives-severity lorsqu'une sévérité est connue."
+    en: "Hives (urticaria). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Urticaire. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-dermatological-hives-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-dermatological-hives
   eventType: activity/plain
@@ -1719,8 +1746,9 @@ symptom-dermatological-itching:
     en: Itching
     fr: Démangeaisons
   description:
-    en: "Generalized itching (pruritus). Presence marker for sources that record occurrence only (no grade); use symptom-dermatological-itching-severity when a severity is known."
-    fr: "Démangeaisons généralisées (prurit). Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser symptom-dermatological-itching-severity lorsqu'une sévérité est connue."
+    en: "Generalized itching (pruritus). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Démangeaisons généralisées (prurit). Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `symptom-dermatological-itching-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: symptom-dermatological-itching
   eventType: activity/plain

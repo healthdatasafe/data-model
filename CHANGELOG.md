@@ -1,5 +1,37 @@
 # Changelog
 
+## [4.98.1] - 2026-12-23
+
+Patch. Texts only: labels, descriptions and devNotes, no key, stream, eventType, option or schema change (audit pass 2,
+B-2026-11-19-6 rows B-32 and C-36, the twin wording).
+
+### Changed
+- **Presence twins say what they are in words** (C-36, B-32): the 63 presence markers (`activity/plain`, hidden from
+  pickers: 10 activities, 50 symptoms, 3 wellbeing) no longer name their graded twin's key in the description. Each
+  description is now the twin's description (for activities, without its ", with intensity"), then "Without a
+  severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a
+  severity." (activities: "No intensity level recorded, for sources that only note that the activity took place. When
+  the intensity level is known, use the version with an intensity level."); en and fr ("utilisez …"), es / it /
+  pt-BR / de drafts. The twin's key moved to a new `devNotes` ("Presence twin of `<key>` (same stream). Written only
+  when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."), so the
+  site-agents#13 contract stays published.
+- **29 presence markers had English-only texts** (plain-string label and description): they now carry `fr` and the four
+  locale drafts; their label is the twin's (the two `wellbeing-mental-distress-*-presence` items keep the name without
+  "severity"; six case fixes, "Sore Breasts" → "Sore breasts", "Hair Loss" → "Hair loss", …).
+- **Deprecated items name their replacement by its label**: `fertility-hormone-lh` / `-pdg` ("Deprecated: an older
+  version of LH (urine). Use LH (urine) instead."; the key and the unit history moved to their devNotes);
+  `fertility-miscarriages-count` (English only before: label "Number of miscarriages" / "Nombre de fausses couches",
+  description "Record each miscarriage as a pregnancy with its outcome instead", the migration rule in devNotes).
+- **One wording for the free-text twins** (B-32): `medication-intake-basic` and `medication-prescription-basic` are
+  "Medication intake (free-text)" / "Prise de médicament (texte libre)" and "Medication prescription (free-text)" /
+  "Prescription de médicament (texte libre)", like allergy, procedure and treatment (were "… basic" / "(simple)");
+  locale drafts updated.
+
+### Documentation
+- AGENTS.md: a deprecated item's description names the replacement by its label, the key goes in devNotes; the
+  presence-marker wording. Test `tests/descriptionNoKeys.test.js` (`[DESCKEY-*]`): no en or fr item description names
+  an item key; every presence twin names an existing twin on its stream in devNotes. `[MSOH-1]` updated.
+
 ## [4.98.0] - 2026-12-23
 
 Contract (minor): additive. One new eventType, one item on one new stream, an optional `contrast` property on the two

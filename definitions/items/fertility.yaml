@@ -398,13 +398,17 @@ fertility-cycles-chart-stamp:
 fertility-miscarriages-count:
   version: temporary
   deprecated: true
-  label: Nb of miscarriages
-  description: |-
-    DEPRECATED — record each miscarriage as its own `fertility-pregnancy`
-    event with `content = miscarriage`, `time = LMP for that pregnancy`, and
-    `duration = LMP→outcome`. Aggregate counts are derived analyst-side from
-    the count of such events. The legacy aggregate-count item (this one) is
-    retained for backwards compatibility with pre-existing clients only.
+  label:
+    en: Number of miscarriages
+    fr: Nombre de fausses couches
+  description:
+    en: Deprecated. Record each miscarriage as a pregnancy with its outcome instead.
+    fr: Obsolète. Enregistrez plutôt chaque fausse couche comme une grossesse avec son issue.
+  devNotes: >-
+    Record each miscarriage as its own `fertility-pregnancy` event with `content = miscarriage`,
+    `time` = LMP for that pregnancy and `duration` = LMP to outcome. Aggregate counts are derived
+    analyst-side from the count of such events. This legacy aggregate-count item is retained for
+    backwards compatibility with pre-existing clients only.
   streamId: fertility-miscarriages
   eventType: count/generic
   type: number
@@ -1047,8 +1051,8 @@ fertility-hormone-lh:
     en: LH (urine, legacy)
     fr: LH (urine, ancien)
   description:
-    en: Deprecated — use body-urine-hormones-lh. This item was typed mg/L in error; LH is reported in IU/L.
-    fr: Obsolète — utilisez body-urine-hormones-lh. Cet item était typé mg/L par erreur ; la LH se mesure en IU/L.
+    en: "Deprecated: an older version of LH (urine). Use LH (urine) instead."
+    fr: "Obsolète : ancienne version de LH (urine). Utilisez LH (urine) à la place."
   streamId: body-urine-hormones-lh
   eventType: concentration/mg-l
   type: number
@@ -1063,7 +1067,7 @@ fertility-hormone-lh:
   # The fhir block is body-urine-hormones-lh's: the numbers are IU/L, so the stored eventType
   # concentration/mg-l renders as [IU]/L. A deprecated item is never an import key, so the two
   # blocks on 15079-7 never clash (FHIR-MAPPING.md § Import).
-  devNotes: "B-2026-07-15-1. Do not use for new data."
+  devNotes: "B-2026-07-15-1. Do not use for new data: use `body-urine-hormones-lh` (same stream). Typed mg/L in error; LH is reported in IU/L, and the stored numbers are IU/L."
   fhir:
     resourceType: Observation
     category: laboratory
@@ -1082,8 +1086,8 @@ fertility-hormone-pdg:
     en: PdG (urine, legacy)
     fr: PdG (urine, ancien)
   description:
-    en: "Deprecated: use body-urine-hormones-pdg. This item was typed IU/L in error; PdG is reported in μg/mL."
-    fr: "Obsolète : utilisez body-urine-hormones-pdg. Cet item était typé IU/L par erreur ; le PdG se mesure en μg/mL."
+    en: "Deprecated: an older version of PdG (urine). Use PdG (urine) instead."
+    fr: "Obsolète : ancienne version de PdG (urine). Utilisez PdG (urine) à la place."
   streamId: body-urine-hormones-pdg
   eventType: concentration/iu-l
   type: number
@@ -1097,7 +1101,7 @@ fertility-hormone-pdg:
   # legacy home of those events rather than an alias of the active item.
   # The fhir block is body-urine-hormones-pdg's: the numbers are μg/mL, so the stored eventType
   # concentration/iu-l renders as ug/mL.
-  devNotes: "Retyped in data-model 4.0.0, see CHANGELOG. Do not use for new data."
+  devNotes: "Retyped in data-model 4.0.0, see CHANGELOG. Do not use for new data: use `body-urine-hormones-pdg` (same stream). Typed IU/L in error; PdG is reported in μg/mL, and the stored numbers are μg/mL."
   fhir:
     resourceType: Observation
     category: laboratory

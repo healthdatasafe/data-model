@@ -827,6 +827,16 @@
     }
   },
   "items.json": {
+    "activity-yoga/label": {
+      "en": "Yoga",
+      "text": "Yoga",
+      "status": "draft"
+    },
+    "activity-yoga/description": {
+      "en": "Yoga session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level.",
+      "text": "Yoga-Einheit. Kein Intensitätsniveau erfasst, für Quellen, die nur erfassen, dass die Aktivität stattgefunden hat. Wenn das Intensitätsniveau bekannt ist, die Version mit Intensitätsniveau verwenden.",
+      "status": "draft"
+    },
     "activity-yoga-intensity/label": {
       "en": "Yoga",
       "text": "Yoga",
@@ -850,6 +860,16 @@
     "activity-yoga-intensity/options[value=1]/label": {
       "en": "Vigorous intensity",
       "text": "Hohe Intensität",
+      "status": "draft"
+    },
+    "activity-stretching/label": {
+      "en": "Stretching",
+      "text": "Dehnen",
+      "status": "draft"
+    },
+    "activity-stretching/description": {
+      "en": "Stretching or flexibility exercises. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level.",
+      "text": "Dehn- oder Beweglichkeitsübungen. Kein Intensitätsniveau erfasst, für Quellen, die nur erfassen, dass die Aktivität stattgefunden hat. Wenn das Intensitätsniveau bekannt ist, die Version mit Intensitätsniveau verwenden.",
       "status": "draft"
     },
     "activity-stretching-intensity/label": {
@@ -877,6 +897,16 @@
       "text": "Hohe Intensität",
       "status": "draft"
     },
+    "activity-pilates/label": {
+      "en": "Pilates",
+      "text": "Pilates",
+      "status": "draft"
+    },
+    "activity-pilates/description": {
+      "en": "Pilates session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level.",
+      "text": "Pilates-Einheit. Kein Intensitätsniveau erfasst, für Quellen, die nur erfassen, dass die Aktivität stattgefunden hat. Wenn das Intensitätsniveau bekannt ist, die Version mit Intensitätsniveau verwenden.",
+      "status": "draft"
+    },
     "activity-pilates-intensity/label": {
       "en": "Pilates",
       "text": "Pilates",
@@ -900,6 +930,16 @@
     "activity-pilates-intensity/options[value=1]/label": {
       "en": "Vigorous intensity",
       "text": "Hohe Intensität",
+      "status": "draft"
+    },
+    "activity-hiit/label": {
+      "en": "HIIT",
+      "text": "HIIT",
+      "status": "draft"
+    },
+    "activity-hiit/description": {
+      "en": "High-intensity interval training session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level.",
+      "text": "Einheit hochintensives Intervalltraining. Kein Intensitätsniveau erfasst, für Quellen, die nur erfassen, dass die Aktivität stattgefunden hat. Wenn das Intensitätsniveau bekannt ist, die Version mit Intensitätsniveau verwenden.",
       "status": "draft"
     },
     "activity-hiit-intensity/label": {
@@ -927,6 +967,16 @@
       "text": "Hohe Intensität",
       "status": "draft"
     },
+    "activity-weights/label": {
+      "en": "Weights",
+      "text": "Krafttraining",
+      "status": "draft"
+    },
+    "activity-weights/description": {
+      "en": "Strength or weight training session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level.",
+      "text": "Kraft- oder Gewichtstraining. Kein Intensitätsniveau erfasst, für Quellen, die nur erfassen, dass die Aktivität stattgefunden hat. Wenn das Intensitätsniveau bekannt ist, die Version mit Intensitätsniveau verwenden.",
+      "status": "draft"
+    },
     "activity-weights-intensity/label": {
       "en": "Weights",
       "text": "Krafttraining",
@@ -950,6 +1000,16 @@
     "activity-weights-intensity/options[value=1]/label": {
       "en": "Vigorous intensity",
       "text": "Hohe Intensität",
+      "status": "draft"
+    },
+    "activity-swimming/label": {
+      "en": "Swimming",
+      "text": "Schwimmen",
+      "status": "draft"
+    },
+    "activity-swimming/description": {
+      "en": "Swimming session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level.",
+      "text": "Schwimmeinheit. Kein Intensitätsniveau erfasst, für Quellen, die nur erfassen, dass die Aktivität stattgefunden hat. Wenn das Intensitätsniveau bekannt ist, die Version mit Intensitätsniveau verwenden.",
       "status": "draft"
     },
     "activity-swimming-intensity/label": {
@@ -977,6 +1037,16 @@
       "text": "Hohe Intensität",
       "status": "draft"
     },
+    "activity-cycling/label": {
+      "en": "Cycling",
+      "text": "Velofahren",
+      "status": "draft"
+    },
+    "activity-cycling/description": {
+      "en": "Cycling or biking session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level.",
+      "text": "Velofahrt oder Radtraining. Kein Intensitätsniveau erfasst, für Quellen, die nur erfassen, dass die Aktivität stattgefunden hat. Wenn das Intensitätsniveau bekannt ist, die Version mit Intensitätsniveau verwenden.",
+      "status": "draft"
+    },
     "activity-cycling-intensity/label": {
       "en": "Cycling",
       "text": "Velofahren",
@@ -1002,6 +1072,16 @@
       "text": "Hohe Intensität",
       "status": "draft"
     },
+    "activity-jogging/label": {
+      "en": "Jogging",
+      "text": "Jogging",
+      "status": "draft"
+    },
+    "activity-jogging/description": {
+      "en": "Jogging or running session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level.",
+      "text": "Jogging- oder Laufeinheit. Kein Intensitätsniveau erfasst, für Quellen, die nur erfassen, dass die Aktivität stattgefunden hat. Wenn das Intensitätsniveau bekannt ist, die Version mit Intensitätsniveau verwenden.",
+      "status": "draft"
+    },
     "activity-jogging-intensity/label": {
       "en": "Jogging",
       "text": "Jogging",
@@ -1025,6 +1105,16 @@
     "activity-jogging-intensity/options[value=1]/label": {
       "en": "Vigorous intensity",
       "text": "Hohe Intensität",
+      "status": "draft"
+    },
+    "activity-hiking/label": {
+      "en": "Hiking",
+      "text": "Wandern",
+      "status": "draft"
+    },
+    "activity-hiking/description": {
+      "en": "Hiking or trail walking session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level.",
+      "text": "Wanderung oder Gehen auf Wanderwegen. Kein Intensitätsniveau erfasst, für Quellen, die nur erfassen, dass die Aktivität stattgefunden hat. Wenn das Intensitätsniveau bekannt ist, die Version mit Intensitätsniveau verwenden.",
       "status": "draft"
     },
     "activity-hiking-intensity/label": {
@@ -4752,6 +4842,16 @@
       "text": "Der Stempel, der für diesen Tag auf Ihr Zyklusblatt gesetzt wurde.",
       "status": "draft"
     },
+    "fertility-miscarriages-count/label": {
+      "en": "Number of miscarriages",
+      "text": "Anzahl Fehlgeburten",
+      "status": "draft"
+    },
+    "fertility-miscarriages-count/description": {
+      "en": "Deprecated. Record each miscarriage as a pregnancy with its outcome instead.",
+      "text": "Veraltet. Erfassen Sie stattdessen jede Fehlgeburt als Schwangerschaft mit ihrem Ausgang.",
+      "status": "draft"
+    },
     "fertility-ttc-tta/label": {
       "en": "Trying to conceive / avoiding pregnancy",
       "text": "Schwangerschaft anstreben / vermeiden",
@@ -5253,8 +5353,8 @@
       "status": "draft"
     },
     "fertility-hormone-lh/description": {
-      "en": "Deprecated — use body-urine-hormones-lh. This item was typed mg/L in error; LH is reported in IU/L.",
-      "text": "Veraltet — verwenden Sie body-urine-hormones-lh. Dieses Element war irrtümlich in mg/L typisiert; LH wird in IU/L angegeben.",
+      "en": "Deprecated: an older version of LH (urine). Use LH (urine) instead.",
+      "text": "Veraltet: frühere Version von LH (Urin). Verwenden Sie stattdessen LH (Urin).",
       "status": "draft"
     },
     "fertility-hormone-pdg/label": {
@@ -5263,8 +5363,8 @@
       "status": "draft"
     },
     "fertility-hormone-pdg/description": {
-      "en": "Deprecated: use body-urine-hormones-pdg. This item was typed IU/L in error; PdG is reported in μg/mL.",
-      "text": "Veraltet: verwenden Sie body-urine-hormones-pdg. Dieses Element war irrtümlich in IU/L typisiert; PdG wird in μg/mL angegeben.",
+      "en": "Deprecated: an older version of PdG (urine). Use PdG (urine) instead.",
+      "text": "Veraltet: frühere Version von PdG (Urin). Verwenden Sie stattdessen PdG (Urin).",
       "status": "draft"
     },
     "fertility-monitor-reading/label": {
@@ -5553,8 +5653,8 @@
       "status": "draft"
     },
     "medication-intake-basic/label": {
-      "en": "Medication intake basic",
-      "text": "Medikamenteneinnahme (einfach)",
+      "en": "Medication intake (free-text)",
+      "text": "Medikamenteneinnahme (Freitext)",
       "status": "draft"
     },
     "medication-intake-basic/description": {
@@ -5783,8 +5883,8 @@
       "status": "draft"
     },
     "medication-prescription-basic/label": {
-      "en": "Medication prescription basic",
-      "text": "Medikamentenverordnung (einfach)",
+      "en": "Medication prescription (free-text)",
+      "text": "Medikamentenverordnung (Freitext)",
       "status": "draft"
     },
     "medication-prescription-basic/description": {
@@ -6358,8 +6458,8 @@
       "status": "draft"
     },
     "symptom-respiratory-cough/description": {
-      "en": "Coughing. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-cough-severity when a severity is known.",
-      "text": "Husten. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-respiratory-cough-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Coughing. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Husten. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-respiratory-cough-severity/label": {
@@ -6403,8 +6503,8 @@
       "status": "draft"
     },
     "symptom-respiratory-dyspnea/description": {
-      "en": "Difficulty breathing or shortness of breath. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-dyspnea-severity when a severity is known.",
-      "text": "Schwierigkeiten beim Atmen oder Atemnot. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-respiratory-dyspnea-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Difficulty breathing or shortness of breath. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Schwierigkeiten beim Atmen oder Atemnot. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-respiratory-dyspnea-severity/label": {
@@ -6448,8 +6548,8 @@
       "status": "draft"
     },
     "symptom-respiratory-wheezing/description": {
-      "en": "Whistling sound while breathing. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-wheezing-severity when a severity is known.",
-      "text": "Pfeifendes Geräusch beim Atmen. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-respiratory-wheezing-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Whistling sound while breathing. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Pfeifendes Geräusch beim Atmen. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-respiratory-wheezing-severity/label": {
@@ -6493,8 +6593,8 @@
       "status": "draft"
     },
     "symptom-respiratory-nasal-congestion/description": {
-      "en": "Blocked or stuffy nose. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-nasal-congestion-severity when a severity is known.",
-      "text": "Verstopfte oder zugeschwollene Nase. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-respiratory-nasal-congestion-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Blocked or stuffy nose. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Verstopfte oder zugeschwollene Nase. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-respiratory-nasal-congestion-severity/label": {
@@ -6538,8 +6638,8 @@
       "status": "draft"
     },
     "symptom-respiratory-sore-throat/description": {
-      "en": "Throat pain or irritation. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-sore-throat-severity when a severity is known.",
-      "text": "Schmerzen oder Reizung im Hals. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-respiratory-sore-throat-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Throat pain or irritation. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Schmerzen oder Reizung im Hals. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-respiratory-sore-throat-severity/label": {
@@ -6583,8 +6683,8 @@
       "status": "draft"
     },
     "symptom-respiratory-rhinorrhea/description": {
-      "en": "Runny nose or nasal discharge. Presence marker for sources that record occurrence only (no grade); use symptom-respiratory-rhinorrhea-severity when a severity is known.",
-      "text": "Laufende Nase oder Nasenausfluss. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-respiratory-rhinorrhea-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Runny nose or nasal discharge. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Laufende Nase oder Nasenausfluss. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-respiratory-rhinorrhea-severity/label": {
@@ -6628,8 +6728,8 @@
       "status": "draft"
     },
     "symptom-cardiac-palpitations/description": {
-      "en": "Rapid, pounding, or fluttering heartbeat. Presence marker for sources that record occurrence only (no grade); use symptom-cardiac-palpitations-severity when a severity is known.",
-      "text": "Schneller, pochender oder flatternder Herzschlag. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-cardiac-palpitations-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Rapid, pounding, or fluttering heartbeat. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Schneller, pochender oder flatternder Herzschlag. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-cardiac-palpitations-severity/label": {
@@ -6673,8 +6773,8 @@
       "status": "draft"
     },
     "symptom-cardiac-skipped-beat/description": {
-      "en": "Sensation of a skipped or missed heartbeat. Presence marker for sources that record occurrence only (no grade); use symptom-cardiac-skipped-beat-severity when a severity is known.",
-      "text": "Gefühl eines ausgelassenen oder fehlenden Herzschlags. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-cardiac-skipped-beat-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Sensation of a skipped or missed heartbeat. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Gefühl eines ausgelassenen oder fehlenden Herzschlags. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-cardiac-skipped-beat-severity/label": {
@@ -6718,8 +6818,8 @@
       "status": "draft"
     },
     "symptom-thermoregulation-chills/description": {
-      "en": "Feeling cold with shivering. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-chills-severity when a severity is known.",
-      "text": "Kältegefühl mit Zittern. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-thermoregulation-chills-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Feeling cold with shivering. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Kältegefühl mit Zittern. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-thermoregulation-chills-severity/label": {
@@ -6763,8 +6863,8 @@
       "status": "draft"
     },
     "symptom-thermoregulation-hot-flashes/description": {
-      "en": "Sudden feeling of heat. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-hot-flashes-severity when a severity is known.",
-      "text": "Plötzliches Hitzegefühl. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-thermoregulation-hot-flashes-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Sudden feeling of heat. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Plötzliches Hitzegefühl. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-thermoregulation-hot-flashes-severity/label": {
@@ -6808,8 +6908,8 @@
       "status": "draft"
     },
     "symptom-thermoregulation-night-sweats/description": {
-      "en": "Excessive sweating during sleep. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-night-sweats-severity when a severity is known.",
-      "text": "Übermässiges Schwitzen im Schlaf. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-thermoregulation-night-sweats-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Excessive sweating during sleep. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Übermässiges Schwitzen im Schlaf. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-thermoregulation-night-sweats-severity/label": {
@@ -6853,8 +6953,8 @@
       "status": "draft"
     },
     "symptom-thermoregulation-excessive-sweating/description": {
-      "en": "Excessive sweating (hyperhidrosis). Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-excessive-sweating-severity when a severity is known.",
-      "text": "Übermässiges Schwitzen (Hyperhidrose). Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-thermoregulation-excessive-sweating-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Excessive sweating (hyperhidrosis). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Übermässiges Schwitzen (Hyperhidrose). Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-thermoregulation-excessive-sweating-severity/label": {
@@ -6898,8 +6998,8 @@
       "status": "draft"
     },
     "symptom-thermoregulation-cold-extremities/description": {
-      "en": "Cold hands or feet. Presence marker for sources that record occurrence only (no grade); use symptom-thermoregulation-cold-extremities-severity when a severity is known.",
-      "text": "Kalte Hände oder Füsse. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-thermoregulation-cold-extremities-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Cold hands or feet. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Kalte Hände oder Füsse. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-thermoregulation-cold-extremities-severity/label": {
@@ -6943,8 +7043,8 @@
       "status": "draft"
     },
     "symptom-vision-blurred-vision/description": {
-      "en": "Blurred or unclear vision. Presence marker for sources that record occurrence only (no grade); use symptom-vision-blurred-vision-severity when a severity is known.",
-      "text": "Verschwommenes oder unscharfes Sehen. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-vision-blurred-vision-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Blurred or unclear vision. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Verschwommenes oder unscharfes Sehen. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-vision-blurred-vision-severity/label": {
@@ -6988,8 +7088,8 @@
       "status": "draft"
     },
     "symptom-vision-visual-disturbance/description": {
-      "en": "Visual disturbance (spots, flashes, changes). Presence marker for sources that record occurrence only (no grade); use symptom-vision-visual-disturbance-severity when a severity is known.",
-      "text": "Sehstörung (Flecken, Lichtblitze, Veränderungen). Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-vision-visual-disturbance-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Visual disturbance (spots, flashes, changes). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Sehstörung (Flecken, Lichtblitze, Veränderungen). Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-vision-visual-disturbance-severity/label": {
@@ -7033,8 +7133,8 @@
       "status": "draft"
     },
     "symptom-vision-hearing-difficulty/description": {
-      "en": "Difficulty hearing or change in hearing. Presence marker for sources that record occurrence only (no grade); use symptom-vision-hearing-difficulty-severity when a severity is known.",
-      "text": "Schwierigkeiten beim Hören oder Veränderung des Hörvermögens. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-vision-hearing-difficulty-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Difficulty hearing or change in hearing. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Schwierigkeiten beim Hören oder Veränderung des Hörvermögens. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-vision-hearing-difficulty-severity/label": {
@@ -7078,8 +7178,8 @@
       "status": "draft"
     },
     "symptom-hydration-excessive-thirst/description": {
-      "en": "Excessive thirst (polydipsia). Presence marker for sources that record occurrence only (no grade); use symptom-hydration-excessive-thirst-severity when a severity is known.",
-      "text": "Übermässiger Durst (Polydipsie). Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-hydration-excessive-thirst-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Excessive thirst (polydipsia). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Übermässiger Durst (Polydipsie). Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-hydration-excessive-thirst-severity/label": {
@@ -7123,8 +7223,8 @@
       "status": "draft"
     },
     "symptom-hydration-frequent-urination/description": {
-      "en": "Increased frequency of urination. Presence marker for sources that record occurrence only (no grade); use symptom-hydration-frequent-urination-severity when a severity is known.",
-      "text": "Erhöhte Häufigkeit des Wasserlassens. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-hydration-frequent-urination-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Increased frequency of urination. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Erhöhte Häufigkeit des Wasserlassens. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-hydration-frequent-urination-severity/label": {
@@ -7168,8 +7268,8 @@
       "status": "draft"
     },
     "symptom-bleeding-nosebleed/description": {
-      "en": "Nosebleed (epistaxis). Presence marker for sources that record occurrence only (no grade); use symptom-bleeding-nosebleed-severity when a severity is known.",
-      "text": "Nasenbluten (Epistaxis). Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-bleeding-nosebleed-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Nosebleed (epistaxis). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Nasenbluten (Epistaxis). Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-bleeding-nosebleed-severity/label": {
@@ -7213,8 +7313,8 @@
       "status": "draft"
     },
     "symptom-bleeding-bleeding-gums/description": {
-      "en": "Bleeding from the gums. Presence marker for sources that record occurrence only (no grade); use symptom-bleeding-bleeding-gums-severity when a severity is known.",
-      "text": "Blutungen aus dem Zahnfleisch. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-bleeding-bleeding-gums-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Bleeding from the gums. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Blutungen aus dem Zahnfleisch. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-bleeding-bleeding-gums-severity/label": {
@@ -7258,8 +7358,8 @@
       "status": "draft"
     },
     "symptom-bleeding-easy-bruising/description": {
-      "en": "Bruising easily or without clear cause. Presence marker for sources that record occurrence only (no grade); use symptom-bleeding-easy-bruising-severity when a severity is known.",
-      "text": "Blutergüsse, die leicht oder ohne erkennbare Ursache entstehen. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-bleeding-easy-bruising-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Bruising easily or without clear cause. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Blutergüsse, die leicht oder ohne erkennbare Ursache entstehen. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-bleeding-easy-bruising-severity/label": {
@@ -7303,8 +7403,8 @@
       "status": "draft"
     },
     "symptom-neurological-paresthesia/description": {
-      "en": "Tingling or numbness (paresthesia). Presence marker for sources that record occurrence only (no grade); use symptom-neurological-paresthesia-severity when a severity is known.",
-      "text": "Kribbeln oder Taubheitsgefühl (Parästhesie). Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-neurological-paresthesia-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Tingling or numbness (paresthesia). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Kribbeln oder Taubheitsgefühl (Parästhesie). Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-neurological-paresthesia-severity/label": {
@@ -7348,8 +7448,8 @@
       "status": "draft"
     },
     "symptom-neurological-tremor/description": {
-      "en": "Involuntary shaking or tremor. Presence marker for sources that record occurrence only (no grade); use symptom-neurological-tremor-severity when a severity is known.",
-      "text": "Unwillkürliches Zittern oder Tremor. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-neurological-tremor-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Involuntary shaking or tremor. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Unwillkürliches Zittern oder Tremor. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-neurological-tremor-severity/label": {
@@ -7393,8 +7493,8 @@
       "status": "draft"
     },
     "symptom-neurological-restless-legs/description": {
-      "en": "Urge to move the legs, especially at rest. Presence marker for sources that record occurrence only (no grade); use symptom-neurological-restless-legs-severity when a severity is known.",
-      "text": "Drang, die Beine zu bewegen, besonders in Ruhe. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-neurological-restless-legs-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Urge to move the legs, especially at rest. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Drang, die Beine zu bewegen, besonders in Ruhe. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-neurological-restless-legs-severity/label": {
@@ -7438,8 +7538,8 @@
       "status": "draft"
     },
     "symptom-neurological-twitching/description": {
-      "en": "Muscle twitching or spasms. Presence marker for sources that record occurrence only (no grade); use symptom-neurological-twitching-severity when a severity is known.",
-      "text": "Muskelzucken oder -spasmen. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-neurological-twitching-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Muscle twitching or spasms. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Muskelzucken oder -spasmen. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-neurological-twitching-severity/label": {
@@ -7483,8 +7583,8 @@
       "status": "draft"
     },
     "symptom-dermatological-rash/description": {
-      "en": "Skin rash or eruption. Presence marker for sources that record occurrence only (no grade); use symptom-dermatological-rash-severity when a severity is known.",
-      "text": "Hautausschlag oder Hauteruption. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-dermatological-rash-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Skin rash or eruption. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Hautausschlag oder Hauteruption. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-dermatological-rash-severity/label": {
@@ -7528,8 +7628,8 @@
       "status": "draft"
     },
     "symptom-dermatological-hives/description": {
-      "en": "Hives (urticaria). Presence marker for sources that record occurrence only (no grade); use symptom-dermatological-hives-severity when a severity is known.",
-      "text": "Nesselsucht (Urtikaria). Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-dermatological-hives-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Hives (urticaria). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Nesselsucht (Urtikaria). Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-dermatological-hives-severity/label": {
@@ -7573,8 +7673,8 @@
       "status": "draft"
     },
     "symptom-dermatological-itching/description": {
-      "en": "Generalized itching (pruritus). Presence marker for sources that record occurrence only (no grade); use symptom-dermatological-itching-severity when a severity is known.",
-      "text": "Generalisierter Juckreiz (Pruritus). Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-dermatological-itching-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Generalized itching (pruritus). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Generalisierter Juckreiz (Pruritus). Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-dermatological-itching-severity/label": {
@@ -7612,6 +7712,16 @@
       "text": "Extrem",
       "status": "draft"
     },
+    "symptom-gastrointestinal-nausea/label": {
+      "en": "Nausea",
+      "text": "Übelkeit",
+      "status": "draft"
+    },
+    "symptom-gastrointestinal-nausea/description": {
+      "en": "Feeling of nausea or urge to vomit. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Übelkeitsgefühl oder Brechreiz. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
+      "status": "draft"
+    },
     "symptom-gastrointestinal-nausea-severity/label": {
       "en": "Nausea",
       "text": "Übelkeit",
@@ -7645,6 +7755,16 @@
     "symptom-gastrointestinal-nausea-severity/options[value=1]/label": {
       "en": "Extreme",
       "text": "Extrem",
+      "status": "draft"
+    },
+    "symptom-gastrointestinal-cramps/label": {
+      "en": "Cramps",
+      "text": "Krämpfe",
+      "status": "draft"
+    },
+    "symptom-gastrointestinal-cramps/description": {
+      "en": "Abdominal or pelvic cramps. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Bauch- oder Unterleibskrämpfe. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-gastrointestinal-cramps-severity/label": {
@@ -7682,6 +7802,16 @@
       "text": "Extrem",
       "status": "draft"
     },
+    "symptom-gastrointestinal-gas/label": {
+      "en": "Gas",
+      "text": "Blähungen",
+      "status": "draft"
+    },
+    "symptom-gastrointestinal-gas/description": {
+      "en": "Intestinal gas or flatulence. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Darmgase oder Flatulenz. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
+      "status": "draft"
+    },
     "symptom-gastrointestinal-gas-severity/label": {
       "en": "Gas",
       "text": "Blähungen",
@@ -7715,6 +7845,16 @@
     "symptom-gastrointestinal-gas-severity/options[value=1]/label": {
       "en": "Extreme",
       "text": "Extrem",
+      "status": "draft"
+    },
+    "symptom-gastrointestinal-cravings/label": {
+      "en": "Cravings",
+      "text": "Heisshunger",
+      "status": "draft"
+    },
+    "symptom-gastrointestinal-cravings/description": {
+      "en": "Food cravings or increased appetite for specific foods. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Heisshunger oder gesteigerter Appetit auf bestimmte Lebensmittel. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-gastrointestinal-cravings-severity/label": {
@@ -7752,6 +7892,16 @@
       "text": "Extrem",
       "status": "draft"
     },
+    "symptom-gastrointestinal-bloating/label": {
+      "en": "Bloating",
+      "text": "Blähbauch",
+      "status": "draft"
+    },
+    "symptom-gastrointestinal-bloating/description": {
+      "en": "Abdominal bloating or distension. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Aufgeblähter oder gespannter Bauch. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
+      "status": "draft"
+    },
     "symptom-gastrointestinal-bloating-severity/label": {
       "en": "Bloating",
       "text": "Blähbauch",
@@ -7787,6 +7937,16 @@
       "text": "Extrem",
       "status": "draft"
     },
+    "symptom-gastrointestinal-diarrhea/label": {
+      "en": "Diarrhea",
+      "text": "Durchfall",
+      "status": "draft"
+    },
+    "symptom-gastrointestinal-diarrhea/description": {
+      "en": "Loose or watery stools. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Weicher oder wässriger Stuhl. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
+      "status": "draft"
+    },
     "symptom-gastrointestinal-diarrhea-severity/label": {
       "en": "Diarrhea",
       "text": "Durchfall",
@@ -7820,6 +7980,16 @@
     "symptom-gastrointestinal-diarrhea-severity/options[value=1]/label": {
       "en": "Extreme",
       "text": "Extrem",
+      "status": "draft"
+    },
+    "symptom-gastrointestinal-constipation/label": {
+      "en": "Constipation",
+      "text": "Verstopfung",
+      "status": "draft"
+    },
+    "symptom-gastrointestinal-constipation/description": {
+      "en": "Difficulty with bowel movements or infrequent stools. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Schwierigkeiten beim Stuhlgang oder seltener Stuhlgang. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-gastrointestinal-constipation-severity/label": {
@@ -7892,6 +8062,16 @@
       "text": "Sehr starke Schmerzen",
       "status": "draft"
     },
+    "symptom-pain-headache/label": {
+      "en": "Headache",
+      "text": "Kopfschmerzen",
+      "status": "draft"
+    },
+    "symptom-pain-headache/description": {
+      "en": "Head pain, tension-type or unspecified. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Kopfschmerzen, vom Spannungstyp oder nicht näher bezeichnet. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
+      "status": "draft"
+    },
     "symptom-pain-headache-severity/label": {
       "en": "Headache",
       "text": "Kopfschmerzen",
@@ -7925,6 +8105,16 @@
     "symptom-pain-headache-severity/options[value=1]/label": {
       "en": "Extreme",
       "text": "Extrem",
+      "status": "draft"
+    },
+    "symptom-pain-migraine/label": {
+      "en": "Migraine",
+      "text": "Migräne",
+      "status": "draft"
+    },
+    "symptom-pain-migraine/description": {
+      "en": "Migraine headache, typically with throbbing pain, may include aura, nausea, or light sensitivity. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Migräne, typischerweise mit pochenden Schmerzen; kann mit Aura, Übelkeit oder Lichtempfindlichkeit einhergehen. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-pain-migraine-severity/label": {
@@ -7962,6 +8152,16 @@
       "text": "Extrem",
       "status": "draft"
     },
+    "symptom-pain-sore-breasts/label": {
+      "en": "Sore breasts",
+      "text": "Schmerzende Brüste",
+      "status": "draft"
+    },
+    "symptom-pain-sore-breasts/description": {
+      "en": "Breast pain or tenderness. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Schmerzen oder Spannungsgefühl in der Brust. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
+      "status": "draft"
+    },
     "symptom-pain-sore-breasts-severity/label": {
       "en": "Sore breasts",
       "text": "Schmerzende Brüste",
@@ -7995,6 +8195,16 @@
     "symptom-pain-sore-breasts-severity/options[value=1]/label": {
       "en": "Extreme",
       "text": "Extrem",
+      "status": "draft"
+    },
+    "symptom-pain-backache/label": {
+      "en": "Backache",
+      "text": "Rückenschmerzen",
+      "status": "draft"
+    },
+    "symptom-pain-backache/description": {
+      "en": "Back pain, lower or general. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Rückenschmerzen, im unteren Rücken oder allgemein. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-pain-backache-severity/label": {
@@ -8038,8 +8248,8 @@
       "status": "draft"
     },
     "symptom-pain-pelvic/description": {
-      "en": "Pain in the pelvic area. Presence marker for sources that record occurrence only (no grade); use symptom-pain-pelvic-severity when a severity is known.",
-      "text": "Schmerzen im Beckenbereich. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-pain-pelvic-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Pain in the pelvic area. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Schmerzen im Beckenbereich. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-pain-pelvic-severity/label": {
@@ -8077,6 +8287,16 @@
       "text": "Extrem",
       "status": "draft"
     },
+    "symptom-pain-muscle/label": {
+      "en": "Muscle / joint pain",
+      "text": "Muskel- / Gelenkschmerzen",
+      "status": "draft"
+    },
+    "symptom-pain-muscle/description": {
+      "en": "Muscle aches or joint pain (myalgia, arthralgia). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Muskel- oder Gelenkschmerzen (Myalgie, Arthralgie). Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
+      "status": "draft"
+    },
     "symptom-pain-muscle-severity/label": {
       "en": "Muscle / joint pain",
       "text": "Muskel- / Gelenkschmerzen",
@@ -8110,6 +8330,16 @@
     "symptom-pain-muscle-severity/options[value=1]/label": {
       "en": "Extreme",
       "text": "Extrem",
+      "status": "draft"
+    },
+    "symptom-neurological-dizziness/label": {
+      "en": "Dizziness",
+      "text": "Schwindel",
+      "status": "draft"
+    },
+    "symptom-neurological-dizziness/description": {
+      "en": "Sensation of lightheadedness or unsteadiness. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Gefühl von Benommenheit oder Unsicherheit beim Stehen und Gehen. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-neurological-dizziness-severity/label": {
@@ -8147,6 +8377,16 @@
       "text": "Extrem",
       "status": "draft"
     },
+    "symptom-dermatological-hair-loss/label": {
+      "en": "Hair loss",
+      "text": "Haarausfall",
+      "status": "draft"
+    },
+    "symptom-dermatological-hair-loss/description": {
+      "en": "Noticeable hair loss or thinning. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Deutlicher Haarausfall oder dünner werdendes Haar. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
+      "status": "draft"
+    },
     "symptom-dermatological-hair-loss-severity/label": {
       "en": "Hair loss",
       "text": "Haarausfall",
@@ -8180,6 +8420,16 @@
     "symptom-dermatological-hair-loss-severity/options[value=1]/label": {
       "en": "Extreme",
       "text": "Extrem",
+      "status": "draft"
+    },
+    "symptom-dermatological-hair-growth/label": {
+      "en": "Excess hair growth",
+      "text": "Übermässiger Haarwuchs",
+      "status": "draft"
+    },
+    "symptom-dermatological-hair-growth/description": {
+      "en": "Unusual body or facial hair growth (hirsutism). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Ungewöhnlicher Haarwuchs am Körper oder im Gesicht (Hirsutismus). Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-dermatological-hair-growth-severity/label": {
@@ -8223,8 +8473,8 @@
       "status": "draft"
     },
     "symptom-dermatological-hair-oily/description": {
-      "en": "Oily hair or scalp. Presence marker for sources that record occurrence only (no grade); use symptom-dermatological-hair-oily-severity when a severity is known.",
-      "text": "Fettiges Haar oder fettige Kopfhaut. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-dermatological-hair-oily-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Oily hair or scalp. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Fettiges Haar oder fettige Kopfhaut. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-dermatological-hair-oily-severity/label": {
@@ -8262,6 +8512,16 @@
       "text": "Extrem",
       "status": "draft"
     },
+    "symptom-cognitive-focus-difficulty/label": {
+      "en": "Difficulty concentrating",
+      "text": "Konzentrationsschwierigkeiten",
+      "status": "draft"
+    },
+    "symptom-cognitive-focus-difficulty/description": {
+      "en": "Trouble focusing or concentrating on tasks. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Schwierigkeiten, sich auf Aufgaben zu fokussieren oder zu konzentrieren. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
+      "status": "draft"
+    },
     "symptom-cognitive-focus-difficulty-severity/label": {
       "en": "Difficulty concentrating",
       "text": "Konzentrationsschwierigkeiten",
@@ -8295,6 +8555,16 @@
     "symptom-cognitive-focus-difficulty-severity/options[value=1]/label": {
       "en": "Extreme",
       "text": "Extrem",
+      "status": "draft"
+    },
+    "symptom-sleep-insomnia/label": {
+      "en": "Insomnia",
+      "text": "Schlaflosigkeit",
+      "status": "draft"
+    },
+    "symptom-sleep-insomnia/description": {
+      "en": "Difficulty falling or staying asleep. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Schwierigkeiten beim Einschlafen oder Durchschlafen. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-sleep-insomnia-severity/label": {
@@ -8332,6 +8602,16 @@
       "text": "Extrem",
       "status": "draft"
     },
+    "symptom-metabolic-water-retention/label": {
+      "en": "Water retention",
+      "text": "Wassereinlagerungen",
+      "status": "draft"
+    },
+    "symptom-metabolic-water-retention/description": {
+      "en": "Fluid retention, swelling, or edema. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Flüssigkeitseinlagerungen, Schwellungen oder Ödeme. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
+      "status": "draft"
+    },
     "symptom-metabolic-water-retention-severity/label": {
       "en": "Water retention",
       "text": "Wassereinlagerungen",
@@ -8365,6 +8645,16 @@
     "symptom-metabolic-water-retention-severity/options[value=1]/label": {
       "en": "Extreme",
       "text": "Extrem",
+      "status": "draft"
+    },
+    "symptom-general-fatigue/label": {
+      "en": "Fatigue",
+      "text": "Müdigkeit",
+      "status": "draft"
+    },
+    "symptom-general-fatigue/description": {
+      "en": "Low energy, tiredness, or exhaustion. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Energiemangel, Müdigkeit oder Erschöpfung. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-general-fatigue-severity/label": {
@@ -8408,8 +8698,8 @@
       "status": "draft"
     },
     "symptom-general-malaise/description": {
-      "en": "General feeling of being ill or unwell (malaise). Presence marker for sources that record occurrence only (no grade); use symptom-general-malaise-severity when a severity is known.",
-      "text": "Allgemeines Krankheitsgefühl oder Unwohlsein (Malaise). Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); symptom-general-malaise-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "General feeling of being ill or unwell (malaise). Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Allgemeines Krankheitsgefühl oder Unwohlsein (Malaise). Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "symptom-general-malaise-severity/label": {
@@ -8838,8 +9128,8 @@
       "status": "draft"
     },
     "wellbeing-mental-distress-anxiety-presence/description": {
-      "en": "Anxiety symptoms. Presence marker for sources that record occurrence only (no grade); use wellbeing-mental-distress-anxiety when a severity is known.",
-      "text": "Angstsymptome. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); wellbeing-mental-distress-anxiety verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Anxiety symptoms. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Angstsymptome. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "wellbeing-mental-distress-stress-presence/label": {
@@ -8848,8 +9138,8 @@
       "status": "draft"
     },
     "wellbeing-mental-distress-stress-presence/description": {
-      "en": "Stress symptoms. Presence marker for sources that record occurrence only (no grade); use wellbeing-mental-distress-stress when a severity is known.",
-      "text": "Stresssymptome. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); wellbeing-mental-distress-stress verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Stress symptoms. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Stresssymptome. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "wellbeing-mood-swings/label": {
@@ -8858,8 +9148,8 @@
       "status": "draft"
     },
     "wellbeing-mood-swings/description": {
-      "en": "Mood that changes a lot over a short time. Presence marker for sources that record occurrence only (no grade); use wellbeing-mood-swings-severity when a severity is known.",
-      "text": "Stimmung, die sich in kurzer Zeit stark verändert. Markierung des Vorliegens für Quellen, die nur das Auftreten erfassen (ohne Abstufung); wellbeing-mood-swings-severity verwenden, wenn ein Schweregrad bekannt ist.",
+      "en": "Mood that changes a lot over a short time. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity.",
+      "text": "Stimmung, die sich in kurzer Zeit stark verändert. Ohne Schweregrad, für Quellen, die nur erfassen, dass das Symptom aufgetreten ist. Wenn der Schweregrad bekannt ist, die Version mit Schweregrad verwenden.",
       "status": "draft"
     },
     "wellbeing-mood-swings-severity/label": {
@@ -9475,6 +9765,16 @@
     "body-urine-chemistry-albumin/description": {
       "en": "Albumin measured in your urine.",
       "text": "Das Albumin in Ihrem Urin.",
+      "status": "draft"
+    },
+    "activity-walking/label": {
+      "en": "Walking",
+      "text": "Gehen",
+      "status": "draft"
+    },
+    "activity-walking/description": {
+      "en": "Walking session. No intensity level recorded, for sources that only note that the activity took place. When the intensity level is known, use the version with an intensity level.",
+      "text": "Geh-Einheit. Kein Intensitätsniveau erfasst, für Quellen, die nur erfassen, dass die Aktivität stattgefunden hat. Wenn das Intensitätsniveau bekannt ist, die Version mit Intensitätsniveau verwenden.",
       "status": "draft"
     },
     "activity-walking-intensity/label": {
