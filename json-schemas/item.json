@@ -427,6 +427,73 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "plausible": {
+                "type": "object",
+                "minProperties": 1,
+                "patternProperties": {
+                  "^[a-z0-9-]+/[a-z0-9-]+$": {
+                    "type": "object",
+                    "properties": {
+                      "min": {
+                        "type": "number"
+                      },
+                      "max": {
+                        "type": "number"
+                      },
+                      "minSource": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "maxSource": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "derivedFrom": {
+                        "type": "string",
+                        "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+                      }
+                    },
+                    "required": [
+                      "min",
+                      "max"
+                    ],
+                    "oneOf": [
+                      {
+                        "required": [
+                          "minSource",
+                          "maxSource"
+                        ],
+                        "not": {
+                          "required": [
+                            "derivedFrom"
+                          ]
+                        }
+                      },
+                      {
+                        "required": [
+                          "derivedFrom"
+                        ],
+                        "not": {
+                          "anyOf": [
+                            {
+                              "required": [
+                                "minSource"
+                              ]
+                            },
+                            {
+                              "required": [
+                                "maxSource"
+                              ]
+                            }
+                          ]
+                        }
+                      }
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "additionalProperties": false
               }
             },
             "additionalProperties": false
