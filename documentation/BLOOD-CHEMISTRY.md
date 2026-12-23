@@ -291,6 +291,97 @@ pairs agree (`[UCNV-VAR-4]`, `[UCNV-FAC-9]`).
 AMH offers pmol/L but has **no factor yet**: the usual 7.14 pmol/L per ng/mL is a manufacturers'
 convention (from a 140 kDa molar mass), and a citable primary source is still to be recorded.
 
+## Plausible range (`number.plausible`, 4.97.0)
+
+A value a person types or an importer reads can be off by a unit (mmol/L typed as mg/dL), a decimal or a digit. A
+reader that wants to catch it needs to know which values are **physiologically possible** at all, per unit. The model
+publishes that envelope on the item (site-agents#94), in its `number` block:
+
+```json
+"body-blood-serum-cholesterol-total": {
+  "number": { "plausible": {
+    "concentration/mg-dl":  { "min": 5, "max": 1844, "minSource": "CDC NHANES 2017-2018 …", "maxSource": "El-Koofy NM et al. …" },
+    "concentration/mmol-l": { "min": 0.1293, "max": 47.69, "derivedFrom": "concentration/mg-dl" }
+  } }
+}
+```
+
+### What it means
+
+- **Advisory only.** A value outside is *flagged for review*, never refused at write, never dropped, never corrected.
+  A reader may pre-select a unit for a value read without one when exactly one envelope contains it, for the person to
+  confirm; it never assigns a unit from the envelope (envelopes of two units can overlap). hds-lib:
+  `plausibleRange(eventType)`, `isPlausible(value, eventType)`, `plausibleEventTypes(value)`.
+- **Not a reference interval** (see "Deliberately absent"). It says nothing about normal, optimal or healthy: the
+  maximum is the highest value found in a cited source, often a single case report of an extreme disease.
+- **Inclusive**, on the **stored scale**: the number in the event's content, before any `number.display.multiplier`.
+- **Population: any age, any assay.** Neonatal and paediatric values must fit, as must every assay's range. The
+  minimum is the lowest documented analyser or method limit (an analytical measurement range, a limit of detection or
+  quantitation), the lowest one the cited document states; the maximum is the highest value found in a cited source
+  (case report or study) when it exceeds the analyser's undiluted range. Every bound is confirmed in its source
+  document before it ships.
+
+### How it is built
+
+- **Authored on one anchor eventType**, the unit the sources document, with **one citable source per bound**
+  (`minSource`, `maxSource`: an NHANES manual, an FDA 510(k), a DOI or PMID). If the two bounds were documented in two
+  units, the item is authored on one and the choice is noted in the definitions (cortisol, androstenedione below).
+- **Every other eventType of the item is derived** by the loader through a **direct** `unitConversions` factor (either
+  direction: × factor from `from` to `to`, ÷ factor back; never a chain of two factors), rounded **outward** to 4
+  significant figures (the minimum down, the maximum up, so a derived envelope never excludes a value the authored one
+  admits), and carries `derivedFrom`, the anchor's eventType. A derived entry has no sources: its sources are the
+  anchor's plus the factor's. An authored `derivedFrom` is refused.
+- **Hand-authored only for a pair with no factor** (a `notConvertible` pair, or one with no factor yet), with its own
+  sources. Two authored eventTypes with a factor between them are refused.
+- **Loader checks:** min < max; both bounds inside the eventType's schema bounds (`minimum` / `maximum`) and inside the
+  item's `min` / `max` when present; every eventType the item offers covered, or none; both sources on every authored
+  entry. Tests: `tests/plausibleRange.test.js` (`[PLAUS-*]`).
+
+The derived bounds are the factor's arithmetic, not a second source: a lab that prints the same extreme sample in the
+other unit, rounded to fewer figures, can land one rounding step outside (El-Koofy's 1844 mg/dL is printed 47.7 mmol/L;
+the derived mmol/L maximum is 47.69). That is the advisory flag doing its job on a once-in-the-literature value.
+
+### The ten analytes (4.97.0)
+
+Each bound was checked against its source: the value and unit in the document.
+
+| Item | Anchor | Min | Source of the min | Max | Source of the max | Derived |
+|---|---|---|---|---|---|---|
+| `body-blood-serum-cholesterol-total` | mg/dL | 5 | NHANES 2017-2018, Total Cholesterol, Cobas c501: AMR 5-800 mg/dL | 1844 | El-Koofy NM et al., Lipids Health Dis 2021, doi:10.1186/s12944-021-01464-2 (neonatal LPL deficiency) | mmol/L 0.1293 – 47.69 |
+| `body-blood-serum-cholesterol-hdl` | mg/dL | 3 | NHANES 2017-2018, HDL-Cholesterol, Cobas 6000: clinically reportable range 3-200 mg/dL | 208 | Calabresi L et al., Atherosclerosis 2009, doi:10.1016/j.atherosclerosis.2009.01.006 (homozygous CETP deficiency) | mmol/L 0.07758 – 5.379 |
+| `body-blood-serum-cholesterol-ldl` | mg/dL | 3.87 | FDA 510(k) K143691, Roche LDLC3: measuring range 3.87-549 mg/dL | 1005 | Alkhairy A et al., JACC Case Rep 2025, doi:10.1016/j.jaccas.2025.104648 (untreated LDLR-null HoFH) | mmol/L 0.1 – 25.99 |
+| `body-blood-serum-triglycerides` | mg/dL | 9 | NHANES 2017-2018, Triglycerides, Cobas c501: AMR 9-885 mg/dL | 33727 | El-Koofy NM et al. 2021 (above) | mmol/L 0.1016 – 380.8 |
+| `body-blood-serum-glucose-fasting`, `body-blood-serum-glucose-random` | mg/dL | 2 | NHANES 2017-2018, Glucose, Cobas c501: AMR 2-750 mg/dL | 2375 | Iyer K et al., AACE Endocrinol Diabetes 2026, doi:10.1016/j.aed.2025.11.013, PMID 41938303 (HHS, survived) | mmol/L 0.111 – 131.9 |
+| `body-blood-serum-creatinine` | mg/dL | 0.10 | NHANES 2017-2018, Creatinine, Cobas c501, enzymatic: AMR 0.10-30.51 mg/dL | 73.8 | Persaud C et al., Case Rep Nephrol 2021, doi:10.1155/2021/6048919 | μmol/L 8.84 – 6524 |
+| `body-blood-serum-cortisol` | nmol/L | 0.5 | FDA 510(k) K152227 (Roche Elecsys Cortisol II), predicate Elecsys Cortisol (K070788): measuring range 0.5-1750 nmol/L, LoD <0.500 nmol/L | 6275.9 | Lv Z et al., BMC Endocr Disord 2026, doi:10.1186/s12902-026-02374-z (227.5 µg/dL [6275.9 nmol/L], 08:00, ectopic ACTH) | μg/dL 0.01812 – 227.5 |
+| `body-blood-serum-testosterone-total` | ng/dL | 0.57 | CDC Method 1036 (NHANES 2017-2018 steroid panel), Table 12: LOD 0.57 ng/dL | 3606.4 | de Carvalho Vilarinho M et al., Cureus 2025, doi:10.7759/cureus.93589, PMID 41179083 (testosterone cypionate; assay not stated) | nmol/L 0.01976 – 125.1; ng/mL 0.0057 – 36.07 |
+| `body-blood-serum-androstenedione` | ng/dL | 0.82 | CDC Method 1036, Table 12: LOD 0.82 ng/dL | 3110 | Ferreira F et al., J Med Case Rep 2013, doi:10.1186/1752-1947-7-39 (31.1 ng/mL after cosyntropin) | nmol/L 0.02862 – 108.6 |
+| `body-blood-serum-total-t3` | ng/dL | 10 | NHANES 2011-2012, Total T3, Beckman Access 2: analytical range from 10 ng/dL | 14982.6 | He ZH et al., Drugs Context 2020, doi:10.7573/dic.2019-8-4 (liothyronine overdose, Table 1, case 1) | nmol/L 0.1536 – 230.2 |
+
+The full citation strings, with URLs, are in the definitions (`definitions/items/body.yaml`). Two choices of anchor:
+**cortisol** is authored on nmol/L, where both bounds are documented (the lowest assay limit the 510(k) states, from
+its predicate column, since Elecsys Cortisol II itself states LoD 1.5 and LoQ 3.0 nmol/L; and the case report prints
+the maximum in both units); **androstenedione**'s maximum was printed in ng/mL, a unit the item does not offer, and is
+authored as 3110 ng/dL (× 100, exact). **Testosterone**'s maximum is the individual value as printed, 3606.4 ng/dL,
+not the rounded 3606. Glucose is authored on both serum items, fasting and untimed, with the same sources (they
+document serum glucose whatever the fasting state); capillary glucose has none.
+
+### Not covered (yet)
+
+- **17-OH progesterone: deferred.** Its documented maximum (20,400 ng/dL, Ferreira 2013) is an adult classic CAH case,
+  and the envelope must hold at any age: neonatal salt-wasting CAH is reported far higher, in a series whose table has
+  not been read. It ships when a citable neonatal maximum is in hand.
+- **DHEA-S and free T4: deferred.** Their maxima (DHEA-S 1007 µg/dL, de Silva UAMD et al., Endocrine Abstracts
+  2022;85:P51, doi:10.1530/endoabs.85.P51; free T4 14.42 ng/dL, Jung Y et al., Korean J Med 2015;88(3):313-317,
+  doi:10.3904/kjm.2015.88.3.313) could not be confirmed in their documents (only the reference was). They ship in a
+  patch once the value is confirmed from the source or by PRH on site-agents#94. Their minima are ready: DHEA-S LOD
+  0.22 µg/dL (CDC Method 1036, Table 12); free T4: K181233 states for Elecsys FT4 III LoB 0.02 ng/dL (0.3 pmol/L),
+  LoD 0.04 ng/dL (0.5 pmol/L), LoQ 0.101 ng/dL (1.3 pmol/L), so the minimum is 0.04 ng/dL (the lowest limit stated,
+  as for cortisol), not the LoQ.
+- **Reverse T3: out.** The only maximum offered was the highest value of an 89-patient series, not an envelope.
+- Every other item: no envelope until one is authored with sources. An item with none publishes no `plausible`, and a
+  reader treats every value as unchecked, not as plausible.
+
 ## The printed reference range, flag and interpretation of one result
 
 The model holds no reference range per analyte (see "Deliberately absent"), but a lab report prints one next
@@ -826,7 +917,8 @@ Note the schema's `variations` block supports **`eventType` only**. The `measure
   "optimal" bands are a practice's *interpretation*, not a fact about the analyte. **The model carries
   the measured value; interpretation stays with the interpreter.** The range a lab printed for one result
   is a different thing and is kept with that result (see "The printed reference range, flag and
-  interpretation of one result").
+  interpretation of one result"). So is the plausible range (`number.plausible`, § Plausible range): the values
+  possible at all, for review of a likely unit or typing error, never a judgement on the value.
 - **Derived indices** — HOMA-IR, LH:FSH, AST:ALT, BUN/creatinine, A/G, corrected calcium. Computable
   from the analytes; recompute rather than store. (Transferrin saturation is the grey zone — labs
   universally print it.) When the lab printed one, it is kept in `lab-result/coded-v1` (§ Results with no item of

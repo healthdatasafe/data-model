@@ -11,6 +11,8 @@ const fhir = require('./fhir');
 
 const itemsById = {};
 const itemsByStreamIdTypeId = {};
+// significant figures of a derived `number.plausible` bound (derivePlausible); here, above the load loop that uses it
+const PLAUSIBLE_SIG = 4;
 
 // Children the model does not hold, one per relationship, resolved to their root (4.43.0, documentation/CORRECTIONS.md).
 const CHILD_ROOTS = [
@@ -24,6 +26,10 @@ module.exports = {
   toBePublished,
   checkItemVsEvenType,
   checkRatioRelativeTo,
+  checkPlausibleAuthored,
+  derivePlausible,
+  checkPlausible,
+  roundOutward,
   checkUnitConversions,
   checkLoincRefs,
   checkFhirMapping: fhir.checkFhirMapping,
@@ -108,6 +114,9 @@ function addItem (key, itemSrc) {
   const item = structuredClone(itemSrc);
   localizeItem(['label', 'description'], item);
 
+  // before the schema, so an authoring mistake reads as a sentence, not as a oneOf failure
+  checkPlausibleAuthored(key, itemSrc);
+
   // check schma
   checkItem(item, key);
 
@@ -175,6 +184,11 @@ function addItem (key, itemSrc) {
   }
 
   if (item.unitConversions) checkUnitConversions(key, item.unitConversions, itemEventTypes);
+  if (item.number?.plausible) {
+    item.number.plausible = derivePlausible(key, item.number.plausible, itemEventTypes, item.unitConversions);
+    checkPlausible(key, item, itemEventTypes);
+    checkItem(item, key); // the published entries, derived ones included, against the published schema
+  }
   checkLoincRefs(key, item);
   if (item.fhir) fhir.checkFhirMapping(key, item, itemEventTypes);
 
@@ -204,6 +218,126 @@ function checkRatioRelativeTo (key, itemSrc) {
   if (itemSrc.ratioRelativeTo === undefined) return;
   if (itemSrc.type === 'number' && itemSrc.eventType === 'ratio/generic') return;
   throw new Error(`item "${key}" declares "ratioRelativeTo"; only a "number" item on "ratio/generic" authors it (a select derives it from its options: max of option values)`);
+}
+
+// `number.plausible` (site-agents#94, documentation/BLOOD-CHEMISTRY.md § Plausible range): physiologically possible
+// values per eventType, advisory, inclusive, on the stored scale. Derived bounds keep PLAUSIBLE_SIG significant figures.
+
+/**
+ * The authored `number.plausible`: only on a `number` item; every entry names a source for each bound, and none
+ * carries `derivedFrom`, which the loader sets on the eventTypes it derives (as `ratioRelativeTo` on a select: an
+ * author who believes they set it would otherwise get no error and no effect).
+ */
+function checkPlausibleAuthored (key, itemSrc) {
+  const plausible = itemSrc.number?.plausible;
+  if (plausible === undefined) return;
+  if (itemSrc.type !== 'number') throw new Error(`item "${key}" declares "number.plausible"; only a "number" item carries it`);
+  if (plausible === null || typeof plausible !== 'object' || Object.keys(plausible).length === 0) {
+    throw new Error(`item "${key}" number.plausible must name at least one eventType`);
+  }
+  for (const [eventType, entry] of Object.entries(plausible)) {
+    if (entry?.derivedFrom !== undefined) {
+      throw new Error(`item "${key}" number.plausible["${eventType}"] declares "derivedFrom"; the loader sets it on the eventTypes it derives through unitConversions. Author the anchor eventType only, with minSource and maxSource`);
+    }
+    for (const field of ['minSource', 'maxSource']) {
+      if (typeof entry?.[field] !== 'string' || entry[field].trim() === '') {
+        throw new Error(`item "${key}" number.plausible["${eventType}"] needs "${field}": one citable source per bound`);
+      }
+    }
+  }
+}
+
+/**
+ * Round `x` to PLAUSIBLE_SIG significant figures, away from the inside of the envelope: `down` for a minimum, `up`
+ * for a maximum, so a derived envelope never excludes a value the authored one admits. A product that lands on a
+ * 4-figure value up to floating-point noise (5 × 0.02586 = 0.1293) keeps it rather than moving one step out.
+ */
+function roundOutward (x, direction) {
+  if (x === 0 || !Number.isFinite(x)) return x;
+  const exp = Math.floor(Math.log10(Math.abs(x))) - (PLAUSIBLE_SIG - 1);
+  const scaled = exp >= 0 ? x / 10 ** exp : x * 10 ** -exp;
+  const nearest = Math.round(scaled);
+  const n = Math.abs(scaled - nearest) <= 1e-9 * Math.abs(scaled)
+    ? nearest
+    : (direction === 'down' ? Math.floor(scaled) : Math.ceil(scaled));
+  return Number((exp >= 0 ? n * 10 ** exp : n / 10 ** -exp).toPrecision(12));
+}
+
+/**
+ * Complete the authored entries over the item's eventTypes. An eventType not authored is derived from the one
+ * authored eventType it has a DIRECT factor with (`unitConversions.factors`, either direction: × factor from `from`
+ * to `to`, ÷ factor back), bounds rounded outward; never through a chain, so a derived bound carries one rounding.
+ * Hand-authoring is for a pair with no factor: an authored entry with a factor to another authored one is refused,
+ * as is an eventType with factors to two. Returns the entries in the item's eventType order; the coverage rules are
+ * in checkPlausible.
+ */
+function derivePlausible (key, authored, itemEventTypes, unitConversions) {
+  const factors = unitConversions?.factors || [];
+  const factorBetween = (a, b) => {
+    const f = factors.find((e) => (e.from === a && e.to === b) || (e.from === b && e.to === a));
+    if (!f) return null;
+    return f.from === a ? (v) => v * f.factor : (v) => v / f.factor;
+  };
+  const anchors = Object.keys(authored);
+  for (const a of anchors) {
+    for (const b of anchors) {
+      if (a < b && factorBetween(a, b)) {
+        throw new Error(`item "${key}" number.plausible authors both "${a}" and "${b}", which have a factor: author one, the loader derives the other`);
+      }
+    }
+  }
+  const result = {};
+  for (const eventType of itemEventTypes) {
+    if (authored[eventType]) {
+      result[eventType] = authored[eventType];
+      continue;
+    }
+    const from = anchors.filter((a) => factorBetween(a, eventType));
+    if (from.length > 1) {
+      throw new Error(`item "${key}" number.plausible: "${eventType}" has a factor to two authored eventTypes (${from.join(', ')}); the derivation would be ambiguous`);
+    }
+    if (from.length === 0) continue; // uncovered: checkPlausible says so
+    const convert = factorBetween(from[0], eventType);
+    result[eventType] = {
+      min: roundOutward(convert(authored[from[0]].min), 'down'),
+      max: roundOutward(convert(authored[from[0]].max), 'up'),
+      derivedFrom: from[0]
+    };
+  }
+  // an authored key the item does not offer would be dropped above: keep it, so checkPlausible refuses it
+  for (const a of anchors) if (!itemEventTypes.includes(a)) result[a] = authored[a];
+  return result;
+}
+
+/**
+ * The published `number.plausible`: keys are the item's eventTypes, every one covered (an item has an envelope for
+ * every unit it offers or for none); min < max; both bounds inside the eventType's own schema bounds and inside the
+ * item's `min` / `max` when it declares them.
+ */
+function checkPlausible (key, item, itemEventTypes) {
+  const plausible = item.number.plausible;
+  for (const eventType of Object.keys(plausible)) {
+    if (!itemEventTypes.includes(eventType)) {
+      throw new Error(`item "${key}" number.plausible names "${eventType}", which is not one of the item's eventTypes (${itemEventTypes.join(', ')})`);
+    }
+  }
+  const missing = itemEventTypes.filter((t) => !plausible[t]);
+  if (missing.length) {
+    throw new Error(`item "${key}" number.plausible covers some eventTypes but not ${missing.join(', ')}: every one or none. Derive it through a direct unitConversions factor, or author it with sources if the pair has none`);
+  }
+  for (const [eventType, { min, max }] of Object.entries(plausible)) {
+    const where = `item "${key}" number.plausible["${eventType}"]`;
+    if (!(Number.isFinite(min) && Number.isFinite(max) && min < max)) throw new Error(`${where} needs finite min < max; got min=${min}, max=${max}`);
+    const schema = eventTypesById(eventType);
+    for (const [bound, value] of [['min', min], ['max', max]]) {
+      if (typeof schema.minimum === 'number' && value < schema.minimum) throw new Error(`${where} ${bound} ${value} is below the eventType minimum ${schema.minimum}`);
+      if (typeof schema.exclusiveMinimum === 'number' && value <= schema.exclusiveMinimum) throw new Error(`${where} ${bound} ${value} is not above the eventType exclusiveMinimum ${schema.exclusiveMinimum}`);
+      if (typeof schema.maximum === 'number' && value > schema.maximum) throw new Error(`${where} ${bound} ${value} is above the eventType maximum ${schema.maximum}`);
+      if (typeof schema.exclusiveMaximum === 'number' && value >= schema.exclusiveMaximum) throw new Error(`${where} ${bound} ${value} is not below the eventType exclusiveMaximum ${schema.exclusiveMaximum}`);
+      if (typeof item.min === 'number' && value < item.min) throw new Error(`${where} ${bound} ${value} is below the item min ${item.min}`);
+      if (typeof item.max === 'number' && value > item.max) throw new Error(`${where} ${bound} ${value} is above the item max ${item.max}`);
+    }
+  }
 }
 
 /**
