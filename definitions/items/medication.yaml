@@ -1,8 +1,8 @@
 medication-intake-basic:
   version: v5
   label:
-    en: Medication intake basic
-    fr: Prise de médicament (simple)
+    en: Medication intake (free-text)
+    fr: Prise de médicament (texte libre)
   description:
     en: A medication you took, entered as free text.
     fr: Un médicament que vous avez pris, saisi en texte libre.
@@ -230,8 +230,8 @@ medication-prescription-coded:
 medication-prescription-basic:
   version: v2
   label:
-    en: Medication prescription basic
-    fr: Prescription de médicament (simple)
+    en: Medication prescription (free-text)
+    fr: Prescription de médicament (texte libre)
   description:
     en: A medication your doctor prescribed, entered by its name, with dose and frequency.
     fr: Un médicament prescrit par votre médecin, saisi par son nom, avec la dose et la fréquence.

@@ -673,7 +673,7 @@ An item may carry `deprecated: true` (boolean, optional) to signal that it is **
 
 **Rules for authors:**
 - Set `deprecated: true` on the item to mark it. Do **not** delete the item: existing events on disk still need its `streamId` / `eventType` / `type` to be resolvable by readers.
-- Add a `description:` line explaining why deprecated and what to use instead. (Failure mode: silently-deprecated items leave consumers guessing.)
+- Add a `description:` line explaining why deprecated and what to use instead, naming the replacement by its label, never by its key ("Deprecated: an older version of LH (urine). Use LH (urine) instead."); the replacement key and the reason go in `devNotes`. (Failure mode: silently-deprecated items leave consumers guessing.) No item description names an item key (test `[DESCKEY-1]`).
 - Bump the item's `version` if you also adjust other fields, but the `deprecated:` flag itself is independent of version.
 
 **Rules for consumers (`hds-lib`, `hds-forms-js`, `hds-webapp`, `doctor-dashboard`, `app-data-model-browser`):**
@@ -686,9 +686,15 @@ An item may carry `deprecated: true` (boolean, optional) to signal that it is **
 **Symptom presence markers are a second meaning: hidden from pickers, still written.** The presence twin of a symptom
 (`activity/plain` checkbox at the base key, beside its `-severity` item; header of `definitions/items/symptom.yaml`)
 ships `deprecated: true` so pickers offer the graded item, yet presence-only sources (a bridge relaying an ungraded
-flag, a checklist form listing the key) are expected to keep writing it. Its published `description` says so ("Presence
-marker for sources that record occurrence only…"), because consumers read `pack.json`, not YAML comments. A new pair
-ships its presence marker this way from the start (`wellbeing-mood-swings`, `symptom-dermatological-hair-oily`).
+flag, a checklist form listing the key) are expected to keep writing it. Its published texts say so, because consumers
+read `pack.json`, not YAML comments: the `description` is the twin's description (for activities, without its ", with
+intensity"), then "Without a severity, for sources that only note that the symptom occurred. When the severity is
+known, use the version with a severity." (activities: "No intensity level recorded, for sources that only note that the
+activity took place. When the intensity level is known, use the version with an intensity level."), in every locale;
+its `devNotes` name the twin's key ("Presence twin of `<key>-severity` (same stream). Written only when the source
+gives no grade; …"). Its `label` is the twin's (the two `wellbeing-mental-distress-*-presence` items keep the name
+without "severity"). A new pair ships its
+presence marker this way from the start (`wellbeing-mood-swings`, `symptom-dermatological-hair-oily`).
 
 ### Renaming an item key — keep the old key as a deprecated alias
 
@@ -702,7 +708,8 @@ body-urine-hormones-fsh:        # the replacement — active, owns the pair
   eventType: concentration/iu-l
 fertility-hormone-fsh:          # the alias — same streamId, same eventType
   deprecated: true
-  description: { en: "Deprecated — use body-urine-hormones-fsh. …" }
+  description: { en: "Deprecated: an older version of FSH (urine). Use FSH (urine) instead.", fr: … }
+  devNotes: "Deprecated alias of `body-urine-hormones-fsh` (same stream). …"
   streamId: body-urine-hormones-fsh
   eventType: concentration/iu-l
 ```

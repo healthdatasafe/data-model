@@ -24,7 +24,8 @@ describe('[MSOH] Mood swings and oily hair (site-agents#68, #69)', () => {
       assert.strictEqual(presence.deprecated, true);
       assert.strictEqual(presence.streamId, key);
       assert.strictEqual(streams.streamsById[key].parentId, parent);
-      assert.match(presence.description.en, new RegExp(`use ${key}-severity when a severity is known`));
+      assert.match(presence.description.en, /When the severity is known, use the version with a severity\.$/);
+      assert.match(presence.devNotes, new RegExp(`Presence twin of \`${key}-severity\``));
       assert.ok(presence.label.fr && presence.description.fr);
     });
 

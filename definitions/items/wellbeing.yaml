@@ -347,8 +347,9 @@ wellbeing-mental-distress-anxiety-presence:
     en: Anxiety
     fr: Anxiété
   description:
-    en: "Anxiety symptoms. Presence marker for sources that record occurrence only (no grade); use wellbeing-mental-distress-anxiety when a severity is known."
-    fr: "Symptômes d'anxiété. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser wellbeing-mental-distress-anxiety lorsqu'une sévérité est connue."
+    en: "Anxiety symptoms. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Symptômes d'anxiété. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `wellbeing-mental-distress-anxiety` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: wellbeing-mental-distress-anxiety
   eventType: activity/plain
@@ -363,8 +364,9 @@ wellbeing-mental-distress-stress-presence:
     en: Stress
     fr: Stress
   description:
-    en: "Stress symptoms. Presence marker for sources that record occurrence only (no grade); use wellbeing-mental-distress-stress when a severity is known."
-    fr: "Symptômes de stress. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser wellbeing-mental-distress-stress lorsqu'une sévérité est connue."
+    en: "Stress symptoms. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Symptômes de stress. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `wellbeing-mental-distress-stress` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: wellbeing-mental-distress-stress
   eventType: activity/plain
@@ -388,8 +390,9 @@ wellbeing-mood-swings:
     en: Mood swings
     fr: Sautes d'humeur
   description:
-    en: "Mood that changes a lot over a short time. Presence marker for sources that record occurrence only (no grade); use wellbeing-mood-swings-severity when a severity is known."
-    fr: "Humeur qui change beaucoup en peu de temps. Marqueur de présence pour les sources qui n'enregistrent que l'occurrence (sans échelle) ; utiliser wellbeing-mood-swings-severity lorsqu'une sévérité est connue."
+    en: "Mood that changes a lot over a short time. Without a severity, for sources that only note that the symptom occurred. When the severity is known, use the version with a severity."
+    fr: "Humeur qui change beaucoup en peu de temps. Sans sévérité, pour les sources qui notent seulement que le symptôme est survenu. Quand la sévérité est connue, utilisez la version avec sévérité."
+  devNotes: "Presence twin of `wellbeing-mood-swings-severity` (same stream). Written only when the source gives no grade; hidden from pickers (deprecated), still written by presence-only sources."
   deprecated: true
   streamId: wellbeing-mood-swings
   eventType: activity/plain
