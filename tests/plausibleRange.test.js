@@ -27,7 +27,10 @@ const ENVELOPES = {
   [S + 'androstenedione']: { anchor: [C('ng-dl'), 0.82, 3110], derived: { [C('nmol-l')]: [0.02862, 108.6] } },
   [S + 'total-t3']: { anchor: [C('ng-dl'), 10, 14982.6], derived: { [C('nmol-l')]: [0.1536, 230.2] } },
   // 4.98.0: a neonatal maximum, authored on nmol/L
-  [S + '17-oh-progesterone']: { anchor: [C('nmol-l'), 0.012, 4406], derived: { [C('ng-dl')]: [0.3965, 145700] } }
+  [S + '17-oh-progesterone']: { anchor: [C('nmol-l'), 0.012, 4406], derived: { [C('ng-dl')]: [0.3965, 145700] } },
+  // site-agents#94 remainder: maxima quoted from the full texts by PRH
+  [S + 'dhea-s']: { anchor: [C('mcg-dl'), 0.22, 4060], derived: { [C('umol-l')]: [0.00597, 110.2] } },
+  [S + 'free-t4']: { anchor: [C('ng-dl'), 0.04, 14.42], derived: { [C('pmol-l')]: [0.5148, 185.6] } }
 };
 
 // A minimal valid number item, for the schema and loader refusals.
@@ -202,8 +205,8 @@ describe('[PLAUS] number.plausible, the plausibility envelope per eventType', ()
     });
   });
 
-  describe('[PLAUS-ITEMS] the analytes of site-agents#94: ten shipped in 4.97.0, 17-OH progesterone in 4.98.0', () => {
-    it('[PLAUS-ITEMS-1] twelve items carry an envelope (glucose on its fasting and untimed items), no other', () => {
+  describe('[PLAUS-ITEMS] the analytes of site-agents#94: ten shipped in 4.97.0, 17-OH progesterone in 4.98.0, DHEA-S and free T4 after', () => {
+    it('[PLAUS-ITEMS-1] fourteen items carry an envelope (glucose on its fasting and untimed items), no other', () => {
       const carrying = Object.keys(itemsById).filter((k) => itemsById[k].number?.plausible).sort();
       assert.deepStrictEqual(carrying, Object.keys(ENVELOPES).sort());
     });
@@ -238,8 +241,8 @@ describe('[PLAUS] number.plausible, the plausibility envelope per eventType', ()
       }
     });
 
-    it('[PLAUS-ITEMS-4] out: DHEA-S and free T4 (maximum not confirmed from its source), reverse T3, capillary glucose', () => {
-      for (const key of [S + 'dhea-s', S + 'free-t4', S + 'reverse-t3', 'body-blood-glucose-capillary']) {
+    it('[PLAUS-ITEMS-4] out: reverse T3, capillary glucose', () => {
+      for (const key of [S + 'reverse-t3', 'body-blood-glucose-capillary']) {
         assert.ok(itemsById[key], `${key} exists`);
         assert.strictEqual(itemsById[key].number?.plausible, undefined, key);
       }
@@ -254,6 +257,15 @@ describe('[PLAUS] number.plausible, the plausibility envelope per eventType', ()
 
     it('[PLAUS-ITEMS-6] the published items validate against the published schema, derived entries included', () => {
       for (const key of Object.keys(ENVELOPES)) assert.doesNotThrow(() => checkItem(itemsById[key], key));
+    });
+
+    it('[PLAUS-ITEMS-7] the cross-check values PRH cited fall inside: free T4 160.0 pmol/L (Ito 2020, LC-MS/MS), DHEA-S 1263 µg/dL (Varma 2013)', () => {
+      const inside = (key, et, v) => {
+        const { min, max } = itemsById[key].number.plausible[et];
+        return v >= min && v <= max;
+      };
+      assert.ok(inside(S + 'free-t4', C('pmol-l'), 160.0));
+      assert.ok(inside(S + 'dhea-s', C('mcg-dl'), 1263));
     });
   });
 });
