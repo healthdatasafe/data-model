@@ -843,6 +843,38 @@ const itemSchema = {
                   suffix: { $ref: 'defs.json#/definitions/localized' }
                 },
                 additionalProperties: false
+              },
+              // Physiologically possible values per eventType (site-agents#94, 4.97.0): ADVISORY, inclusive, on the
+              // stored scale (before `display.multiplier`), for any age and any assay. A value outside is flagged for
+              // review, never refused; this is not a reference interval. Authored on one anchor eventType with a
+              // source per bound; the loader derives every other eventType of the item through a direct
+              // `unitConversions` factor (rounded outward to 4 significant figures) and sets `derivedFrom`.
+              // `derivedFrom` is declared here because this schema is published and describes pack.json, but an
+              // authored one is refused (src/items.js checkPlausibleAuthored). See documentation/BLOOD-CHEMISTRY.md
+              // § Plausible range.
+              plausible: {
+                type: 'object',
+                minProperties: 1,
+                patternProperties: {
+                  '^[a-z0-9-]+/[a-z0-9-]+$': {
+                    type: 'object',
+                    properties: {
+                      min: { type: 'number' },
+                      max: { type: 'number' },
+                      minSource: { type: 'string', minLength: 1 },
+                      maxSource: { type: 'string', minLength: 1 },
+                      derivedFrom: { type: 'string', pattern: '^[a-z0-9-]+/[a-z0-9-]+$' }
+                    },
+                    required: ['min', 'max'],
+                    // both sources (authored), or derivedFrom (derived by the loader), never both
+                    oneOf: [
+                      { required: ['minSource', 'maxSource'], not: { required: ['derivedFrom'] } },
+                      { required: ['derivedFrom'], not: { anyOf: [{ required: ['minSource'] }, { required: ['maxSource'] }] } }
+                    ],
+                    additionalProperties: false
+                  }
+                },
+                additionalProperties: false
               }
             },
             additionalProperties: false

@@ -1,5 +1,40 @@
 # Changelog
 
+## [4.97.0] - 2026-12-23
+
+Contract (minor): additive. A new optional field, `number.plausible`, in the closed `number` block of a `number` item,
+declared in the published item schema; eleven items carry it. No change to an existing key, stream, eventType,
+option, factor or code. site-agents#94: the physiologically possible values per unit, so a reader can flag a likely
+unit or typing error for review. Reviewed by a Fable subagent: the design before the sources were requested, then the
+implementation (approve with changes, applied: the lowest stated assay limit as the cortisol minimum, DHEA-S and free T4
+deferred until their maxima are confirmed, `minProperties: 1`, "highest value found in a cited source").
+
+### Added
+- **`number.plausible`**: `{ <eventType>: { min, max, minSource, maxSource } }` as authored, on one anchor eventType
+  with one citable source per bound. The loader derives every other eventType of the item through a direct
+  `unitConversions` factor (either direction, no chains), rounds outward to 4 significant figures and sets
+  `derivedFrom` (declared in the published schema, refused when authored). Advisory, inclusive, on the stored scale,
+  for any age and any assay; never a write refusal, never a reference interval. Never empty (`minProperties: 1`).
+  Loader checks: min < max, inside the eventType's schema bounds and the item's `min` / `max`, every eventType covered
+  or none, both sources on an authored entry, no authored pair that has a factor.
+- **Envelopes for ten analytes** (eleven items): total, HDL and LDL cholesterol, triglycerides, glucose (fasting and
+  untimed, each authored), creatinine, cortisol (authored on nmol/L, 0.5 – 6275.9), total testosterone (ng/dL; nmol/L
+  and ng/mL derived), androstenedione and total T3. Minima from NHANES laboratory manuals, CDC Method 1036 and FDA
+  510(k) summaries (the lowest limit each states); maxima, the highest value found in a cited source, from case
+  reports. Every value checked against its source document.
+
+### Not added
+- **17-OH progesterone: deferred.** Its documented maximum is an adult case; the envelope must hold at any age,
+  neonates included.
+- **DHEA-S and free T4: deferred.** Their maxima could not be confirmed in their documents; they ship in a patch once
+  the value is confirmed from the source or by PRH on site-agents#94.
+- **Reverse T3: out** (a series maximum is not an envelope). Capillary glucose: none.
+
+### Documentation
+- BLOOD-CHEMISTRY.md: § Plausible range (meaning, build rules, the ten analytes with their sources, what is not
+  covered and why); "Deliberately absent" points to it. AGENTS.md: flag, never refuse. Tests:
+  `tests/plausibleRange.test.js` (`[PLAUS-*]`).
+
 ## [4.96.0] - 2026-12-22
 
 Contract (minor): additive. Five items on five new streams, no new eventType, no change to an existing key, stream,

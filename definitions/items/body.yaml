@@ -726,6 +726,13 @@ body-blood-serum-glucose-fasting:
         factor: 0.05551
         molarMass: 180.16
         source: "Molar mass of glucose, C6H12O6, 180.16 g/mol (PubChem CID 5793; IUPAC standard atomic weights)"
+  number:
+    plausible:
+      concentration/mg-dl:
+        min: 2
+        max: 2375
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, Glucose, Roche Cobas 6000 (c501): analytical measurement range 2-750 mg/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/BIOPRO-J-MET-Glucose-508.pdf"
+        maxSource: "Iyer K et al. AACE Endocrinol Diabetes. 2026;13(2):172-176. doi:10.1016/j.aed.2025.11.013, PMID 41938303 (serum glucose 2375 mg/dL, hyperosmolar hyperglycemic state, survived)"
   references:
     snomed: ["167087006"]
     loinc: ["1558-6", "14771-0"]
@@ -768,6 +775,13 @@ body-blood-serum-glucose-random:
         factor: 0.05551
         molarMass: 180.16
         source: "Molar mass of glucose, C6H12O6, 180.16 g/mol (PubChem CID 5793; IUPAC standard atomic weights)"
+  number:
+    plausible:
+      concentration/mg-dl:
+        min: 2
+        max: 2375
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, Glucose, Roche Cobas 6000 (c501): analytical measurement range 2-750 mg/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/BIOPRO-J-MET-Glucose-508.pdf"
+        maxSource: "Iyer K et al. AACE Endocrinol Diabetes. 2026;13(2):172-176. doi:10.1016/j.aed.2025.11.013, PMID 41938303 (serum glucose 2375 mg/dL, hyperosmolar hyperglycemic state, survived)"
   references:
     snomed: ["167086002"]
     loinc: ["2345-7", "14749-6"]
@@ -3362,6 +3376,13 @@ body-blood-serum-creatinine:
         factor: 88.4
         molarMass: 113.12
         source: "Molar mass of creatinine, C4H7N3O, 113.12 g/mol (PubChem CID 588; IUPAC standard atomic weights)"
+  number:
+    plausible:
+      concentration/mg-dl:
+        min: 0.10
+        max: 73.8
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, Creatinine, Roche Cobas 6000 (c501), enzymatic: analytical measurement range 0.10-30.51 mg/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/BIOPRO-J-MET-Creatinine-508.pdf"
+        maxSource: "Persaud C et al. Case Rep Nephrol. 2021;2021:6048919. doi:10.1155/2021/6048919 (serum creatinine 73.8 mg/dL)"
   references:
     snomed: ["113075003"]
     loinc: ["2160-0", "14682-9"]
@@ -4740,6 +4761,13 @@ body-blood-serum-cholesterol-total:
         factor: 0.02586
         molarMass: 386.66
         source: "Molar mass of cholesterol, C27H46O, 386.66 g/mol (PubChem CID 5997; IUPAC standard atomic weights)"
+  number:
+    plausible:
+      concentration/mg-dl:
+        min: 5
+        max: 1844
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, Total Cholesterol, Roche Cobas 6000 (c501): analytical measurement range 5-800 mg/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/BIOPRO-J-MET-Total-Cholesterol-508.pdf"
+        maxSource: "El-Koofy NM et al. Lipids Health Dis. 2021;20(1):38. doi:10.1186/s12944-021-01464-2 (total cholesterol 1844 mg/dL, neonatal LPL deficiency)"
   references:
     snomed: ["412808005"]
     loinc: ["2093-3", "14647-2"]
@@ -4782,6 +4810,13 @@ body-blood-serum-cholesterol-hdl:
         factor: 0.02586
         molarMass: 386.66
         source: "Molar mass of cholesterol, C27H46O, 386.66 g/mol (PubChem CID 5997; IUPAC standard atomic weights)"
+  number:
+    plausible:
+      concentration/mg-dl:
+        min: 3
+        max: 208
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, HDL-Cholesterol, Roche Cobas 6000: clinically reportable range 3-200 mg/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/HDL-J-MET-508.pdf"
+        maxSource: "Calabresi L et al. Atherosclerosis. 2009;205(2):506-511. doi:10.1016/j.atherosclerosis.2009.01.006 (HDL cholesterol 208 mg/dL, homozygous CETP deficiency)"
   references:
     snomed: ["166832000"]
     loinc: ["2085-9", "14646-4"]
@@ -4824,6 +4859,13 @@ body-blood-serum-cholesterol-ldl:
         factor: 0.02586
         molarMass: 386.66
         source: "Molar mass of cholesterol, C27H46O, 386.66 g/mol (PubChem CID 5997; IUPAC standard atomic weights)"
+  number:
+    plausible:
+      concentration/mg-dl:
+        min: 3.87
+        max: 1005
+        minSource: "FDA 510(k) K143691, Roche LDLC3 (cobas c): measuring range 3.87-549 mg/dL"
+        maxSource: "Alkhairy A et al. JACC Case Rep. 2025;30(24):104648. doi:10.1016/j.jaccas.2025.104648 (untreated LDL cholesterol 1005 mg/dL, LDLR-null homozygous familial hypercholesterolemia)"
   references:
     snomed: ["166833005"]
     loinc: ["2089-1", "22748-8"]
@@ -4922,6 +4964,13 @@ body-blood-serum-triglycerides:
         factor: 0.01129
         molarMass: 885.45
         source: "Molar mass of triolein, the reference triglyceride, C57H104O6, 885.45 g/mol (PubChem CID 5497163; IUPAC standard atomic weights)"
+  number:
+    plausible:
+      concentration/mg-dl:
+        min: 9
+        max: 33727
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, Triglycerides, Roche Cobas 6000 (c501): analytical measurement range 9-885 mg/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/BIOPRO-J-MET-Triglycerides-508.pdf"
+        maxSource: "El-Koofy NM et al. Lipids Health Dis. 2021;20(1):38. doi:10.1186/s12944-021-01464-2 (triglycerides 33,727 mg/dL, neonatal LPL deficiency)"
   references:
     snomed: ["271245006"]
     loinc: ["2571-8", "14927-8"]
@@ -5785,6 +5834,13 @@ body-blood-serum-total-t3:
         factor: 0.01536
         molarMass: 650.98
         source: "Molar mass of triiodothyronine, C15H12I3NO4, 650.98 g/mol (PubChem CID 5920; IUPAC standard atomic weights)"
+  number:
+    plausible:
+      concentration/ng-dl:
+        min: 10
+        max: 14982.6
+        minSource: "CDC NHANES 2011-2012 Laboratory Procedure Manual, Total T3, Beckman Coulter Access 2: analytical range from 10 ng/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2011/labmethods/thyrod_g_met_tt3.pdf"
+        maxSource: "He ZH et al. Drugs Context. 2020;9:2019-8-4. doi:10.7573/dic.2019-8-4 (total T3 14982.6 ng/dL, liothyronine overdose, Table 1, case 1)"
   references:
     snomed: ["250668004"]
     loinc: ["3053-6", "14930-2"]
@@ -6068,6 +6124,13 @@ body-blood-serum-testosterone-total:
         to: concentration/ug-l
         factor: 0.01
         source: "Exact by the definition of the units: 1 ng/dL = 10 ng/L = 0.01 µg/L (SI Brochure, 9th edition, BIPM 2019)"
+  number:
+    plausible:
+      concentration/ng-dl:
+        min: 0.57
+        max: 3606.4
+        minSource: "CDC Panel of Steroid Hormones in Serum by ID LC-MS/MS, Method 1036 (NHANES 2017-2018), Table 12: LOD 0.57 ng/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/SSTST-J-MET-HormonePanel-508.pdf"
+        maxSource: "de Carvalho Vilarinho M et al. Cureus. 2025;17(9):e93589. doi:10.7759/cureus.93589, PMID 41179083 (individual value 3606.4 ng/dL, testosterone cypionate use; assay not stated)"
   references:
     snomed: ["270973006"]
     loinc: ["2986-8", "14913-8"]
@@ -6225,6 +6288,14 @@ body-blood-serum-androstenedione:
         factor: 0.03491
         molarMass: 286.41
         source: "Molar mass of androstenedione, C19H26O2, 286.41 g/mol (PubChem CID 6128; IUPAC standard atomic weights)"
+  # The maximum was printed in ng/mL, a unit this item does not offer: 31.1 ng/mL is 3110 ng/dL exactly (× 100).
+  number:
+    plausible:
+      concentration/ng-dl:
+        min: 0.82
+        max: 3110
+        minSource: "CDC Panel of Steroid Hormones in Serum by ID LC-MS/MS, Method 1036 (NHANES 2017-2018), Table 12: LOD 0.82 ng/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/SSTST-J-MET-HormonePanel-508.pdf"
+        maxSource: "Ferreira F et al. J Med Case Rep. 2013;7:39. doi:10.1186/1752-1947-7-39 (androstenedione 31.1 ng/mL = 3110 ng/dL after cosyntropin, classic congenital adrenal hyperplasia)"
   references:
     snomed: ["271224004"]
     loinc: ["1854-9", "14603-5"]
@@ -6351,6 +6422,16 @@ body-blood-serum-cortisol:
         factor: 27.59
         molarMass: 362.47
         source: "Molar mass of cortisol, C21H30O5, 362.47 g/mol (PubChem CID 5754; IUPAC standard atomic weights)"
+  # Authored on nmol/L, where both bounds are documented: the minimum is the lowest assay limit the 510(k) states, in
+  # nmol/L, and the case report prints the maximum in both units (227.5 µg/dL [6275.9 nmol/L]). μg/dL is derived
+  # (227.5 after rounding).
+  number:
+    plausible:
+      concentration/nmol-l:
+        min: 0.5
+        max: 6275.9
+        minSource: "FDA 510(k) K152227 (Roche Elecsys Cortisol II), comparison with the predicate Elecsys Cortisol (K070788): measuring range 0.5-1750 nmol/L, limit of detection <0.500 nmol/L (Cortisol II: LoD 1.5 nmol/L, LoQ 3.0 nmol/L)"
+        maxSource: "Lv Z et al. BMC Endocr Disord. 2026;26(1):248. doi:10.1186/s12902-026-02374-z (serum cortisol at 08:00, 227.5 µg/dL [6275.9 nmol/L], ectopic ACTH from a phaeochromocytoma)"
   references:
     snomed: ["271535005"]
     loinc: ["2143-6", "14675-3"]

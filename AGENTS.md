@@ -238,6 +238,17 @@ would be wrong relative to intent. Such a scale is simply not expressible as a `
 rule above, and it avoids this whole contract. `ratio/generic` is reached for only when an item genuinely
 needs to publish its own scale denominator alongside the value.
 
+## `number.plausible` is advisory: flag, never refuse (4.97.0)
+
+A `number` item may publish the physiologically possible values per eventType, `number.plausible[<eventType>] =
+{ min, max, … }`, inclusive, on the stored scale (site-agents#94). **Use it to flag a value for review, never to refuse,
+drop or correct one, and never to assign a unit** (pre-select at most, for the person to confirm). It is not a
+reference interval. An item without it publishes nothing, which means "unchecked", not "plausible". hds-lib reads it
+(`plausibleRange`, `isPlausible`, `plausibleEventTypes`). **Authoring:** one anchor eventType with `minSource` and
+`maxSource`; the loader derives the item's other eventTypes through a direct `unitConversions` factor and sets
+`derivedFrom`, which is refused when authored (`checkPlausibleAuthored`, `[PLAUS-*]`). Rules and sources:
+`documentation/BLOOD-CHEMISTRY.md` § Plausible range.
+
 ---
 
 ## Items, eventTypes, streams — when to add what
