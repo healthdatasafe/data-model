@@ -1,6 +1,6 @@
 {
-  "version": "4.98.2",
-  "publicationDate": "2026-12-23T15:49:30.731Z",
+  "version": "4.98.3",
+  "publicationDate": "2026-12-23T17:22:24.840Z",
   "streams": [
     {
       "id": "activity",
@@ -47422,7 +47422,7 @@
         "type": "number"
       },
       "concentration/ug-l": {
-        "description": "Microrams per liter",
+        "description": "Micrograms per liter",
         "type": "number"
       },
       "concentration/mg-dl": {
@@ -57977,7 +57977,7 @@
       },
       "concentration/ug-l": {
         "name": {
-          "en": "Micorgrams/liter",
+          "en": "Micrograms/liter",
           "fr": "Microgrammes/litre"
         },
         "symbol": "µg/L"
