@@ -71,18 +71,28 @@ body-vulva-mucus-inspect-count:
 body-vulva-mucus-stretch:
   version: v1
   deprecated: true
-  label: Cervical Fluid Stretch
-  description: Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.
+  label:
+    en: Cervical fluid stretch
+    fr: Filance de la glaire cervicale
+  description:
+    en: Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.
+    fr: Obsolète. Utilisez plutôt l'observation de la glaire cervicale.
   streamId: body-vulva-mucus-stretch
   eventType: ratio/generic
   type: select
   options:
     - value: 0
-      label: No stretch
+      label:
+        en: No stretch
+        fr: Aucune filance
     - value: 1
-      label: Short
+      label:
+        en: Short
+        fr: Courte
     - value: 2
-      label: Long
+      label:
+        en: Long
+        fr: Longue
   repeatable: unlimited
 
 ## WETNESS
@@ -90,18 +100,28 @@ body-vulva-mucus-stretch:
 body-vulva-wetness-feeling:
   version: v1
   deprecated: true
-  label: Vulva Wetness feeling
-  description: Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.
+  label:
+    en: Vulva wetness feeling
+    fr: Sensation d'humidité vulvaire
+  description:
+    en: Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.
+    fr: Obsolète. Utilisez plutôt l'observation de la glaire cervicale.
   streamId: body-vulva-wetness-feeling
   eventType: ratio/generic
   type: select
   options:
     - value: 0
-      label: Dry
+      label:
+        en: Dry
+        fr: Sèche
     - value: 1
-      label: Wet
+      label:
+        en: Wet
+        fr: Humide
     - value: 2
-      label: Very wet
+      label:
+        en: Very wet
+        fr: Très humide
   repeatable: unlimited
 body-vulva-wetness-wiping:
   version: v1
@@ -138,11 +158,17 @@ body-vulva-wetness-wiping:
   type: select
   options:
     - value: 0
-      label: Dry
+      label:
+        en: Dry
+        fr: Sèche
     - value: 1
-      label: Wet
+      label:
+        en: Wet
+        fr: Humide
     - value: 2
-      label: Very wet
+      label:
+        en: Very wet
+        fr: Très humide
   repeatable: unlimited
 
 ## Bleeding

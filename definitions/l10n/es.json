@@ -1527,6 +1527,56 @@
       "text": "Cuántas veces ha comprobado hoy su moco cervical.",
       "status": "draft"
     },
+    "body-vulva-mucus-stretch/label": {
+      "en": "Cervical fluid stretch",
+      "text": "Extensibilidad del moco cervical",
+      "status": "draft"
+    },
+    "body-vulva-mucus-stretch/description": {
+      "en": "Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.",
+      "text": "Obsoleto. Registre las observaciones del moco cervical con la observación del moco cervical.",
+      "status": "draft"
+    },
+    "body-vulva-mucus-stretch/options[value=0]/label": {
+      "en": "No stretch",
+      "text": "Sin elasticidad",
+      "status": "draft"
+    },
+    "body-vulva-mucus-stretch/options[value=1]/label": {
+      "en": "Short",
+      "text": "Corta",
+      "status": "draft"
+    },
+    "body-vulva-mucus-stretch/options[value=2]/label": {
+      "en": "Long",
+      "text": "Larga",
+      "status": "draft"
+    },
+    "body-vulva-wetness-feeling/label": {
+      "en": "Vulva wetness feeling",
+      "text": "Sensación de humedad vulvar",
+      "status": "draft"
+    },
+    "body-vulva-wetness-feeling/description": {
+      "en": "Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.",
+      "text": "Obsoleto. Registre las observaciones del moco cervical con la observación del moco cervical.",
+      "status": "draft"
+    },
+    "body-vulva-wetness-feeling/options[value=0]/label": {
+      "en": "Dry",
+      "text": "Seco",
+      "status": "draft"
+    },
+    "body-vulva-wetness-feeling/options[value=1]/label": {
+      "en": "Wet",
+      "text": "Mojado",
+      "status": "draft"
+    },
+    "body-vulva-wetness-feeling/options[value=2]/label": {
+      "en": "Very wet",
+      "text": "Muy mojado",
+      "status": "draft"
+    },
     "body-vulva-wetness-wiping/label": {
       "en": "Vulva wetness when wiping",
       "text": "Humedad vulvar al limpiarse",
@@ -1535,6 +1585,21 @@
     "body-vulva-wetness-wiping/description": {
       "en": "Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.",
       "text": "Obsoleto. Registre las observaciones del moco cervical con la observación del moco cervical.",
+      "status": "draft"
+    },
+    "body-vulva-wetness-wiping/options[value=0]/label": {
+      "en": "Dry",
+      "text": "Seco",
+      "status": "draft"
+    },
+    "body-vulva-wetness-wiping/options[value=1]/label": {
+      "en": "Wet",
+      "text": "Mojado",
+      "status": "draft"
+    },
+    "body-vulva-wetness-wiping/options[value=2]/label": {
+      "en": "Very wet",
+      "text": "Muy mojado",
       "status": "draft"
     },
     "body-vulva-bleeding/label": {
@@ -4695,6 +4760,16 @@
     "family-children-count/description": {
       "en": "Number of children at this date.",
       "text": "Número de hijos en esta fecha.",
+      "status": "draft"
+    },
+    "fertility-cycles-charted-count/label": {
+      "en": "Number of charted cycles",
+      "text": "Número de ciclos registrados",
+      "status": "draft"
+    },
+    "fertility-cycles-charted-count/description": {
+      "en": "Deprecated. Total number of cycles charted up to this date; the charted cycles themselves now carry this.",
+      "text": "Obsoleto. Número total de ciclos registrados hasta esta fecha; los propios ciclos registrados contienen ahora esta información.",
       "status": "draft"
     },
     "fertility-cycles-average-length/label": {

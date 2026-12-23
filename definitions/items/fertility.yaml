@@ -1,8 +1,12 @@
 fertility-cycles-charted-count:
   version: temporary
   deprecated: true
-  label: Nb of charted cycles
-  description: Number of total charted cycles at this date
+  label:
+    en: Number of charted cycles
+    fr: Nombre de cycles observés
+  description:
+    en: Deprecated. Total number of cycles charted up to this date; the charted cycles themselves now carry this.
+    fr: Obsolète. Nombre total de cycles observés jusqu'à cette date ; les cycles observés eux-mêmes portent désormais cette information.
   streamId: fertility-cycles-charted-estimation
   eventType: count/generic
   type: number

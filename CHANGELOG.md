@@ -1,5 +1,23 @@
 # Changelog
 
+## [4.98.2] - 2026-12-23
+
+Contract (patch): texts only, no key, stream, eventType, option value or schema change. The last English-only item
+labels, descriptions and option labels in `definitions/items` (B-2026-11-19-6, left after 4.98.1). Fable-reviewed.
+
+### Changed
+- **`body-vulva-mucus-stretch`** (deprecated): label "Cervical fluid stretch" (was "Cervical Fluid Stretch") / "Filance
+  de la glaire cervicale"; fr description, as `body-vulva-wetness-wiping` has it; option labels No stretch / Short /
+  Long → "Aucune filance" / "Courte" / "Longue".
+- **`body-vulva-wetness-feeling`** (deprecated): label "Vulva wetness feeling" (was "Vulva Wetness feeling") /
+  "Sensation d'humidité vulvaire"; fr description, as above; option labels Dry / Wet / Very wet → "Sèche" / "Humide" /
+  "Très humide".
+- **`body-vulva-wetness-wiping`** (deprecated): the same three option labels in fr.
+- **`fertility-cycles-charted-count`** (deprecated): label "Number of charted cycles" (was "Nb of charted cycles") /
+  "Nombre de cycles observés" (the stream's wording); description now says it is deprecated: "Deprecated. Total number
+  of cycles charted up to this date; the charted cycles themselves now carry this." / "Obsolète. …".
+- **Translations:** es, it, pt-BR and de drafts of every changed text (6 labels and descriptions, 9 option labels).
+
 ## [4.98.1] - 2026-12-23
 
 Patch. Texts only: labels, descriptions and devNotes, no key, stream, eventType, option or schema change (audit pass 2,

@@ -1527,6 +1527,56 @@
       "text": "Wie oft Sie heute Ihren Zervixschleim kontrolliert haben.",
       "status": "draft"
     },
+    "body-vulva-mucus-stretch/label": {
+      "en": "Cervical fluid stretch",
+      "text": "Spinnbarkeit des Zervixschleims",
+      "status": "draft"
+    },
+    "body-vulva-mucus-stretch/description": {
+      "en": "Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.",
+      "text": "Veraltet. Erfassen Sie Beobachtungen des Zervixschleims stattdessen mit «Beobachtung des Zervixschleims».",
+      "status": "draft"
+    },
+    "body-vulva-mucus-stretch/options[value=0]/label": {
+      "en": "No stretch",
+      "text": "Keine Spinnbarkeit",
+      "status": "draft"
+    },
+    "body-vulva-mucus-stretch/options[value=1]/label": {
+      "en": "Short",
+      "text": "Kurz",
+      "status": "draft"
+    },
+    "body-vulva-mucus-stretch/options[value=2]/label": {
+      "en": "Long",
+      "text": "Lang",
+      "status": "draft"
+    },
+    "body-vulva-wetness-feeling/label": {
+      "en": "Vulva wetness feeling",
+      "text": "Feuchtigkeitsempfinden an der Vulva",
+      "status": "draft"
+    },
+    "body-vulva-wetness-feeling/description": {
+      "en": "Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.",
+      "text": "Veraltet. Erfassen Sie Beobachtungen des Zervixschleims stattdessen mit «Beobachtung des Zervixschleims».",
+      "status": "draft"
+    },
+    "body-vulva-wetness-feeling/options[value=0]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "body-vulva-wetness-feeling/options[value=1]/label": {
+      "en": "Wet",
+      "text": "Nass",
+      "status": "draft"
+    },
+    "body-vulva-wetness-feeling/options[value=2]/label": {
+      "en": "Very wet",
+      "text": "Sehr nass",
+      "status": "draft"
+    },
     "body-vulva-wetness-wiping/label": {
       "en": "Vulva wetness when wiping",
       "text": "Feuchtigkeit der Vulva beim Abwischen",
@@ -1535,6 +1585,21 @@
     "body-vulva-wetness-wiping/description": {
       "en": "Deprecated. Record cervical-fluid observations with Cervical fluid observation instead.",
       "text": "Veraltet. Erfassen Sie Beobachtungen des Zervixschleims stattdessen mit «Beobachtung des Zervixschleims».",
+      "status": "draft"
+    },
+    "body-vulva-wetness-wiping/options[value=0]/label": {
+      "en": "Dry",
+      "text": "Trocken",
+      "status": "draft"
+    },
+    "body-vulva-wetness-wiping/options[value=1]/label": {
+      "en": "Wet",
+      "text": "Nass",
+      "status": "draft"
+    },
+    "body-vulva-wetness-wiping/options[value=2]/label": {
+      "en": "Very wet",
+      "text": "Sehr nass",
       "status": "draft"
     },
     "body-vulva-bleeding/label": {
@@ -4695,6 +4760,16 @@
     "family-children-count/description": {
       "en": "Number of children at this date.",
       "text": "Anzahl Kinder zu diesem Datum.",
+      "status": "draft"
+    },
+    "fertility-cycles-charted-count/label": {
+      "en": "Number of charted cycles",
+      "text": "Anzahl beobachteter Zyklen",
+      "status": "draft"
+    },
+    "fertility-cycles-charted-count/description": {
+      "en": "Deprecated. Total number of cycles charted up to this date; the charted cycles themselves now carry this.",
+      "text": "Veraltet. Gesamtzahl der bis zu diesem Datum beobachteten Zyklen; diese Angabe ergibt sich nun aus den beobachteten Zyklen selbst.",
       "status": "draft"
     },
     "fertility-cycles-average-length/label": {
