@@ -22,13 +22,13 @@ it.
 
 | Category | Count | Description |
 |----------|-------|-------------|
-| Items | **435** (365 active, 70 deprecated) | Health data point definitions (body, fertility, lifestyle, treatment, procedure, …) |
-| Streams | **31** top-level, **427** at all levels | Hierarchical data categories |
-| Event types (HDS) | **106** | Custom Pryv event type schemas |
+| Items | **436** (366 active, 70 deprecated) | Health data point definitions (body, fertility, lifestyle, treatment, procedure, …) |
+| Streams | **31** top-level, **428** at all levels | Hierarchical data categories |
+| Event types (HDS) | **107** | Custom Pryv event type schemas |
 | Event types (legacy) | **366** | Standard Pryv measurement types (mirror of pryv/data-types) |
 | Converters | 2 | Cross-method conversion engines (cervical-fluid, mood) |
 
-> Counts are as of 2026-12-18 (4.95.0). A **deprecated** item stays in the pack as a resolvable alias
+> Counts are as of 2026-12-23 (4.98.0). A **deprecated** item stays in the pack as a resolvable alias
 > so consumers pinned to the old key keep working — see `AGENTS.md` on item-key renames — so "active" is
 > the number that matters when reading the vocabulary, and the total is what a consumer can still
 > resolve.

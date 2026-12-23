@@ -25,7 +25,9 @@ const ENVELOPES = {
   [S + 'cortisol']: { anchor: [C('nmol-l'), 0.5, 6275.9], derived: { [C('mcg-dl')]: [0.01812, 227.5] } },
   [S + 'testosterone-total']: { anchor: [C('ng-dl'), 0.57, 3606.4], derived: { [C('nmol-l')]: [0.01976, 125.1], [C('ug-l')]: [0.0057, 36.07] } },
   [S + 'androstenedione']: { anchor: [C('ng-dl'), 0.82, 3110], derived: { [C('nmol-l')]: [0.02862, 108.6] } },
-  [S + 'total-t3']: { anchor: [C('ng-dl'), 10, 14982.6], derived: { [C('nmol-l')]: [0.1536, 230.2] } }
+  [S + 'total-t3']: { anchor: [C('ng-dl'), 10, 14982.6], derived: { [C('nmol-l')]: [0.1536, 230.2] } },
+  // 4.98.0: a neonatal maximum, authored on nmol/L
+  [S + '17-oh-progesterone']: { anchor: [C('nmol-l'), 0.012, 4406], derived: { [C('ng-dl')]: [0.3965, 145700] } }
 };
 
 // A minimal valid number item, for the schema and loader refusals.
@@ -200,8 +202,8 @@ describe('[PLAUS] number.plausible, the plausibility envelope per eventType', ()
     });
   });
 
-  describe('[PLAUS-ITEMS] the ten analytes of site-agents#94 shipped in 4.97.0', () => {
-    it('[PLAUS-ITEMS-1] eleven items carry an envelope (glucose on its fasting and untimed items), no other', () => {
+  describe('[PLAUS-ITEMS] the analytes of site-agents#94: ten shipped in 4.97.0, 17-OH progesterone in 4.98.0', () => {
+    it('[PLAUS-ITEMS-1] twelve items carry an envelope (glucose on its fasting and untimed items), no other', () => {
       const carrying = Object.keys(itemsById).filter((k) => itemsById[k].number?.plausible).sort();
       assert.deepStrictEqual(carrying, Object.keys(ENVELOPES).sort());
     });
@@ -236,8 +238,8 @@ describe('[PLAUS] number.plausible, the plausibility envelope per eventType', ()
       }
     });
 
-    it('[PLAUS-ITEMS-4] out: 17-OH progesterone (adult maximum), DHEA-S and free T4 (maximum not confirmed from its source), reverse T3, capillary glucose', () => {
-      for (const key of [S + '17-oh-progesterone', S + 'dhea-s', S + 'free-t4', S + 'reverse-t3', 'body-blood-glucose-capillary']) {
+    it('[PLAUS-ITEMS-4] out: DHEA-S and free T4 (maximum not confirmed from its source), reverse T3, capillary glucose', () => {
+      for (const key of [S + 'dhea-s', S + 'free-t4', S + 'reverse-t3', 'body-blood-glucose-capillary']) {
         assert.ok(itemsById[key], `${key} exists`);
         assert.strictEqual(itemsById[key].number?.plausible, undefined, key);
       }

@@ -1,5 +1,52 @@
 # Changelog
 
+## [4.98.0] - 2026-12-23
+
+Contract (minor): additive. One new eventType, one item on one new stream, an optional `contrast` property on the two
+procedure eventTypes, a `number.plausible` envelope on one more item, and a new per-item `clientData.hdsBasis`
+vocabulary on `fertility-pregnancy`. No change to an existing key, stream, option, code owner or SMART grant (no new
+`fhir` block, the scope lock is unchanged). site-agents#95 (conception date, contrast) and #94 (17-OH progesterone).
+Design approved by the operator after a Fable review.
+
+### Added
+- **`pregnancy/conception-v1`**: an object with one optional `basis` (`ovulation-markers`, `ultrasound`,
+  `assisted-reproduction`; absent = not stated; no `lmp` value), closed (`additionalProperties: false`). The
+  estimated conception date is `event.time`.
+- **`fertility-conception`** ("Estimated conception date" / "Date de conception estimée"), a `composite` with one
+  nullable `basis` select, `repeatable: any`, on the new stream **`fertility-conceptions`** under
+  `fertility-pregnancies`, beside `fertility-deliveries`. LOINC `33067-0` "Conception date" (ACTIVE in loinc-db, OB,
+  Reported), owned by this item. No `fhir` block, as for `fertility-pregnancy` and `fertility-delivery`. Rules
+  (devNotes): `time` at 12:00 UTC with `hdsTimePrecision` day / month / year / approx, no duration; MUST carry
+  `clientData.related.<pregnancy eventId>: true` for each fetus event, an unlinked one is ignored; one per pregnancy,
+  updated in place, no precedence between estimates; a pure LMP + 14 d conception is not stored; never written to
+  `fertility-cycles-start` or `-ovulation`; a source's 33067-0 lands here, 11976-8 stays on the ovulation.
+- **`fertility-pregnancy` dating** (devNotes): `clientData.hdsBasis` `'lmp'` (stated LMP, written explicitly, since
+  clientData merges one level deep) or `'conception'` (time derived from the conception: − 14 d at day precision;
+  at month / year / approx the anchor, precision and `hdsTimeText` copied); absent = not stated (existing events).
+  The `correction/entry-v1` `hdsBasis` enum is not extended: a correction cannot set the pregnancy values.
+- **`contrast`** on `procedure/basic` and `procedure/coded-v1`: `{ medium?, agent? }`, at least one
+  (`minProperties: 1`), closed. `medium`: `oil-based` or `water-soluble`, as the source states it; `agent`: a coded
+  medication pick with the allergy `allergen`'s strictness (`label.en` non-empty, `codes` minItems 1, each with
+  `code`, `system`, `hdsId`) and the drug's informative fields (`ingredient`, `strength`, `doseForm`) optional. No
+  form field: hds-forms-js 0.102.1+ hides it on the `procedure-coded` form (an older hds-forms-js shows it as a raw
+  companion fieldset); not rendered to FHIR (future target `Procedure.usedCode`).
+- **17-OH progesterone envelope** (`body-blood-serum-17-oh-progesterone`): authored on nmol/L, 0.012 (CDC Method
+  1036, Table 12 LOD) – 4406 (O'Sullivan 2007, Arch Dis Child, Table 1 patient 22: a boy aged 13 days, salt-wasting
+  CAH; specimen and assay not stated); ng/dL derived 0.3965 – 145700. Twelve items now carry `number.plausible`.
+- **Translations:** es, it, pt-BR and de drafts of the conception item's texts.
+
+### Not added
+- No `ignore` entry for `contrast` in the two Procedure blocks: `ignore` lists composite fields only, and `contrast`
+  is not one (the build refuses it), the same as `findings`.
+- No `fhir` block on `fertility-conception`: it would make the leaf a SMART grant root, a consent decision of its own.
+
+### Documentation
+- MENSTRUAL-CYCLE.md: § Pregnancy dating. PROVENANCE.md: `hdsBasis` as a per-item vocabulary, the pregnancy's
+  values, the correction limit; CORRECTIONS.md likewise. FAMILY.md: the conception row. TREATMENT-PROCEDURE.md:
+  § Contrast (HSG example, SNOMED CT `418120006`, checked active in snomed-db). FHIR-MAPPING.md: `contrast` not
+  rendered. BLOOD-CHEMISTRY.md: 17-OHP in the plausible table, its specimen caveat, removed from "Not covered".
+  README and AGENTS.md: counts. Tests: `tests/conceptionContrast.test.js` (`[CNCT-*]`); `[PLAUS-ITEMS-*]` updated.
+
 ## [4.97.0] - 2026-12-23
 
 Contract (minor): additive. A new optional field, `number.plausible`, in the closed `number` block of a `number` item,

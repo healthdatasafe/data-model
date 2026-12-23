@@ -5162,6 +5162,36 @@
       "text": "Días desde el nacimiento hasta la muerte neonatal (déjelo vacío si sigue con vida)",
       "status": "draft"
     },
+    "fertility-conception/label": {
+      "en": "Estimated conception date",
+      "text": "Fecha estimada de concepción",
+      "status": "draft"
+    },
+    "fertility-conception/description": {
+      "en": "When a pregnancy was conceived, as estimated.",
+      "text": "Cuándo se concibió un embarazo, según la estimación.",
+      "status": "draft"
+    },
+    "fertility-conception/composite/basis/label": {
+      "en": "Dated by",
+      "text": "Fechada por",
+      "status": "draft"
+    },
+    "fertility-conception/composite/basis/options[value=\"ovulation-markers\"]/label": {
+      "en": "Ovulation markers",
+      "text": "Marcadores de ovulación",
+      "status": "draft"
+    },
+    "fertility-conception/composite/basis/options[value=\"ultrasound\"]/label": {
+      "en": "Ultrasound",
+      "text": "Ecografía",
+      "status": "draft"
+    },
+    "fertility-conception/composite/basis/options[value=\"assisted-reproduction\"]/label": {
+      "en": "Assisted reproduction",
+      "text": "Reproducción asistida",
+      "status": "draft"
+    },
     "body-urine-hormones-fsh/label": {
       "en": "FSH (urine)",
       "text": "FSH (orina)",

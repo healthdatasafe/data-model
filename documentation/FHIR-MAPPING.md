@@ -1349,6 +1349,7 @@ procedure-basic:
 | `notes` | `note[0].text` |
 | `count` | never rendered; **an event that carries one is not a Procedure at all** (below) |
 | `robotAssisted`, `findings` | not rendered: no R4 element states "robot-assisted" without a device or a code HDS does not hold, and `findings` is an open vocabulary with no codes. Not squeezed into `note` either |
+| `contrast` (4.98.0) | not rendered yet; its target is `Procedure.usedCode` (the agent's codings; a medium stated alone has no code). Not a composite field, so no `ignore` entry, as for `findings` |
 | who performed it, where, why, the outcome | not stored: `performer`, `location`, `reasonCode`, `bodySite`, `outcome`, `category` are omitted |
 
 **Events in a context stream.** A procedure event may sit in `procedure-fertility`, a context stream with no item

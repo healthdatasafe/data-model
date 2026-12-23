@@ -72,6 +72,7 @@ procedure-basic:
     count:         number (optional)  # Flavour A: lifetime occurrences
     robotAssisted: bool (optional)    # robot-assisted; absent = not recorded
     findings:      array (optional)   # see below
+    contrast:      object (optional)  # 4.98.0, see below: { medium?, agent? }
     notes:         text (optional)
   # Flavour B date: event.time (native). Procedures are point-in-time: no event.duration on the forms
   # (a native duration, as an imported operation's start and end, renders as a period: § FHIR).
@@ -81,7 +82,7 @@ procedure-coded:
   eventType: procedure/coded-v1
   payload:
     procedure: { label, codes: [...] }
-    count, robotAssisted, findings, notes
+    count, robotAssisted, findings, contrast, notes
 ```
 
 > **Timing is carried by Pryv-native event fields, not by the payload.** `period.{start,end}` and
@@ -110,6 +111,37 @@ findings:
 ```
 
 The form preset declares which finding `type`s to surface per procedure label. **Cross-procedure persistent diagnoses** (e.g. "patient has been told they have endometriosis, regardless of which procedure detected it") are out of scope for Plan 46 — a future `diagnosis-*` plan handles them.
+
+### Contrast (4.98.0)
+
+`contrast` (optional, on both `procedure/basic` and `procedure/coded-v1`; site-agents#95) is the contrast medium a
+procedure used, as the source states it. A hysterosalpingography report says whether the contrast was oil-based or
+water-soluble, and often names the product: both matter to a fertility reading (an oil-based flush is itself studied
+as a fertility intervention).
+
+```json
+{
+  "procedure": { "label": { "en": "Fluoroscopic hysterosalpingography with contrast" },
+                 "codes": [{ "code": "418120006", "system": "SNOMED-CT", "hdsId": "…" }] },
+  "contrast": {
+    "medium": "oil-based",
+    "agent": { "label": { "en": "ethiodized oil" }, "codes": [{ "code": "…", "system": "ATC", "hdsId": "…" }] }
+  }
+}
+```
+
+- **`medium`**: `oil-based` or `water-soluble`, the class of contrast medium as the source states it. Absent = not
+  stated; a writer never infers it from the agent.
+- **`agent`**: a coded pick from the medication datasets search (datasets-service), e.g. iohexol (water-soluble) or
+  ethiodized oil (oil-based). Its shape is the allergy `allergen`'s, with the same strictness (`label.en` non-empty,
+  at least one code, each with `code`, `system` and `hdsId`), plus the drug's informative fields (`ingredient`,
+  `strength`, `doseForm`) as datasets-service gives them, optional. A product with no code is not written as an
+  agent: state the medium alone, or name it in `notes`.
+- **At least one of the two** (`minProperties: 1`), no other key (`additionalProperties: false`). Absent `contrast`
+  means not stated, never "no contrast".
+- **No form field this release**: a form or an importer writes it from the eventType schema. Not rendered to FHIR
+  (no composite field, so no `ignore` entry, as for `findings`); the future target is `Procedure.usedCode`, the
+  agent's codings.
 
 ### No named-leaf items
 
@@ -295,6 +327,7 @@ grant on the `procedure` and `treatment` roots, `procedure-fertility` and `treat
 | `notes` | `note` |
 | `count` (Flavour A) | **no Procedure**: the event is a lifetime tally, an Observation of the count |
 | `robotAssisted`, `findings` | not rendered |
+| `contrast` (4.98.0) | not rendered yet (future: `Procedure.usedCode`) |
 
 - **Flavour A never becomes a Procedure.** "Had it 2 times" (or `0`: never) states no date of any procedure, its
   `event.time` is when the question was answered, and one resource would state several procedures, or one that never

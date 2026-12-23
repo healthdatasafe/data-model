@@ -178,7 +178,8 @@ fertility-cycles-ovulation:
     never a phase itself (see documentation/MENSTRUAL-CYCLE.md).
   # FHIR (plan 133): LOINC 11976-8 "Ovulation date" with the event's own date as valueDateTime (event-date). An
   # imported 11976-8 is an OB dating term, a recalled date: it lands as the ovulation it states. A predicted
-  # ovulation (hdsBasis 'predicted') is never rendered.
+  # ovulation (hdsBasis 'predicted') is never rendered. A conception date (LOINC 33067-0) is not an ovulation: it lands
+  # on fertility-conception (4.98.0), never here, and no ovulation is written from it.
   references:
     loinc: ["11976-8"]
   fhir:
@@ -702,8 +703,9 @@ fertility-pregnancy:
   devNotes: |-
     One per fetus (can be multiple events sharing the same `time` for multifetal pregnancies).
     The value of `event.time` is the patient's LMP (last menstrual period) date for this
-    pregnancy — standard OB/GYN dating convention. Derivations:
-      - estimated conception ≈ time + 14 days
+    pregnancy — standard OB/GYN dating convention — stated, or derived from the conception date (see Dating
+    below). Derivations:
+      - estimated conception ≈ time + 14 days (unless a `fertility-conception` event is linked)
       - estimated delivery   ≈ time + 280 days (40 weeks)
       - outcome date          = time + duration
     When content value is 'ongoing', `event.duration` must be `null`.
@@ -714,6 +716,13 @@ fertility-pregnancy:
     Use 'miscarriage' for clinically-confirmed losses ≥ 6 weeks.
     When the outcome is 'livebirth' or 'stillbirth', one
     `fertility-delivery` event exists per baby, timed at the delivery date.
+    Dating (4.98.0, MENSTRUAL-CYCLE.md § Pregnancy dating): `clientData.hdsBasis` says what `time` comes from.
+    'lmp' = a stated LMP; 'conception' = derived from the estimated conception date (`fertility-conception`,
+    linked by `clientData.related`); absent = not stated (events written before 4.98.0). When only the conception
+    date is known, `time` is derived from it: at `day` precision, time = conception − 14 days; at month, year or
+    approx precision, the conception's time, `hdsTimePrecision` and `hdsTimeText` are copied unchanged. A writer
+    sets 'lmp' explicitly whenever the LMP is stated: clientData merges one level deep, so an in-place update cannot
+    rely on removing the key. When the LMP becomes known later, update `time` in place and set `hdsBasis: 'lmp'`.
   type: select
   repeatable: any
   options:
@@ -825,6 +834,50 @@ fertility-delivery:
     corresponding `fertility-pregnancy.outcome` is 'livebirth' or 'stillbirth'. Field
     vocabularies align to LOINC 73762-7 (mode), 8339-4 (birth weight), 76689-9 (sex assigned at
     birth) and 9274-2 (5-minute APGAR).
+fertility-conception:
+  version: v1
+  label:
+    en: Estimated conception date
+    fr: Date de conception estimée
+  description:
+    en: When a pregnancy was conceived, as estimated.
+    fr: Quand une grossesse a été conçue, selon l'estimation.
+  streamId: fertility-conceptions
+  eventType: pregnancy/conception-v1
+  type: composite
+  repeatable: any
+  composite:
+    basis:
+      label:
+        en: Dated by
+        fr: Datée par
+      type: select
+      canBeNull: true
+      options:
+        - value: 'ovulation-markers'
+          label: { en: 'Ovulation markers', fr: "Marqueurs d'ovulation" }
+        - value: 'ultrasound'
+          label: { en: 'Ultrasound', fr: 'Échographie' }
+        - value: 'assisted-reproduction'
+          label: { en: 'Assisted reproduction', fr: 'Procréation médicalement assistée' }
+  # LOINC 33067-0 "Conception date" (OB, Reported; ACTIVE in loinc-db): owned here, so no other item takes it. No fhir
+  # block, as for fertility-pregnancy and fertility-delivery: no SMART scope reaches fertility-pregnancies yet, and a
+  # block would make this leaf a new grant root (a consent decision of its own).
+  references:
+    loinc: ["33067-0"]
+  devNotes: |-
+    `event.time` is the estimated conception date as the source states it: noon UTC with
+    `clientData.hdsTimePrecision` day, month, year or approx (documentation/PARTIAL-DATES.md); no duration.
+    It MUST carry `clientData.related.<eventId>: true` for each `fertility-pregnancy` event of the pregnancy (one per
+    fetus); a reader ignores an unlinked conception. One conception event per pregnancy, updated in place when a
+    better estimate arrives: there is no precedence rule between estimates, the latest written stands.
+    A conception that is only the LMP + 14 days is not stored: it follows from the pregnancy's own time.
+    The writer never writes `fertility-cycles-start` nor `fertility-cycles-ovulation` from it: a conception date is
+    not an ovulation the person charted. When only the conception date is known, the pregnancy's `time` is derived from
+    it (`fertility-pregnancy` devNotes, MENSTRUAL-CYCLE.md § Pregnancy dating).
+    A source's LOINC 33067-0 "Conception date" lands here, linked to its pregnancy, never on
+    `fertility-cycles-ovulation` (which takes 11976-8 "Ovulation date"). FHIR import has no route to it yet (no fhir
+    block); an importer that reads the code from a document writes it here.
 # Urine hormones. Renamed from fertility-hormone-* to body-urine-hormones-* (key == streamId)
 # so the specimen is explicit: serum and urine assays of the same hormone are different
 # observations with different reference ranges, and the neutral key used to hide that.
