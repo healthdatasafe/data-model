@@ -20,6 +20,7 @@ That last boundary is the one that matters, and it is easy to get wrong:
 | **`family-children-count`** | how many children the person **has**, now | 2 |
 | `fertility-pregnancy` | each pregnancy and **how it ended** | a miscarriage in 2019 |
 | `fertility-delivery` | each **birth**, one event per baby, with per-baby attributes | a live birth, 3.2 kg |
+| `fertility-conception` (4.98.0) | the **estimated conception date** of one pregnancy, linked to it ([MENSTRUAL-CYCLE.md § Pregnancy dating](MENSTRUAL-CYCLE.md#pregnancy-dating-4980-site-agents95)) | conceived by embryo transfer, 2024-03-12 |
 
 They are not derivable from one another in either direction. A live-birth count from `fertility-delivery`
 is not a children count — it misses adopted and step-children, and it counts a child who has since died.

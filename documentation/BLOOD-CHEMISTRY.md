@@ -341,9 +341,9 @@ The derived bounds are the factor's arithmetic, not a second source: a lab that 
 other unit, rounded to fewer figures, can land one rounding step outside (El-Koofy's 1844 mg/dL is printed 47.7 mmol/L;
 the derived mmol/L maximum is 47.69). That is the advisory flag doing its job on a once-in-the-literature value.
 
-### The ten analytes (4.97.0)
+### The analytes (ten in 4.97.0, 17-OH progesterone in 4.98.0)
 
-Each bound was checked against its source: the value and unit in the document.
+Eleven analytes on twelve items. Each bound was checked against its source: the value and unit in the document.
 
 | Item | Anchor | Min | Source of the min | Max | Source of the max | Derived |
 |---|---|---|---|---|---|---|
@@ -357,6 +357,7 @@ Each bound was checked against its source: the value and unit in the document.
 | `body-blood-serum-testosterone-total` | ng/dL | 0.57 | CDC Method 1036 (NHANES 2017-2018 steroid panel), Table 12: LOD 0.57 ng/dL | 3606.4 | de Carvalho Vilarinho M et al., Cureus 2025, doi:10.7759/cureus.93589, PMID 41179083 (testosterone cypionate; assay not stated) | nmol/L 0.01976 – 125.1; ng/mL 0.0057 – 36.07 |
 | `body-blood-serum-androstenedione` | ng/dL | 0.82 | CDC Method 1036, Table 12: LOD 0.82 ng/dL | 3110 | Ferreira F et al., J Med Case Rep 2013, doi:10.1186/1752-1947-7-39 (31.1 ng/mL after cosyntropin) | nmol/L 0.02862 – 108.6 |
 | `body-blood-serum-total-t3` | ng/dL | 10 | NHANES 2011-2012, Total T3, Beckman Access 2: analytical range from 10 ng/dL | 14982.6 | He ZH et al., Drugs Context 2020, doi:10.7573/dic.2019-8-4 (liothyronine overdose, Table 1, case 1) | nmol/L 0.1536 – 230.2 |
+| `body-blood-serum-17-oh-progesterone` (4.98.0) | nmol/L | 0.012 | CDC Method 1036, Table 12: LOD 0.012 nmol/L (0.41 ng/dL) | 4406 | O'Sullivan J et al., Arch Dis Child 2007, doi:10.1136/adc.2006.112029, PMID 17449515 (Table 1, patient 22: boy aged 13 days, salt-wasting CAH, at presentation) | ng/dL 0.3965 – 145700 |
 
 The full citation strings, with URLs, are in the definitions (`definitions/items/body.yaml`). Two choices of anchor:
 **cortisol** is authored on nmol/L, where both bounds are documented (the lowest assay limit the 510(k) states, from
@@ -364,13 +365,16 @@ its predicate column, since Elecsys Cortisol II itself states LoD 1.5 and LoQ 3.
 the maximum in both units); **androstenedione**'s maximum was printed in ng/mL, a unit the item does not offer, and is
 authored as 3110 ng/dL (× 100, exact). **Testosterone**'s maximum is the individual value as printed, 3606.4 ng/dL,
 not the rounded 3606. Glucose is authored on both serum items, fasting and untimed, with the same sources (they
-document serum glucose whatever the fasting state); capillary glucose has none.
+document serum glucose whatever the fasting state); capillary glucose has none. **17-OH progesterone** (4.98.0) is
+authored on nmol/L, where both bounds are printed (the CDC table gives the LOD in nmol/L with ng/dL beside it; the
+case series prints only nmol/L). Its maximum is a neonate's, so the envelope holds at any age, where the adult case
+deferred in 4.97.0 (20,400 ng/dL, Ferreira 2013) did not. **Specimen caveat:** the series does not say the specimen
+or the assay. The value may be from a neonatal blood spot or a plasma immunoassay, which reads higher than LC-MS/MS
+in neonates, rather than serum. The bound is still the highest 17-OHP value found in a cited source, and the
+envelope is advisory.
 
 ### Not covered (yet)
 
-- **17-OH progesterone: deferred.** Its documented maximum (20,400 ng/dL, Ferreira 2013) is an adult classic CAH case,
-  and the envelope must hold at any age: neonatal salt-wasting CAH is reported far higher, in a series whose table has
-  not been read. It ships when a citable neonatal maximum is in hand.
 - **DHEA-S and free T4: deferred.** Their maxima (DHEA-S 1007 µg/dL, de Silva UAMD et al., Endocrine Abstracts
   2022;85:P51, doi:10.1530/endoabs.85.P51; free T4 14.42 ng/dL, Jung Y et al., Korean J Med 2015;88(3):313-317,
   doi:10.3904/kjm.2015.88.3.313) could not be confirmed in their documents (only the reference was). They ship in a

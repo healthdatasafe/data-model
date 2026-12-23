@@ -307,6 +307,22 @@
         "abortion"
       ]
     },
+    "pregnancy/conception-v1": {
+      "description": "The estimated conception date of a pregnancy, held in event.time (no duration); the content states how it was dated. Linked to its pregnancy events by clientData.related (documentation/MENSTRUAL-CYCLE.md § Pregnancy dating).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "basis": {
+          "description": "The dating method of the estimated conception date, as the source states it: ovulation markers (an LH surge, a temperature shift, a monitored ovulation), an ultrasound dating, or an assisted reproduction (insemination, embryo transfer). Absent = not stated.",
+          "type": "string",
+          "enum": [
+            "ovulation-markers",
+            "ultrasound",
+            "assisted-reproduction"
+          ]
+        }
+      }
+    },
     "medication/basic": {
       "description": "Medication intake identified by free-text name: one intake (an event without duration) or a period of use (an event with a duration, null while ongoing). 'intake' follows the same structure as medication/coded-v1 for dose, route, frequency and timing.",
       "type": "object",
@@ -1710,6 +1726,111 @@
           "description": "Procedure was robot-assisted. Absent means not recorded, not false.",
           "type": "boolean"
         },
+        "contrast": {
+          "description": "Contrast medium used in the procedure (e.g. a hysterosalpingography), as the source states it. At least one of medium and agent. Absent = not stated, not 'no contrast'.",
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "medium": {
+              "description": "Class of contrast medium as the source states it. Absent = not stated.",
+              "type": "string",
+              "enum": [
+                "oil-based",
+                "water-soluble"
+              ]
+            },
+            "agent": {
+              "description": "Coded contrast agent, populated from a datasets-service medication selection (e.g. iohexol, ethiodized oil).",
+              "type": "object",
+              "required": [
+                "label",
+                "codes"
+              ],
+              "properties": {
+                "label": {
+                  "description": "Localized agent name for display",
+                  "type": "object",
+                  "required": [
+                    "en"
+                  ],
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "description": {
+                  "description": "Localized full description",
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "ingredient": {
+                  "description": "Ingredient(s) as datasets-service gives them, lower case, parts joined by ' / '; null when the source has none. Informative: the codes are authoritative.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "strength": {
+                  "description": "Strength as datasets-service gives it; null when unknown. Informative.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "doseForm": {
+                  "description": "Dose form as datasets-service gives it; null when unknown. Informative.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "hdsId": {
+                  "description": "HDS identifier of the picked search result, as datasets-service returns it (the hdsId of its primary code). Never constructed.",
+                  "type": "string"
+                },
+                "codes": {
+                  "description": "Coding identifiers across systems (ATC, RxNorm, SNOMED-CT). At least one: an agent with no code is not written (state the medium alone, or the procedure's notes).",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "code",
+                      "system",
+                      "hdsId"
+                    ],
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "system": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "hdsId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
         "findings": {
           "description": "Open-vocabulary array of procedure-bound observations. Form preset declares which finding types are surfaced per procedure label.",
           "type": "array",
@@ -1809,6 +1930,111 @@
         "robotAssisted": {
           "description": "Procedure was robot-assisted. Absent means not recorded, not false.",
           "type": "boolean"
+        },
+        "contrast": {
+          "description": "Contrast medium used in the procedure (e.g. a hysterosalpingography), as the source states it. At least one of medium and agent. Absent = not stated, not 'no contrast'.",
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "medium": {
+              "description": "Class of contrast medium as the source states it. Absent = not stated.",
+              "type": "string",
+              "enum": [
+                "oil-based",
+                "water-soluble"
+              ]
+            },
+            "agent": {
+              "description": "Coded contrast agent, populated from a datasets-service medication selection (e.g. iohexol, ethiodized oil).",
+              "type": "object",
+              "required": [
+                "label",
+                "codes"
+              ],
+              "properties": {
+                "label": {
+                  "description": "Localized agent name for display",
+                  "type": "object",
+                  "required": [
+                    "en"
+                  ],
+                  "properties": {
+                    "en": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "description": {
+                  "description": "Localized full description",
+                  "type": "object",
+                  "properties": {
+                    "en": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "ingredient": {
+                  "description": "Ingredient(s) as datasets-service gives them, lower case, parts joined by ' / '; null when the source has none. Informative: the codes are authoritative.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "strength": {
+                  "description": "Strength as datasets-service gives it; null when unknown. Informative.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "doseForm": {
+                  "description": "Dose form as datasets-service gives it; null when unknown. Informative.",
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "hdsId": {
+                  "description": "HDS identifier of the picked search result, as datasets-service returns it (the hdsId of its primary code). Never constructed.",
+                  "type": "string"
+                },
+                "codes": {
+                  "description": "Coding identifiers across systems (ATC, RxNorm, SNOMED-CT). At least one: an agent with no code is not written (state the medium alone, or the procedure's notes).",
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "code",
+                      "system",
+                      "hdsId"
+                    ],
+                    "properties": {
+                      "code": {
+                        "type": "string"
+                      },
+                      "system": {
+                        "type": "string"
+                      },
+                      "source": {
+                        "type": "object",
+                        "properties": {
+                          "key": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "hdsId": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
         },
         "findings": {
           "type": "array",

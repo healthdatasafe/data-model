@@ -6338,6 +6338,16 @@ body-blood-serum-17-oh-progesterone:
         factor: 0.03026
         molarMass: 330.47
         source: "Molar mass of 17α-hydroxyprogesterone, C21H30O3, 330.47 g/mol (PubChem CID 6238; IUPAC standard atomic weights)"
+  # Authored on nmol/L, where both bounds are printed in their sources: the CDC table states the LOD in nmol/L (0.41
+  # ng/dL beside it), and the neonatal case series prints the maximum in nmol/L only. ng/dL is derived. The maximum
+  # is a neonate's (salt-wasting CAH, day 13), so the envelope holds at any age; its specimen and assay are not stated.
+  number:
+    plausible:
+      concentration/nmol-l:
+        min: 0.012
+        max: 4406
+        minSource: "CDC Panel of Steroid Hormones in Serum by ID LC-MS/MS, Method 1036 (NHANES 2017-2018), Table 12: LOD 0.012 nmol/L (0.41 ng/dL). https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/SSTST-J-MET-HormonePanel-508.pdf"
+        maxSource: "O'Sullivan J et al. Arch Dis Child. 2007;92(8):690-692. doi:10.1136/adc.2006.112029, PMID 17449515 (Table 1, patient 22: 4406 nmol/L at presentation, boy aged 13 days, salt-wasting CAH; specimen and assay not stated)"
   references:
     snomed: ["41668001"]
     loinc: ["1668-3", "14569-8"]

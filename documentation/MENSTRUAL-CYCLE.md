@@ -513,3 +513,41 @@ The declaration lives in `converter/v0.yaml` (`temperatureRules`, `methodTempera
 are copies of model-cervical-fluid's; the build adds it to each method and fails if a method has no entry or names an
 unknown rule. When the experts settle an open rule (Chart Neo's double check, Marquette's temperature rule), the
 value changes here.
+
+## Pregnancy dating (4.98.0, site-agents#95)
+
+A `fertility-pregnancy` event (one per fetus) is timed at the LMP, the obstetric convention. Some sources state the
+conception instead: a pregnancy from an assisted reproduction, or one dated by ovulation markers or by ultrasound.
+
+**`fertility-conception`** (`pregnancy/conception-v1`, stream `fertility-conceptions` under `fertility-pregnancies`,
+LOINC `33067-0` "Conception date") holds the estimated conception date of one pregnancy:
+
+- `event.time` is the estimated date as the source states it, at 12:00 UTC with `clientData.hdsTimePrecision` `day`,
+  `month`, `year` or `approx` ([PARTIAL-DATES.md](PARTIAL-DATES.md)); no duration.
+- `content.basis` is how it was dated: `ovulation-markers`, `ultrasound` or `assisted-reproduction`; absent = not
+  stated. There is no `lmp` value: a conception that is only the LMP + 14 days is not stored, since it follows from
+  the pregnancy.
+- It **MUST** carry `clientData.related.<eventId>: true` for each `fertility-pregnancy` event of the pregnancy
+  ([PROVENANCE.md](PROVENANCE.md)). A reader ignores an unlinked conception.
+- **One conception event per pregnancy**, updated in place when a better estimate arrives. There is no precedence rule
+  between estimates: the latest written stands.
+- The writer never writes `fertility-cycles-start` or `fertility-cycles-ovulation` from it. A conception date is not
+  an ovulation the person charted, and LOINC `33067-0` lands here, never on the ovulation item (which takes `11976-8`).
+- No `fhir` block, as for the pregnancy and the delivery: no SMART scope reaches `fertility-pregnancies` yet.
+
+**The pregnancy's `time` and `clientData.hdsBasis`:**
+
+| `hdsBasis` on `fertility-pregnancy` | `time` is |
+|---|---|
+| `'lmp'` | the stated LMP |
+| `'conception'` | derived from the linked conception: at `day` precision, conception − 14 days; at `month`, `year` or `approx` precision, the conception's `time`, `hdsTimePrecision` and `hdsTimeText` copied unchanged (a month-known conception does not give a day-known LMP) |
+| absent | not stated (events written before 4.98.0, or a writer that does not say) |
+
+- A writer sets `'lmp'` **explicitly** whenever the LMP is stated. `clientData` merges one level deep on an update, so
+  an in-place update cannot rely on removing a key to say "no longer derived".
+- When the LMP becomes known later, the writer updates the pregnancy's `time` in place and sets `hdsBasis: 'lmp'`;
+  the conception event stays.
+- A correction cannot set these values: the `correction/entry-v1` `hdsBasis` enum is closed to the cycle values
+  ([PROVENANCE.md](PROVENANCE.md)). A professional who corrects a pregnancy's date corrects `time`.
+- The `fertility-pregnancy` derivations (conception ≈ time + 14 days, delivery ≈ time + 280 days) hold for an
+  `'lmp'` pregnancy; when a conception event is linked, a reader takes the conception from it.

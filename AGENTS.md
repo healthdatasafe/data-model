@@ -398,10 +398,10 @@ data-model/
 ├── package.json, eslint.config.mjs, etc.
 │
 ├── definitions/                           # THE SOURCE OF TRUTH
-│   ├── items/*.yaml                       # Health data point definitions (435 items, 365 active, 29 YAML files)
-│   ├── streams/*.yaml                     # Clinical-domain tree (31 top-level roots, 427 streams in all)
+│   ├── items/*.yaml                       # Health data point definitions (436 items, 366 active, 29 YAML files)
+│   ├── streams/*.yaml                     # Clinical-domain tree (31 top-level roots, 428 streams in all)
 │   ├── eventTypes/
-│   │   ├── eventTypes-hds.json            # Custom HDS event type JSON Schemas (106)
+│   │   ├── eventTypes-hds.json            # Custom HDS event type JSON Schemas (107)
 │   │   └── eventTypes-legacy.json         # Pryv's dictionary, MIRRORED (366) — see below
 │   ├── converters/
 │   │   ├── cervical-fluid/                # 9D vector converter (12 charting methods)

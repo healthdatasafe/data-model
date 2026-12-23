@@ -88,7 +88,8 @@ A closed object (`additionalProperties: false`). One event per entry.
 **`corrected`.** `type` and `content` go together: `type` is an eventType of `itemKey`, `content` is valid against it.
 `time` (with `clientData.hdsTimePrecision` when it is a day: 12:00 UTC, [PARTIAL-DATES.md](PARTIAL-DATES.md)) says the
 entry belongs on another moment, a day misplaced on a chart; it goes with `change` only. `clientData` holds only
-`hdsTimePrecision`, `hdsBasis` ([MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md)) and `hdsComparator`
+`hdsTimePrecision`, `hdsBasis` ([MENSTRUAL-CYCLE.md](MENSTRUAL-CYCLE.md); the four cycle values only, never the
+pregnancy's `lmp` / `conception`, 4.98.0) and `hdsComparator`
 ([BLOOD-CHEMISTRY.md](BLOOD-CHEMISTRY.md#a-censored-value-hdscomparator)). With `change`, at least one of `type` and
 `content` or `time`; with `add`, `type` and `content`. Applying a `change` keeps the entry's `hdsSourceGrid` (4.51.0,
 [PROVENANCE.md](PROVENANCE.md#clientdatahdssourcegrid--the-box-of-a-dated-grid-4510)): it is never in `corrected`. A
