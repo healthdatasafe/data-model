@@ -1,0 +1,476 @@
+{
+  "$id": "https://model.datasafe.dev/test-vectors/rescale.json",
+  "title": "HDS rescale test vectors",
+  "description": "Cases every writer and reader of a rescaled value runs (documentation/PROVENANCE.md § clientData.hdsRescaledFrom). shiftDecimal: value is a decimal string (dot decimal, optional exponent e or E, as String(number) gives it), k the exponent of the entry's factor 10^k; result is the decimal point moved k places on the digits, written without exponent, with no leading zero but the one before the point, no trailing zero after it and no point when integral; a leading - is kept. Never a float product (4.35 × 0.1 is 0.43499999999999994). ucumReading: two UCUM codes read as one unit (same) or not, by the importer's reading (hds-lib ucumUnitKey); mcg is not UCUM. readerCheck: a stored event carrying the key, against the items of the pack of the same version (a case may flip when a later pack adds an entry); valid is whether a reader shows \"printed …\" (an entry of the item's number.rescale whose from reads as unit and whose to is type, and content equal to value shifted by its k), else it ignores the key. write: a printed line on an item and the event its writer stores, against the items of the pack of the same version (refRange limits shifted on their printed digits, text as printed; a range printed in another unit is text only; a comparator kept, its printed limit in value; a unit the item offers is stored as printed, with no key).",
+  "shiftDecimal": [
+    {
+      "value": "4.35",
+      "k": -1,
+      "result": "0.435"
+    },
+    {
+      "value": "1.85",
+      "k": 2,
+      "result": "185"
+    },
+    {
+      "value": "1.15",
+      "k": 2,
+      "result": "115"
+    },
+    {
+      "value": "0.29",
+      "k": 2,
+      "result": "29"
+    },
+    {
+      "value": "0.95",
+      "k": 2,
+      "result": "95"
+    },
+    {
+      "value": "2.50",
+      "k": 2,
+      "result": "250"
+    },
+    {
+      "value": "125",
+      "k": -1,
+      "result": "12.5"
+    },
+    {
+      "value": "13.2",
+      "k": -1,
+      "result": "1.32"
+    },
+    {
+      "value": "8.5",
+      "k": -1,
+      "result": "0.85"
+    },
+    {
+      "value": "5",
+      "k": -1,
+      "result": "0.5"
+    },
+    {
+      "value": "100",
+      "k": -2,
+      "result": "1"
+    },
+    {
+      "value": "0.07",
+      "k": -1,
+      "result": "0.007"
+    },
+    {
+      "value": "0.001",
+      "k": 3,
+      "result": "1"
+    },
+    {
+      "value": "0",
+      "k": 2,
+      "result": "0"
+    },
+    {
+      "value": "1e-7",
+      "k": 2,
+      "result": "0.00001"
+    },
+    {
+      "value": "1.5e3",
+      "k": -2,
+      "result": "15"
+    },
+    {
+      "value": "2.5E-2",
+      "k": 1,
+      "result": "0.25"
+    },
+    {
+      "value": "12.34",
+      "k": -9,
+      "result": "0.00000001234"
+    },
+    {
+      "value": "3",
+      "k": 9,
+      "result": "3000000000"
+    },
+    {
+      "value": "-0.5",
+      "k": 2,
+      "result": "-50"
+    },
+    {
+      "value": "1e+21",
+      "k": -2,
+      "result": "10000000000000000000"
+    }
+  ],
+  "ucumReading": [
+    {
+      "a": "ng/mL",
+      "b": "ug/L",
+      "same": true
+    },
+    {
+      "a": "pg/mL",
+      "b": "ng/L",
+      "same": true
+    },
+    {
+      "a": "mg/L",
+      "b": "ug/mL",
+      "same": true
+    },
+    {
+      "a": "g/L",
+      "b": "g/l",
+      "same": true
+    },
+    {
+      "a": "mg/dL",
+      "b": "mg/L",
+      "same": false
+    },
+    {
+      "a": "ng/mL",
+      "b": "ng/dL",
+      "same": false
+    },
+    {
+      "a": "ug/dL",
+      "b": "mcg/dL",
+      "same": false
+    }
+  ],
+  "readerCheck": [
+    {
+      "itemKey": "body-blood-serum-cholesterol-total",
+      "type": "concentration/mg-dl",
+      "content": 185,
+      "hdsRescaledFrom": {
+        "value": 1.85,
+        "unit": "g/L"
+      },
+      "valid": true
+    },
+    {
+      "itemKey": "body-blood-serum-cholesterol-total",
+      "type": "concentration/mg-dl",
+      "content": 185,
+      "hdsRescaledFrom": {
+        "value": 1.85,
+        "unit": "g/l"
+      },
+      "valid": true,
+      "why": "the unit reads as the entry's from"
+    },
+    {
+      "itemKey": "body-blood-serum-cholesterol-total",
+      "type": "concentration/mg-dl",
+      "content": 185,
+      "hdsRescaledFrom": {
+        "value": 1.8,
+        "unit": "g/L"
+      },
+      "valid": false,
+      "why": "content is not value shifted: content wins, the key is ignored"
+    },
+    {
+      "itemKey": "body-blood-serum-cholesterol-total",
+      "type": "concentration/mg-dl",
+      "content": 114.99999999999999,
+      "hdsRescaledFrom": {
+        "value": 1.15,
+        "unit": "g/L"
+      },
+      "valid": false,
+      "why": "a float product, not the shift"
+    },
+    {
+      "itemKey": "body-blood-serum-cholesterol-total",
+      "type": "concentration/mmol-l",
+      "content": 4.78,
+      "hdsRescaledFrom": {
+        "value": 1.85,
+        "unit": "g/L"
+      },
+      "valid": false,
+      "why": "the entry's to is not the event type (a stale key after a change of unit)"
+    },
+    {
+      "itemKey": "body-blood-serum-cholesterol-total",
+      "type": "concentration/mg-dl",
+      "content": 185,
+      "hdsRescaledFrom": {
+        "value": 185,
+        "unit": "mg/dL"
+      },
+      "valid": false,
+      "why": "no entry reads as mg/dL: a value stored as printed carries no key"
+    },
+    {
+      "itemKey": "body-blood-serum-free-t4",
+      "type": "concentration/ng-dl",
+      "content": 1.1,
+      "hdsRescaledFrom": {
+        "value": 11,
+        "unit": "ng/L"
+      },
+      "valid": true,
+      "why": "unit is the unit as printed: ng/L reads as the entry's pg/mL"
+    },
+    {
+      "itemKey": "body-blood-serum-creatinine",
+      "type": "concentration/mg-dl",
+      "content": 0.85,
+      "hdsRescaledFrom": {
+        "value": 8.5,
+        "unit": "mg/L"
+      },
+      "valid": true
+    },
+    {
+      "itemKey": "body-blood-serum-zinc",
+      "type": "concentration/mcg-dl",
+      "content": 95,
+      "hdsRescaledFrom": {
+        "value": 950,
+        "unit": "ug/L"
+      },
+      "valid": true
+    },
+    {
+      "itemKey": "body-blood-serum-zinc",
+      "type": "concentration/mcg-dl",
+      "content": 95,
+      "hdsRescaledFrom": {
+        "value": 0.95,
+        "unit": "mg/L"
+      },
+      "valid": true
+    },
+    {
+      "itemKey": "body-blood-serum-free-t3",
+      "type": "concentration/pg-ml",
+      "content": 3.2,
+      "hdsRescaledFrom": {
+        "value": 320,
+        "unit": "pg/dL"
+      },
+      "valid": true
+    },
+    {
+      "itemKey": "body-blood-serum-testosterone-free",
+      "type": "concentration/pg-ml",
+      "content": 12,
+      "hdsRescaledFrom": {
+        "value": 120,
+        "unit": "pg/dL"
+      },
+      "valid": false,
+      "why": "not in the item's list (no report seen)"
+    },
+    {
+      "itemKey": "body-blood-serum-glucose-fasting",
+      "type": "concentration/mg-dl",
+      "content": 95,
+      "hdsRescaledFrom": {
+        "value": 0.95,
+        "unit": "g/L"
+      },
+      "valid": true
+    },
+    {
+      "itemKey": "body-blood-serum-vitamin-a",
+      "type": "concentration/mcg-dl",
+      "content": 1e-7,
+      "hdsRescaledFrom": {
+        "value": 1e-9,
+        "unit": "mg/L"
+      },
+      "valid": true,
+      "why": "String(1e-9) is in exponent form: shifted on the digits too (plausibility is the writer's check, not this one)"
+    },
+    {
+      "itemKey": "body-blood-serum-bun",
+      "type": "concentration/mg-dl",
+      "content": 15,
+      "hdsRescaledFrom": {
+        "value": 150,
+        "unit": "mg/L"
+      },
+      "valid": false,
+      "why": "the item has no list: a rescale never crosses analytes"
+    }
+  ],
+  "write": [
+    {
+      "itemKey": "body-blood-serum-cholesterol-total",
+      "printed": {
+        "value": "1.85",
+        "unit": "g/L",
+        "refRange": {
+          "lowerLimit": "1.50",
+          "upperLimit": "2.00",
+          "text": "1.50 - 2.00"
+        }
+      },
+      "event": {
+        "type": "concentration/mg-dl",
+        "content": 185,
+        "clientData": {
+          "hdsRefRange": {
+            "lowerLimit": 150,
+            "upperLimit": 200,
+            "text": "1.50 - 2.00"
+          },
+          "hdsRescaledFrom": {
+            "value": 1.85,
+            "unit": "g/L"
+          }
+        }
+      }
+    },
+    {
+      "itemKey": "body-blood-serum-glucose-fasting",
+      "printed": {
+        "value": "0.95",
+        "unit": "g/L",
+        "refRange": {
+          "lowerLimit": "0.70",
+          "upperLimit": "1.10",
+          "text": "0.70 - 1.10"
+        }
+      },
+      "event": {
+        "type": "concentration/mg-dl",
+        "content": 95,
+        "clientData": {
+          "hdsRefRange": {
+            "lowerLimit": 70,
+            "upperLimit": 110,
+            "text": "0.70 - 1.10"
+          },
+          "hdsRescaledFrom": {
+            "value": 0.95,
+            "unit": "g/L"
+          }
+        }
+      }
+    },
+    {
+      "itemKey": "body-blood-serum-creatinine",
+      "printed": {
+        "value": "5",
+        "unit": "mg/L",
+        "comparator": "<"
+      },
+      "event": {
+        "type": "concentration/mg-dl",
+        "content": 0.5,
+        "description": "< 5 mg/L",
+        "clientData": {
+          "hdsComparator": "<",
+          "hdsRescaledFrom": {
+            "value": 5,
+            "unit": "mg/L"
+          }
+        }
+      }
+    },
+    {
+      "itemKey": "body-blood-serum-cortisol",
+      "printed": {
+        "value": "125",
+        "unit": "ng/mL",
+        "refRange": {
+          "lowerLimit": "50",
+          "upperLimit": "230",
+          "text": "50 - 230 ng/mL"
+        }
+      },
+      "event": {
+        "type": "concentration/mcg-dl",
+        "content": 12.5,
+        "clientData": {
+          "hdsRefRange": {
+            "lowerLimit": 5,
+            "upperLimit": 23,
+            "text": "50 - 230 ng/mL"
+          },
+          "hdsRescaledFrom": {
+            "value": 125,
+            "unit": "ng/mL"
+          }
+        }
+      }
+    },
+    {
+      "itemKey": "body-blood-serum-zinc",
+      "printed": {
+        "value": "950",
+        "unit": "ug/L"
+      },
+      "event": {
+        "type": "concentration/mcg-dl",
+        "content": 95,
+        "clientData": {
+          "hdsRescaledFrom": {
+            "value": 950,
+            "unit": "ug/L"
+          }
+        }
+      }
+    },
+    {
+      "itemKey": "body-blood-serum-cholesterol-total",
+      "printed": {
+        "value": "1.85",
+        "unit": "g/L",
+        "refRange": {
+          "text": "3.9 - 5.2 mmol/L"
+        }
+      },
+      "event": {
+        "type": "concentration/mg-dl",
+        "content": 185,
+        "clientData": {
+          "hdsRefRange": {
+            "text": "3.9 - 5.2 mmol/L"
+          },
+          "hdsRescaledFrom": {
+            "value": 1.85,
+            "unit": "g/L"
+          }
+        }
+      }
+    },
+    {
+      "itemKey": "body-blood-serum-cholesterol-total",
+      "printed": {
+        "value": "185",
+        "unit": "mg/dL",
+        "refRange": {
+          "lowerLimit": "150",
+          "upperLimit": "200",
+          "text": "150 - 200"
+        }
+      },
+      "event": {
+        "type": "concentration/mg-dl",
+        "content": 185,
+        "clientData": {
+          "hdsRefRange": {
+            "lowerLimit": 150,
+            "upperLimit": 200,
+            "text": "150 - 200"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
-  "version": "4.100.0",
-  "publicationDate": "2026-12-24T11:12:19.816Z",
+  "version": "4.101.0",
+  "publicationDate": "2026-12-24T13:01:07.672Z",
   "streams": [
     {
       "id": "activity",
@@ -8662,6 +8662,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "g/L",
+            "to": "concentration/mg-dl",
+            "factor": 100
+          }
+        ],
         "plausible": {
           "concentration/mg-dl": {
             "min": 2,
@@ -8787,6 +8794,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "g/L",
+            "to": "concentration/mg-dl",
+            "factor": 100
+          }
+        ],
         "plausible": {
           "concentration/mg-dl": {
             "min": 2,
@@ -14138,6 +14152,15 @@
           }
         ]
       },
+      "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mg-dl",
+            "factor": 0.1
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "359986008"
@@ -14245,6 +14268,15 @@
             "factor": 17.1,
             "molarMass": 584.67,
             "source": "Molar mass of bilirubin, C33H36N4O6, 584.67 g/mol (PubChem CID 5280352; IUPAC standard atomic weights)"
+          }
+        ]
+      },
+      "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mg-dl",
+            "factor": 0.1
           }
         ]
       },
@@ -14672,6 +14704,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mg-dl",
+            "factor": 0.1
+          }
+        ],
         "plausible": {
           "concentration/mg-dl": {
             "min": 0.1,
@@ -15125,6 +15164,15 @@
           }
         ]
       },
+      "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mg-dl",
+            "factor": 0.1
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "271240001"
@@ -15134,7 +15182,7 @@
           "2000-8"
         ]
       },
-      "devNotes": "Total calcium. Not this item: ionised (free) calcium, or albumin-corrected (adjusted) calcium. mEq/L (also printed \"mval/L\") is NOT mmol/L for calcium (divalent): mEq/L = 2 × mmol/L, so a value printed in mEq/L is halved for the mmol/L option.",
+      "devNotes": "Total calcium. Not this item: ionised (free) calcium, or albumin-corrected (adjusted) calcium. mEq/L (also printed \"mval/L\") is NOT mmol/L for calcium (divalent): mEq/L = 2 × mmol/L, so a value printed in mEq/L goes to `lab-result/coded-v1`, as printed, never halved.",
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
@@ -15233,6 +15281,15 @@
             "factor": 0.3229,
             "molarMass": 30.974,
             "source": "Molar mass of phosphorus, P, 30.974 g/mol (PubChem CID 5462309; IUPAC standard atomic weights): serum inorganic phosphate is expressed as phosphorus"
+          }
+        ]
+      },
+      "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mg-dl",
+            "factor": 0.1
           }
         ]
       },
@@ -16068,6 +16125,20 @@
           }
         ]
       },
+      "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mcg-dl",
+            "factor": 100
+          },
+          {
+            "from": "ug/L",
+            "to": "concentration/mcg-dl",
+            "factor": 0.1
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "273975003"
@@ -16175,6 +16246,20 @@
             "factor": 0.1574,
             "molarMass": 63.546,
             "source": "Molar mass of copper, Cu, 63.546 g/mol (PubChem CID 23978; IUPAC standard atomic weights)"
+          }
+        ]
+      },
+      "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mcg-dl",
+            "factor": 100
+          },
+          {
+            "from": "ug/L",
+            "to": "concentration/mcg-dl",
+            "factor": 0.1
           }
         ]
       },
@@ -16411,6 +16496,15 @@
           }
         ]
       },
+      "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mg-dl",
+            "factor": 0.1
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "63571001"
@@ -16420,7 +16514,7 @@
           "2601-3"
         ]
       },
-      "devNotes": "mEq/L (also printed \"mval/L\") is NOT mmol/L for magnesium (divalent): mEq/L = 2 × mmol/L, so a value printed in mEq/L is halved for the mmol/L option.",
+      "devNotes": "mEq/L (also printed \"mval/L\") is NOT mmol/L for magnesium (divalent): mEq/L = 2 × mmol/L, so a value printed in mEq/L goes to `lab-result/coded-v1`, as printed, never halved.",
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
@@ -16964,6 +17058,15 @@
             "factor": 0.03491,
             "molarMass": 286.46,
             "source": "Molar mass of retinol (serum vitamin A is measured as retinol), C20H30O, 286.46 g/mol (PubChem CID 445354; IUPAC standard atomic weights)"
+          }
+        ]
+      },
+      "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mcg-dl",
+            "factor": 100
           }
         ]
       },
@@ -17630,6 +17733,15 @@
           }
         ]
       },
+      "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mg-dl",
+            "factor": 0.1
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "270988001"
@@ -17962,6 +18074,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "g/L",
+            "to": "concentration/mg-dl",
+            "factor": 100
+          }
+        ],
         "plausible": {
           "concentration/mg-dl": {
             "min": 5,
@@ -18087,6 +18206,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "g/L",
+            "to": "concentration/mg-dl",
+            "factor": 100
+          }
+        ],
         "plausible": {
           "concentration/mg-dl": {
             "min": 3,
@@ -18212,6 +18338,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "g/L",
+            "to": "concentration/mg-dl",
+            "factor": 100
+          }
+        ],
         "plausible": {
           "concentration/mg-dl": {
             "min": 3.87,
@@ -18471,6 +18604,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "g/L",
+            "to": "concentration/mg-dl",
+            "factor": 100
+          }
+        ],
         "plausible": {
           "concentration/mg-dl": {
             "min": 9,
@@ -18789,6 +18929,15 @@
             "factor": 59.48,
             "molarMass": 168.11,
             "source": "Molar mass of uric acid, C5H4N4O3, 168.11 g/mol (PubChem CID 1175; IUPAC standard atomic weights)"
+          }
+        ]
+      },
+      "number": {
+        "rescale": [
+          {
+            "from": "mg/L",
+            "to": "concentration/mg-dl",
+            "factor": 0.1
           }
         ]
       },
@@ -20175,6 +20324,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "pg/mL",
+            "to": "concentration/ng-dl",
+            "factor": 0.1
+          }
+        ],
         "plausible": {
           "concentration/ng-dl": {
             "min": 0.04,
@@ -20299,6 +20455,15 @@
           }
         ]
       },
+      "number": {
+        "rescale": [
+          {
+            "from": "pg/dL",
+            "to": "concentration/pg-ml",
+            "factor": 0.01
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "313836009"
@@ -20410,6 +20575,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "ng/mL",
+            "to": "concentration/ng-dl",
+            "factor": 100
+          }
+        ],
         "plausible": {
           "concentration/ng-dl": {
             "min": 10,
@@ -21179,6 +21351,15 @@
           }
         ]
       },
+      "number": {
+        "rescale": [
+          {
+            "from": "ng/dL",
+            "to": "concentration/pg-ml",
+            "factor": 10
+          }
+        ]
+      },
       "references": {
         "snomed": [
           "20436004"
@@ -21466,6 +21647,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "ng/mL",
+            "to": "concentration/ng-dl",
+            "factor": 100
+          }
+        ],
         "plausible": {
           "concentration/ng-dl": {
             "min": 0.82,
@@ -21591,6 +21779,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "ng/mL",
+            "to": "concentration/ng-dl",
+            "factor": 100
+          }
+        ],
         "plausible": {
           "concentration/ng-dl": {
             "min": 0.3965,
@@ -21824,6 +22019,13 @@
         ]
       },
       "number": {
+        "rescale": [
+          {
+            "from": "ng/mL",
+            "to": "concentration/mcg-dl",
+            "factor": 0.1
+          }
+        ],
         "plausible": {
           "concentration/mcg-dl": {
             "min": 0.01812,
@@ -22267,6 +22469,15 @@
             "factor": 27.74,
             "molarMass": 360.45,
             "source": "Molar mass of aldosterone, C21H28O5, 360.45 g/mol (PubChem CID 5839)"
+          }
+        ]
+      },
+      "number": {
+        "rescale": [
+          {
+            "from": "pg/mL",
+            "to": "concentration/ng-dl",
+            "factor": 0.1
           }
         ]
       },
@@ -55154,7 +55365,7 @@
                     "type": "number"
                   },
                   "clientData": {
-                    "description": "The clientData keys of the proposed event that the model defines for a lab result (documentation/BLOOD-CHEMISTRY.md, PARTIAL-DATES.md).",
+                    "description": "The clientData keys of the proposed event that the model defines for a lab result (documentation/BLOOD-CHEMISTRY.md, PARTIAL-DATES.md), and (4.101.0) hdsRescaledFrom on a value rescaled by its item's number.rescale (documentation/PROVENANCE.md).",
                     "type": "object",
                     "additionalProperties": false,
                     "properties": {
@@ -55208,6 +55419,26 @@
                           "year",
                           "unknown"
                         ]
+                      },
+                      "hdsRescaledFrom": {
+                        "description": "4.101.0: the figure and the UCUM unit as printed, before the decimal shift, on a proposal whose content is rescaled by an entry of the item's number.rescale (documentation/PROVENANCE.md, CONVERSATION.md R9). Her app copies it to the value it writes. An app before 4.101.0 ignores it and would write the value without it, so no contact writes it before her apps read it (release order, CONVERSATION.md); an app on 4.101.0 or later that does not implement the rescale shows the proposal as not confirmable.",
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "value",
+                          "unit"
+                        ],
+                        "properties": {
+                          "value": {
+                            "description": "The figure as printed, dot decimal, before the shift. With hdsComparator, the printed limit.",
+                            "type": "number"
+                          },
+                          "unit": {
+                            "description": "The UCUM code of the unit as printed (ng/L stays ng/L); it reads as the from of the entry applied.",
+                            "type": "string",
+                            "pattern": "^[!-~]{1,64}$"
+                          }
+                        }
                       }
                     }
                   }
