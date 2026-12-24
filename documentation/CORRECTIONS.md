@@ -138,6 +138,7 @@ A contact who read her chart with a reading program and checked its values (plan
 |---|---|---|
 | `hdsSourceGrid` | only beside an `hdsSourceAnchor` | the proposed value's `grid` ([PROVENANCE.md](PROVENANCE.md#clientdatahdssourcegrid--the-box-of-a-dated-grid-4510)); **never a grid without an anchor** |
 | `hdsExtraction` | a value a program read | the program's `engine`, `engineVersion`, `kbVersion` and `backend`, `confirmedBy: contact`, and `corrected: true` when the contact changed the value, the item or the unit ([PROVENANCE.md](PROVENANCE.md#clientdatahdsextraction--which-program-read-a-value-and-who-confirmed-it)). The role is the correction's `authorRole`, never here |
+| `hdsRescaledFrom` (4.101.0) | only beside an `hdsExtraction`, on a value rescaled by its item's `number.rescale` and handed over as proposed | the proposal's figure and unit as printed ([PROVENANCE.md](PROVENANCE.md#clientdatahdsrescaledfrom--the-printed-value-and-unit-of-a-rescaled-value-41010)): `corrected`'s `type` is the entry's `to` and its `content` the printed figure shifted by the entry's k. **None on a value handed over corrected** (`handed-over-corrected`, [CONVERSATION.md § A value handed over](CONVERSATION.md#a-value-handed-over-4870)) |
 
 - **`about` is her original document:** a `file/xds-v1` on her account that the contact reads through its grant. A
   picture with no such document gets no `about`, no anchor and no grid; `hdsExtraction` alone still says who read and
@@ -168,11 +169,13 @@ A contact who read her chart with a reading program and checked its values (plan
 | any id in content | be mirrored in `clientData.related` |
 | `replaces` | name a correction on the same `corr-` child, with the same `entryId` (for `add`, the same `itemKey`); an `add` and an `annotate` never replace each other (4.69.0) |
 | `add` with `hdsExtraction` (4.64.0) | carry `confirmedBy: contact`; `hdsSourceGrid` only beside `hdsSourceAnchor`; the anchor's `eventId` = `about` |
+| `add` with `hdsRescaledFrom` (4.101.0) | carry `hdsExtraction`; hold the invariant against `corrected` (PROVENANCE.md); be a value handed over as proposed, never corrected; be written only after the release order of [CONVERSATION.md § A value rescaled by its item](CONVERSATION.md#a-value-rescaled-by-its-item-41010) |
 
 **Visibility.** Every reader of the root or of the child reads `corrected` and `comment`, even one with no grant on
 the item they concern. That is why items under an `explicitGrantOnly` root are excluded, and why her consent screen
 says that a contact who reads corrections reads what they say. `comment` is free text from the professional. The
-provenance keys of an `add` (4.64.0) are ids, a box and versions: nothing of what is printed.
+provenance keys of an `add` (4.64.0) are ids, a box and versions: nothing of what is printed, but for
+`hdsRescaledFrom` (4.101.0), the figure and unit of the value itself as printed.
 
 **Out of scope of v1.** Several entries in one correction (write one per entry; `about` groups those read from one
 document); a correction of another author's correction; her refusal (she may leave a correction open); a remark with no
@@ -258,6 +261,10 @@ writes the entry exactly as the `add` says (`corrected`'s `type` and `content`, 
   otherwise dropped, and the grid with it;
 - `hdsSourceGrid`, copied, only with the anchor;
 - `hdsExtraction`, copied as it is, `confirmedBy: contact` (never rewritten to `person`);
+- `hdsRescaledFrom` (4.101.0), copied, only with `hdsExtraction` and when it passes the check of
+  [PROVENANCE.md](PROVENANCE.md#clientdatahdsrescaledfrom--the-printed-value-and-unit-of-a-rescaled-value-41010)
+  against `corrected`'s `type` and `content` (an entry of the item's list whose `from` reads as its `unit`, `to` the
+  type, the content its figure shifted); otherwise dropped, and the rest is copied as before;
 - `hdsCuration` `{ activity: confirm, role, appliedBy: person, basedOn: <correction id>, recorded, changed: [] }`,
   `role` = the `authorRole` when the correction counts, else `other`
   ([PROVENANCE.md](PROVENANCE.md#a-contact-checked-a-value-she-applied-4640)); written exactly when the copied

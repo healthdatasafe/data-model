@@ -1,5 +1,105 @@
 # Changelog
 
+## [4.101.0] - 2026-12-24
+
+Contract (minor): additive. A new documented `clientData` key with its schema (`hdsRescaledFrom`), the first
+`number.rescale` lists (27 entries on 25 existing items), the key added to the closed `proposal.clientData` of
+`message/hds-conversation-v1` (not to the superseded `message/hds-reader-v1`), a new published file of shared test
+vectors, and the 4.100.0 loader gate on `number.rescale` removed. No item key, stream, item eventType or unit option,
+conversion factor or exported code changes; what changes is a new `clientData` key and the `message/hds-conversation-v1`
+schema (one optional property in a closed object). **Release order:** no contact writes the key before the cores carry
+this pack and hds-lib, hds-forms-js and hds-webapp (and embedders of hds-forms-js) read it, nor a professional's
+hand-over app on an `add` before her apps apply it; an app before 4.101.0 ignores the key, so it would confirm a
+rescaled proposal and write it without the key (CONVERSATION.md § A value rescaled by its item). D28 round 2, B-2026-11-19-2 (A-9,
+A-10); decisions Q1-Q4 (perki, 2026-12-24); proposal rev. 2 reviewed by a Fable subagent (sound, ship after fixes,
+every factor checked: F1-F12 folded in).
+
+### Added
+- **`clientData.hdsRescaledFrom`** `{ value, unit }`, closed, both required (`json-schemas/hds-rescaled-from.json`,
+  `rescaledFromSchema()` in `src/schemas/clientDataKeys.js`, portable subset): the figure (dot decimal) and the UCUM unit
+  as printed of a value rescaled by its item's `number.rescale`; with `hdsComparator`, the printed limit. No factor, no
+  version field. Invariant: `content` is `value` with its decimal point moved by the entry's k, on the digits
+  (`Number(shiftDecimal(String(value), k)) === content`), never a float product; **`content` wins**, and a reader MUST
+  check the key (an entry whose `from` reads as `unit` and whose `to` is the event type, and the invariant) before it
+  shows "printed …", ignoring it otherwise. `unit` is the UCUM code of the unit as printed (`ng/L` stays `ng/L` on an
+  entry written `pg/mL`); the entry only fixes spellings (`µg` is `ug`); readers compare by reading. Stale
+  key: any writer that changes `type`, `content` or `streamIds` writes `hdsRescaledFrom: null` (a curation, an applied
+  correction, her `correct` on the stored scale), except a correction typed in the printed unit, which rewrites it;
+  "Restore my value" writes that version's key back; nulling it is not counted in `hdsCuration.changed`. Not rendered
+  to FHIR.
+- **`number.rescale` lists** (D28; every `(item, from, to, factor)` pinned by `[RESCALE-SCHEMA-3]`), under the evidence
+  rule (a unit only where a report was seen printing it):
+  - A-9, hormones: 17-OH progesterone, androstenedione, total T3 `ng/mL` → ng/dL × 100; cortisol `ng/mL` → µg/dL ×
+    0.1; free T4, aldosterone `pg/mL` → ng/dL × 0.1; free T3 `pg/dL` → pg/mL × 0.01; free testosterone `ng/dL` →
+    pg/mL × 10. Not added: free T3 `ng/dL` and free testosterone `pg/dL` (no report seen).
+  - A-10, French conventional units: total, HDL, LDL cholesterol and triglycerides `g/L` → mg/dL × 100; creatinine,
+    calcium, phosphate (phosphorus mass only), magnesium, vitamin C `mg/L` → mg/dL × 0.1; zinc and copper `mg/L` →
+    µg/dL × 100 and `ug/L` → µg/dL × 0.1; vitamin A `mg/L` → µg/dL × 100.
+  - The same convention outside A-10's list (Q4 b): fasting and untimed glucose `g/L` → mg/dL × 100; uric acid, total
+    and direct bilirubin `mg/L` → mg/dL × 0.1.
+  - None on a urea or urea-nitrogen item (`[RESCALE-SCHEMA-4]`, A-1): a rescale never changes the item.
+- **`message/hds-conversation-v1`**: `proposed-value.proposal.clientData.hdsRescaledFrom` (the key's shape inlined, a
+  test pins it to the schema). `message/hds-reader-v1` is unchanged.
+- **`test-vectors/rescale.json`** (`src/rescaleVectors.js`): shared cases for hds-lib's `shiftDecimal` and
+  `ucumUnitKey`, the reader's check of a stored key, and printed lines with the event stored (limits shifted, a range in
+  a third unit as text only, a comparator, a unit the item offers stored as printed with no key). Checked against a
+  reference implementation and the loaded items (`[RSV-*]`).
+
+### Changed
+- **The loader gate is gone**: `checkRescaleGate` and `RESCALE_PROVENANCE_KEY` removed (`src/items.js`), now that the
+  key is defined. `checkRescale` keys the "listed once" rule on the parsed reading (`fhir.ucumUnitKey`), not the
+  string: `ng/mL` with `ug/L`, or `g/L` with `g/l`, on one item is refused (`[RESCALE-REJ-5b]`).
+- **Fixed: calcium and magnesium devNotes** said a value printed in mEq/L "is halved for the mmol/L option", which
+  contradicts store-as-printed; they now say it goes to `lab-result/coded-v1`, as printed, never halved (as
+  BLOOD-CHEMISTRY.md says for urine calcium). F12 named calcium; magnesium carried the same sentence.
+
+### Documentation
+- PROVENANCE.md: index row and § `clientData.hdsRescaledFrom` (shape, invariant, reader check, spelling, limits and
+  comparator, stale key, Restore my value, a contact's `add`, writers, display); "No printed value here" rewritten;
+  § `hdsCuration` (a curator nulls the key; Restore my value writes the version's key).
+- BLOOD-CHEMISTRY.md: § Units row lists the items and units; § printed reference range (limits shifted on the printed
+  digits, `text` as printed, a third unit `text` only); § `hdsComparator` (a rescaled limit); § Not keys.
+- CONVERSATION.md: § A value rescaled by its item (what it carries, plausibility against `number.plausible` →
+  `implausible-value`, her `correct` typed in the printed unit (Q3 a), the hand-over (Q2 a), release order); the
+  proposed-value row; R8 row (`proposal.clientData.hdsRescaledFrom`: ignored before 4.101.0, hence the release order;
+  not confirmable on a later app that does not implement the rescale); R9 (the confirmability check);
+  § Writing a value (the key list); § `correct`; § A value handed over; a writer MUST row.
+- CORRECTIONS.md § A value a contact checked (4.64.0): `hdsRescaledFrom` in the `add` table (Q2 a: beside
+  `hdsExtraction`, never on a value handed over corrected), copied on apply under the check, a writer MUST row. The
+  event `clientData` of an `add` is not schema-closed, so no schema changes there.
+- AGENTS.md §2 aligned. Tests: `[RESCALE-SCHEMA-3]` (the pinned table, replacing "no item uses it yet"),
+  `[RESCALE-SCHEMA-4]`, `[RESCALE-REJ-5b]`, `[RSF-*]`, `[RSV-*]`; `[CNV-SHAPE-4]` loosened (conversation-v1's proposal is
+  reader-v1's plus the key); `[RDR-KEY-6]` and `[RDR-KEY-7]` count the new example and published schema.
+
+### Follow-ups (not in this release)
+- **hds-lib:** ship `ucumUnitKey` (the importer's reading) and `shiftDecimal`, run against `test-vectors/rescale.json`;
+  the R9 check of a proposal with the key; a display form for a UCUM code that is not an item option ("printed 1.85
+  g/L"), stated as coming from `hdsRescaledFrom`; the key in its conversation writer's copied list.
+- **hds-reader-engine:** apply the lists, check the shifted value against `number.plausible` (`implausible-value`),
+  emit the key, and stop returning `unit-not-offered` on these rows; only after the apps (release order).
+- **hds-forms-js:** the correction screen of a rescaled proposal takes the printed unit (Q3 a) and rewrites the key.
+- **hds-webapp:** the "printed …" display, with the reader check.
+- **hds-mcp-js:** the import guide documents the key; `update_event` writes `hdsRescaledFrom: null` on a change of
+  type, content or item.
+- **Every curator and edit-form writer** (not only hds-mcp-js): a change of type, content or item writes
+  `hdsRescaledFrom: null`; "Restore my value" writes the restored version's key back (or `null`).
+- **Her app's apply of a checked `add`** (hds-lib / webapp, CORRECTIONS.md § Applying a checked `add`): copies the key
+  under the check, drops it when the check fails.
+- **The professional's hand-over writer:** puts the proposal's key on the `add` of a value handed over as proposed,
+  only after her apps apply it (release order); none on `handed-over-corrected`.
+- **Open: a professional's correction typed in the printed unit** has no Q3 a path yet: a value handed over corrected
+  carries no key.
+- **Open: `number.plausible` envelopes** for the 13 rescaled items without one (calcium, phosphate, magnesium, zinc,
+  copper, vitamins A and C, uric acid, total and direct bilirubin, free T3, free testosterone, aldosterone): until then
+  a shifted value there is not checked against an envelope.
+- **hds-fhir-js:** an import may apply an item's list, shifting the decimal text of the delivered value.
+- **hds-reader-kb:** per-item unit spellings (µg/L as `ug/L`, mcg never), and phosphorus-only routing to
+  `body-blood-serum-phosphate`.
+- **Item schema:** no consumer may validate against a bundled `item.json` older than 4.100.0, which would refuse
+  `number.rescale`.
+- **B-2026-11-19-2:** close A-9 and A-10; move C-25 (km, mi) to the DM-3 session (`ucumUnitKey` does not read metres,
+  and miles are never a power of ten).
+
 ## [4.100.0] - 2026-12-24
 
 Contract (minor): additive. A third unit on an existing item (mmol/L on hemoglobin, appended, the first option
