@@ -1,5 +1,75 @@
 # Changelog
 
+## [4.100.0] - 2026-12-24
+
+Contract (minor): additive. A third unit on an existing item (mmol/L on hemoglobin, appended, the first option
+unchanged); a new optional item field `number.rescale` (schema and loader only, no item uses it); LOINC codes added to
+`references.loinc` of three items that already exported them; a loader check that holds the two together. No key,
+stream, eventType, option value, factor or exported code changes; four existing options gain `loinc` (kg and lb on
+`body-weight`, m and ft on `body-height`). **One consumer-visible shape change:** hemoglobin's `fhir.code` moves from
+a static coding to `from: eventType` codings, so `fhir.code.code` is now undefined on that item (read
+`fhir.code.codings[<eventType>]`). Decisions DM-4, DM-7 and D28 (perki). Reviewed by a Fable subagent (ship after
+fixes, applied: the right rescale factor checked against the exported units, factor enum, the loader gate, the
+decimal-shift writer rule, the contract wording, the not-convertible reason, this header).
+
+### Added
+- **Hemoglobin in mmol/L** (`body-blood-cbc-hemoglobin`, DM-4): option 3 `concentration/mmol-l` ("mmol/L"), LOINC
+  `59260-0` "Hemoglobin [Moles/volume] in Blood" (ACTIVE, property SCnc, system Bld, verified in loinc-db, LOINC 2.83,
+  2026-12-24), stored as printed. `references.loinc` is now `718-7`, `59260-0`; `fhir.code` moves to `from: eventType`
+  (g/dL and g/L keep `718-7`), `fhir.value.units` exports `mmol/L`. `unitConversions.notConvertible`: g/dL ↔ mmol/L and
+  g/L ↔ mmol/L: LOINC `59260-0` does not state the basis (monomer or tetramer, a fourfold difference) and a report
+  rarely does, so no single factor is safe to publish. es / it / pt-BR / de drafts of the option label.
+- **`number.rescale`** (D28): the allow-list of exact power-of-ten rescales of a printed unit into one of the item's
+  units, `[{ from: <printed UCUM unit>, to: <one of the item's eventTypes>, factor: 10^k }]`, in the published item
+  schema (`json-schemas/item.json`; `factor` an `enum` of 10^-9 … 10^9 without 1; `from` is a UCUM code, unlike
+  `unitConversions`, where it is an eventType). The loader (`checkRescale`) takes it on a `number` item exported as a
+  `quantity` only, and refuses a `to` that is not one of the item's eventTypes, a factor outside the enum (so ×60 time
+  conversions never qualify), a `from` that is not a UCUM code (printable ASCII, no space) or is listed twice, units
+  that do not read as 10^n of one dimension (`fhir.ucumUnitKey`), a `from` that reads as a unit the item exports
+  (`g/l`, `mg/mL` read as `g/L`: stored on its own option), and **a wrong factor**: it must be 10^(n_from − n_to)
+  against `fhir.value.units[to]` (dg/L → g/L is 0.1, never 10). **Gated:** the loader refuses any item that declares
+  it (`checkRescaleGate`) until the as-printed provenance key is defined. **No item declares it.** Writer rule
+  (BLOOD-CHEMISTRY.md § Units): a rescale shifts the decimal point of the printed figure, never a float multiplication.
+- **The LOINC contract, checked** (`checkFhirLoincListed`): every LOINC code of an item's `fhir.code` (static, or the
+  codings of `from: eventType` / `from: enum`) is listed in its `references.loinc`; `alsoEmit`, component and split
+  codes are outside it. Exempt: a `fixed-coded` block (the shared question codes `75325-1` Symptom, 100 symptom items,
+  and `73985-4` Exercise activity, 20 activity items: never import keys, the item is named by its value coding) and
+  every deprecated item, of which `[LOINC-CT-3]` holds that some active item lists each code it exports
+  (`fertility-hormone-lh`: `15079-7`, listed by `body-urine-hormones-lh`).
+
+### Changed
+- **`references.loinc` brought in line with the exported code** (flagged by the new check; each verified ACTIVE in
+  loinc-db, LOINC 2.83, 2026-12-24): `body-weight` `29463-7` (both options, kg and lb, state it), `body-height`
+  `8302-2` (m and ft) and `lifestyle-tobacco-smoking` `72166-2`. Their exports do not change; the items now own these
+  codes for search and coded-result ownership.
+
+### Not added
+- **µkat/L** (DM-7): no enzyme item offers a catalytic unit in µkat/L. Added when a real report shows it; meanwhile such
+  a value goes to `lab-result/coded-v1` as printed.
+
+### Documentation
+- BLOOD-CHEMISTRY.md § Units: rows for hemoglobin in mmol/L, µkat/L (not added) and the store-as-printed rule with its
+  one exception, the item's `number.rescale` allow-list (never per unit globally: urea printed in g/L rescaled to mg/dL
+  would land on BUN, another analyte; ×60 and drinks → grams never qualify). "Never rescaled" on coded counts and § Not
+  keys aligned with it. § Codes: the LOINC contract (`fhir.code` / `fhir.value.units` are the export contract,
+  `references.loinc` the search and ownership list that lists every LOINC code of `fhir.code`). AGENTS.md §2 and the
+  LOINC paragraph, PROVENANCE.md "No printed value here" aligned: the printed value and unit of a rescaled value get
+  their own key, defined before the first item declares `number.rescale`, which the loader refuses until then.
+- Tests: `[HB-MMOL-*]`, `[RESCALE-*]` (the gate in `[RESCALE-SCHEMA-3]`, a wrong factor in `[RESCALE-REJ-3b]`),
+  `[LOINC-CT-*]` (`tests/rescaleLoincContract.test.js`); `[UCNV-VAR-1]` lists hemoglobin's third unit, `[UCNV-FAC-9]`
+  skips its not-convertible pairs.
+
+### Follow-up (not in this release)
+- hds-reader-kb: the hemoglobin aliases (`entries/alias/alias.fr.hemoglobine.yaml`, `alias.en.hemoglobin.yaml`) map to
+  `718-7` only; reading hemoglobin in mmol/L needs `59260-0` added there.
+- hds-fhir-js: `src/mappings/lab.ts` is generated from pack 4.96.0 and still holds hemoglobin's static `718-7` block
+  with two units; regenerating it from this pack is what exports and imports hemoglobin in mmol/L.
+- **Open: the as-printed provenance key** of a rescaled value, to be defined in PROVENANCE.md and
+  `src/schemas/clientDataKeys.js` before the loader gate is lifted. Proposal only, not decided: `clientData.hdsAsPrinted:
+  { value, unit }` (not `hdsPrinted…`, which would collide with `hdsPrintedIn`).
+- **Open: `hdsRefRange` limits and `hdsComparator` on a rescaled value** (are the printed limits rescaled with the
+  value, and kept as printed where?): to settle with the provenance key.
+
 ## [4.99.0] - 2026-12-23
 
 Contract (minor): additive. `number.plausible` envelopes on two more existing items (`body-blood-serum-dhea-s`,

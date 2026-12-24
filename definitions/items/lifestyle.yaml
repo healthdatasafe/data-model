@@ -25,6 +25,9 @@ lifestyle-tobacco-smoking:
   repeatable: any
   references:
     snomed: ["365981007"]
+    # 4.100.0: the exported code is listed (the LOINC contract). LOINC 72166-2 verified ACTIVE in loinc-db (LOINC
+    # 2.83), 2026-12-24.
+    loinc: ["72166-2"]
   devNotes: >-
     Coded status, not a severity ratio: never / former / current is the shape SNOMED
     and FHIR use for smoking status. It is a COARSENING of the US Core Smoking

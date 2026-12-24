@@ -2377,6 +2377,11 @@
       "text": "g/L",
       "status": "draft"
     },
+    "body-blood-cbc-hemoglobin/variations/eventType/options[value=\"concentration/mmol-l\"]/label": {
+      "en": "mmol/L",
+      "text": "mmol/L",
+      "status": "draft"
+    },
     "body-blood-cbc-hematocrit/label": {
       "en": "Hematocrit",
       "text": "Hämatokrit",

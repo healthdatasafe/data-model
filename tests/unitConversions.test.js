@@ -81,12 +81,15 @@ const SLICE_3 = {
 };
 
 // Units appended after the first two (3.30.0): total testosterone printed in ng/mL (µg/L), C-peptide in pmol/L
-// (UK), ceruloplasmin in g/L (Europe).
+// (UK), ceruloplasmin in g/L (Europe); 4.100.0: hemoglobin in mmol/L (the Netherlands, Scandinavia), not convertible.
 const APPENDED = {
   'body-blood-serum-testosterone-total': ['ug-l'],
   'body-blood-serum-c-peptide': ['pmol-l'],
-  'body-blood-serum-ceruloplasmin': ['g-l']
+  'body-blood-serum-ceruloplasmin': ['g-l'],
+  'body-blood-cbc-hemoglobin': ['mmol-l']
 };
+// Appended units marked notConvertible against the first two: no factor to chain ([UCNV-FAC-9] skips them).
+const APPENDED_NOT_CONVERTIBLE = ['body-blood-cbc-hemoglobin'];
 
 // Pairs that must never carry a factor (site-agents#21): assay- or calibrator-dependent.
 const EXCLUDED = {
@@ -331,7 +334,7 @@ describe('[UCNV] lab units: SI variations and conversion factors (site-agents#20
     });
 
     it('[UCNV-FAC-9] a three-unit item\'s factors agree with each other (a → c = a → b → c)', () => {
-      for (const key of Object.keys(APPENDED)) {
+      for (const key of Object.keys(APPENDED).filter((k) => !APPENDED_NOT_CONVERTIBLE.includes(k))) {
         const item = itemsById[key];
         const [a, b, c] = eventTypesOf(item);
         const direct = factorFor(item, a, c);
