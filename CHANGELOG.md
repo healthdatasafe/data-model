@@ -1,5 +1,9 @@
 # Changelog
 
+## [4.101.1] - 2026-12-24
+
+Text only (patch). The float example in BLOOD-CHEMISTRY.md § Units and in the description of `test-vectors/rescale.json` read "4.35 × 0.1 is 0.43499999999999994"; in JavaScript 4.35 × 0.1 is 0.435 (the error is 4.35 / 10). Now "1.15 × 100 is 114.99999999999999", which is true. No vector case, item or schema changes (`test-vectors/rescale.json` changes in its description only). Found by the hds-lib 2.144.0 vector tests.
+
 ## [4.101.0] - 2026-12-24
 
 Contract (minor): additive. A new documented `clientData` key with its schema (`hdsRescaledFrom`), the first
