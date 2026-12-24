@@ -181,7 +181,7 @@ describe('[RDR] HDS Reader', () => {
     it('[RDR-KEY-6] the PROVENANCE.md example carries valid keys', () => {
       const ajv = new Ajv({ strict: false });
       const examples = jsonBlocks('PROVENANCE.md').filter((e) => e.clientData?.hdsExtraction);
-      assert.strictEqual(examples.length, 4, 'a value read from a text layer, one read from a dated grid (4.51.0), that one curated (4.59.0), and one a delegate confirmed (4.63.0)');
+      assert.strictEqual(examples.length, 5, 'a value read from a text layer, one read from a dated grid (4.51.0), that one curated (4.59.0), one a delegate confirmed (4.63.0), and one rescaled (4.101.0)');
       for (const e of examples) {
         assert.ok(ajv.validate(keys.hdsSourceAnchor, e.clientData.hdsSourceAnchor), JSON.stringify(ajv.errors));
         assert.ok(ajv.validate(keys.hdsExtraction, e.clientData.hdsExtraction), JSON.stringify(ajv.errors));
@@ -197,7 +197,8 @@ describe('[RDR] HDS Reader', () => {
 
     it('[RDR-KEY-7] the key schemas are published with the pack, under json-schemas/', () => {
       const files = keys.toBePublished();
-      assert.deepStrictEqual(files.map((f) => f.path + f.filename), ['./json-schemas/hds-source-anchor.json', './json-schemas/hds-extraction.json', './json-schemas/hds-document-pending.json', './json-schemas/hds-document-values.json', './json-schemas/hds-printed-in.json', './json-schemas/hds-source-grid.json', './json-schemas/hds-curation.json', './json-schemas/hds-file-source-keys.json', './json-schemas/hds-chart-prep.json']);
+      assert.deepStrictEqual(files.map((f) => f.path + f.filename), ['./json-schemas/hds-source-anchor.json', './json-schemas/hds-extraction.json', './json-schemas/hds-document-pending.json', './json-schemas/hds-document-values.json', './json-schemas/hds-printed-in.json', './json-schemas/hds-source-grid.json', './json-schemas/hds-curation.json', './json-schemas/hds-file-source-keys.json', './json-schemas/hds-chart-prep.json', './json-schemas/hds-rescaled-from.json']);
+      assert.strictEqual(files[9].content, keys.hdsRescaledFrom);
       assert.strictEqual(files[8].content, keys.hdsChartPrep);
       assert.strictEqual(files[7].content, keys.hdsFileSourceKeys);
       assert.strictEqual(files[5].content, keys.hdsSourceGrid);

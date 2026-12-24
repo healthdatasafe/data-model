@@ -4742,7 +4742,7 @@
                   "type": "number"
                 },
                 "clientData": {
-                  "description": "The clientData keys of the proposed event that the model defines for a lab result (documentation/BLOOD-CHEMISTRY.md, PARTIAL-DATES.md).",
+                  "description": "The clientData keys of the proposed event that the model defines for a lab result (documentation/BLOOD-CHEMISTRY.md, PARTIAL-DATES.md), and (4.101.0) hdsRescaledFrom on a value rescaled by its item's number.rescale (documentation/PROVENANCE.md).",
                   "type": "object",
                   "additionalProperties": false,
                   "properties": {
@@ -4796,6 +4796,26 @@
                         "year",
                         "unknown"
                       ]
+                    },
+                    "hdsRescaledFrom": {
+                      "description": "4.101.0: the figure and the UCUM unit as printed, before the decimal shift, on a proposal whose content is rescaled by an entry of the item's number.rescale (documentation/PROVENANCE.md, CONVERSATION.md R9). Her app copies it to the value it writes. An app before 4.101.0 ignores it and would write the value without it, so no contact writes it before her apps read it (release order, CONVERSATION.md); an app on 4.101.0 or later that does not implement the rescale shows the proposal as not confirmable.",
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "value",
+                        "unit"
+                      ],
+                      "properties": {
+                        "value": {
+                          "description": "The figure as printed, dot decimal, before the shift. With hdsComparator, the printed limit.",
+                          "type": "number"
+                        },
+                        "unit": {
+                          "description": "The UCUM code of the unit as printed (ng/L stays ng/L); it reads as the from of the entry applied.",
+                          "type": "string",
+                          "pattern": "^[!-~]{1,64}$"
+                        }
+                      }
                     }
                   }
                 }

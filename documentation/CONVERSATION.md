@@ -133,7 +133,7 @@ only). Every event carries `about` (the document's event id) and
 | `kind` | Child | Written by | Content |
 |---|---|---|---|
 | `question` | `received` | the contact | `about`, `code`, `candidateId?`, `options?` (codes), `context?` (`identity?`, `dates?`, `grid?`, `column?`, `anchor?`, `printedDate?` and `mismatches?` (4.69.0)) |
-| `proposed-value` | `received` | the contact | `about`, `candidateId`, `replaces?` (the candidateId it replaces), `printed` (`label`, `value` (absent only with reason `not-read`, 4.36.0, or `not-visible`, 4.93.0), `unit?`, `refRange?`, `flag?`, `section?`, `samplingTime?`: the line as printed; `samplingTime` is the time printed over the value's column, normalised to `HH:MM`, display only), `anchor?` (`hdsSourceAnchor`, with `eventId` = `about`), `grid?` (`row`, `column`, 4.36.0: § A dated grid), `mismatch?` (on a `not-read` box, 4.69.0: § A dated grid), `column?` (`index`, 4.39.0: § A table read per column), `proposal?` (`itemKey`, `type`, `content`, `time?`, `clientData?`: the event proposed), `status` (`clear`, `check`, `unmapped`, `unit-missing`, `kept-aside`, `ask` (4.77.0: § A value the document marks unsure)), `reason?`, `requestKey?`, `askOneByOne?`, `specimenImplied?`, `extraction` (`engine`, `engineVersion`, `kbVersion`, `backend`) |
+| `proposed-value` | `received` | the contact | `about`, `candidateId`, `replaces?` (the candidateId it replaces), `printed` (`label`, `value` (absent only with reason `not-read`, 4.36.0, or `not-visible`, 4.93.0), `unit?`, `refRange?`, `flag?`, `section?`, `samplingTime?`: the line as printed; `samplingTime` is the time printed over the value's column, normalised to `HH:MM`, display only), `anchor?` (`hdsSourceAnchor`, with `eventId` = `about`), `grid?` (`row`, `column`, 4.36.0: § A dated grid), `mismatch?` (on a `not-read` box, 4.69.0: § A dated grid), `column?` (`index`, 4.39.0: § A table read per column), `proposal?` (`itemKey`, `type`, `content`, `time?`, `clientData?`: the event proposed; `clientData` holds `hdsRefRange`, `hdsFlag`, `hdsInterpretation`, `hdsComparator`, `hdsTimePrecision` and, 4.101.0, `hdsRescaledFrom`: § A value rescaled by its item), `status` (`clear`, `check`, `unmapped`, `unit-missing`, `kept-aside`, `ask` (4.77.0: § A value the document marks unsure)), `reason?`, `requestKey?`, `askOneByOne?`, `specimenImplied?`, `extraction` (`engine`, `engineVersion`, `kbVersion`, `backend`) |
 | `proposed-document` (4.26.0) | `received` | the contact | `about`, `candidateId`, `replaces?`, `proposal` (at least one of `documentKind`, a `documentKinds` key, and `time` with `timePrecision`: `day`, `month`, `year`), `anchor?` (where the date is printed), `status` (`clear`, `check`), `extraction?` (§ A document's date and kind) |
 | `answer` | `sent` | the person's app | `inReplyTo`, `about`, `action` (`confirm`, `correct`, `not-mine`, `skip`, `choose`, `request-item`, `duplicate`), `candidateIds?`, `option?`, `time?`, `timePrecision?` (`day`, `month`, `year`, `unknown`), `basis?` (`profile-match`, `existing-value`, `not-pending`, `handed-over` and `handed-over-corrected` (4.87.0: § A value handed over)), `written?` (`[{ candidateId, eventId }]`), `applied?` (`time`, `kind`: on a proposed document, 4.26.0), `note?` (plain text, at most 1000 characters, 4.26.0: § Her note) |
 
@@ -521,6 +521,44 @@ contact reads page by page. A page with no day the contact holds certain is date
   under another `candidateId` that are not written, and writes none for a record that has a `written` entry.
 - Never on a dated grid or a table read per column. `not-mine` stays the whole document's, on `is-this-yours` only.
 
+### A value rescaled by its item (4.101.0)
+
+A report prints a value in a unit the item does not offer, and the item's `number.rescale` lists that unit
+([BLOOD-CHEMISTRY.md § Units](BLOOD-CHEMISTRY.md#units): total cholesterol printed `1,85 g/L`, an item in mg/dL and
+mmol/L that lists `g/L` → mg/dL × 100). The contact proposes the value rescaled and says what was printed:
+
+- **What it carries.** `proposal.type` is the entry's `to`; `proposal.content` is the printed figure with its decimal
+  point moved by the entry's k (factor 10^k), on the digits, never a float product; `proposal.clientData.hdsRescaledFrom`
+  is `{ value, unit }`, the figure as printed (dot decimal) and the UCUM code of the unit as printed (`ng/L` stays
+  `ng/L` on an entry from `pg/mL`; only the spelling is UCUM's: `µg` is `ug`) ([PROVENANCE.md](PROVENANCE.md#clientdatahdsrescaledfrom--the-printed-value-and-unit-of-a-rescaled-value-41010)).
+  `hdsRefRange` limits are shifted the same way, `text` as printed; with `hdsComparator`, `content` is the shifted
+  limit. `printed` stays the line as read (`value: "1,85"`, `unit: "g/L"`).
+- **Plausibility.** The contact checks the shifted value against the item's `number.plausible` envelope for
+  `proposal.type`, where one exists. A value outside it is not proposed: it goes out with `reason: implausible-value`
+  and no `proposal`, as any implausible reading.
+- **Only from the item's list.** A unit the item offers is stored as printed, with no key; a unit neither offered nor
+  listed stays `unit-not-offered` (or goes to `lab-result/coded-v1`). The list is the item's, never a unit's.
+- **Her app checks it** before it shows or writes the value (R9): the key is confirmable only when an entry of the
+  item's list has a `from` that reads as `unit` and a `to` equal to `proposal.type`, and `content` is `value` so
+  shifted. She sees the value as stored and "printed 1.85 g/L" beside it.
+- **Her `correct` is typed in the printed unit** ("1.85 g/L", as on her document): her app applies the same entry to
+  her figure, writes the value on the stored scale with `hdsRescaledFrom` rewritten to her figure and
+  `hdsExtraction.corrected: true`; the answer is a `correct` as any other. A correction to another unit or item drops
+  the key (`null`, PROVENANCE.md, stale key).
+- **A value handed over** (§ A value handed over): a professional's app that hands a rescaled value over as proposed
+  (`handed-over`) puts `hdsRescaledFrom` on the `add` beside `hdsExtraction`, and her app copies it when she applies it
+  ([CORRECTIONS.md § A value a contact checked](CORRECTIONS.md#a-value-a-contact-checked-provenance-on-an-add-4640));
+  one handed over corrected (`handed-over-corrected`) carries no key.
+- **An app on 4.101.0 or later that does not implement this section** shows such a proposal as not confirmable, and
+  may `skip` it. An app before 4.101.0 does not know the key at all (R8, the row of `hdsRescaledFrom`): it ignores it,
+  so the release order below is what protects it.
+- **Release order.** No contact writes `hdsRescaledFrom` before the apps that read it are released: first the cores'
+  pack (4.101.0), then hds-lib, hds-forms-js and hds-webapp (and a third party's app that embeds hds-forms-js only once
+  it has moved to that release), and only then the engine. An app before 4.101.0 would otherwise ignore the key, confirm
+  the value by R8 and R9 and write it rescaled with no trace of what was printed (its § Writing a value copies a fixed
+  list of keys). On the hand-over path, the professional's hand-over app puts the key on an `add` only once her apps
+  apply it (CORRECTIONS.md, release order).
+
 ### Question codes
 
 Bare codes are HDS's, listed here. A third party's own codes start with `x-<vendor>-`. In this version a code carries
@@ -644,7 +682,9 @@ an answer counts once per `candidateId` until a `written` entry ends it).
 
 **`correct`.** Her app writes the value as she corrected it (on any type and item the pack allows, § R9) with
 `hdsExtraction.corrected: true`. The answer carries exactly one `candidateIds` entry and its `written` entry: the
-contact learns that its reading was changed, never to what. Corrections stay on her account.
+contact learns that its reading was changed, never to what. Corrections stay on her account. On a rescaled value
+(4.101.0) she types in the printed unit, and her app shifts her figure through the item's entry (§ A value rescaled by
+its item).
 
 ### A value handed over (4.87.0)
 
@@ -658,6 +698,8 @@ Nothing is written on the professional's account, so its app answers each value 
   answered for it: a value without `proposal.time` takes its day from an answer and is still `handed-over`).
 - **`handed-over-corrected`:** sent as the professional corrected it (another value, item or unit), or typed for a box
   the contact did not read (no proposal).
+- **A rescaled value (4.101.0)** sent as proposed carries the proposal's `hdsRescaledFrom` on its `add`, beside
+  `hdsExtraction`; one sent corrected carries none (§ A value rescaled by its item).
 
 - **Written by the hand-over, once its `add`s are on her child** (written, or found there already from an earlier run),
   naming only the values sent. A hand-over that sends both kinds writes two answers, one per `basis`. What the check
@@ -727,6 +769,7 @@ The schema cannot express conditions between fields, so writers check them befor
 | `answer` with `note` | carry nothing of the note anywhere else (an alert, another field) |
 | `proposed-value` with `status: kept-aside`, `unmapped` or `ask` | carry `reason` |
 | `proposal` with `time` | carry `clientData.hdsTimePrecision`; `unknown` only on a re-proposal after she answered `which-date` with `unknown` |
+| `proposal` with `clientData.hdsRescaledFrom` (4.101.0) | name an entry of the item's `number.rescale` whose `from` reads as `unit` (`unit` the UCUM code of the unit as printed), with `type` its `to`; carry `content`, `hdsRefRange` limits and a comparator limit shifted by its k on the printed digits, `text` as printed; carry a `content` inside the item's `number.plausible` for `type` when it has one (otherwise no `proposal`, `reason: implausible-value`); be written only after the release order of § A value rescaled by its item |
 
 ## Alerts
 
@@ -994,6 +1037,7 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
 | `context.dates[].role` | `other` |
 | `context.dates[].anchor` (a field, 4.47.0) | ignored: an app before 4.47.0 shows the date as before, without its crop; her app shows the crop before any contact lists such a date (release order: forms and the webapp, then the engine) |
 | `proposal.clientData.hdsComparator` | the proposal is not confirmable |
+| `proposal.clientData.hdsRescaledFrom` (a field, 4.101.0) | an app before 4.101.0 ignores it and would confirm and write the value rescaled, with no key: no contact writes it before her apps read it (release order, § A value rescaled by its item). An app on 4.101.0 or later that does not implement that section: the proposal is not confirmable |
 | `timePrecision`, `proposal.clientData.hdsTimePrecision` | absent |
 | `proposal.clientData.hdsInterpretation` | absent |
 | `notice.code`, `task-status.errorCode` | a generic text |
@@ -1020,6 +1064,11 @@ additive (a minor release); a breaking change is a `-v2` type. A value a reader 
   `explicitGrantOnly` root. Unlike a reminder (`isEnterable`), an `imported` item is allowed: a value read from a
   document is an import, and coded lab results (`body-blood-coded`) are `imported`. A correction is checked the same
   way. A proposal that fails is shown as not confirmable.
+- **A rescaled value (4.101.0).** A proposal with `clientData.hdsRescaledFrom` is confirmable only if an entry of the
+  item's `number.rescale` has a `from` that reads as its `unit` (hds-lib `ucumUnitKey`, never the string) and a `to`
+  equal to `proposal.type`, and `proposal.content` is its `value` with the decimal point moved by that entry's k
+  (PROVENANCE.md, the invariant). A reader that shows "printed …" on a stored event runs the same check, and ignores
+  the key when it fails.
 - **The engine is bound to the relationship.** `extraction.engine` is self-declared, and it becomes the `<tool>` of the
   `sourceKey` and the `engine` of `hdsExtraction`. Her app accepts proposals only from a relationship whose app is
   vouched (catalogue, [APP-DESCRIPTION.md](APP-DESCRIPTION.md)) for that engine; in this version, `hds-reader` from the
@@ -1087,7 +1136,9 @@ account delegate's: § A delegate in the conversation, 4.63.0):
   id>:<candidateId>` ([PROVENANCE.md](PROVENANCE.md#clientdatasourcekey--the-identity-of-an-imported-record)), so a
   retry finds it (`state: 'all'`; a trashed one is left trashed);
 - the proposal's `clientData` keys (`hdsRefRange`, `hdsFlag`, `hdsInterpretation`, `hdsComparator`,
-  `hdsTimePrecision`); `hdsSourceAnchor` = the proposed value's `anchor` when it has one, with `eventId` = `about`
+  `hdsTimePrecision`, and `hdsRescaledFrom`, 4.101.0, after the check of R9; after her `correct` in the printed unit,
+  rewritten with her figure, after any other `correct` of type, content or item, not written:
+  § A value rescaled by its item); `hdsSourceAnchor` = the proposed value's `anchor` when it has one, with `eventId` = `about`
   (set by her app when the contact left it out); `hdsSourceGrid` = the proposed value's `grid` when it has one and the
   anchor is written (4.51.0, [PROVENANCE.md](PROVENANCE.md#clientdatahdssourcegrid--the-box-of-a-dated-grid-4510)), also
   after her `correct`; only from `grid`: a value from a table read per column (`column`, an index from the left) or

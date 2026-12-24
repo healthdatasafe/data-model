@@ -13,10 +13,6 @@ const itemsById = {};
 const itemsByStreamIdTypeId = {};
 // significant figures of a derived `number.plausible` bound (derivePlausible); here, above the load loop that uses it
 const PLAUSIBLE_SIG = 4;
-// The clientData key that keeps the printed value and unit of a rescaled value (`number.rescale`, 4.100.0). Not
-// defined yet: until it is (PROVENANCE.md and src/schemas/clientDataKeys.js), no item may declare a rescale
-// (checkRescaleGate).
-const RESCALE_PROVENANCE_KEY = null;
 
 // Children the model does not hold, one per relationship, resolved to their root (4.43.0, documentation/CORRECTIONS.md).
 const CHILD_ROOTS = [
@@ -38,7 +34,6 @@ module.exports = {
   checkLoincRefs,
   checkFhirLoincListed,
   checkRescale,
-  checkRescaleGate,
   checkFhirMapping: fhir.checkFhirMapping,
   fhirScopes: null,
   fhirScopeClasses: fhir.fhirScopeClasses
@@ -196,7 +191,6 @@ function addItem (key, itemSrc) {
     checkPlausible(key, item, itemEventTypes);
     checkItem(item, key); // the published entries, derived ones included, against the published schema
   }
-  checkRescaleGate(key, item);
   checkRescale(key, item, itemEventTypes);
   checkLoincRefs(key, item);
   checkFhirLoincListed(key, item);
@@ -436,15 +430,6 @@ function checkFhirLoincListed (key, item) {
   }
 }
 
-/**
- * The gate on `number.rescale`: a rescaled value keeps its printed value and unit in provenance, and that key is not
- * defined yet, so the loader refuses any item that declares a rescale until it is (RESCALE_PROVENANCE_KEY).
- */
-function checkRescaleGate (key, item) {
-  if (item.number?.rescale === undefined || RESCALE_PROVENANCE_KEY != null) return;
-  throw new Error(`item "${key}" declares "number.rescale", but a rescaled value must keep its printed value and unit in provenance: define the as-printed provenance key in PROVENANCE.md and src/schemas/clientDataKeys.js first`);
-}
-
 // A UCUM code read as `10^n <dimension>` (fhir.ucumUnitKey), or null when it is not one the importer reads so.
 function parsedUcum (unit) {
   const m = typeof unit === 'string' ? /^10\^(-?\d+) (.*)$/.exec(fhir.ucumUnitKey(unit)) : null;
@@ -455,10 +440,12 @@ function parsedUcum (unit) {
  * `number.rescale` (4.100.0, D28; documentation/BLOOD-CHEMISTRY.md § Units, "Store as printed"): the allow-list of exact
  * power-of-ten rescales of a printed unit into one of the item's units. Only on a `number` item exported as a
  * `quantity`, whose `fhir.value.units` the factor is checked against. `from` is a UCUM code (printable ASCII, no
- * space), named once; `to` is one of the item's eventTypes; `factor` is one of RESCALE_FACTORS (10^k, k a non-zero
- * integer, |k| ≤ 9), so ×60 (time) or a drinks-to-grams figure can never qualify. And it is the right one: `from` and
- * the unit `to` exports both read as `10^n <dimension>` (fhir.ucumUnitKey), of one dimension, and factor is
- * 10^(n_from − n_to). A `from` that reads as a unit the item exports is refused: its value goes on its own option.
+ * space), named once by its reading (4.101.0: `ng/mL` and `ug/L`, or `g/L` and `g/l`, are one printed unit, as a writer
+ * matches a print by reading it); `to` is one of the item's eventTypes; `factor` is one of RESCALE_FACTORS (10^k, k a
+ * non-zero integer, |k| ≤ 9), so ×60 (time) or a drinks-to-grams figure can never qualify. And it is the right one:
+ * `from` and the unit `to` exports both read as `10^n <dimension>` (fhir.ucumUnitKey), of one dimension, and factor is
+ * 10^(n_from − n_to). A `from` that reads as a unit the item exports is refused: its value goes on its own option. A
+ * value rescaled so keeps its printed value and unit in `clientData.hdsRescaledFrom` (4.101.0, PROVENANCE.md).
  */
 function checkRescale (key, item, itemEventTypes) {
   const rescale = item.number?.rescale;
@@ -472,8 +459,6 @@ function checkRescale (key, item, itemEventTypes) {
   for (const { from, to, factor } of rescale) {
     const where = `item "${key}" number.rescale from "${from}"`;
     if (typeof from !== 'string' || !/^[!-~]{1,64}$/.test(from)) throw new Error(`${where}: "from" must be a UCUM code (printable ASCII, no space)`);
-    if (seen.has(from)) throw new Error(`${where}: the printed unit is listed twice`);
-    seen.add(from);
     if (!itemEventTypes.includes(to)) throw new Error(`${where}: "to" must be one of the item's eventTypes (${itemEventTypes.join(', ')}), got "${to}"`);
     if (!RESCALE_FACTORS.includes(factor)) {
       throw new Error(`${where}: factor must be an exact power of ten 10^k with k a non-zero integer, |k| ≤ 9, got ${factor}`);
@@ -481,6 +466,10 @@ function checkRescale (key, item, itemEventTypes) {
     const p = parsedUcum(from);
     const target = parsedUcum(units[to]);
     if (p == null) throw new Error(`${where}: the unit does not read as a power of ten of g, L, mol, eq, U or [IU], so no factor can be checked`);
+    // listed once by its reading (only a unit that parses has one: an unparsed code reads "as written")
+    const reading = fhir.ucumUnitKey(from);
+    if (seen.has(reading)) throw new Error(`${where}: the printed unit is listed twice (as written or as read: ${reading})`);
+    seen.add(reading);
     if (target == null) throw new Error(`${where}: "${to}" exports "${units[to]}", which does not read as a power of ten of g, L, mol, eq, U or [IU]`);
     if (exported.some((e) => e.n === p.n && e.dimension === p.dimension)) {
       throw new Error(`${where}: the unit reads as one the item exports; a value printed in it is stored on its own option, never rescaled`);

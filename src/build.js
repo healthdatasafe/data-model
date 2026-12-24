@@ -21,6 +21,7 @@ const sources = [
   require('./schemas/conversationAlert').toBePublished,
   require('./schemas/eligibilityRequest').toBePublished,
   require('./schemas/researchAlert').toBePublished,
+  require('./rescaleVectors').toBePublished,
   require('./streams').toBePublished,
   require('./items').toBePublished,
   require('./eventTypes').toBePublished,

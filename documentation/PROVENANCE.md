@@ -37,6 +37,7 @@ conventions below are contracts between HDS apps, documented here so every write
 | `clientData.hdsTextFormat` (4.43.0) | The event's text is markdown (`text/markdown`), else plain | this page, [below](#clientdatahdstextformat--markdown-text) |
 | `clientData.hdsCuration` (4.59.0) | A third party curated the value's current version: activity, role, reason, when; the value replaced is in the event history. 4.63.0: `confirm`, her account delegate confirmed it before it was written. 4.64.0: `confirm` with `appliedBy: person`, a contact checked it and she applied it | this page, [below](#clientdatahdscuration--a-third-party-curated-a-value-4590) |
 | `clientData.hdsChartPrep` (on a chart photo, 4.76.0) | Which attachment is the original, the reprocessed picture and the payload, and how the check on the device ended | [DOCUMENTS.md](DOCUMENTS.md#a-chart-photo-prepared-on-the-device-4760) |
+| `clientData.hdsRescaledFrom` (4.101.0) | The figure and the unit as printed of a value rescaled by its item's `number.rescale` (`1.85 g/L` stored as 185 mg/dL); `content` wins | this page, [below](#clientdatahdsrescaledfrom--the-printed-value-and-unit-of-a-rescaled-value-41010) |
 
 A reader ignores any `clientData` key it does not know. A new key is `hds`-prefixed and documented here (or in
 its domain document, and indexed here) before an app ships it. `related` and `sourceKey` predate the prefix
@@ -416,11 +417,10 @@ version. Nothing on the platform validates `clientData`, so the shape is enforce
 validate against the published schemas before writing and carry conformance tests for it. What the document prints
 stays in the document (and, while the reading is in progress, on the dialogue events, which are the person's).
 
-**No printed value here.** Values are stored as printed (BLOOD-CHEMISTRY.md § Units). Since 4.100.0 the rule allows
-one exception, an exact power-of-ten rescale an item lists in `number.rescale` (no item does yet). A value rescaled
-that way keeps its printed value and unit under a key of its own, never `hdsExtraction`: that key is defined here
-(with its schema in `src/schemas/clientDataKeys.js`) before the first item declares the list, and until then the
-loader refuses any item that declares one (`checkRescaleGate`).
+**No printed value here.** Values are stored as printed (BLOOD-CHEMISTRY.md § Units), so these keys hold none. The one
+exception, an exact power-of-ten rescale an item lists in `number.rescale` (4.100.0; 25 items since 4.101.0), keeps the
+printed value and unit under a key of its own, never in `hdsExtraction`:
+[`hdsRescaledFrom`](#clientdatahdsrescaledfrom--the-printed-value-and-unit-of-a-rescaled-value-41010) (4.101.0).
 
 ### `clientData.hdsSourceAnchor` — where a value is printed in its document
 
@@ -635,6 +635,86 @@ Schema: `json-schemas/hds-printed-in.json`. One key per document event id, value
 **Cross-system.** FHIR has no reverse link on `DocumentReference`; the values' `Observation.derivedFrom` (from
 `related`) is the forward one. Neither `hdsDocumentValues` nor `hdsPrintedIn` is rendered today.
 
+### `clientData.hdsRescaledFrom` — the printed value and unit of a rescaled value (4.101.0)
+
+On a value its writer rescaled by an entry of its item's `number.rescale`
+([BLOOD-CHEMISTRY.md § Units](BLOOD-CHEMISTRY.md#units), "Store as printed"): the figure and the unit as printed,
+before the decimal shift. A French report prints total cholesterol as `1,85 g/L`; the item offers mg/dL and mmol/L and
+lists `{ from: g/L, to: concentration/mg-dl, factor: 100 }`, so the value is stored as 185 mg/dL, and what was printed
+is kept here.
+
+```json
+{
+  "streamIds": ["body-blood-serum-cholesterol-total"],
+  "type": "concentration/mg-dl",
+  "content": 185,
+  "time": 1773316800,
+  "clientData": {
+    "related": { "ckq3w8n1x0001": true },
+    "hdsTimePrecision": "day",
+    "sourceKey": "hds-reader:document:ckq3w8n1x0001:c-5b1d00e2",
+    "hdsRefRange": { "lowerLimit": 150, "upperLimit": 200, "text": "1,50 - 2,00" },
+    "hdsSourceAnchor": { "eventId": "ckq3w8n1x0001", "attachmentId": "ckq3w8n1x0001a", "page": 1, "bbox": [8.5, 44.6, 83, 2.1] },
+    "hdsExtraction": { "engine": "hds-reader", "engineVersion": "0.9.0", "kbVersion": "0.4.0", "backend": "text-layer", "confirmedBy": "person" },
+    "hdsRescaledFrom": { "value": 1.85, "unit": "g/L" }
+  }
+}
+```
+
+| Field | Type | Required | Meaning |
+|---|---|---|---|
+| `value` | number | yes | The figure as printed, dot decimal, before the shift. With `hdsComparator`, the printed limit. |
+| `unit` | string, a UCUM code (printable ASCII, no space), ≤ 64 | yes | The UCUM code of the unit as printed (`ug/L` for a print in µg/L; `ng/L` stays `ng/L`). It reads as the `from` of the entry applied. |
+
+Closed (schema `json-schemas/hds-rescaled-from.json`, tests `[RSF-*]`). No factor (it follows from the two units and
+the item's list) and no version field. The shared test vectors `test-vectors/rescale.json` (tests `[RSV-*]`) hold the
+decimal shift, the UCUM readings, the reader's check and whole printed lines with the event stored.
+
+**Rules.**
+
+- **Only on a rescaled value.** Written exactly when the writer applied an entry of the item's list, so `type` is that
+  entry's `to`. Never on a value stored as printed (its type is its printed unit), never on a `lab-result/coded-v1`
+  result (always stored as printed), never for a conversion between the item's own units (`unitConversions` is for
+  reading).
+- **The invariant.** Let 10^k be the factor of the entry whose `from` reads as `unit` (hds-lib `ucumUnitKey`, the
+  importer's reading) and whose `to` is the event's `type`. Then `content` is `value` with its decimal point moved k
+  places on its digits: `Number(shiftDecimal(String(value), k)) === content`. `shiftDecimal` works on the decimal
+  text, exponent form included (`String(1e-7)` is `1e-7`); never a float product (1.15 × 100 is 114.99999999999999).
+- **`content` wins.** The stored value is authoritative, and the key never yields a value. A reader that shows
+  "printed …" on a stored event MUST first check that an entry of the item's list has a `from` that reads as `unit`
+  and a `to` equal to `type`, and that the invariant holds; when the check fails it ignores the key. The same check
+  decides whether a proposal carrying the key is confirmable ([CONVERSATION.md R9](CONVERSATION.md#rules)).
+- **`unit` is the unit as printed.** It is the UCUM code of the printed unit, not the entry's `from`: a free T4
+  printed `11 ng/L` keeps `ng/L` though the item's entry is written `pg/mL`. The entry only fixes the spelling a print
+  takes in UCUM (`µg/L` is `ug/L`, `g/l` may be `g/L`). Readers compare by reading, never by the string (`g/l` reads
+  as `g/L`, `ng/mL` as `ug/L`).
+- **Limits and comparator.** `hdsRefRange` limits are shifted by the same k, on their printed digits, and `text` stays
+  exactly as printed; a range printed in a third unit stays `text` only. With `hdsComparator`, `content` holds the
+  shifted limit and `value` the printed one; the comparator is kept (a positive factor keeps the order), `description`
+  keeps the printed result, `hdsFlag` and `hdsInterpretation` are unaffected
+  ([BLOOD-CHEMISTRY.md](BLOOD-CHEMISTRY.md#the-printed-reference-range-flag-and-interpretation-of-one-result)).
+- **Stale key.** `events.update` merges `clientData` by key, so the key survives an edit unless it is removed: **any
+  writer that changes `type`, `content` or `streamIds` (the item) writes `hdsRescaledFrom: null`**: a curation
+  (`hdsCuration`), an applied correction, her `correct` on the stored scale, an edit in a form. The one exception is a
+  correction she types in the printed unit ([CONVERSATION.md § Answers](CONVERSATION.md#answers-by-what-they-answer),
+  `correct`): her app shifts her figure through the same entry and rewrites the key with it. Nulling the key is a side
+  effect of the change: it does not count as `clientData` in `hdsCuration.changed`. A write of other `clientData` keys
+  leaves it.
+- **Restore my value** ([§ `hdsCuration`](#clientdatahdscuration--a-third-party-curated-a-value-4590)): her app writes
+  that version's `hdsRescaledFrom` back with it (the key it carried, or `null` when it carried none).
+- **A contact's checked `add`** (4.64.0): the `add` may carry the key beside `hdsExtraction`, and her app copies it
+  when she applies the `add` as it is, under the check above
+  ([CORRECTIONS.md § A value a contact checked](CORRECTIONS.md#a-value-a-contact-checked-provenance-on-an-add-4640)).
+  A value the contact handed over corrected (`handed-over-corrected`) carries none.
+- **Writers.** In a conversation the contact proposes it in `proposal.clientData` (`message/hds-conversation-v1`
+  only; the superseded `message/hds-reader-v1` does not carry it) and her app copies it
+  ([CONVERSATION.md § Writing a value](CONVERSATION.md#writing-a-value)). A FHIR importer may apply an item's list,
+  shifting the decimal text of the delivered value. Manual entry forms do not rescale (4.101.0).
+- **Readers show it** beside the value ("printed 1.85 g/L"), only after the check. **Visible to every reader of the
+  value**, like the value: a figure and a unit, nothing beyond the value itself.
+
+**Cross-system.** Not rendered: a FHIR export carries the stored value and unit.
+
 ---
 
 ## `clientData.hdsCuration` — a third party curated a value (4.59.0)
@@ -694,11 +774,13 @@ professional has to say is a `correction/entry-v1` `comment`, on her corrections
 - **No previous value in the key.** Nothing of the replaced version is copied here: the history holds it.
 - **It describes the current version.** `events.update` merges `clientData` by key, so a stale key survives an edit:
   **any writer that changes `type`, `content`, `time`, `duration` or `streamIds` without curating writes
-  `hdsCuration: null`**; a write of other `clientData` keys (her app's index writes) leaves it. A re-run by
+  `hdsCuration: null`**; a write of other `clientData` keys (her app's index writes) leaves it. A curator that changes
+  `type`, `content` or `streamIds` also writes `hdsRescaledFrom: null` (4.101.0), which `changed` does not list. A re-run by
   `sourceKey` never overwrites an event that carries `hdsCuration` (§ `clientData.sourceKey`).
 - **Restore my value.** Her value is the latest history version that carries no `hdsCuration`: a reader walks
-  `replacesModified` back to it. Her app writes that version back with `hdsCuration: null`; the curated versions stay
-  in the history. A walk that ends on a `confirm` version (4.63.0) finds no value of hers: her app offers that version
+  `replacesModified` back to it. Her app writes that version back with `hdsCuration: null` (and, 4.101.0, with that
+  version's `hdsRescaledFrom`, or `null` when it carried none: § `hdsRescaledFrom`); the curated versions stay in the
+  history. A walk that ends on a `confirm` version (4.63.0) finds no value of hers: her app offers that version
   back, or to remove the value.
 - **The other keys are untouched.** `hdsExtraction` keeps describing the event as it was created (`confirmedBy`,
   `corrected` keep their meaning); `hdsSourceAnchor` and `hdsSourceGrid` stay where the value was read. A curation

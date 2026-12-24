@@ -4,7 +4,7 @@
 // tests/chartPrep.test.js) and published as json-schemas/hds-source-anchor.json,
 // hds-extraction.json, hds-document-pending.json, hds-document-values.json and hds-printed-in.json (4.26.0), and
 // hds-source-grid.json (4.51.0), hds-curation.json (4.59.0), hds-file-source-keys.json (4.68.0),
-// hds-chart-prep.json (4.76.0).
+// hds-chart-prep.json (4.76.0), hds-rescaled-from.json (4.101.0, tests/rescaleLoincContract.test.js).
 // The eventType `message/hds-reader-v1` inlines the same shapes (no `$ref` in event type schemas, AGENTS.md), and a
 // test pins each copy to the schema below.
 // Portable subset: compiles under draft-04 (the cores) and draft-07, so no const, not, if/then/else or $ref. Compile
@@ -27,6 +27,7 @@ const hdsPrintedIn = printedInSchema();
 const hdsCuration = curationSchema();
 const hdsFileSourceKeys = fileSourceKeysSchema();
 const hdsChartPrep = chartPrepSchema();
+const hdsRescaledFrom = rescaledFromSchema();
 
 module.exports = {
   hdsSourceAnchor,
@@ -38,6 +39,7 @@ module.exports = {
   hdsDocumentPending,
   hdsDocumentValues,
   hdsPrintedIn,
+  hdsRescaledFrom,
   enums,
   toBePublished
 };
@@ -376,6 +378,31 @@ function chartPrepSchema () {
   };
 }
 
+// On a value rescaled by its item's `number.rescale` (4.101.0, D28): the figure and the UCUM unit as printed, before the
+// decimal shift (PROVENANCE.md § clientData.hdsRescaledFrom). No factor (it follows from the two units) and no version.
+// The unit pattern is the loader's for `number.rescale[].from` (src/items.js checkRescale).
+function rescaledFromSchema () {
+  return {
+    $id: 'https://model.datasafe.dev/json-schemas/hds-rescaled-from.json',
+    title: 'HDS clientData.hdsRescaledFrom',
+    description: 'On a value its writer rescaled by an entry of the item\'s number.rescale: the figure and the unit as printed, before the decimal shift. content is authoritative: a reader shows the printed value only when an entry of the item\'s number.rescale has a from that reads as unit and a to equal to the event type, and content is value with its decimal point shifted by that entry\'s k (factor 10^k, on the digits, never a float product); otherwise it ignores the key. Never written on a value stored as printed. Any writer that changes type, content or streamIds writes it null, unless it rewrites it (a correction typed in the printed unit). See documentation/PROVENANCE.md.',
+    type: 'object',
+    additionalProperties: false,
+    required: ['value', 'unit'],
+    properties: {
+      value: {
+        description: 'The figure as printed, dot decimal, before the shift. With hdsComparator, the printed limit.',
+        type: 'number'
+      },
+      unit: {
+        description: 'The UCUM code of the unit as printed (ug/L for a print in µg/L; ng/L stays ng/L on an entry written pg/mL), not the entry\'s from; it reads as the from of the entry applied (hds-lib ucumUnitKey, the importer\'s reading). Readers compare by reading, never by the string.',
+        type: 'string',
+        pattern: '^[!-~]{1,64}$'
+      }
+    }
+  };
+}
+
 function toBePublished () {
   return [
     { title: 'Json Schema clientData.hdsSourceAnchor', path: './json-schemas/', filename: 'hds-source-anchor.json', type: 'json', content: hdsSourceAnchor },
@@ -386,6 +413,7 @@ function toBePublished () {
     { title: 'Json Schema clientData.hdsSourceGrid', path: './json-schemas/', filename: 'hds-source-grid.json', type: 'json', content: hdsSourceGrid },
     { title: 'Json Schema clientData.hdsCuration', path: './json-schemas/', filename: 'hds-curation.json', type: 'json', content: hdsCuration },
     { title: 'Json Schema clientData.hdsFileSourceKeys', path: './json-schemas/', filename: 'hds-file-source-keys.json', type: 'json', content: hdsFileSourceKeys },
-    { title: 'Json Schema clientData.hdsChartPrep', path: './json-schemas/', filename: 'hds-chart-prep.json', type: 'json', content: hdsChartPrep }
+    { title: 'Json Schema clientData.hdsChartPrep', path: './json-schemas/', filename: 'hds-chart-prep.json', type: 'json', content: hdsChartPrep },
+    { title: 'Json Schema clientData.hdsRescaledFrom', path: './json-schemas/', filename: 'hds-rescaled-from.json', type: 'json', content: hdsRescaledFrom }
   ];
 }

@@ -541,7 +541,14 @@ describe('[CNV] conversation', () => {
       const nonNull = strip(pv.proposal);
       assert.deepStrictEqual(nonNull.properties.content.type, ['number', 'object', 'string', 'null']);
       nonNull.properties.content.type.pop();
-      assert.deepStrictEqual(nonNull, strip(rd.proposal), 'proposed-value.proposal = reader-v1 reading.proposal, null aside');
+      // plus clientData.hdsRescaledFrom (4.101.0), conversation-v1 only: reader-v1 is superseded and unchanged
+      const cd = nonNull.properties.clientData;
+      assert.deepStrictEqual(Object.keys(cd.properties), ['hdsRefRange', 'hdsFlag', 'hdsInterpretation', 'hdsComparator', 'hdsTimePrecision', 'hdsRescaledFrom']);
+      const noDesc = (s) => JSON.parse(JSON.stringify(s).replace(/"description":"[^"]*",?/g, ''));
+      assert.deepStrictEqual(noDesc(cd.properties.hdsRescaledFrom), noDesc(strip(keys.hdsRescaledFrom)), 'the copy is the key\'s schema');
+      delete cd.properties.hdsRescaledFrom;
+      cd.description = strip(rd.proposal).properties.clientData.description;
+      assert.deepStrictEqual(nonNull, strip(rd.proposal), 'proposed-value.proposal = reader-v1 reading.proposal, null aside, plus clientData.hdsRescaledFrom');
       // printed is reader-v1's plus the column's printed time (4.25.0), display only, and value optional (4.36.0, not-read)
       const { samplingTime, ...printedV1 } = strip(pv.printed).properties;
       assert.deepStrictEqual({ ...strip(pv.printed), required: ['label', 'value'], properties: printedV1 }, strip(rd.printed), 'proposed-value.printed = reader-v1 reading.printed + samplingTime');
