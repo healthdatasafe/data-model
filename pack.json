@@ -1,6 +1,6 @@
 {
-  "version": "4.99.0",
-  "publicationDate": "2026-12-23T17:52:00.487Z",
+  "version": "4.100.0",
+  "publicationDate": "2026-12-24T11:12:19.816Z",
   "streams": [
     {
       "id": "activity",
@@ -7425,7 +7425,8 @@
                 "es": "kg",
                 "it": "kg",
                 "pt-BR": "kg"
-              }
+              },
+              "loinc": "29463-7"
             },
             {
               "value": "mass/lb",
@@ -7436,7 +7437,8 @@
                 "es": "lb",
                 "it": "lb",
                 "pt-BR": "lb"
-              }
+              },
+              "loinc": "29463-7"
             }
           ]
         }
@@ -7448,6 +7450,9 @@
       "references": {
         "snomed": [
           "27113001"
+        ],
+        "loinc": [
+          "29463-7"
         ]
       },
       "fhir": {
@@ -7981,7 +7986,8 @@
                 "es": "m",
                 "it": "m",
                 "pt-BR": "m"
-              }
+              },
+              "loinc": "8302-2"
             },
             {
               "value": "length/ft",
@@ -7992,7 +7998,8 @@
                 "es": "ft",
                 "it": "ft",
                 "pt-BR": "ft"
-              }
+              },
+              "loinc": "8302-2"
             }
           ]
         }
@@ -8001,6 +8008,9 @@
       "references": {
         "snomed": [
           "1153637007"
+        ],
+        "loinc": [
+          "8302-2"
         ]
       },
       "fhir": {
@@ -10080,6 +10090,18 @@
                 "pt-BR": "g/L"
               },
               "loinc": "718-7"
+            },
+            {
+              "value": "concentration/mmol-l",
+              "label": {
+                "en": "mmol/L",
+                "fr": "mmol/L",
+                "de": "mmol/L",
+                "es": "mmol/L",
+                "it": "mmol/L",
+                "pt-BR": "mmol/L"
+              },
+              "loinc": "59260-0"
             }
           ]
         }
@@ -10092,6 +10114,18 @@
             "factor": 10,
             "source": "Exact by the definition of the units: 1 dL = 0.1 L (SI Brochure, 9th edition, BIPM 2019)"
           }
+        ],
+        "notConvertible": [
+          {
+            "from": "concentration/g-dl",
+            "to": "concentration/mmol-l",
+            "reason": "LOINC 59260-0 does not state the basis (monomer or tetramer, a fourfold difference) and a report rarely does, so no single factor is safe to publish. Stored as printed, never compared across units."
+          },
+          {
+            "from": "concentration/g-l",
+            "to": "concentration/mmol-l",
+            "reason": "LOINC 59260-0 does not state the basis (monomer or tetramer, a fourfold difference) and a report rarely does, so no single factor is safe to publish. Stored as printed, never compared across units."
+          }
         ]
       },
       "references": {
@@ -10099,22 +10133,39 @@
           "441689006"
         ],
         "loinc": [
-          "718-7"
+          "718-7",
+          "59260-0"
         ]
       },
       "fhir": {
         "resourceType": "Observation",
         "category": "laboratory",
         "code": {
-          "system": "http://loinc.org",
-          "code": "718-7",
-          "display": "Hemoglobin [Mass/volume] in Blood"
+          "from": "eventType",
+          "codings": {
+            "concentration/g-dl": {
+              "system": "http://loinc.org",
+              "code": "718-7",
+              "display": "Hemoglobin [Mass/volume] in Blood"
+            },
+            "concentration/g-l": {
+              "system": "http://loinc.org",
+              "code": "718-7",
+              "display": "Hemoglobin [Mass/volume] in Blood"
+            },
+            "concentration/mmol-l": {
+              "system": "http://loinc.org",
+              "code": "59260-0",
+              "display": "Hemoglobin [Moles/volume] in Blood"
+            }
+          }
         },
         "value": {
           "kind": "quantity",
           "units": {
             "concentration/g-dl": "g/dL",
-            "concentration/g-l": "g/L"
+            "concentration/g-l": "g/L",
+            "concentration/mmol-l": "mmol/L"
           }
         },
         "profiles": {
@@ -26721,6 +26772,9 @@
       "references": {
         "snomed": [
           "365981007"
+        ],
+        "loinc": [
+          "72166-2"
         ]
       },
       "devNotes": "Coded status, not a severity ratio: never / former / current is the shape SNOMED and FHIR use for smoking status. It is a COARSENING of the US Core Smoking Status value set, which splits current into every-day (449868002) and some-day (428041000124106) and carries two unknown states. Note when exporting: `current` maps to 77176002, whose SNOMED FSN is \"Smoker (finding)\" but which US Core displays as \"Smoker, current status unknown\" — a US Core-aware reader will read it as unknown frequency, which is accurate here, since v1 stores no tobacco frequency at all. References 365981007 (Finding of tobacco smoking behavior) rather than the broader 365980008 (Finding of tobacco use and exposure), which also covers passive exposure. Quantity is deliberately absent from v1 — cigarettes per day does not generalise to the e-cigarette and smokeless siblings, and pack-years is derived, which this model keeps on the reader side. Adding a quantity item later is additive; shipping a wrong unit is not reversible.",

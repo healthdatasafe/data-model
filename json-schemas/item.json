@@ -494,6 +494,51 @@
                   }
                 },
                 "additionalProperties": false
+              },
+              "rescale": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "from": {
+                      "type": "string",
+                      "pattern": "^[!-~]{1,64}$"
+                    },
+                    "to": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9-]+/[a-z0-9-]+$"
+                    },
+                    "factor": {
+                      "enum": [
+                        1e-9,
+                        1e-8,
+                        1e-7,
+                        0.000001,
+                        0.00001,
+                        0.0001,
+                        0.001,
+                        0.01,
+                        0.1,
+                        10,
+                        100,
+                        1000,
+                        10000,
+                        100000,
+                        1000000,
+                        10000000,
+                        100000000,
+                        1000000000
+                      ]
+                    }
+                  },
+                  "required": [
+                    "from",
+                    "to",
+                    "factor"
+                  ],
+                  "additionalProperties": false
+                }
               }
             },
             "additionalProperties": false
