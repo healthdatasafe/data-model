@@ -416,9 +416,11 @@ version. Nothing on the platform validates `clientData`, so the shape is enforce
 validate against the published schemas before writing and carry conformance tests for it. What the document prints
 stays in the document (and, while the reading is in progress, on the dialogue events, which are the person's).
 
-**No printed value here.** Values are stored as printed (BLOOD-CHEMISTRY.md § Units). If a value rescaled by a power
-of ten is ever written, its printed value and unit get their own key, defined with that change to the store-as-printed
-rule; never `hdsExtraction`.
+**No printed value here.** Values are stored as printed (BLOOD-CHEMISTRY.md § Units). Since 4.100.0 the rule allows
+one exception, an exact power-of-ten rescale an item lists in `number.rescale` (no item does yet). A value rescaled
+that way keeps its printed value and unit under a key of its own, never `hdsExtraction`: that key is defined here
+(with its schema in `src/schemas/clientDataKeys.js`) before the first item declares the list, and until then the
+loader refuses any item that declares one (`checkRescaleGate`).
 
 ### `clientData.hdsSourceAnchor` — where a value is printed in its document
 

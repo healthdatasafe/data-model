@@ -1,8 +1,13 @@
 const Ajv = require('ajv');
 
+// The factors a `number.rescale` may name (4.100.0): exact powers of ten 10^-9 … 10^9, never 1. Written as `1e<k>`
+// literals, so each is the same double a YAML `0.001` or `1000` parses to.
+const RESCALE_FACTORS = [-9, -8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => Number('1e' + k));
+
 module.exports = {
   checkItem,
-  toBePublished
+  toBePublished,
+  RESCALE_FACTORS
 };
 
 const defsSchema = {
@@ -875,6 +880,27 @@ const itemSchema = {
                   }
                 },
                 additionalProperties: false
+              },
+              // The allow-list of exact power-of-ten rescales (4.100.0, D28): a value printed in `from` (a UCUM unit
+              // the item does not offer) may be stored on `to`, one of the item's eventTypes, as printed × `factor`
+              // (10^k, integer k ≠ 0). Per item, never per unit: the same UCUM unit can be another analyte's on
+              // another item. The printed value and unit stay in provenance. Checked beyond the schema by
+              // src/items.js checkRescale. See documentation/BLOOD-CHEMISTRY.md § Units, "Store as printed".
+              // `from` here is a UCUM code (the printed unit), unlike `unitConversions`, where `from` is an eventType;
+              // `to` is an eventType. `factor` is an exact power of ten, 10^-9 to 10^9, never 1.
+              rescale: {
+                type: 'array',
+                minItems: 1,
+                items: {
+                  type: 'object',
+                  properties: {
+                    from: { type: 'string', pattern: '^[!-~]{1,64}$' },
+                    to: { type: 'string', pattern: '^[a-z0-9-]+/[a-z0-9-]+$' },
+                    factor: { enum: RESCALE_FACTORS }
+                  },
+                  required: ['from', 'to', 'factor'],
+                  additionalProperties: false
+                }
               }
             },
             additionalProperties: false

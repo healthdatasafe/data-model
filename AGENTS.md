@@ -29,7 +29,7 @@ The same clinical concept should have **one** HDS item, regardless of which app 
 
 Enforced by the item loader (`src/items.js:103`). The pair `streamId:eventType` is the storage identity of an item and cannot collide across items.
 
-Items may define `variations.eventType` (e.g. kg vs lb for body weight) — these are rendered as unit pickers, not as alternative items. A value is stored in the unit it was entered or printed in, never converted at write time. When the units of one item need an analyte-specific factor to be compared (lab values), the item carries `unitConversions` (factors with a citable `source`, and the pairs that are `notConvertible`): see `documentation/BLOOD-CHEMISTRY.md` § Unit conversions.
+Items may define `variations.eventType` (e.g. kg vs lb for body weight) — these are rendered as unit pickers, not as alternative items. A value is stored in the unit it was entered or printed in, never converted at write time; the one exception (4.100.0) is an exact power-of-ten rescale into another unit of the same item, allowed only by that item's own allow-list `number.rescale` (never per unit globally; ×60 time conversions and drinks → grams never qualify), the printed value and unit kept in provenance (the loader refuses the field until that key is defined): `documentation/BLOOD-CHEMISTRY.md` § Units. When the units of one item need an analyte-specific factor to be compared (lab values), the item carries `unitConversions` (factors with a citable `source`, and the pairs that are `notConvertible`): see `documentation/BLOOD-CHEMISTRY.md` § Unit conversions.
 
 ### 3. EventTypes describe **shape**, not questions
 
@@ -609,7 +609,12 @@ LOINC definition does not match the stored value (Quick % as 5894-1), discourage
 whose System is wider than the exported code's (INR 38875-1, "Platelet poor plasma or blood", beside 6301-6): the
 specimen it leaves open is not kept; and a code that states one of two readings the item does not tell apart (the
 total motile count: 107482-2 and its method twin 81282-6 count all motile spermatozoa, 4.94.0). A code has
-one owner across both lists. Verify every code on tx.fhir.org before asserting it (`documentation/BLOOD-CHEMISTRY.md`
+one owner across both lists. **The contract (4.100.0):** `fhir.code` / `fhir.value.units` are the export contract;
+`references.loinc` is the search and ownership list, and it lists every LOINC code of `fhir.code` (static, or the
+codings of `from: eventType` / `from: enum`; loader `checkFhirLoincListed`, tests `[LOINC-CT-*]`). `alsoEmit`,
+component and split codes are outside it (often another item's). Exempt: a `fixed-coded` block (its code is a shared
+question, such as `75325-1` Symptom, never an import key) and every deprecated item (`[LOINC-CT-3]` holds that some
+active item lists each code it exports). Verify every code on tx.fhir.org before asserting it (`documentation/BLOOD-CHEMISTRY.md`
 § Codes), including its property against the option's unit. That procedure is for curating definitions; coding a
 person's record sends no names to a third-party service (`documentation/TERMINOLOGY.md`).
 

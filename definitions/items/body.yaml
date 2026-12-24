@@ -18,15 +18,20 @@ body-weight:
           label:
             en: kg
             fr: kg
+          loinc: "29463-7"
         - value: mass/lb
           label:
             en: lb
             fr: lb
+          loinc: "29463-7"
   repeatable: unlimited
   reminder:
     cooldown: P1D
   references:
     snomed: ["27113001"]
+    # 4.100.0: the exported code is listed (the LOINC contract, BLOOD-CHEMISTRY.md § Codes). LOINC 29463-7 verified
+    # ACTIVE in loinc-db (LOINC 2.83), 2026-12-24.
+    loinc: ["29463-7"]
   fhir:
     resourceType: Observation
     category: vital-signs
@@ -305,13 +310,16 @@ body-height:
           label:
             en: m
             fr: m
+          loinc: "8302-2"
         - value: length/ft
           label:
             en: ft
             fr: ft
+          loinc: "8302-2"
   repeatable: unlimited
   references:
     snomed: ["1153637007"]
+    loinc: ["8302-2"]
   # The body height profiles take the length in cm or [in_i] only (ValueSet ucum-bodylength, required): metres render
   # in centimetres and feet in inches, exact by definition, and come back divided. LOINC 8302-2 and 3137-7 verified
   # ACTIVE in loinc-db (LOINC 2.83), 2026-11-11.
@@ -1340,24 +1348,40 @@ body-blood-cbc-hemoglobin:
       options:
         - { value: concentration/g-dl, label: { en: g/dL, fr: g/dL }, loinc: "718-7" }
         - { value: concentration/g-l, label: { en: g/L, fr: g/L }, loinc: "718-7" }
+        - { value: concentration/mmol-l, label: { en: mmol/L, fr: mmol/L }, loinc: "59260-0" }
   unitConversions:
     factors:
       - from: concentration/g-dl
         to: concentration/g-l
         factor: 10
         source: "Exact by the definition of the units: 1 dL = 0.1 L (SI Brochure, 9th edition, BIPM 2019)"
+    notConvertible:
+      - from: concentration/g-dl
+        to: concentration/mmol-l
+        reason: "LOINC 59260-0 does not state the basis (monomer or tetramer, a fourfold difference) and a report rarely does, so no single factor is safe to publish. Stored as printed, never compared across units."
+      - from: concentration/g-l
+        to: concentration/mmol-l
+        reason: "LOINC 59260-0 does not state the basis (monomer or tetramer, a fourfold difference) and a report rarely does, so no single factor is safe to publish. Stored as printed, never compared across units."
   references:
     snomed: ["441689006"]
-    loinc: ["718-7"]
+    loinc: ["718-7", "59260-0"]
+  # mmol/L (4.100.0, DM-4): as Dutch and Scandinavian reports print it (8.5 mmol/L). LOINC 59260-0 "Hemoglobin
+  # [Moles/volume] in Blood" verified ACTIVE in loinc-db (LOINC 2.83), 2026-12-24.
   fhir:
     resourceType: Observation
     category: laboratory
-    code: { system: http://loinc.org, code: 718-7, display: "Hemoglobin [Mass/volume] in Blood" }
+    code:
+      from: eventType
+      codings:
+        concentration/g-dl: { system: http://loinc.org, code: 718-7, display: "Hemoglobin [Mass/volume] in Blood" }
+        concentration/g-l: { system: http://loinc.org, code: 718-7, display: "Hemoglobin [Mass/volume] in Blood" }
+        concentration/mmol-l: { system: http://loinc.org, code: 59260-0, display: "Hemoglobin [Moles/volume] in Blood" }
     value:
       kind: quantity
       units:
         concentration/g-dl: g/dL
         concentration/g-l: g/L
+        concentration/mmol-l: mmol/L
     profiles:
       us: http://hl7.org/fhir/us/core/StructureDefinition/us-core-observation-lab
       ips: http://hl7.org/fhir/uv/ips/StructureDefinition/Observation-results-laboratory-pathology-uv-ips
