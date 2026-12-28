@@ -92,8 +92,10 @@ extras and four coagulation items:
 - **Serum hCG** (`body-blood-serum-hcg`) is the quantitative pregnancy test in IU/L, whatever the lab calls it: it
   exports `21198-7` (beta subunit) and owns `19080-1` (no form stated) and `45194-8` (intact + beta), so one series
   stays on one stream. That stream is **`consentOptIn`**, like the urine assay `body-urine-hormones-hcg` and the home
-  pregnancy test. The intact hormone alone (`30243-0`), the free beta subunit (`19180-9`) and the tumour-marker assay
-  (`53959-3`) stay coded.
+  pregnancy test. The intact hormone alone (`30243-0`), the free beta subunit (`19180-9`) and the four presence assays
+  (`2118-8`, `2110-5`, `2116-2`, `80385-8`) are pregnancy results the item does not store: it guards them
+  (`references.loincGuard`, 4.104.0), so they are kept aside, never written to `body-blood-coded` (§ Results with no
+  item of their own). The tumour-marker assay (`53959-3`) is an oncology test and stays coded.
 - **The blood count extras** are what a smear or an analyser prints beside the differential: blasts (`26446-5`),
   promyelocytes (`26524-9`) and plasma cells (`13047-6`) as a share of the leukocytes, like myelocytes; the
   analyser's immature granulocytes (IG) as a share (`38518-7`) and as a count (`51584-1`) on one stream, like the
@@ -591,18 +593,31 @@ false`): a misspelt `comparitor` fails validation instead of silently dropping i
     ships.
   - **A result with no figure** (4.103.0): `valueText` without `value` on a quantitative assay (`< LOQ`,
     `indétectable`, `non dosable`). An item event has no place for printed text, so it stays coded for good (§ Moving
-    a result to its item). It is coded with the item's code for the property the printed unit states (the unit of the
+    a result to its item), unless the item is opt-in (kept aside, next rule). It is coded with the item's code for the property the printed unit states (the unit of the
     printed reference range counts as the printed unit). An item that stores one code takes that code, unit printed
     or not. When the item stores two or more property codes and the report prints no unit, it is coded with the HDS
     item coding instead (`https://hds.ngo/fhir/CodeSystem/item`, the item key; from 4.103.0 the key of an item that
     stores two or more property codes is never renamed, since stored results may carry it), never with one of the
-    property codes, which would assert a property the
-    result does not state. A LOINC code that fits is never doubled by the item coding. When the item's stream is
-    `consentOptIn`, the result is kept aside and reported, never written to the residual stream.
+    property codes, which would assert a property the result does not state. A LOINC code that fits is never doubled
+    by the item coding.
 
-  Both go to the specimen's residual coded stream, never a theme stream (an owned code is in no theme list,
+  Both go to the specimen's residual coded stream (an opt-in item's are kept aside instead: next rule), never a
+  theme stream (an owned code is in no theme list,
   `[LAB54-TBL-1]`). A qualitative assay has its own LOINC code, which no item owns: it is a coded result like any
-  other, not this exception.
+  other, not this exception, unless an opt-in item guards its code (next rule).
+- **An opt-in item keeps its results behind its opt-in (4.104.0).** When the stream of the owning item, or an
+  ancestor of it, is `consentOptIn`, neither exception is written to a coded stream: the interim and the result with
+  no figure are kept aside and reported, never written to the residual stream nor to a theme stream. The same holds
+  for a result whose LOINC code the item lists in `references.loincGuard`: a code of the same analyte that the item
+  does not store (another form of the hormone, a qualitative assay). A guarded code is owned by no item, never
+  exported, never an import key and never lands on the item; it only says whose opt-in the result follows, and one
+  code is guarded by one item at most. Only an opt-in item guards codes. Kept aside means not written to the
+  account, whether or not the account has opted in: the result stays in its source document and the writer reports
+  the item key and the code. An interim result is imported onto the item once its unit ships; storage for a result
+  with no figure or under a guarded code is not decided yet (a later release may give it a place behind the opt-in).
+  An opt-in or guarded result already on a coded stream before 4.104.0 is neither moved nor deleted by this rule,
+  and hds-lib's `opt-in-on-coded-stream` on it is expected; one with a figure under a code the item owns still moves
+  to the item by § Moving a result to its item, when the account's own importer runs that step.
 - **LOINC is per property.** Mass and substance concentrations of one analyte have different codes (bilirubin
   `1975-2` mass, `14631-6` substance). An item lists in `references.loinc` the code of every property its variations
   store, and **every unit option of such an item states the one it stores** (`variations.eventType.options[].loinc`,
@@ -645,7 +660,9 @@ false`): a misspelt `comparitor` fails validation instead of silently dropping i
   2.137.0 about the theme table (§ Which coded stream): `wrong-theme-stream`, `owned-on-theme-stream`,
   `themes-conflict`, `closed-theme-unlisted`. Since 2.146.0 a result with no `value` (the second exception of the
   first rule) gets no `owned-by-item`, and no `no-loinc` when it carries the item coding of an active item with two
-  or more property codes; it still gets `owned-on-theme-stream` on a theme stream.
+  or more property codes; it still gets `owned-on-theme-stream` on a theme stream. Since 2.147.0 a result of an
+  opt-in item (owned code, item coding or guarded code, data-model 4.104.0) on any coded stream gets
+  `opt-in-on-coded-stream`, and `codedStreamFor` refuses to place one.
 
 ### Verified codes for frequent coded results
 
@@ -785,7 +802,7 @@ infection tests, and a drug level tells the treatment as surely as the prescript
     of two different themes are refused; a themed coding beside an unthemed one gives the theme.
   - **A code an item owns** is no coded result: it goes to the item. Its two exceptions (a unit the item lacks, a
     result with no figure; § Results with no item of their own) go to the specimen's residual stream, never a theme
-    stream. Four items own DRUG/TOX
+    stream, except that an opt-in item's are kept aside, as are the codes it guards (4.104.0). Four items own DRUG/TOX
     codes (serum zinc, copper and selenium; whole-blood histamine's molar code `46436-2`, 4.96.0).
   - **A writer whose access does not reach the theme stream** keeps the result aside and reports it; it never falls
     back to the residual stream.

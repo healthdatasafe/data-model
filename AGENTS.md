@@ -609,7 +609,12 @@ LOINC definition does not match the stored value (Quick % as 5894-1), discourage
 whose System is wider than the exported code's (INR 38875-1, "Platelet poor plasma or blood", beside 6301-6): the
 specimen it leaves open is not kept; and a code that states one of two readings the item does not tell apart (the
 total motile count: 107482-2 and its method twin 81282-6 count all motile spermatozoa, 4.94.0). A code has
-one owner across both lists. **The contract (4.100.0):** `fhir.code` / `fhir.value.units` are the export contract;
+one owner across both lists. `references.loincGuard` (4.104.0, an item whose stream or an ancestor is
+`consentOptIn` only) lists codes of the same analyte the item does not store (serum hCG: the intact and free-beta
+forms, the presence assays): owned by no item, never exported, never an import key or a theme code, one guard per
+code; a coded result under one is kept aside (BLOOD-CHEMISTRY.md § Results with no item of their own). The loader
+refuses a guard on a non-opt-in item or on a code the item owns; `checkFhirImportKeys` refuses a guarded code owned
+or claimed elsewhere. **The contract (4.100.0):** `fhir.code` / `fhir.value.units` are the export contract;
 `references.loinc` is the search and ownership list, and it lists every LOINC code of `fhir.code` (static, or the
 codings of `from: eventType` / `from: enum`; loader `checkFhirLoincListed`, tests `[LOINC-CT-*]`). `alsoEmit`,
 component and split codes are outside it (often another item's). Exempt: a `fixed-coded` block (its code is a shared

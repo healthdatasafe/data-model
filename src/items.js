@@ -384,11 +384,23 @@ function checkUnitConversions (key, unitConversions, itemEventTypes) {
 function checkLoincRefs (key, item) {
   const loinc = item.references?.loinc || [];
   const method = item.references?.loincMethod || [];
-  for (const [name, codes] of [['loinc', loinc], ['loincMethod', method]]) {
+  const guard = item.references?.loincGuard || [];
+  for (const [name, codes] of [['loinc', loinc], ['loincMethod', method], ['loincGuard', guard]]) {
     if (new Set(codes).size !== codes.length) throw new Error(`item "${key}" references.${name} lists a code twice: ${codes}`);
   }
   const both = method.filter((c) => loinc.includes(c));
   if (both.length) throw new Error(`item "${key}" lists ${both} in both references.loinc and references.loincMethod`);
+  // 4.104.0 (B-2026-12-28-4): `loincGuard` lists codes of the same analyte the item does not store (another form, a
+  // qualitative assay): owned by no item, never exported, never landing on the item; a coded result under one follows
+  // the item's opt-in (BLOOD-CHEMISTRY.md § Results with no item of their own). Only an opt-in item guards codes.
+  if (guard.length) {
+    if (loinc.length + method.length === 0) throw new Error(`item "${key}" lists references.loincGuard but owns no LOINC code: a guard names other codes of the analyte the item stores`);
+    if (item.deprecated) throw new Error(`item "${key}" is deprecated and lists references.loincGuard: only an active item guards codes`);
+    const owned = guard.filter((c) => loinc.includes(c) || method.includes(c));
+    if (owned.length) throw new Error(`item "${key}" lists ${owned} in references.loincGuard and as a code it owns (loinc, loincMethod)`);
+    const optIn = streams.streamsById[item.streamId] != null && streams.getAncestorsById(item.streamId).some((id) => streams.streamsById[id]?.consentOptIn === true);
+    if (!optIn) throw new Error(`item "${key}" lists references.loincGuard but its stream "${item.streamId}" is not consentOptIn (nor under one): only an opt-in item guards codes`);
+  }
   const options = item.variations?.eventType?.options || [];
   if (options.length === 0) {
     if (item.type === 'number' && loinc.length > 1) {

@@ -1,5 +1,32 @@
 # Changelog
 
+## [4.104.0] - 2026-12-28
+
+Contract (minor): an additive item field and a writer rule. B-2026-12-28-4; decisions perki 2026-12-28 (keep aside
+for now, the pregnancy hCG forms guarded, results stored before left in place); design by a Fable subagent,
+Fable-reviewed (ship after fixes, all folded in: a guarded code is refused in `alsoEmit`, on an item that owns no
+LOINC code and on a deprecated item; guard codes in the check-digit test).
+
+### Added
+- **`references.loincGuard`** on an item whose stream (or an ancestor) is `consentOptIn`: codes of the same analyte
+  the item does not store. Owned by no item, never exported, never an import key nor a theme code, one guard per
+  code (loader, `checkFhirImportKeys`, `[LABC-LOINC-1g]`). `body-blood-serum-hcg` guards intact hCG `30243-0`, free
+  beta `19180-9` and the presence assays `2118-8`, `2110-5`, `2116-2`, `80385-8` (LOINC 2.83, checked in loinc-db);
+  not the tumour marker `53959-3`.
+
+### Changed
+- **BLOOD-CHEMISTRY.md § Results with no item of their own, new rule "An opt-in item keeps its results behind its
+  opt-in":** the interim and the result with no figure of an opt-in item, and a result under a guarded code, are kept
+  aside and reported, never written to a coded stream (residual or theme). Replaces the 4.103.0 sentence on
+  `consentOptIn`, which covered figure-less results only. Results stored before stay where they are. § Serum hCG,
+  § Which coded stream and the `labResultThemes.yaml` header follow.
+
+### Writers (follow this release)
+- hds-lib 2.147.0 (`opt-in-on-coded-stream`, `codedStreamFor` refuses), hds-fhir-js 0.49.0 import (refuses an opt-in
+  interim, figure-less or guarded result into a coded item), hds-mcp-js 0.32.2 `get_lab_result_stream` (keep aside).
+  Until they ship, a writer reading only `references.loinc` / `loincMethod` routes a guarded code to the residual
+  coded stream as before.
+
 ## [4.103.0] - 2026-12-28
 
 Contract (minor): writer rules in BLOOD-CHEMISTRY.md, no item, stream, eventType or schema change. A result with no

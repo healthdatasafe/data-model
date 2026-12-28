@@ -168,6 +168,30 @@ describe('[LABC] Coded lab results', () => {
       assert.deepStrictEqual(shared, [], 'codes with two owners');
     });
 
+    it('[LABC-LOINC-1g] references.loincGuard (4.104.0): opt-in items only, owned by no item, one guard per code, never a theme code', () => {
+      assert.deepStrictEqual(itemsById['body-blood-serum-hcg'].references.loincGuard, ['30243-0', '19180-9', '2118-8', '2110-5', '2116-2', '80385-8']);
+      const owned = new Set(asserted().map((a) => a.code));
+      const { labResultThemes } = require('../src/labResultThemes');
+      const guards = {};
+      for (const [key, item] of Object.entries(itemsById)) {
+        for (const code of item.references?.loincGuard || []) {
+          assert.ok(!owned.has(code), `${code} guarded by ${key} is owned by an item`);
+          assert.ok(!Object.hasOwn(labResultThemes?.codes ?? {}, code), `${code} guarded by ${key} is a theme code`);
+          assert.ok(guards[code] == null, `${code} guarded by ${guards[code]} and ${key}`);
+          guards[code] = key;
+        }
+      }
+      const hcg = itemsById['body-blood-serum-hcg'];
+      assert.throws(() => checkLoincRefs('x', { ...hcg, streamId: 'body-blood-serum-ferritin' }), /is not consentOptIn \(nor under one\): only an opt-in item guards codes/);
+      assert.throws(() => checkLoincRefs('x', { ...hcg, references: { ...hcg.references, loincGuard: ['21198-7'] } }), /in references\.loincGuard and as a code it owns/);
+      assert.throws(() => checkLoincRefs('x', { ...hcg, references: { ...hcg.references, loincGuard: ['2118-8', '2118-8'] } }), /references\.loincGuard lists a code twice/);
+      assert.throws(() => checkLoincRefs('x', { ...hcg, references: { loincGuard: ['2118-8'] } }), /owns no LOINC code/);
+      assert.throws(() => checkLoincRefs('x', { ...hcg, deprecated: true }), /is deprecated and lists references\.loincGuard/);
+      const fhir = require('../src/fhir');
+      const withEmit = { ...itemsById, 'body-blood-serum-hcg': { ...hcg, fhir: { ...hcg.fhir, alsoEmit: [{ system: 'http://loinc.org', code: '30243-0' }] } } };
+      assert.throws(() => fhir.checkFhirImportKeys(withEmit), /a guarded code is never exported/);
+    });
+
     it('[LABC-LOINC-2] every asserted LOINC code has a valid mod-10 check digit', () => {
       const valid = (code) => {
         if (!/^\d{1,7}-\d$/.test(code)) return false;
@@ -186,6 +210,7 @@ describe('[LABC] Coded lab results', () => {
       const options = [];
       for (const [key, item] of Object.entries(itemsById)) {
         for (const o of item.variations?.eventType?.options || []) if (o.loinc) options.push({ key, code: o.loinc });
+        for (const code of item.references?.loincGuard || []) options.push({ key, code });
       }
       const bad = [...asserted(), ...options].filter(({ code }) => !valid(code));
       assert.deepStrictEqual(bad, [], 'invalid LOINC codes');

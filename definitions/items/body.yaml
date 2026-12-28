@@ -5546,6 +5546,11 @@ body-blood-serum-hcg:
     snomed: ["386558001"]
     loinc: ["21198-7"]
     loincMethod: ["19080-1", "45194-8"]
+    # 4.104.0 (B-2026-12-28-4): pregnancy forms of hCG this item does not store, owned by no item, never exported:
+    # a coded result under one follows this item's opt-in (kept aside). Intact 30243-0, free beta 19180-9, presence
+    # 2118-8, beta presence 2110-5, intact presence 2116-2, presence by rapid immunoassay 80385-8 (LOINC 2.83, loinc-db).
+    # Not the tumour marker 53959-3: an oncology test, a coded result like any other.
+    loincGuard: ["30243-0", "19180-9", "2118-8", "2110-5", "2116-2", "80385-8"]
   devNotes: >-
     The quantitative serum pregnancy test, in IU/L (the same number as mIU/mL), whatever the lab calls it: labs send
     one test as the beta subunit (21198-7, exported), as "Choriogonadotropin" with no form stated (19080-1) or as

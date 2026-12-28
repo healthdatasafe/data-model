@@ -33,7 +33,8 @@
 #   - a result with no LOINC code: the theme the definitions above give it (infection or drugs), never immunity.
 #   - several LOINC codings on one analyte: the theme of any of them; codings of two different themes are refused.
 #   - a code an item owns: its results go to the item; its two exceptions (a unit the item lacks, a result with no
-#     figure, 4.103.0) stay on the specimen's residual stream, never on a theme stream.
+#     figure, 4.103.0) stay on the specimen's residual stream, never on a theme stream; an opt-in item's, and the
+#     codes it guards (references.loincGuard), are kept aside (4.104.0). A guarded code is never listed here.
 #   - a writer whose access does not reach the theme stream keeps the result aside and reports it; it never falls
 #     back to the residual stream.
 # `closed`: an event on a stream of a closed theme must carry a LOINC code listed under that theme; an event on any
