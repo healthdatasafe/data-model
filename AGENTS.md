@@ -703,6 +703,8 @@ presence marker this way from the start (`wellbeing-mood-swings`, `symptom-derma
 
 ### Renaming an item key — keep the old key as a deprecated alias
 
+**Exception (4.103.0): the key of an item that stores two or more property codes is never renamed.** A figure-less coded result of such an item carries its key in content (the HDS item coding, BLOOD-CHEMISTRY.md § Results with no item of their own), so a rename would touch stored data.
+
 **Renaming an item key never touches stored data** (events carry `streamId` + `type`; `forEvent` resolves on that pair). It breaks **consumer code** that references the key — and it does so at *runtime*, not compile time, wherever a key is built by concatenation. `forKey` throws by default.
 
 **So a rename ships with the old key retained as a deprecated alias:**

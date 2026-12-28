@@ -531,7 +531,7 @@ reads `< 1.5` as an exact 1.5, in a chart, a trend, an average or a FHIR export:
 - **Writers** also put the printed result in the event `description` (`< 1.5 ng/mL`), so a reader that knows no HDS
   key still shows that the figure is not exact.
 - **A limit with no figure** (`< LOQ`, "below detection limit") is not a numeric event: it is a `valueText` in
-  `lab-result/coded-v1`.
+  `lab-result/coded-v1`, even for an analyte an item owns (§ Results with no item of their own, the second exception).
 - **`hdsInterpretation` is unaffected:** it stays the lab's printed flag; a censored value is never compared with the
   range by the importer.
 - On `lab-result/coded-v1` the comparator is content (`comparator`, validated); `clientData.hdsComparator` is not
@@ -584,10 +584,25 @@ false`): a misspelt `comparitor` fails validation instead of silently dropping i
 **Rules.**
 
 - **Never an analyte an item owns.** A result whose analyte and specimen have an item goes to the item, in its printed
-  unit's variation. An item owns the LOINC codes in its `references.loinc`, one owner per code (`[LABC-LOINC-1]`). The
-  one exception is the interim of § Not keys: the item lacks the printed unit; the result moves to the item once the
-  variation ships. A whole-blood sodium (`2947-0`, a blood-gas analyser) is not the serum sodium item's analyte: the
-  specimen is part of the analyte (§ Specimen is explicit in the item key).
+  unit's variation. An item owns the LOINC codes in its `references.loinc`, one owner per code (`[LABC-LOINC-1]`). A
+  whole-blood sodium (`2947-0`, a blood-gas analyser) is not the serum sodium item's analyte: the specimen is part of
+  the analyte (§ Specimen is explicit in the item key). Two exceptions:
+  - **The interim** of § Not keys: the item lacks the printed unit; the result moves to the item once the variation
+    ships.
+  - **A result with no figure** (4.103.0): `valueText` without `value` on a quantitative assay (`< LOQ`,
+    `indétectable`, `non dosable`). An item event has no place for printed text, so it stays coded for good (§ Moving
+    a result to its item). It is coded with the item's code for the property the printed unit states (the unit of the
+    printed reference range counts as the printed unit). An item that stores one code takes that code, unit printed
+    or not. When the item stores two or more property codes and the report prints no unit, it is coded with the HDS
+    item coding instead (`https://hds.ngo/fhir/CodeSystem/item`, the item key; from 4.103.0 the key of an item that
+    stores two or more property codes is never renamed, since stored results may carry it), never with one of the
+    property codes, which would assert a property the
+    result does not state. A LOINC code that fits is never doubled by the item coding. When the item's stream is
+    `consentOptIn`, the result is kept aside and reported, never written to the residual stream.
+
+  Both go to the specimen's residual coded stream, never a theme stream (an owned code is in no theme list,
+  `[LAB54-TBL-1]`). A qualitative assay has its own LOINC code, which no item owns: it is a coded result like any
+  other, not this exception.
 - **LOINC is per property.** Mass and substance concentrations of one analyte have different codes (bilirubin
   `1975-2` mass, `14631-6` substance). An item lists in `references.loinc` the code of every property its variations
   store, and **every unit option of such an item states the one it stores** (`variations.eventType.options[].loinc`,
@@ -628,7 +643,9 @@ false`): a misspelt `comparitor` fails validation instead of silently dropping i
   `mosm/kg`); a measured osmolality is `2692-2`; total/HDL cholesterol `9830-1`, LDL/HDL `11054-4` (UCUM `{ratio}`).
 - hds-lib `checkLabResultCoded` warns about `owned-by-item`, `no-loinc` and `invalid-loinc` (check digit), and since
   2.137.0 about the theme table (§ Which coded stream): `wrong-theme-stream`, `owned-on-theme-stream`,
-  `themes-conflict`, `closed-theme-unlisted`.
+  `themes-conflict`, `closed-theme-unlisted`. Since 2.146.0 a result with no `value` (the second exception of the
+  first rule) gets no `owned-by-item`, and no `no-loinc` when it carries the item coding of an active item with two
+  or more property codes; it still gets `owned-on-theme-stream` on a theme stream.
 
 ### Verified codes for frequent coded results
 
@@ -766,8 +783,9 @@ infection tests, and a drug level tells the treatment as surely as the prescript
     takes the writer's class theme as `classTheme`).
   - **Several LOINC codings on one analyte**: the theme of a result is the theme of any of its LOINC codings; codings
     of two different themes are refused; a themed coding beside an unthemed one gives the theme.
-  - **A code an item owns** is no coded result: it goes to the item, and its interim place (a unit the item lacks,
-    § Moving a result to its item) is the specimen's residual stream, never a theme stream. Four items own DRUG/TOX
+  - **A code an item owns** is no coded result: it goes to the item. Its two exceptions (a unit the item lacks, a
+    result with no figure; § Results with no item of their own) go to the specimen's residual stream, never a theme
+    stream. Four items own DRUG/TOX
     codes (serum zinc, copper and selenium; whole-blood histamine's molar code `46436-2`, 4.96.0).
   - **A writer whose access does not reach the theme stream** keeps the result aside and reports it; it never falls
     back to the residual stream.
@@ -895,11 +913,14 @@ in place**, never trash and re-create: the event id stays (so `clientData.relate
 | `content.value` | `content` |
 | `content.comparator` | `clientData.hdsComparator` |
 | `clientData.hdsRefRange`, `hdsFlag`, `hdsInterpretation` | kept (same unit) |
+| `content.valueText` (with a `value`) | `description`, the printed result (4.103.0) |
+| `content.valueCodes` | dropped (4.103.0) |
 | `content.notes` | appended to `description`, after the printed result (`< 1.5 ng/mL; haemolysed sample`) |
 | `content.analyte`, `unit`, `unitText` | dropped (the item and its variation say it) |
 
-Only results with a `value` and no `valueText` move: an item event has no place for the printed text, so a
-qualitative or semi-quantitative result stays coded. The move is a separate step of the importer, run after a
+Every result with a `value` moves (4.103.0; until 4.102.0 this section kept a `value` with a `valueText` coded); a
+`valueText` beside it is kept in `description`, as the printed result. A result with `valueText` alone never moves
+(§ Results with no item of their own, the second exception). The move is a separate step of the importer, run after a
 data-model release, with contribute access on both streams.
 
 ### The three items
