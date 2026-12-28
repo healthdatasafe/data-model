@@ -1,5 +1,31 @@
 # Changelog
 
+## [4.102.0] - 2026-12-28
+
+Contract (minor): validation tightening. The Pryv mirror (`eventTypes-legacy.json`) is refreshed to pryv/data-types
+**1.6.3** (B-2026-12-23-1, `minimum: 0` part): a writer may no longer emit what 4.101.1 accepted (a negative value on
+seven types), the counterpart of 4.83.0's loosening. No key, stream, item, option or HDS eventType changes, and no
+stored value on ch1 or us1 breaks it. Fable-reviewed.
+
+### Changed
+- **`minimum: 0` on the seven Pryv concentration types:** `concentration/mmol-l`, `iu-l`, `g-dl`, `g-l`, `mg-l`, `ug-l`
+  and `mg-dl`. Pryv ruled this upstream at HDS's request; until now only HDS's own concentration types had the bound.
+  A negative concentration on these types no longer validates against the published schema. Nothing else differs
+  (types, extras, classes and sets deep-compared; `version` 1.6.2 → 1.6.3).
+- **Consumer effect on the next pack fetch** (no consumer release needed): `pack.eventTypes` publishes the bound, which
+  hds-reader-core reads (`pack-index.ts` `boundsOf` / `inBounds`): on these seven types a negative printed value is
+  now set aside as `implausible-value` instead of becoming a candidate (`lab-report.ts`), and a reference range with
+  a negative limit keeps its text only (`boundedRange`). This matches HDS's own concentration types.
+- **Stored data:** a count over all `concentration/*` on 2026-12-23 found no negative value on ch1 or us1, and one
+  negative `concentration/ug-l` of 8536 on demo (test data, not migrated). Cores validate on create and update, so that
+  one demo event would be refused on a later update.
+- **Provenance:** `https://pryv.github.io/event-types/flat.json`, fetched 2026-12-28 ~09:09Z: sha256
+  `597e81efdbb88c5a2e9e7f14dcb74bb2e101a494fd71998ee80d3f0e37240b7a`, 185668 bytes, etag `"6b321f11-2d544"`,
+  last-modified Mon, 28 Dec 2026 08:34:25 GMT; byte-faithful copy, re-fetched and re-compared before the commit;
+  `https://api.pryv.com/event-types/flat.json` answers 301 to it (same sha256). Upstream anchor: pryv/data-types `publish/transfer-free`
+  `09e39b3` (master `6bc1048`). open-pryv.io vendors it from 2.0.0-rc.114 (`8409b1cd0`); a running core downloads the live
+  catalogue.
+
 ## [4.101.1] - 2026-12-24
 
 Text only (patch). The float example in BLOOD-CHEMISTRY.md § Units and in the description of `test-vectors/rescale.json` read "4.35 × 0.1 is 0.43499999999999994"; in JavaScript 4.35 × 0.1 is 0.435 (the error is 4.35 / 10). Now "1.15 × 100 is 114.99999999999999", which is true. No vector case, item or schema changes (`test-vectors/rescale.json` changes in its description only). Found by the hds-lib 2.144.0 vector tests.
