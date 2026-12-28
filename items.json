@@ -16108,6 +16108,14 @@
       "loincMethod": [
         "19080-1",
         "45194-8"
+      ],
+      "loincGuard": [
+        "30243-0",
+        "19180-9",
+        "2118-8",
+        "2110-5",
+        "2116-2",
+        "80385-8"
       ]
     },
     "devNotes": "The quantitative serum pregnancy test, in IU/L (the same number as mIU/mL), whatever the lab calls it: labs send one test as the beta subunit (21198-7, exported), as \"Choriogonadotropin\" with no form stated (19080-1) or as intact + beta (45194-8); the last two are owned, never exported, so one series stays on one stream, which is `consentOptIn` like the urine assay `body-urine-hormones-hcg` (it says what a pregnancy test says). The intact hormone alone (30243-0), the free beta subunit (19180-9, a prenatal screen), the tumour-marker assay (53959-3) and a qualitative result stay `lab-result/coded-v1`.",
