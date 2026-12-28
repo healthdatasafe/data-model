@@ -67,7 +67,8 @@ function codedStreamFor (codedStream, loincCode, table = labResultThemes) {
 function ownedLoincCodes (items) {
   const owned = new Map();
   for (const [itemKey, item] of Object.entries(items)) {
-    const codes = [...(item.references?.loinc ?? []), ...(item.references?.loincMethod ?? [])];
+    // a guarded code (4.104.0) is owned by no item, but it follows the item's opt-in: never a theme code either
+    const codes = [...(item.references?.loinc ?? []), ...(item.references?.loincMethod ?? []), ...(item.references?.loincGuard ?? [])];
     // alsoMatch is a list of codings, or (fixed-coded components) a map of option → codings
     const also = [item.fhir?.alsoMatch ?? []].flat(Infinity).flatMap((x) => (x != null && x.system == null ? Object.values(x).flat(Infinity) : [x]));
     for (const coding of also) if (coding?.system === LOINC && coding.code != null) codes.push(coding.code);

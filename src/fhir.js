@@ -1612,16 +1612,24 @@ function checkFhirImportKeys (items, roots = streams.roots) {
     seen.set(k, key);
   };
   const owner = new Map();
+  const guarded = new Map();
   for (const [key, item] of Object.entries(items)) {
     if (item.deprecated) continue;
     for (const c of [...(item.references?.loinc || []), ...(item.references?.loincMethod || [])]) {
       if (owner.has(c) && owner.get(c) !== key) throw new Error(`LOINC ${c} is owned by both "${owner.get(c)}" and "${key}" (references.loinc or loincMethod); one code has one owner`);
       owner.set(c, key);
     }
+    for (const c of item.references?.loincGuard || []) {
+      if (guarded.has(c) && guarded.get(c) !== key) throw new Error(`LOINC ${c} is guarded by both "${guarded.get(c)}" and "${key}" (references.loincGuard); one code follows one opt-in`);
+      guarded.set(c, key);
+    }
   }
+  for (const [c, key] of guarded) if (owner.has(c)) throw new Error(`LOINC ${c} is guarded by "${key}" (references.loincGuard) and owned by "${owner.get(c)}": a guarded code is owned by no item`);
   const claimCoding = (f, c, key) => {
     const o = c.system === LOINC_SYSTEM ? owner.get(c.code) : undefined;
     if (o != null && o !== key) throw new Error(`fhir import key ${f.resourceType} ${c.system}|${c.code} of "${key}" is a LOINC code item "${o}" owns`);
+    const g = c.system === LOINC_SYSTEM ? guarded.get(c.code) : undefined;
+    if (g != null) throw new Error(`fhir import key ${f.resourceType} ${c.system}|${c.code} of "${key}" is a LOINC code "${g}" guards (references.loincGuard): a guarded code is never an import key`);
     claim(`${f.resourceType} ${c.system}|${c.code}`, key);
   };
   // A fixed-coded code is the question a family shares (plan 133 activity): never an import key of any item. The
@@ -1712,6 +1720,8 @@ function checkFhirImportKeys (items, roots = streams.roots) {
       if (s != null && !isMoreGeneral(s, key)) refuse(k, key, s, `an import key of "${s}" (the rendered resource would import back into it)`);
       const o = c.system === LOINC_SYSTEM ? owner.get(c.code) : undefined;
       if (o != null && o !== key && !isMoreGeneral(o, key)) refuse(k, key, o, `a LOINC code item "${o}" owns`);
+      const g = c.system === LOINC_SYSTEM ? guarded.get(c.code) : undefined;
+      if (g != null) throw new Error(`fhir alsoEmit ${k} of "${key}" is a LOINC code "${g}" guards (references.loincGuard): a guarded code is never exported`);
     }
   }
 }

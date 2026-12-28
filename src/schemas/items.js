@@ -573,7 +573,9 @@ const itemSchema = {
     // even of one code, so a reader never has to handle two shapes (until 3.29 a single code could be a
     // bare string, and some items used each form). `loincMethod` lists LOINC codes that decide ownership and are
     // never exported: method-specific codes ("… by Automated count") of the same observation, and codes labs send
-    // for the analyte whose LOINC definition does not match the stored scale (Quick % as 5894-1).
+    // for the analyte whose LOINC definition does not match the stored scale (Quick % as 5894-1). `loincGuard`
+    // (4.104.0, opt-in items only) lists codes of the same analyte the item does not store: owned by no item, never
+    // exported; a coded result under one follows the item's opt-in (kept aside, BLOOD-CHEMISTRY.md).
     references: {
       type: 'object',
       nullable: false,
