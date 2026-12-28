@@ -1,5 +1,30 @@
 # Changelog
 
+## [4.103.0] - 2026-12-28
+
+Contract (minor): writer rules in BLOOD-CHEMISTRY.md, no item, stream, eventType or schema change. A result with no
+figure of an owned analyte, coded with the HDS item coding, is a new content shape (no LOINC, so no US Core or IPS lab
+profile on export). B-2026-12-26-1; decisions perki 2026-12-28; Fable-reviewed (ship after fixes, all folded in).
+
+### Changed
+- **§ Results with no item of their own, "Never an analyte an item owns":** a second exception, **a result with no
+  figure** (`valueText` without `value` on a quantitative assay: `< LOQ`, `indétectable`): it stays coded for good,
+  on the specimen's residual stream (never a theme stream), coded with the item's code for the property the printed
+  unit states (the reference range's unit counts as printed), or, when the item stores two or more property codes and
+  no unit is printed, with the HDS item coding (`https://hds.ngo/fhir/CodeSystem/item`, the item key), never one of
+  the property codes. When the item's stream is `consentOptIn` the result is kept aside and reported, never written
+  to the residual stream. A qualitative assay with its own LOINC is not this exception. § A censored value, § Which
+  coded stream and the `labResultThemes.yaml` header point to it.
+- **§ Moving a result to its item: every result with a `value` moves** (until 4.102.0 a `value` with a `valueText`
+  stayed coded); the `valueText` goes to `description`. hds-lib already warned `owned-by-item` on such results.
+
+### Writers
+- hds-lib 2.146.0 `checkLabResultCoded` follows (no `owned-by-item` on a figure-less result, the item coding counted
+  as its code). The hds-mcp-js routing guidance (`routeLabResults`) still states the old rule: to follow.
+  hds-fhir-js `labResultFromFhir` does not yet keep aside a figure-less result of a `consentOptIn` item: to follow.
+- **Item keys:** from 4.103.0 the key of an item that stores two or more property codes is never renamed (stored
+  figure-less results may carry it in their item coding).
+
 ## [4.102.0] - 2026-12-28
 
 Contract (minor): validation tightening. The Pryv mirror (`eventTypes-legacy.json`) is refreshed to pryv/data-types

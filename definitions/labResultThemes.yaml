@@ -32,8 +32,8 @@
 #     no theme. Never immunity. The writer reports the code so that the table gains it.
 #   - a result with no LOINC code: the theme the definitions above give it (infection or drugs), never immunity.
 #   - several LOINC codings on one analyte: the theme of any of them; codings of two different themes are refused.
-#   - a code an item owns: its results go to the item, and its interim (a unit the item lacks) stays on the
-#     specimen's residual stream, never on a theme stream.
+#   - a code an item owns: its results go to the item; its two exceptions (a unit the item lacks, a result with no
+#     figure, 4.103.0) stay on the specimen's residual stream, never on a theme stream.
 #   - a writer whose access does not reach the theme stream keeps the result aside and reports it; it never falls
 #     back to the residual stream.
 # `closed`: an event on a stream of a closed theme must carry a LOINC code listed under that theme; an event on any
