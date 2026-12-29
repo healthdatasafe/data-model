@@ -3157,9 +3157,23 @@ body-blood-serum-bilirubin-total:
         factor: 17.10
         molarMass: 584.67
         source: "Molar mass of bilirubin, C33H36N4O6, 584.67 g/mol (PubChem CID 5280352; IUPAC standard atomic weights)"
+  # 4.105.0: authored on mg/dL, where both bounds are printed; μmol/L is derived. The maximum, 89 mg% "doubly
+  # checked", is read in the English abstract of a Spanish article with no DOI (full text not read; specimen not
+  # stated); the next highest found, 75.7 mg/dL (Place E et al. J Pediatr Hematol Oncol. 2007;29(5):323-326,
+  # doi:10.1097/MPH.0b013e3180590c11, abstract), sits inside. Not used: "273 mg/dL" in sickle-cell intrahepatic
+  # cholestasis, quoted without a reference in reviews (Alkhayyat M et al. World J Hepatol. 2020;12(3):108,
+  # PMC7097501); no primary report found. The highest such case read, 59.7 mg/dL (Costa DB et al. J Natl Med Assoc.
+  # 2006;98(7):1183-1187, PMC2569475), sits inside. A normal value printed in mg/L and stored unshifted
+  # (8 mg/L as 8 mg/dL) is NOT caught (inside up to 89); only one printed in mg/dL and shifted (0.8 → 0.08) is.
   number:
     rescale:
       - { from: "mg/L", to: concentration/mg-dl, factor: 0.1 }
+    plausible:
+      concentration/mg-dl:
+        min: 0.1
+        max: 89
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, Total Bilirubin, Roche Cobas 6000 (c501 module): limit of detection 0.1 mg/dL, AMR 0.1-35.1 mg/dL (§9, §12). https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/BIOPRO-J-MET-Total-Bilirubin-508.pdf"
+        maxSource: "Peralta-Zagal JA, Hernández-Estrada M. Bol Med Hosp Infant Mex. 1990;47(1):43-47. PMID 2337461 (abstract: total bilirubin 89 mg%, doubly checked, 10-year-old boy, hereditary spherocytosis with choledocholithiasis; specimen and assay not stated)"
   references:
     snomed: ["359986008"]
     loinc: ["1975-2", "14631-6"]
@@ -3202,9 +3216,24 @@ body-blood-serum-bilirubin-direct:
         factor: 17.1
         molarMass: 584.67
         source: "Molar mass of bilirubin, C33H36N4O6, 584.67 g/mol (PubChem CID 5280352; IUPAC standard atomic weights)"
+  # 4.105.0: authored on mg/dL, where both bounds are printed; μmol/L is derived. The minimum is the lowest detectable
+  # limit one FDA-cleared assay states (mean + 3 SD of an analyte-free sample, n = 20, the classical detection limit,
+  # as NHANES's "standard 1 + 3 SD"; 0.01 on AU2700, 0.02 on AU640, 0.03 on AU400; reportable range from 0.05 mg/dL),
+  # so a value printed "1 µmol/L" (SI laboratories print integers) or "0.02 mg/dL" stays inside; it sits below the
+  # total bilirubin minimum (0.1), which is a different assay's limit. Cross-checks, higher: Abbott K022180, LoQ 0.04
+  # mg/dL; Randox K152343, LoD 0.064 mg/dL. The maximum is a neonate's (serum, full text, Investigations; Table 1
+  # rounds it to 62.4). A normal value printed in mg/L and stored unshifted (2 mg/L as 2 mg/dL) is NOT caught, nor
+  # one printed in mg/dL and shifted (0.2 → 0.02; caught only below 0.1 mg/dL printed): the envelope does not guard
+  # this rescale.
   number:
     rescale:
       - { from: "mg/L", to: concentration/mg-dl, factor: 0.1 }
+    plausible:
+      concentration/mg-dl:
+        min: 0.01
+        max: 62.49
+        minSource: "FDA 510(k) K080435, Olympus Direct Bilirubin Reagent (OSR6X181) on Olympus AU analyzers, Decision Summary §M.1.d: lowest detectable limit (mean + 3 SD of an analyte-free sample, n = 20) 0.01 mg/dL on AU2700, 0.02 on AU640, 0.03 on AU400; LoQ below 0.05 mg/dL; §M.1.b: reportable range 0.05-10 mg/dL. https://www.accessdata.fda.gov/cdrh_docs/reviews/K080435.pdf"
+        maxSource: "Garegrat R et al. BMJ Case Rep. 2021;14(9):e243991. doi:10.1136/bcr-2021-243991, PMID 34521738, PMC8442038 (Investigations: serum direct bilirubin 62.49 mg/dL, total 63.71 mg/dL, term neonate day 5, Rh immune haemolysis with cholestasis after exchange transfusions; survived)"
   references:
     snomed: ["39748002"]
     loinc: ["1968-7", "14629-0"]
@@ -3627,9 +3656,23 @@ body-blood-serum-calcium:
         factor: 0.2495
         molarMass: 40.08
         source: "Molar mass of calcium, Ca, 40.08 g/mol (PubChem CID 5460341; IUPAC standard atomic weights)"
+  # 4.105.0: authored on mg/dL, where both bounds are printed (the case also prints 8.07 mmol/L); mmol/L is derived.
+  # The maximum is iatrogenic (a calcium chloride infusion), read in the abstract only (the full text could not be
+  # read: PMC holds a PDF behind a download screen, the publisher's copy did not answer; specimen not labelled on the
+  # value); the highest endogenous value found, 7.6 mmol/L (Keeling CA et al. Postgrad Med J. 1987;63(736):111-112,
+  # PMC2428225, fatal hyperparathyroid crisis), sits inside. The case's own SI print, 8.07 mmol/L, falls just outside
+  # the derived 8.059 (rounding, as El-Koofy's 47.7 mmol/L against 47.69). A value printed in mg/L and stored
+  # unshifted (95 mg/L as 95 mg/dL) is caught; one printed in mg/dL and shifted (9.5 → 0.95) is NOT (inside down to
+  # 0.8).
   number:
     rescale:
       - { from: "mg/L", to: concentration/mg-dl, factor: 0.1 }
+    plausible:
+      concentration/mg-dl:
+        min: 0.8
+        max: 32.3
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, Total Calcium, Roche Cobas 6000 (c501 module), NM-BAPTA: limit of detection 0.8 mg/dL, AMR 0.8-20.0 mg/dL (§9, §12a). https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/BIOPRO-J-MET-Total-Calcium-508.pdf"
+        maxSource: "Sim MT, Stevenson FT. J Med Toxicol. 2008;4(1):25-29. doi:10.1007/BF03160947, PMID 18338308, PMC3550101 (abstract: calcium 32.3 mg/dL (8.07 mmol/L), continuous calcium chloride infusion for suspected verapamil overdose, 61-year-old woman, fatal)"
   references:
     snomed: ["271240001"]
     loinc: ["17861-6", "2000-8"]
@@ -3676,10 +3719,21 @@ body-blood-serum-phosphate:
         factor: 0.3229
         molarMass: 30.974
         source: "Molar mass of phosphorus, P, 30.974 g/mol (PubChem CID 5462309; IUPAC standard atomic weights): serum inorganic phosphate is expressed as phosphorus"
+  # 4.105.0: authored on mg/dL, where both bounds are printed; mmol/L is derived. The maximum is printed as "serum
+  # phosphate" in mg/dL, which a US laboratory reports as phosphorus, as the item stores; read in the abstract (full
+  # text not read), a child after hypertonic phosphate enemas, which the authors call higher than any reported before.
+  # A normal value printed in mg/L and stored unshifted (35 mg/L as 35 mg/dL) is NOT caught (inside up to 74.7), nor
+  # one printed in mg/dL and shifted (3.5 → 0.35): the envelope does not guard this rescale.
   number:
     # mg/L of phosphorus only (a French "phosphore" line, P): the knowledge base never routes a phosphate-ion mass here
     rescale:
       - { from: "mg/L", to: concentration/mg-dl, factor: 0.1 }
+    plausible:
+      concentration/mg-dl:
+        min: 0.3
+        max: 74.7
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, Phosphorus, Roche Cobas 6000 (c501 module): limit of detection 0.3 mg/dL, serum AMR 0.3-20 mg/dL (§9, §12). https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/BIOPRO-J-MET-Phosphorus-508.pdf"
+        maxSource: "Helikson MA, Parham WA, Tobias JD. J Pediatr Surg. 1997;32(8):1244-1246. doi:10.1016/S0022-3468(97)90692-8, PMID 9269980 (abstract: serum phosphate 74.7 mg/dL, 3-year-old girl after three adult-size hypertonic phosphate enemas, survived)"
   references:
     snomed: ["271241002"]
     loinc: ["2777-1", "14879-1"]
@@ -4004,10 +4058,21 @@ body-blood-serum-zinc:
         factor: 0.1530
         molarMass: 65.38
         source: "Molar mass of zinc, Zn, 65.38 g/mol (PubChem CID 23994; IUPAC standard atomic weights)"
+  # 4.105.0: authored on μg/dL, where both bounds are printed (the case prints 640 μmol/l beside it); μmol/L is
+  # derived. The minimum is the LLOD in the NHANES data documentation; the method's lab manual defines the LOD
+  # without printing the figure. The maximum is iatrogenic (zinc sulphate in parenteral nutrition), read on the
+  # scanned page. mg/L → μg/dL × 100: a value stored unshifted (0.9 mg/L as 0.9 μg/dL) or shifted from μg/dL
+  # (90 → 9000) is caught. ug/L → μg/dL × 0.1: NOT caught either way (900 ug/L as 900 μg/dL; 90 → 9).
   number:
     rescale:
       - { from: "mg/L", to: concentration/mcg-dl, factor: 100 }
       - { from: "ug/L", to: concentration/mcg-dl, factor: 0.1 }
+    plausible:
+      concentration/mcg-dl:
+        min: 2.9
+        max: 4184
+        minSource: "CDC NHANES 2011-2012 Data Documentation CUSEZN_G, serum copper, selenium and zinc (ICP-DRC-MS, method ICPDRCMS-3006.7): lower limit of detection, serum zinc 2.9 µg/dL (the same in CUSEZN_I, 2015-2016). https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/CUSEZN_G.htm"
+        maxSource: "Brocks A, Reid H, Glazer G. Br Med J. 1977;1(6073):1390-1391. doi:10.1136/bmj.1.6073.1390, PMID 405076, PMC1606903 (p. 1390: serum zinc 640 µmol/l (4184 µg/100 ml), inadvertent IV zinc sulphate in parenteral nutrition, 72-year-old woman, fatal)"
   references:
     snomed: ["273975003"]
     loinc: ["5763-8", "14955-9"]
@@ -4050,10 +4115,21 @@ body-blood-serum-copper:
         factor: 0.1574
         molarMass: 63.546
         source: "Molar mass of copper, Cu, 63.546 g/mol (PubChem CID 23978; IUPAC standard atomic weights)"
+  # 4.105.0: authored on μg/dL, where both bounds are printed; μmol/L is derived. The minimum is the LLOD in the
+  # NHANES data documentation (as for zinc). The maximum is a copper sulphate (Bordeaux mixture) ingestion, total
+  # serum copper, assay not stated. mg/L → μg/dL × 100: caught either way (1.0 mg/L as 1.0 μg/dL; 100 → 10000).
+  # ug/L → μg/dL × 0.1: a value stored unshifted is caught only above 874 ug/L printed (1000 ug/L as 1000 μg/dL is;
+  # 800 is not); one shifted from μg/dL (100 → 10) is NOT.
   number:
     rescale:
       - { from: "mg/L", to: concentration/mcg-dl, factor: 100 }
       - { from: "ug/L", to: concentration/mcg-dl, factor: 0.1 }
+    plausible:
+      concentration/mcg-dl:
+        min: 2.5
+        max: 874
+        minSource: "CDC NHANES 2011-2012 Data Documentation CUSEZN_G, serum copper, selenium and zinc (ICP-DRC-MS, method ICPDRCMS-3006.7): lower limit of detection, serum copper 2.5 µg/dL (the same in CUSEZN_I, 2015-2016). https://wwwn.cdc.gov/Nchs/Data/Nhanes/Public/2011/DataFiles/CUSEZN_G.htm"
+        maxSource: "Carvalho JA et al. Eur J Case Rep Intern Med. 2021;8(9):002785. doi:10.12890/2021_002785, PMID 34671575, PMC8523376 (Table 1: total serum copper 874 µg/dl, Bordeaux mixture (copper sulphate) ingestion, 65-year-old man, survived; assay not stated)"
   references:
     snomed: ["85554007"]
     loinc: ["5631-7", "14665-4"]
@@ -4144,9 +4220,27 @@ body-blood-serum-magnesium:
         factor: 0.4114
         molarMass: 24.305
         source: "Molar mass of magnesium, Mg, 24.305 g/mol (PubChem CID 5462224; IUPAC standard atomic weights)"
+  # 4.105.0: authored on mmol/L, where the maximum is stated: printed 45 mEq/L, which is 22.5 mmol/L (Mg2+ is
+  # divalent, an exact halving; the review Jahnen-Dechent W, Ketteler M. Clin Kidney J. 2012;5(Suppl 1):i3-i14,
+  # PMC4455825, Table 7, prints 22.5 mmol/L for this case). The minimum is printed in mg/dL (0.02) and authored as its
+  # exact product with the item factor, 0.02 × 0.4114 = 0.008228 mmol/L, so mg/dL derives back to 0.02. It is the
+  # LoD of one FDA-cleared assay, far below its LoQ (0.46) and measuring interval (from 0.50): the lowest detection
+  # limit stated, as for free T4. The maximum is iatrogenic (parenteral nutrition from a faulty mixing device, two
+  # preterm neonates, 43.1 and 45 mEq/L, normal 1.6-2.1 mEq/L, serum), read in the abstract only (the full text is
+  # paywalled and could not be read: which infant had 45, their ages, the outcome and whether the full text prints
+  # another unit are not confirmed); the next highest found, 41.2 mg/dL
+  # (Tofil NM et al. South Med J. 2005;98(2):253-256, PMID 15759964, abstract, fatal Epsom salt enema), sits inside.
+  # A normal value printed in mg/L and stored unshifted (20 mg/L as 20 mg/dL) is NOT caught (inside up to 54.7), nor
+  # one printed in mg/dL and shifted (2.0 → 0.2): the envelope does not guard this rescale.
   number:
     rescale:
       - { from: "mg/L", to: concentration/mg-dl, factor: 0.1 }
+    plausible:
+      concentration/mmol-l:
+        min: 0.008228
+        max: 22.5
+        minSource: "FDA 510(k) K162399, Siemens Atellica CH Magnesium (Mg), xylidyl blue, Decision Summary §M.1.d: serum limit of detection 0.02 mg/dL; LoB 0.00 mg/dL, LoQ 0.46 mg/dL, measuring interval 0.50-5.00 mg/dL (authored here as 0.02 × 0.4114 mmol/L). https://www.accessdata.fda.gov/cdrh_docs/reviews/K162399.pdf"
+        maxSource: "Ali A et al. Pediatrics. 2003;112(1 Pt 1):e70-e72. doi:10.1542/peds.112.1.e70, PMID 12837909 (abstract: serum magnesium 45 mEq/L in one of two preterm neonates, 43.1 mEq/L in the other, parenteral nutrition from a malfunctioning automated mixing device; 22.5 mmol/L as the Jahnen-Dechent 2012 review prints it)"
   references:
     snomed: ["63571001"]
     loinc: ["19123-9", "2601-3"]
@@ -4396,9 +4490,19 @@ body-blood-serum-vitamin-a:
         factor: 0.03491
         molarMass: 286.46
         source: "Molar mass of retinol (serum vitamin A is measured as retinol), C20H30O, 286.46 g/mol (PubChem CID 445354; IUPAC standard atomic weights)"
+  # 4.105.0: authored on μg/dL, where both bounds are printed; μmol/L is derived. The maximum is serum retinol (the
+  # authors could not measure retinyl esters), assay not stated. Not used: 4791 µg/dL in Carpenter 1987 (retinyl
+  # esters, not retinol) and 737 µg/dL in the LiverTox vitamin A chapter (not read: primary source and analyte
+  # unknown). mg/L → μg/dL × 100: caught either way (0.5 mg/L as 0.5 μg/dL; 50 → 5000).
   number:
     rescale:
       - { from: "mg/L", to: concentration/mcg-dl, factor: 100 }
+    plausible:
+      concentration/mcg-dl:
+        min: 1
+        max: 435
+        minSource: "CDC NHANES 2005-2006 Laboratory Procedure Manual, Fat Soluble Micronutrients (Vitamins A, E and Carotenoids), isocratic HPLC, §9 Reportable Range: retinol linear from 1 µg/dL (1-150 µg/dL); the VITAEC_D data documentation gives LOD 1.03 µg/dL. https://wwwn.cdc.gov/nchs/data/nhanes/public/2005/labmethods/vitaec_d_met_aecar.pdf"
+        maxSource: "Sammartano A et al. Acta Biomed. 2023;94(3):e2023098. doi:10.23750/abm.v94i3.14041, PMID 37326274, PMC10308465 (Table 1: serum retinol 435 mcg/dL, retinol supplements 4 × 50,000 IU/day with a liver diet, 32-year-old woman, recovered; assay not stated)"
   references:
     snomed: ["271243004"]
     loinc: ["2923-1", "14905-4"]
@@ -4672,9 +4776,21 @@ body-blood-serum-vitamin-c:
         factor: 56.78
         molarMass: 176.12
         source: "Molar mass of ascorbic acid, C6H8O6, 176.12 g/mol (PubChem CID 54670067)"
+  # 4.105.0: authored on μmol/L, where the maximum is stated: printed 78 mM, which is 78000 μmol/L (exact). The
+  # minimum is printed in mg/dL (0.03) and authored as its exact product with the item factor, 0.03 × 56.78 = 1.7034
+  # μmol/L, so mg/dL derives back to 0.03. The maximum is a plasma level during high-dose IV ascorbate (phase I trial,
+  # Table 3, the top of the 90 g/m² cohort's range; the text names only the mean, 49 mM). A normal value printed in
+  # mg/L and stored unshifted (10 mg/L as 10 mg/dL) is NOT caught (inside up to 1374), nor one printed in mg/dL and
+  # shifted (1.0 → 0.1): the envelope does not guard this rescale.
   number:
     rescale:
       - { from: "mg/L", to: concentration/mg-dl, factor: 0.1 }
+    plausible:
+      concentration/umol-l:
+        min: 1.7034
+        max: 78000
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, Vitamin C (Ascorbic Acid), Serum, UPLC with electrochemical detection, method 4031.01, §9 AMR: 0.03 mg/dL (limit of detection) to 2.5 mg/dL (authored here as 0.03 × 56.78 μmol/L). https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/VIC-J-MET-508.pdf"
+        maxSource: "Stephenson CM et al. Cancer Chemother Pharmacol. 2013;72(1):139-146. doi:10.1007/s00280-013-2179-9, PMID 23670640, PMC3691494 (Table 3: plasma ascorbic acid Cmax up to 78 mM, 90 g/m² IV cohort, range 37-78 mM, advanced cancer phase I)"
   references:
     snomed: ["270988001"]
     loinc: ["1903-4", "14622-5"]
@@ -5161,9 +5277,21 @@ body-blood-serum-uric-acid:
         factor: 59.48
         molarMass: 168.11
         source: "Molar mass of uric acid, C5H4N4O3, 168.11 g/mol (PubChem CID 1175; IUPAC standard atomic weights)"
+  # 4.105.0: authored on mg/dL, where both bounds are printed; μmol/L is derived. The maximum is read in the case text
+  # (Table 1 gives 47.6 mg/dL on day 1; 55.2 is the peak in the text), serum, spontaneous tumour lysis. After
+  # rasburicase a value printed "0.1 mg/dL" falls below the minimum and is flagged: advisory, as intended
+  # for a figure under the assay's limit. A value
+  # printed in mg/L and stored unshifted is caught only above 55.2 mg/L printed (60 mg/L as 60 mg/dL is; 50 is not);
+  # one printed in mg/dL and shifted (5.0 → 0.5) is NOT.
   number:
     rescale:
       - { from: "mg/L", to: concentration/mg-dl, factor: 0.1 }
+    plausible:
+      concentration/mg-dl:
+        min: 0.2
+        max: 55.2
+        minSource: "CDC NHANES 2017-2018 Laboratory Procedure Manual, Uric Acid, Roche Cobas 6000 (c501 module): limit of detection 0.2 mg/dL, AMR 0.2-25.0 mg/dL (§9, §12). https://wwwn.cdc.gov/nchs/data/nhanes/public/2017/labmethods/BIOPRO-J-MET-Uric-Acid-508.pdf"
+        maxSource: "Kim SH, Yang EJ, Lim YT, Kim SY. Child Kidney Dis. 2017;21(1):31-34. doi:10.3339/jkspn.2017.21.1.31 (case text: serum uric acid 55.2 mg/dL, spontaneous tumour lysis syndrome, T-cell ALL, 6-year-old boy, renal function recovered after haemodialysis)"
   references:
     snomed: ["275740009"]
     loinc: ["3084-1", "14933-6"]
@@ -5884,10 +6012,25 @@ body-blood-serum-free-t3:
         factor: 1.536
         molarMass: 650.98
         source: "Molar mass of triiodothyronine, C15H12I3NO4, 650.98 g/mol (PubChem CID 5920; IUPAC standard atomic weights)"
+  # 4.105.0: authored on pmol/L, where both bounds are printed (the 510(k) prints the minimum in both units, 0.40
+  # pmol/l and 0.26 pg/ml); pg/mL is derived. The minimum is from the original Elecsys FT3 (1996), the lowest found;
+  # the NHANES 2011-2012 Access 2 manual states 0.88 pg/mL. Rounding note: the 510(k) prints 0.26 pg/mL beside 0.40
+  # pmol/l, each rounded; the derived pg/mL minimum is 0.2604, so a value stored as exactly 0.26 pg/mL is flagged, below
+  # that assay's range (from 0.40 pmol/l). The maximum is an estimate by dilution in euthyroid serum
+  # ("≃330 pmol/L"; the undiluted immunoassay read >30), a 1000-fold compounded liothyronine error; free hormone is
+  # not strictly linear on dilution, so it is an estimate, the highest figure found that is not a ">" value.
+  # pg/dL → pg/mL × 0.01: caught either way (320 pg/dL as 320 pg/mL; 3.2 → 0.032); a low value printed in pg/dL and
+  # stored unshifted (below 214.9 pg/dL printed) is not.
   number:
     # pg/dL (US prints) only: ng/dL waits for a report that shows it (evidence rule, 4.101.0)
     rescale:
       - { from: "pg/dL", to: concentration/pg-ml, factor: 0.01 }
+    plausible:
+      concentration/pmol-l:
+        min: 0.4
+        max: 330
+        minSource: "FDA 510(k) K963127, Boehringer Mannheim Elecsys FT3 (Elecsys 2010), 510(k) Summary, Performance Characteristics: lower detection limit 0.40 pmol/l (0.26 pg/ml), assay range 0.40-50 pmol/l. https://www.accessdata.fda.gov/cdrh_docs/pdf/K963127.pdf"
+        maxSource: "Khan W, Van Der Gugten G, Holmes DT. Clin Mass Spectrom. 2018;11:8-11. doi:10.1016/j.clinms.2018.11.003, PMID 34841067, PMC8620522 (Table 2: free T3 ≃330 pmol/L estimated by dilution in euthyroid serum, Siemens Centaur >30 pmol/L undiluted, 1000-fold compounded liothyronine error, 30-year-old woman, recovered)"
   references:
     snomed: ["313836009"]
     loinc: ["3051-0", "14928-6"]
@@ -6274,10 +6417,24 @@ body-blood-serum-testosterone-free:
         factor: 3.467
         molarMass: 288.43
         source: "Molar mass of testosterone, C19H28O2, 288.43 g/mol (PubChem CID 6013; IUPAC standard atomic weights)"
+  # 4.105.0: authored on pg/mL, where both bounds are printed; pmol/L is derived. The minimum is the LoD (= LoQ) of a
+  # direct analog immunoassay, the only measured free testosterone limit found (no equilibrium-dialysis method
+  # document with a stated limit was read). The maximum is testosterone cypionate misuse; the paper does not say
+  # whether free testosterone was measured or calculated. Cross-check: 423 ± 35 pg/ml by equilibrium dialysis on
+  # 600 mg/week testosterone enanthate (Bhasin S et al. J Clin Endocrinol Metab. 2005;90(2):678-688, Table 4) sits
+  # inside. ng/dL → pg/mL × 10: a value stored unshifted (10 ng/dL as 10 pg/mL) is NOT caught (a woman's and a man's
+  # free testosterone are a factor of ten or more apart, both inside); one printed in pg/mL and shifted is caught only
+  # above 81.05 pg/mL printed (100 → 1000).
   number:
     # ng/dL only: pg/dL waits for a report that shows it (evidence rule, 4.101.0)
     rescale:
       - { from: "ng/dL", to: concentration/pg-ml, factor: 10 }
+    plausible:
+      concentration/pg-ml:
+        min: 0.0519
+        max: 810.5
+        minSource: "FDA 510(k) K181017, Monobind Free Testosterone AccuBind ELISA (direct competitive EIA, serum), Decision Summary §M.1.d: limit of detection 0.0519 pg/mL; LoB 0.0295 pg/mL, LoQ 0.0519 pg/mL, measuring range 0.11-60 pg/mL. https://www.accessdata.fda.gov/cdrh_docs/reviews/K181017.pdf"
+        maxSource: "Adhikari G et al. Clin Case Rep. 2022;10(6):e5976. doi:10.1002/ccr3.5976, PMID 35734186, PMC9194462 (Table 1: free testosterone 810.5 pg/ml, total 2060 ng/dl, testosterone cypionate misuse over 18 years, 54-year-old man; method not stated)"
   references:
     snomed: ["20436004"]
     loinc: ["2991-8", "14914-6"]
@@ -6745,9 +6902,25 @@ body-blood-serum-aldosterone:
         factor: 27.74
         molarMass: 360.45
         source: "Molar mass of aldosterone, C21H28O5, 360.45 g/mol (PubChem CID 5839)"
+  # 4.105.0: authored on ng/dL, where the maximum is printed; pmol/L is derived. The minimum is an LC-MS/MS limit
+  # (suppressed values are common, and immunoassay limits sit higher): printed 5 pg/mL, authored as 0.5 ng/dL (÷ 10,
+  # exact); a single-centre method whose stated LOQ (10 pg/mL) sits below its lowest calibrator (20 pg/mL). Cross-
+  # checks, higher: LC-MS/MS LoD 0.02 nmol/L (Le Goff CM et al. Clin Mass Spectrom. 2018;9:7-17, PMC11322751, § 3.1)
+  # and the immunoassay LoD 1.45 ng/dL (FDA 510(k) K130321, DiaSorin LIAISON Aldosterone, Decision Summary §M.1.d;
+  # its table header misprints the unit as ng/mL). The maximum is read in the full text (Table 1, on admission;
+  # Discussion: a value "in the peripheral circulation"; no adrenal vein sampling done, the tumour localised by CT and
+  # scintigraphy); assay not named. An LC-MS/MS measurement in the same patient, 623.5 ng/dL, sits inside.
+  # pg/mL → ng/dL × 0.1: a value stored unshifted is caught only above 901 pg/mL printed (150 pg/mL as 150 ng/dL is
+  # not); one printed in ng/dL and shifted (15 → 1.5) is NOT: the envelope does not guard this rescale.
   number:
     rescale:
       - { from: "pg/mL", to: concentration/ng-dl, factor: 0.1 }
+    plausible:
+      concentration/ng-dl:
+        min: 0.5
+        max: 901
+        minSource: "Lin W et al. J Clin Lab Anal. 2021;35(11):e24029. doi:10.1002/jcla.24029, PMID 34590736, PMC8605128 (UPLC-MS/MS, human EDTA plasma, § 3.1.2: limit of detection 5 pg/mL, LOQ 10 pg/mL, linearity 20-2000 pg/mL; authored here as 0.5 ng/dL)"
+        maxSource: "Okubo Y et al. Endocr J. 2016;63(2):127-133. doi:10.1507/endocrj.EJ15-0398, PMID 26549209 (Table 1, on admission: plasma aldosterone 901.0 ng/dL, peripheral (Discussion), KCNJ5-mutant aldosterone-producing adenoma, 43-year-old man; assay not named)"
   references:
     snomed: ["42379004"]
     loinc: ["1763-2", "14586-2"]

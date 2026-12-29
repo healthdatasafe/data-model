@@ -346,11 +346,11 @@ The derived bounds are the factor's arithmetic, not a second source: a lab that 
 other unit, rounded to fewer figures, can land one rounding step outside (El-Koofy's 1844 mg/dL is printed 47.7 mmol/L;
 the derived mmol/L maximum is 47.69). That is the advisory flag doing its job on a once-in-the-literature value.
 
-### The analytes (ten in 4.97.0, 17-OH progesterone in 4.98.0, DHEA-S and free T4 in 4.99.0)
+### The analytes (ten in 4.97.0, 17-OH progesterone in 4.98.0, DHEA-S and free T4 in 4.99.0, thirteen rescaled items in 4.105.0)
 
-Thirteen analytes on fourteen items. Each bound was checked against its source: the value and unit in the document,
-except the free T4 maximum, quoted from the full text by PRH on site-agents#94 (full text not readable by us;
-cross-checked against Ito 2020).
+Twenty-six analytes on twenty-seven items. Each bound was checked against its source: the value and unit in the
+document, except the free T4 maximum, quoted from the full text by PRH on site-agents#94 (full text not readable by us;
+cross-checked against Ito 2020). For 4.105.0, "abstract" in the table means the value was read in the abstract only.
 
 | Item | Anchor | Min | Source of the min | Max | Source of the max | Derived |
 |---|---|---|---|---|---|---|
@@ -367,6 +367,19 @@ cross-checked against Ito 2020).
 | `body-blood-serum-17-oh-progesterone` (4.98.0) | nmol/L | 0.012 | CDC Method 1036, Table 12: LOD 0.012 nmol/L (0.41 ng/dL) | 4406 | O'Sullivan J et al., Arch Dis Child 2007, doi:10.1136/adc.2006.112029, PMID 17449515 (Table 1, patient 22: boy aged 13 days, salt-wasting CAH, at presentation) | ng/dL 0.3965 – 145700 |
 | `body-blood-serum-dhea-s` (4.99.0) | μg/dL | 0.22 | CDC Method 1036, Table 12: LOD 0.22 µg/dL | 4060 | Babaya N et al., J Endocr Soc 2021, doi:10.1210/jendso/bvab143, PMID 34514280, PMC8423427 (Table 1, plasma or serum: oncocytic adrenocortical carcinoma) | μmol/L 0.00597 – 110.2 |
 | `body-blood-serum-free-t4` (4.99.0) | ng/dL | 0.04 | FDA 510(k) K181233 (Roche Elecsys FT4 III), 510(k) Summary, Table 1 (candidate device): LoD 0.04 ng/dL (0.5 pmol/L) | 14.42 | Jung Y et al., Korean J Med 2015, doi:10.3904/kjm.2015.88.3.313 (PDF p. 2, hospital day 4, massive levothyroxine intoxication; value as quoted by PRH, site-agents#94) | pmol/L 0.5148 – 185.6 |
+| `body-blood-serum-calcium` (4.105.0) | mg/dL | 0.8 | NHANES 2017-2018, Total Calcium, Cobas c501: LoD 0.8 mg/dL, AMR 0.8-20.0 mg/dL | 32.3 | Sim MT, Stevenson FT, J Med Toxicol 2008, doi:10.1007/BF03160947, PMID 18338308 (abstract: calcium chloride infusion, fatal) | mmol/L 0.1996 – 8.059 |
+| `body-blood-serum-phosphate` (4.105.0) | mg/dL | 0.3 | NHANES 2017-2018, Phosphorus, Cobas c501: LoD 0.3 mg/dL, AMR 0.3-20 mg/dL | 74.7 | Helikson MA et al., J Pediatr Surg 1997, doi:10.1016/S0022-3468(97)90692-8, PMID 9269980 (abstract: phosphate enemas, 3-year-old) | mmol/L 0.09687 – 24.13 |
+| `body-blood-serum-magnesium` (4.105.0) | mmol/L | 0.008228 | FDA 510(k) K162399 (Siemens Atellica CH Mg): serum LoD 0.02 mg/dL, authored × 0.4114 | 22.5 | Ali A et al., Pediatrics 2003, doi:10.1542/peds.112.1.e70, PMID 12837909 (abstract: 45 mEq/L, parenteral nutrition error, preterm neonate) | mg/dL 0.02 – 54.7 |
+| `body-blood-serum-zinc` (4.105.0) | μg/dL | 2.9 | NHANES 2011-2012 data documentation CUSEZN_G (ICP-DRC-MS): LLOD 2.9 µg/dL | 4184 | Brocks A et al., Br Med J 1977, doi:10.1136/bmj.1.6073.1390, PMID 405076, PMC1606903 (640 µmol/l, IV zinc sulphate in parenteral nutrition, fatal) | μmol/L 0.4437 – 640.2 |
+| `body-blood-serum-copper` (4.105.0) | μg/dL | 2.5 | NHANES 2011-2012 data documentation CUSEZN_G (ICP-DRC-MS): LLOD 2.5 µg/dL | 874 | Carvalho JA et al., Eur J Case Rep Intern Med 2021, doi:10.12890/2021_002785, PMC8523376 (Table 1: copper sulphate ingestion) | μmol/L 0.3935 – 137.6 |
+| `body-blood-serum-vitamin-a` (4.105.0) | μg/dL | 1 | NHANES 2005-2006, Vitamins A, E and Carotenoids, isocratic HPLC: retinol linear from 1 µg/dL | 435 | Sammartano A et al., Acta Biomed 2023, doi:10.23750/abm.v94i3.14041, PMC10308465 (Table 1: serum retinol, supplement overdose) | μmol/L 0.03491 – 15.19 |
+| `body-blood-serum-vitamin-c` (4.105.0) | μmol/L | 1.7034 | NHANES 2017-2018, Vitamin C, method 4031.01 (UPLC-ECD): LoD 0.03 mg/dL, authored × 56.78 | 78000 | Stephenson CM et al., Cancer Chemother Pharmacol 2013, doi:10.1007/s00280-013-2179-9, PMC3691494 (Table 3: 78 mM, high-dose IV ascorbate) | mg/dL 0.03 – 1374 |
+| `body-blood-serum-uric-acid` (4.105.0) | mg/dL | 0.2 | NHANES 2017-2018, Uric Acid, Cobas c501: LoD 0.2 mg/dL, AMR 0.2-25.0 mg/dL | 55.2 | Kim SH et al., Child Kidney Dis 2017, doi:10.3339/jkspn.2017.21.1.31 (case text: spontaneous tumour lysis, 6-year-old) | μmol/L 11.89 – 3284 |
+| `body-blood-serum-bilirubin-total` (4.105.0) | mg/dL | 0.1 | NHANES 2017-2018, Total Bilirubin, Cobas c501: LoD 0.1 mg/dL, AMR 0.1-35.1 mg/dL | 89 | Peralta-Zagal JA, Hernández-Estrada M, Bol Med Hosp Infant Mex 1990, PMID 2337461 (abstract: 89 mg%, spherocytosis with choledocholithiasis, 10-year-old; no DOI) | μmol/L 1.71 – 1522 |
+| `body-blood-serum-bilirubin-direct` (4.105.0) | mg/dL | 0.01 | FDA 510(k) K080435 (Olympus Direct Bilirubin, AU analyzers): lowest detectable limit 0.01 mg/dL (AU2700; mean + 3 SD of an analyte-free sample) | 62.49 | Garegrat R et al., BMJ Case Rep 2021, doi:10.1136/bcr-2021-243991, PMC8442038 (serum, immune haemolysis with cholestasis, neonate) | μmol/L 0.171 – 1069 |
+| `body-blood-serum-free-t3` (4.105.0) | pmol/L | 0.4 | FDA 510(k) K963127 (Boehringer Mannheim Elecsys FT3): lower detection limit 0.40 pmol/l (0.26 pg/ml) | 330 | Khan W et al., Clin Mass Spectrom 2018, doi:10.1016/j.clinms.2018.11.003, PMC8620522 (Table 2: ≃330 pmol/L by dilution, liothyronine error) | pg/mL 0.2604 – 214.9 |
+| `body-blood-serum-testosterone-free` (4.105.0) | pg/mL | 0.0519 | FDA 510(k) K181017 (Monobind Free Testosterone ELISA): LoD 0.0519 pg/mL | 810.5 | Adhikari G et al., Clin Case Rep 2022, doi:10.1002/ccr3.5976, PMC9194462 (Table 1: testosterone cypionate misuse; method not stated) | pmol/L 0.1799 – 2811 |
+| `body-blood-serum-aldosterone` (4.105.0) | ng/dL | 0.5 | Lin W et al., J Clin Lab Anal 2021, doi:10.1002/jcla.24029, PMC8605128 (UPLC-MS/MS, plasma: LoD 5 pg/mL, authored ÷ 10) | 901 | Okubo Y et al., Endocr J 2016, doi:10.1507/endocrj.EJ15-0398, PMID 26549209 (Table 1, on admission, peripheral: aldosterone-producing adenoma) | pmol/L 13.87 – 25000 |
 
 The full citation strings, with URLs, are in the definitions (`definitions/items/body.yaml`). Two choices of anchor:
 **cortisol** is authored on nmol/L, where both bounds are documented (the lowest assay limit the 510(k) states, from
@@ -397,6 +410,46 @@ Summary prints the LoD as 0.04 ng/dL (0.5 pmol/L), each rounded; the derived pmo
 stored as exactly 0.5 pmol/L is flagged. Such a value is below the assay's measuring range (from 1.3 pmol/L). A free
 T4 in ng/dL mislabelled as pmol/L (0.8–1.8) sits inside the pmol/L envelope, so that direction of unit error is not
 caught.
+
+**The thirteen rescaled items (4.105.0)** are the items 4.101.0 gave a `number.rescale` list without an envelope, built
+by the same rules. Two anchor choices: **magnesium** is authored on mmol/L, where the maximum is stated (printed 45
+mEq/L, 22.5 mmol/L since Mg²⁺ is divalent, as the Jahnen-Dechent 2012 review prints it), and **vitamin C** on μmol/L
+(printed 78 mM); their minima, printed in mg/dL, are authored as the exact product with the item's factor (0.02 ×
+0.4114, 0.03 × 56.78), so mg/dL derives back to the printed figure; **aldosterone**'s LC-MS/MS minimum, printed 5
+pg/mL, is authored as 0.5 ng/dL (÷ 10, exact). Two minima chosen low on purpose: **direct bilirubin** takes the lowest
+detectable limit an FDA summary states (0.01 mg/dL, mean + 3 SD of an analyte-free sample), so a value printed "1
+µmol/L" stays inside (the derived minimum is 0.171 µmol/L); **aldosterone** takes an LC-MS/MS limit, not an
+immunoassay's (K130321's LoD, 1.45 ng/dL, is a cross-check), since suppressed values are common. Caveats recorded in
+the definitions: the calcium, zinc and magnesium maxima are iatrogenic (an infusion or a parenteral-nutrition error);
+the calcium, phosphate, magnesium and total bilirubin maxima are read in the abstract only (the calcium and magnesium
+full texts could not be read; for magnesium, which of two infants had 45 mEq/L is not confirmed); free T3's ≃330
+pmol/L is an estimate by dilution (the undiluted assay read >30); free testosterone's method is not stated, and its
+minimum is a direct analog immunoassay's; the zinc and copper minima are printed in the NHANES data documentation, not
+in the method's manual. Calcium's own SI print, 8.07 mmol/L, falls just outside the derived 8.059, as El-Koofy's
+above. Next highest values found, inside: calcium 7.6 mmol/L (endogenous, Keeling 1987), total bilirubin 75.7 mg/dL
+(Place 2007; the "273 mg/dL" of sickle-cell cholestasis reviews has no traceable primary report), magnesium 41.2
+mg/dL (Tofil 2005), free testosterone 423 pg/mL by equilibrium dialysis (Bhasin 2005), aldosterone 623.5 ng/dL by
+LC-MS/MS in Okubo's own patient.
+
+**What an envelope does against a rescale misread** (CONVERSATION.md § A value rescaled by its item). The envelope is
+the physiologically possible range, so it catches a ×10 or ×100 misread only where the misread leaves that range; it
+is never narrowed to catch one. Two misreads per entry: *unshifted*, the figure printed in `from` stored without the
+rescale; *shifted*, a figure printed in the item's unit read as `from` and rescaled. For a typical value
+(`[PLAUS-RESCALE-3]` pins each case):
+
+| Item, entry | Unshifted | Shifted |
+|---|---|---|
+| calcium `mg/L` × 0.1 | caught (95 mg/L as 95 mg/dL) | not caught (9.5 → 0.95) |
+| zinc `mg/L` × 100, copper `mg/L` × 100, vitamin A `mg/L` × 100 | caught | caught |
+| free T3 `pg/dL` × 0.01 | caught above 214.9 pg/dL printed | caught |
+| copper `ug/L` × 0.1 | caught above 874 ug/L printed | not caught |
+| uric acid `mg/L` × 0.1 | caught above 55.2 mg/L printed | not caught |
+| total bilirubin `mg/L` × 0.1 | not caught | caught below 1.0 mg/dL printed (0.8 → 0.08) |
+| free testosterone `ng/dL` × 10 | not caught (a woman's and a man's values both inside) | caught above 81.05 pg/mL printed |
+| aldosterone `pg/mL` × 0.1 | caught above 901 pg/mL printed (primary aldosteronism only) | not caught (15 → 1.5) |
+| phosphate, magnesium, vitamin C, direct bilirubin `mg/L` × 0.1; zinc `ug/L` × 0.1 | not caught | not caught (direct bilirubin: only below 0.1 mg/dL printed) |
+
+Where neither misread is caught, the rescale is guarded by the unit check and by her eye only.
 
 ### Not covered (yet)
 

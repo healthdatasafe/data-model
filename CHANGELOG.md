@@ -1,5 +1,45 @@
 # Changelog
 
+## [4.105.0] - 2026-12-29
+
+Contract (minor): additive. `number.plausible` envelopes on the thirteen items that carry a `number.rescale` list
+without one (4.101.0 Follow-ups); twenty-seven items carry it. New published advisory data, as in 4.97.0 and 4.99.0;
+no change to an existing key, stream, schema, eventType, option, factor, rescale entry or code. B-2026-11-19-2.
+Fable-reviewed (ship after fixes, applied: direct bilirubin and aldosterone minima from lower documented limits, Okubo 2016 read in full, calcium and magnesium maxima still abstract-only and marked so; vitamin C kept at 78 mM, perki 2026-12-29).
+
+### Added
+- **Envelopes** (anchor, as authored; the other unit derived), each bound read in its source document (the minimum the
+  lowest limit it states, the maximum the highest value found in a cited source):
+  - calcium mg/dL 0.8 – 32.3 (NHANES 2017-2018 Cobas c501 LoD; Sim 2008, calcium chloride infusion, abstract)
+  - phosphate mg/dL 0.3 – 74.7 (NHANES 2017-2018 LoD; Helikson 1997, phosphate enemas, abstract)
+  - magnesium mmol/L 0.008228 – 22.5 (FDA K162399 LoD 0.02 mg/dL × 0.4114; Ali 2003, 45 mEq/L, abstract)
+  - zinc μg/dL 2.9 – 4184 (NHANES CUSEZN_G LLOD; Brocks 1977, IV zinc sulphate)
+  - copper μg/dL 2.5 – 874 (NHANES CUSEZN_G LLOD; Carvalho 2021, copper sulphate ingestion)
+  - vitamin A μg/dL 1 – 435 (NHANES 2005-2006 retinol linear range; Sammartano 2023, serum retinol)
+  - vitamin C μmol/L 1.7034 – 78000 (NHANES 2017-2018 LoD 0.03 mg/dL × 56.78; Stephenson 2013, 78 mM IV ascorbate)
+  - uric acid mg/dL 0.2 – 55.2 (NHANES 2017-2018 LoD; Kim 2017, spontaneous tumour lysis)
+  - total bilirubin mg/dL 0.1 – 89 (NHANES 2017-2018 LoD; Peralta-Zagal 1990, abstract, no DOI)
+  - direct bilirubin mg/dL 0.01 – 62.49 (FDA K080435 lowest detectable limit, so "1 µmol/L" stays inside; Garegrat
+    2021, neonate)
+  - free T3 pmol/L 0.4 – 330 (FDA K963127 lower detection limit; Khan 2018, ≃330 by dilution)
+  - free testosterone pg/mL 0.0519 – 810.5 (FDA K181017 LoD; Adhikari 2022, method not stated)
+  - aldosterone ng/dL 0.5 – 901 (LC-MS/MS LoD 5 pg/mL, Lin 2021; Okubo 2016, Table 1, peripheral)
+
+### Not caught
+- **An envelope catches a rescale misread only where it leaves the possible range**, and is never narrowed to do so.
+  For a typical value, neither misread (the rescale missed, or a figure in the item's unit read as the printed unit)
+  is caught on 6 of the 15 entries: phosphate, magnesium, vitamin C and direct bilirubin `mg/L`, zinc `ug/L`, and
+  aldosterone `pg/mL`. One direction is caught on calcium and total bilirubin, and on uric acid, copper `ug/L` and
+  free testosterone above a threshold; both on zinc, copper and vitamin A `mg/L` and on free T3 `pg/dL`. Where one is
+  not, the rescale rests on the unit check and her eye (BLOOD-CHEMISTRY.md § Plausible range).
+
+### Documentation
+- BLOOD-CHEMISTRY.md § Plausible range: thirteen rows, the anchor choices (magnesium, vitamin C, aldosterone), the low
+  minima (direct bilirubin, aldosterone), the caveats (iatrogenic maxima, abstract-only values, free T3 by dilution),
+  the cross-checks and a misread table. Tests: `[PLAUS-ITEMS-*]` cover the thirteen, `[PLAUS-ITEMS-8]` the
+  cross-checks, `[PLAUS-ITEMS-9]` direct under total bilirubin, `[PLAUS-RESCALE-*]` each rescale entry against both
+  misreads.
+
 ## [4.104.0] - 2026-12-28
 
 Contract (minor): an additive item field and a writer rule. B-2026-12-28-4; decisions perki 2026-12-28 (keep aside
