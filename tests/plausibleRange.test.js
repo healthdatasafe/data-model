@@ -30,8 +30,52 @@ const ENVELOPES = {
   [S + '17-oh-progesterone']: { anchor: [C('nmol-l'), 0.012, 4406], derived: { [C('ng-dl')]: [0.3965, 145700] } },
   // 4.99.0: the site-agents#94 remainder, maxima quoted from the full texts by PRH
   [S + 'dhea-s']: { anchor: [C('mcg-dl'), 0.22, 4060], derived: { [C('umol-l')]: [0.00597, 110.2] } },
-  [S + 'free-t4']: { anchor: [C('ng-dl'), 0.04, 14.42], derived: { [C('pmol-l')]: [0.5148, 185.6] } }
+  [S + 'free-t4']: { anchor: [C('ng-dl'), 0.04, 14.42], derived: { [C('pmol-l')]: [0.5148, 185.6] } },
+  // 4.105.0: the thirteen items with a number.rescale list and no envelope (4.101.0 Follow-ups)
+  [S + 'calcium']: { anchor: [C('mg-dl'), 0.8, 32.3], derived: { [C('mmol-l')]: [0.1996, 8.059] } },
+  [S + 'phosphate']: { anchor: [C('mg-dl'), 0.3, 74.7], derived: { [C('mmol-l')]: [0.09687, 24.13] } },
+  [S + 'magnesium']: { anchor: [C('mmol-l'), 0.008228, 22.5], derived: { [C('mg-dl')]: [0.02, 54.7] } },
+  [S + 'zinc']: { anchor: [C('mcg-dl'), 2.9, 4184], derived: { [C('umol-l')]: [0.4437, 640.2] } },
+  [S + 'copper']: { anchor: [C('mcg-dl'), 2.5, 874], derived: { [C('umol-l')]: [0.3935, 137.6] } },
+  [S + 'vitamin-a']: { anchor: [C('mcg-dl'), 1, 435], derived: { [C('umol-l')]: [0.03491, 15.19] } },
+  [S + 'vitamin-c']: { anchor: [C('umol-l'), 1.7034, 78000], derived: { [C('mg-dl')]: [0.03, 1374] } },
+  [S + 'uric-acid']: { anchor: [C('mg-dl'), 0.2, 55.2], derived: { [C('umol-l')]: [11.89, 3284] } },
+  [S + 'bilirubin-total']: { anchor: [C('mg-dl'), 0.1, 89], derived: { [C('umol-l')]: [1.71, 1522] } },
+  [S + 'bilirubin-direct']: { anchor: [C('mg-dl'), 0.01, 62.49], derived: { [C('umol-l')]: [0.171, 1069] } },
+  [S + 'free-t3']: { anchor: [C('pmol-l'), 0.4, 330], derived: { [C('pg-ml')]: [0.2604, 214.9] } },
+  [S + 'testosterone-free']: { anchor: [C('pg-ml'), 0.0519, 810.5], derived: { [C('pmol-l')]: [0.1799, 2811] } },
+  [S + 'aldosterone']: { anchor: [C('ng-dl'), 0.5, 901], derived: { [C('pmol-l')]: [13.87, 25000] } }
 };
+const RESCALED_4_105 = ['calcium', 'phosphate', 'magnesium', 'zinc', 'copper', 'vitamin-a', 'vitamin-c', 'uric-acid',
+  'bilirubin-total', 'bilirubin-direct', 'free-t3', 'testosterone-free', 'aldosterone'].map((k) => S + k);
+
+// 4.105.0: what each envelope does against a power-of-ten misread of its item's number.rescale entries
+// (CONVERSATION.md § A value rescaled by its item: the shifted value is checked against number.plausible). Per entry,
+// a typical value printed in `from` (an illustrative mid-reference figure, not a source) and two misreads:
+// `unshifted`, the printed figure stored without the rescale (off by 1 / factor); `shifted`, a figure printed in the
+// item's unit `to` read as `from` and rescaled (off by factor). true = outside the envelope (caught), false = inside
+// (NOT caught, documented in the item's comment and BLOOD-CHEMISTRY.md § Plausible range). A change here is a
+// reviewed diff.
+const MISREADS = [
+  // [item, from, factor, printed, caught unshifted, caught shifted]
+  [S + 'calcium', 'mg/L', 0.1, 95, true, false],
+  [S + 'phosphate', 'mg/L', 0.1, 35, false, false],
+  [S + 'magnesium', 'mg/L', 0.1, 20, false, false],
+  [S + 'vitamin-c', 'mg/L', 0.1, 10, false, false],
+  [S + 'uric-acid', 'mg/L', 0.1, 50, false, false],
+  [S + 'uric-acid', 'mg/L', 0.1, 60, true, false],
+  [S + 'bilirubin-total', 'mg/L', 0.1, 8, false, true],
+  [S + 'bilirubin-direct', 'mg/L', 0.1, 2, false, false],
+  [S + 'zinc', 'mg/L', 100, 0.9, true, true],
+  [S + 'zinc', 'ug/L', 0.1, 900, false, false],
+  [S + 'copper', 'mg/L', 100, 1.0, true, true],
+  [S + 'copper', 'ug/L', 0.1, 1000, true, false],
+  [S + 'copper', 'ug/L', 0.1, 800, false, false],
+  [S + 'vitamin-a', 'mg/L', 100, 0.5, true, true],
+  [S + 'free-t3', 'pg/dL', 0.01, 320, true, true],
+  [S + 'testosterone-free', 'ng/dL', 10, 10, false, true],
+  [S + 'aldosterone', 'pg/mL', 0.1, 150, false, false]
+];
 
 // A minimal valid number item, for the schema and loader refusals.
 const numberItem = (plausible) => ({
@@ -205,8 +249,8 @@ describe('[PLAUS] number.plausible, the plausibility envelope per eventType', ()
     });
   });
 
-  describe('[PLAUS-ITEMS] the analytes of site-agents#94: ten shipped in 4.97.0, 17-OH progesterone in 4.98.0, DHEA-S and free T4 in 4.99.0', () => {
-    it('[PLAUS-ITEMS-1] fourteen items carry an envelope (glucose on its fasting and untimed items), no other', () => {
+  describe('[PLAUS-ITEMS] the analytes of site-agents#94 (ten in 4.97.0, 17-OH progesterone in 4.98.0, DHEA-S and free T4 in 4.99.0) and the thirteen rescaled items (4.105.0)', () => {
+    it('[PLAUS-ITEMS-1] twenty-seven items carry an envelope (glucose on its fasting and untimed items), no other', () => {
       const carrying = Object.keys(itemsById).filter((k) => itemsById[k].number?.plausible).sort();
       assert.deepStrictEqual(carrying, Object.keys(ENVELOPES).sort());
     });
@@ -263,6 +307,71 @@ describe('[PLAUS] number.plausible, the plausibility envelope per eventType', ()
       const { min, max } = itemsById[S + 'free-t4'].number.plausible[C('pmol-l')];
       const ito = 160.0;
       assert.ok(min <= ito && ito <= max);
+    });
+
+    it('[PLAUS-ITEMS-8] 4.105.0 cross-checks fall inside: the next highest values found, cited in the definitions', () => {
+      const inside = (key, et, v) => {
+        const { min, max } = itemsById[S + key].number.plausible[C(et)];
+        assert.ok(min <= v && v <= max, `${key} ${et} ${v} in [${min}, ${max}]`);
+      };
+      inside('calcium', 'mmol-l', 7.6); // Keeling 1987, fatal hyperparathyroid crisis
+      inside('bilirubin-total', 'mg-dl', 75.7); // Place 2007
+      inside('bilirubin-total', 'mg-dl', 63.71); // Garegrat 2021, the direct bilirubin case's total
+      inside('magnesium', 'mg-dl', 41.2); // Tofil 2005
+      inside('testosterone-free', 'pg-ml', 423); // Bhasin 2005, equilibrium dialysis
+      inside('uric-acid', 'mg-dl', 47.6); // Kim 2017, Table 1, day 1
+      inside('bilirubin-total', 'mg-dl', 59.7); // Costa 2006, sickle-cell intrahepatic cholestasis
+      inside('bilirubin-direct', 'mg-dl', 0.04); // Abbott K022180, LoQ
+      inside('aldosterone', 'ng-dl', 623.5); // Okubo 2016, the same patient by LC-MS/MS
+      inside('aldosterone', 'ng-dl', 1.45); // K130321, immunoassay LoD
+      inside('aldosterone', 'pmol-l', 20); // Le Goff 2018, LC-MS/MS LoD 0.02 nmol/L
+    });
+
+    it('[PLAUS-ITEMS-9] direct bilirubin never exceeds total: its maximum sits under the total one, per unit', () => {
+      // only the maximum: the direct minimum (0.01 mg/dL, one assay's detection limit) sits below the total minimum
+      // (0.1 mg/dL, another assay's), which is two assays' limits, not a direct value above a total one
+      const t = itemsById[S + 'bilirubin-total'].number.plausible;
+      const d = itemsById[S + 'bilirubin-direct'].number.plausible;
+      for (const et of [C('mg-dl'), C('umol-l')]) assert.ok(d[et].max <= t[et].max, et);
+    });
+  });
+
+  describe('[PLAUS-RESCALE] 4.105.0: an envelope against a power-of-ten misread of its item\'s number.rescale', () => {
+    const outside = (key, to, v) => {
+      const { min, max } = itemsById[key].number.plausible[to];
+      return v < min || v > max;
+    };
+    const entryOf = (key, from) => itemsById[key].number.rescale.find((e) => e.from === from);
+
+    it('[PLAUS-RESCALE-1] every rescale entry of the thirteen 4.105.0 items is listed, with its item\'s factor', () => {
+      const keys = [...new Set(MISREADS.map(([k]) => k))];
+      assert.deepStrictEqual(keys.sort(), [...RESCALED_4_105].sort());
+      for (const key of keys) {
+        for (const e of itemsById[key].number.rescale) {
+          assert.ok(MISREADS.some(([k, from]) => k === key && from === e.from), `${key} ${e.from} listed`);
+        }
+      }
+      for (const [key, from, factor] of MISREADS) {
+        const e = entryOf(key, from);
+        assert.ok(e, `${key}: an entry from ${from}`);
+        assert.strictEqual(e.factor, factor, `${key} ${from}`);
+      }
+    });
+
+    it('[PLAUS-RESCALE-2] the value rescaled right is inside its envelope', () => {
+      for (const [key, from, factor, printed] of MISREADS) {
+        const { to } = entryOf(key, from);
+        assert.strictEqual(outside(key, to, printed * factor), false, `${key}: ${printed} ${from} rescaled`);
+      }
+    });
+
+    it('[PLAUS-RESCALE-3] unshifted (the rescale missed, off by 1 / factor) and shifted (a figure in the item\'s unit read as `from`, off by factor): caught as documented', () => {
+      for (const [key, from, factor, printed, caughtUnshifted, caughtShifted] of MISREADS) {
+        const { to } = entryOf(key, from);
+        const right = printed * factor;
+        assert.strictEqual(outside(key, to, printed), caughtUnshifted, `${key}: ${printed} ${from} stored unshifted`);
+        assert.strictEqual(outside(key, to, right * factor), caughtShifted, `${key}: ${right} in ${to} read as ${from}`);
+      }
     });
   });
 });
