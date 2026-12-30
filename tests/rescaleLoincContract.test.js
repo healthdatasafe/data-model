@@ -35,6 +35,18 @@ const TYPES = [C('g-dl'), C('g-l')];
 // 1 dg/L = 0.1 g/L
 const OK = { from: 'dg/L', to: C('g-l'), factor: 0.1 };
 
+// The unit an eventType of an item stores, as read (4.107.0): a quantity unit as read; a scaled-quantity
+// `{ unit, factor }` (stored × factor = rendered) as its rendered unit's reading shifted by k when factor is 10^k
+// (body-height `cm` × 100 stores `10^0 m/`), else null (`[in_i]` × 12). A reference, independent of the loader's.
+function storedKey (item, t) {
+  const v = item.fhir.value;
+  if (v.kind === 'quantity') return ucumUnitKey(v.units[t]);
+  const { unit, factor } = v.units[t];
+  const m = /^10\^(-?\d+) (.*)$/.exec(ucumUnitKey(unit));
+  const k = Math.log10(factor);
+  return m && Number.isInteger(k) ? `10^${Number(m[1]) + k} ${m[2]}` : null;
+}
+
 describe('[HB-MMOL] hemoglobin in mmol/L (4.100.0, DM-4)', () => {
   const hb = itemsById['body-blood-cbc-hemoglobin'];
 
@@ -119,24 +131,29 @@ describe('[RESCALE] number.rescale, the power-of-ten allow-list (4.100.0, D28)',
         'body-blood-serum-glucose-random': G,
         'body-blood-serum-uric-acid': M,
         'body-blood-serum-bilirubin-total': M,
-        'body-blood-serum-bilirubin-direct': M
+        'body-blood-serum-bilirubin-direct': M,
+        // 4.107.0 (DM-3): a height printed in cm, on the scaled-quantity item (FHIR renders length/m in cm × 100)
+        'body-height': [['cm', 'length/m', 0.01]]
       };
       const actual = Object.fromEntries(Object.entries(itemsById).filter(([, i]) => i.number?.rescale)
         .map(([k, i]) => [k, i.number.rescale.map((r) => [r.from, r.to, r.factor])]));
       assert.deepStrictEqual(actual, PINNED);
-      assert.strictEqual(Object.values(PINNED).flat().length, 27);
+      assert.strictEqual(Object.keys(PINNED).length, 26);
+      assert.strictEqual(Object.values(PINNED).flat().length, 28);
     });
 
-    it('[RESCALE-SCHEMA-4] none on a urea or urea-nitrogen item, none on a deprecated one; every to is the item\'s mass option, and every from a mass unit', () => {
+    it('[RESCALE-SCHEMA-4] none on a urea or urea-nitrogen item, none on a deprecated one; every to is the item\'s mass option and every from a mass unit, but body-height\'s, a length (4.107.0)', () => {
       const withList = Object.entries(itemsById).filter(([, i]) => i.number?.rescale);
       for (const [k, i] of withList) {
         assert.ok(!/urea|bun/.test(k), k);
         assert.ok(!i.deprecated, k);
+        const dimension = k === 'body-height' ? /^10\^-?\d+ m\/$/ : /^10\^-?\d+ g\/L$/;
         for (const r of i.number.rescale) {
-          assert.match(ucumUnitKey(r.from), /^10\^-?\d+ g\/L$/, `${k} ${r.from}`);
-          assert.match(ucumUnitKey(i.fhir.value.units[r.to]), /^10\^-?\d+ g\/L$/, `${k} ${r.to}`);
+          assert.match(ucumUnitKey(r.from), dimension, `${k} ${r.from}`);
+          assert.match(storedKey(i, r.to), dimension, `${k} ${r.to}`);
         }
       }
+      assert.strictEqual(storedKey(itemsById['body-height'], 'length/m'), '10^0 m/', 'cm × 100 stores the metre');
       for (const k of Object.keys(itemsById).filter((x) => /urea|bun/.test(x))) assert.strictEqual(itemsById[k].number?.rescale, undefined, k);
       assert.ok(itemsById['body-blood-serum-bun'], 'the BUN item is checked');
     });
@@ -194,25 +211,68 @@ describe('[RESCALE] number.rescale, the power-of-ten allow-list (4.100.0, D28)',
       assert.doesNotThrow(() => run([{ from: 'g/L', to: C('mg-dl'), factor: 100 }, { from: 'ug/L', to: C('mg-dl'), factor: 1e-4 }]));
     });
 
-    it('[RESCALE-REJ-6] a unit that reads as one the item exports is stored on its option, never rescaled', () => {
+    it('[RESCALE-REJ-6] a unit that reads as one the item stores is stored on its option, never rescaled', () => {
       for (const from of ['g/L', 'g/l', 'mg/mL', 'g/dL', 'cg/mL']) {
-        assert.throws(() => check([{ from, to: C('g-dl'), factor: 0.1 }]), /reads as one the item exports/, from);
+        assert.throws(() => check([{ from, to: C('g-dl'), factor: 0.1 }]), /reads as one the item stores/, from);
       }
     });
 
-    it('[RESCALE-REJ-7] only on a number item exported as a quantity, and never an empty list', () => {
+    it('[RESCALE-REJ-7] only on a number item exported as a quantity or a scaled-quantity (4.107.0), and never an empty list', () => {
       assert.throws(() => checkRescale('x', { type: 'select', number: { rescale: [OK] } }, TYPES), /only a "number" item/);
       assert.throws(() => check([]), /at least one/);
-      assert.throws(() => checkRescale('x', numberItem([OK]), TYPES), /exported as a quantity/);
-      const scaled = { ...numberItem([OK]), fhir: { value: { kind: 'scaled-quantity', units: { [C('g-l')]: { unit: 'g/L', factor: 1 } } } } };
-      assert.throws(() => checkRescale('x', scaled, TYPES), /exported as a quantity/);
+      assert.throws(() => checkRescale('x', numberItem([OK]), TYPES), /exported as a quantity or a scaled-quantity/);
+      const ratio = { ...numberItem([OK]), fhir: { value: { kind: 'ratio-quantity', unit: '{INR}' } } };
+      assert.throws(() => checkRescale('x', ratio, TYPES), /exported as a quantity or a scaled-quantity/);
+      // a scaled-quantity × 1 stores its rendered unit
+      const scaled = { ...numberItem([OK]), fhir: { value: { kind: 'scaled-quantity', units: { [C('g-dl')]: { unit: 'g/dL', factor: 1 }, [C('g-l')]: { unit: 'g/L', factor: 1 } } } } };
+      assert.doesNotThrow(() => checkRescale('x', scaled, TYPES));
+      assert.throws(() => checkRescale('x', { ...scaled, number: { rescale: [{ from: 'g/L', to: C('g-dl'), factor: 0.1 }] } }, TYPES), /reads as one the item stores/);
+    });
+
+    describe('[RESCALE-REJ-SQ] on a scaled-quantity item, against the unit each eventType stores (4.107.0, body-height)', () => {
+      const LT = ['length/m', 'length/ft'];
+      // body-height's block: length/m renders cm × 100 (stores 10^0 m), length/ft renders [in_i] × 12 (no reading)
+      const height = (rescale) => ({
+        ...numberItem(rescale),
+        variations: { eventType: { options: LT.map((value) => ({ value, label: { en: value } })) } },
+        fhir: { value: { kind: 'scaled-quantity', units: { 'length/m': { unit: 'cm', factor: 100 }, 'length/ft': { unit: '[in_i]', factor: 12 } } } }
+      });
+      const run = (rescale) => checkRescale('x', height(rescale), LT);
+
+      it('[RESCALE-REJ-SQ-1] cm, mm and km into length/m, by the stored metre (n_stored = n_rendered + k)', () => {
+        assert.doesNotThrow(() => run([{ from: 'cm', to: 'length/m', factor: 0.01 }]));
+        assert.doesNotThrow(() => run([{ from: 'mm', to: 'length/m', factor: 0.001 }]));
+        assert.doesNotThrow(() => run([{ from: 'km', to: 'length/m', factor: 1000 }]));
+        assert.doesNotThrow(() => run([{ from: 'cm', to: 'length/m', factor: 0.01 }, { from: 'mm', to: 'length/m', factor: 0.001 }]));
+        assert.doesNotThrow(() => checkRescale('body-height', itemsById['body-height'], LT));
+      });
+
+      it('[RESCALE-REJ-SQ-2] the rendered factor read the wrong way round is refused: cm → m is × 0.01, never × 100', () => {
+        assert.throws(() => run([{ from: 'cm', to: 'length/m', factor: 100 }]), /wrong factor .*expected 0\.01, got 100/);
+      });
+
+      it('[RESCALE-REJ-SQ-3] m reads as the unit length/m stores: its value goes on the option, never rescaled', () => {
+        assert.throws(() => run([{ from: 'm', to: 'length/m', factor: 10 }]), /reads as one the item stores/);
+      });
+
+      it('[RESCALE-REJ-SQ-4] a to whose factor is not a power of ten (length/ft, [in_i] × 12) has no stored reading, so no rescale into it', () => {
+        assert.throws(() => run([{ from: 'cm', to: 'length/ft', factor: 0.01 }]), /"length\/ft" exports "\[in_i\]" × 12, so the unit it stores does not read/);
+        assert.throws(() => run([{ from: 'mm', to: 'length/ft', factor: 0.001 }]), /does not read as a power of ten/);
+      });
+
+      it('[RESCALE-REJ-SQ-5] cm and 10*-2.m are one printed unit; [in_i], min and a mass are refused', () => {
+        assert.throws(() => run([{ from: 'cm', to: 'length/m', factor: 0.01 }, { from: '10*-2.m', to: 'length/m', factor: 0.01 }]), /listed twice .*10\^-2 m\//);
+        assert.throws(() => run([{ from: '[in_i]', to: 'length/m', factor: 0.01 }]), /does not read as a power of ten/);
+        assert.throws(() => run([{ from: 'min', to: 'length/m', factor: 0.01 }]), /does not read as a power of ten/);
+        assert.throws(() => run([{ from: 'cg', to: 'length/m', factor: 0.01 }]), /not the dimension/);
+      });
     });
 
     it('[RESCALE-REJ-8] units that do not parse, or of another dimension, are refused', () => {
       assert.throws(() => check([{ ...OK, from: '[lb_av]/L' }]), /does not read as a power of ten/);
       assert.throws(() => check([{ ...OK, from: 'mmol/L', factor: 0.001 }]), /not the dimension/);
       const odd = { ...numberItem([OK]), fhir: { value: { kind: 'quantity', units: { [C('g-dl')]: 'g/dL', [C('g-l')]: '[lb_av]' } } } };
-      assert.throws(() => checkRescale('x', odd, TYPES), /exports "\[lb_av\]", which does not read/);
+      assert.throws(() => checkRescale('x', odd, TYPES), /exports "\[lb_av\]", so the unit it stores does not read/);
     });
   });
 });
@@ -242,14 +302,15 @@ function rescaledFromHolds (itemKey, type, content, key) {
   return Number(shiftDecimal(String(key.value), kOf(entry.factor))) === content;
 }
 // A reference writer: a printed line on an item, the event stored (as printed on an option it offers, else rescaled).
+// An option is offered by the unit it stores (4.107.0): on body-height a print in m, not in cm, its FHIR rendering.
 function writePrinted (itemKey, printed) {
   const item = itemsById[itemKey];
-  const offered = Object.entries(item.fhir.value.units).find(([, u]) => ucumUnitKey(u) === ucumUnitKey(printed.unit));
+  const offered = Object.keys(item.fhir.value.units).find((t) => storedKey(item, t) === ucumUnitKey(printed.unit));
   const entry = offered ? null : entryFor(item, printed.unit);
   if (!offered && !entry) return null;
   const k = entry ? kOf(entry.factor) : 0;
   const num = (s) => Number(k ? shiftDecimal(s, k) : s);
-  const event = { type: offered ? offered[0] : entry.to, content: num(printed.value), clientData: {} };
+  const event = { type: offered ?? entry.to, content: num(printed.value), clientData: {} };
   if (printed.refRange) {
     const r = {};
     if (printed.refRange.lowerLimit != null) r.lowerLimit = num(printed.refRange.lowerLimit);
@@ -365,6 +426,14 @@ describe('[RSV] the shared rescale test vectors (test-vectors/rescale.json, 4.10
 
   it('[RSV-3] ucumReading: as fhir.ucumUnitKey reads them', () => {
     for (const { a, b, same } of vectors.ucumReading) assert.strictEqual(ucumUnitKey(a) === ucumUnitKey(b), same, `${a} ${b}`);
+  });
+
+  it('[RSV-3b] the metre reading (4.107.0) leaves a code with an unread term as written: mm/h, kg/m2, mm[Hg]', () => {
+    for (const u of ['mm/h', 'kg/m2', 'mm[Hg]']) assert.strictEqual(ucumUnitKey(u), `as written: ${u}`, u);
+    // h does not parse, so both stay as written, under two strings: never one unit
+    assert.strictEqual(ucumUnitKey('10*-3.m/h'), 'as written: 10*-3.m/h');
+    assert.notStrictEqual(ucumUnitKey('mm/h'), ucumUnitKey('10*-3.m/h'));
+    assert.strictEqual(ucumUnitKey('mm'), '10^-3 m/');
   });
 
   it('[RSV-4] readerCheck: the reader\'s check, against the loaded items; every key valid against its schema', () => {

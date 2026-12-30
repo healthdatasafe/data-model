@@ -710,6 +710,14 @@ decimal shift, the UCUM readings, the reader's check and whole printed lines wit
   only; the superseded `message/hds-reader-v1` does not carry it) and her app copies it
   ([CONVERSATION.md § Writing a value](CONVERSATION.md#writing-a-value)). A FHIR importer may apply an item's list,
   shifting the decimal text of the delivered value. Manual entry forms do not rescale (4.101.0).
+- **A scaled-quantity item: two valid paths to one stored value** (4.107.0, `body-height`). Its FHIR block renders
+  `length/m` in `cm` (× 100), and its list holds `{ from: cm, to: length/m, factor: 0.01 }`. A FHIR `175 cm` is the
+  item's own rendering, divided by the block's factor on import: it lands as `1.75` on `length/m` **with no key** (a
+  scaled export, not a rescale). A **print** of `175 cm` (a report, a letter) is rescaled by the list: it lands as
+  `1.75` on `length/m` **with** `hdsRescaledFrom: { value: 175, unit: "cm" }`. Both are right, and a reader never
+  treats a height without the key as unchecked or one with it as converted. A print in `m` is stored as printed (the
+  unit `length/m` stores), with no key; a writer matches a print against the unit each option **stores**, never
+  against the block's rendered unit (`cm` stored as 175 on `length/m` would be a hundredfold error).
 - **Readers show it** beside the value ("printed 1.85 g/L"), only after the check. **Visible to every reader of the
   value**, like the value: a figure and a unit, nothing beyond the value itself.
 

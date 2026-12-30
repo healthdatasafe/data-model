@@ -221,13 +221,14 @@ function ucumKey (unit) {
 
 const UCUM_PREFIX = { k: 3, '': 0, d: -1, c: -2, m: -3, u: -6, n: -9, p: -12, f: -15 };
 const UCUM_TEN = /^10[*^]([+-]?\d{1,2})?$/;
-const UCUM_UNIT = /^(k|d|c|m|u|n|p|f)?(g|L|l|mol|eq|U|\[IU\]|\[iU\])$/;
+const UCUM_UNIT = /^(k|d|c|m|u|n|p|f)?(g|L|l|mol|eq|U|\[IU\]|\[iU\]|m)$/;
 
 /**
  * The unit a UCUM code stands for, as the importer compares it (hds-fhir-js `sameUcum`, same rule): annotations
  * dropped, and one unit written with other powers of ten is one unit (`10*3/uL` is `10*6/mL`, `ug/L` is `ng/mL`). Only
- * products and quotients of a power of ten and of `g L mol eq U [IU]` with a prefix are read so; anything else is the
- * code as written. Units are never cancelled (`mg/g` is `ug/mg`, not `10*-3`) and nothing is converted.
+ * products and quotients of a power of ten and of `g L mol eq U [IU] m` with a prefix are read so (the metre since
+ * 4.107.0: `cm` is `10^-2 m/`, `mm` `10^-3 m/`; `min` and `[in_i]` stay as written); anything else is the code as
+ * written. Units are never cancelled (`mg/g` is `ug/mg`, not `10*-3`) and nothing is converted.
  */
 function ucumUnitKey (unit) {
   const bare = ucumKey(unit);

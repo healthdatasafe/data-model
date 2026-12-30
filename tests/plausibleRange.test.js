@@ -44,7 +44,9 @@ const ENVELOPES = {
   [S + 'bilirubin-direct']: { anchor: [C('mg-dl'), 0.01, 62.49], derived: { [C('umol-l')]: [0.171, 1069] } },
   [S + 'free-t3']: { anchor: [C('pmol-l'), 0.4, 330], derived: { [C('pg-ml')]: [0.2604, 214.9] } },
   [S + 'testosterone-free']: { anchor: [C('pg-ml'), 0.0519, 810.5], derived: { [C('pmol-l')]: [0.1799, 2811] } },
-  [S + 'aldosterone']: { anchor: [C('ng-dl'), 0.5, 901], derived: { [C('pmol-l')]: [13.87, 25000] } }
+  [S + 'aldosterone']: { anchor: [C('ng-dl'), 0.5, 901], derived: { [C('pmol-l')]: [13.87, 25000] } },
+  // 4.107.0 (DM-3): body-height, which gained a number.rescale entry (cm → length/m)
+  'body-height': { anchor: ['length/m', 0.22, 2.72034], derived: { 'length/ft': [0.7217, 8.925] } }
 };
 const RESCALED_4_105 = ['calcium', 'phosphate', 'magnesium', 'zinc', 'copper', 'vitamin-a', 'vitamin-c', 'uric-acid',
   'bilirubin-total', 'bilirubin-direct', 'free-t3', 'testosterone-free', 'aldosterone'].map((k) => S + k);
@@ -249,8 +251,8 @@ describe('[PLAUS] number.plausible, the plausibility envelope per eventType', ()
     });
   });
 
-  describe('[PLAUS-ITEMS] the analytes of site-agents#94 (ten in 4.97.0, 17-OH progesterone in 4.98.0, DHEA-S and free T4 in 4.99.0) and the thirteen rescaled items (4.105.0)', () => {
-    it('[PLAUS-ITEMS-1] twenty-seven items carry an envelope (glucose on its fasting and untimed items), no other', () => {
+  describe('[PLAUS-ITEMS] the analytes of site-agents#94 (ten in 4.97.0, 17-OH progesterone in 4.98.0, DHEA-S and free T4 in 4.99.0), the thirteen rescaled items (4.105.0) and body-height (4.107.0)', () => {
+    it('[PLAUS-ITEMS-1] twenty-eight items carry an envelope (glucose on its fasting and untimed items, body-height since 4.107.0), no other', () => {
       const carrying = Object.keys(itemsById).filter((k) => itemsById[k].number?.plausible).sort();
       assert.deepStrictEqual(carrying, Object.keys(ENVELOPES).sort());
     });
@@ -333,6 +335,24 @@ describe('[PLAUS] number.plausible, the plausibility envelope per eventType', ()
       const t = itemsById[S + 'bilirubin-total'].number.plausible;
       const d = itemsById[S + 'bilirubin-direct'].number.plausible;
       for (const et of [C('mg-dl'), C('umol-l')]) assert.ok(d[et].max <= t[et].max, et);
+    });
+
+    it('[PLAUS-ITEMS-10] body-height (4.107.0): its sources\' own prints inside, and both misreads of the cm rescale caught', () => {
+      const p = itemsById['body-height'].number.plausible;
+      const inside = (et, v) => p[et].min <= v && v <= p[et].max;
+      assert.ok(inside('length/m', 0.22), 'Shitara 2021, 22 cm');
+      assert.ok(inside('length/m', 2.72), 'Wadlow, 2.72 m as Guinness prints it');
+      assert.ok(inside('length/ft', 107.1 / 12), 'Wadlow, 8 ft 11.1 in as measured');
+      assert.ok(inside('length/ft', 0.22 / 0.3048), 'Shitara 2021, in ft');
+      assert.strictEqual(itemsById['body-height'].number.rescale.length, 1);
+      const [{ from, to, factor }] = itemsById['body-height'].number.rescale;
+      assert.deepStrictEqual([from, to, factor], ['cm', 'length/m', 0.01]);
+      // an adult and a newborn: rescaled right inside; unshifted (175 cm stored as 175 m) and shifted (1.75 m read as cm) out
+      for (const printed of [175, 50]) {
+        assert.ok(inside(to, printed * factor), `${printed} cm rescaled`);
+        assert.ok(!inside(to, printed), `${printed} cm stored unshifted`);
+        assert.ok(!inside(to, printed * factor * factor), `${printed * factor} m read as cm`);
+      }
     });
   });
 

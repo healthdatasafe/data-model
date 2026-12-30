@@ -4,6 +4,7 @@ const path = require('path');
 const Ajv = require('ajv');
 const AjvDraft04 = require('ajv-draft-04');
 const addFormats = require('ajv-formats');
+const YAML = require('yaml');
 
 // Lab units (site-agents#20, #21): SI units as `variations.eventType` options, stored as printed,
 // and per-item factors for read-side comparison only. Rules in documentation/BLOOD-CHEMISTRY.md
@@ -119,6 +120,9 @@ const PER_LITRE = {
   [C('megacount-ml')]: ['count', 1e9],
   [C('gigacount-ml')]: ['count', 1e12]
 };
+// Every scale a factor between two units of one kind is checked against: concentrations per litre, and lengths in
+// metres (4.107.0, body-height m ↔ ft; 1 ft = 0.3048 m, exact).
+const SCALE = { ...PER_LITRE, 'length/m': ['length', 1], 'length/ft': ['length', 0.3048] };
 
 const withConversions = () => Object.entries(itemsById).filter(([, i]) => i.unitConversions);
 const eventTypesOf = (item) => item.variations?.eventType
@@ -322,8 +326,9 @@ describe('[UCNV] lab units: SI variations and conversion factors (site-agents#20
       let seen = 0;
       for (const [key, item] of withConversions()) {
         for (const f of item.unitConversions.factors || []) {
-          const [fromKind, fromScale] = PER_LITRE[f.from];
-          const [toKind, toScale] = PER_LITRE[f.to];
+          assert.ok(SCALE[f.from] && SCALE[f.to], `${key}: ${f.from} → ${f.to} has a known scale`);
+          const [fromKind, fromScale] = SCALE[f.from];
+          const [toKind, toScale] = SCALE[f.to];
           if (fromKind !== toKind) continue;
           seen++;
           assert.strictEqual(f.molarMass, undefined, `${key}: no molar mass between two ${fromKind} units`);
@@ -331,6 +336,13 @@ describe('[UCNV] lab units: SI variations and conversion factors (site-agents#20
         }
       }
       assert.ok(seen >= 7, 'hemoglobin, albumin, total protein, globulin, hs-CRP, ceruloplasmin, testosterone');
+    });
+
+    it('[UCNV-FAC-8b] body-height\'s m → ft factor (4.107.0) is the conversions/length.yaml figure, exactly', () => {
+      const length = YAML.parse(fs.readFileSync(path.join(__dirname, '../definitions/conversions/length.yaml'), 'utf-8'));
+      const [f] = itemsById['body-height'].unitConversions.factors;
+      assert.deepStrictEqual([f.from, f.to], ['length/m', 'length/ft']);
+      assert.strictEqual(f.factor, length.factors.m.ft);
     });
 
     it('[UCNV-FAC-9] a three-unit item\'s factors agree with each other (a → c = a → b → c)', () => {
