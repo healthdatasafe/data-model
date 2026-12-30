@@ -4365,6 +4365,38 @@
       }
     },
     "repeatable": "unlimited",
+    "unitConversions": {
+      "factors": [
+        {
+          "from": "length/m",
+          "to": "length/ft",
+          "factor": 3.280839895013123,
+          "source": "1 ft = 0.3048 m, exact (international yard and pound agreement, 1959)"
+        }
+      ]
+    },
+    "number": {
+      "rescale": [
+        {
+          "from": "cm",
+          "to": "length/m",
+          "factor": 0.01
+        }
+      ],
+      "plausible": {
+        "length/m": {
+          "min": 0.22,
+          "max": 2.72034,
+          "minSource": "Shitara Y et al. Front Pediatr. 2021;9:758683. doi:10.3389/fped.2021.758683, PMC8685408 (Table 1, case 2: birth length 22 cm, 293 g at 23 4/7 weeks, living)",
+          "maxSource": "Guinness World Records, Tallest man ever: Robert Pershing Wadlow, 2.72 m (8 ft 11.1 in), last measured 27 June 1940. https://www.guinnessworldrecords.com/world-records/tallest-man-ever; authored as 107.1 in × 0.0254 m, exact"
+        },
+        "length/ft": {
+          "min": 0.7217,
+          "max": 8.925,
+          "derivedFrom": "length/m"
+        }
+      }
+    },
     "references": {
       "snomed": [
         "1153637007"

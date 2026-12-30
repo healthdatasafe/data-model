@@ -1,7 +1,7 @@
 {
   "$id": "https://model.datasafe.dev/test-vectors/rescale.json",
   "title": "HDS rescale test vectors",
-  "description": "Cases every writer and reader of a rescaled value runs (documentation/PROVENANCE.md § clientData.hdsRescaledFrom). shiftDecimal: value is a decimal string (dot decimal, optional exponent e or E, as String(number) gives it), k the exponent of the entry's factor 10^k; result is the decimal point moved k places on the digits, written without exponent, with no leading zero but the one before the point, no trailing zero after it and no point when integral; a leading - is kept. Never a float product (1.15 × 100 is 114.99999999999999). ucumReading: two UCUM codes read as one unit (same) or not, by the importer's reading (hds-lib ucumUnitKey); mcg is not UCUM. readerCheck: a stored event carrying the key, against the items of the pack of the same version (a case may flip when a later pack adds an entry); valid is whether a reader shows \"printed …\" (an entry of the item's number.rescale whose from reads as unit and whose to is type, and content equal to value shifted by its k), else it ignores the key. write: a printed line on an item and the event its writer stores, against the items of the pack of the same version (refRange limits shifted on their printed digits, text as printed; a range printed in another unit is text only; a comparator kept, its printed limit in value; a unit the item offers is stored as printed, with no key).",
+  "description": "Cases every writer and reader of a rescaled value runs (documentation/PROVENANCE.md § clientData.hdsRescaledFrom). shiftDecimal: value is a decimal string (dot decimal, optional exponent e or E, as String(number) gives it), k the exponent of the entry's factor 10^k; result is the decimal point moved k places on the digits, written without exponent, with no leading zero but the one before the point, no trailing zero after it and no point when integral; a leading - is kept. Never a float product (1.15 × 100 is 114.99999999999999). ucumReading: two UCUM codes read as one unit (same) or not, by the importer's reading (hds-lib ucumUnitKey; the metre m is read since 4.107.0, so cm is 10*-2.m, while min and [in_i] stay as written); mcg is not UCUM. readerCheck: a stored event carrying the key, against the items of the pack of the same version (a case may flip when a later pack adds an entry); valid is whether a reader shows \"printed …\" (an entry of the item's number.rescale whose from reads as unit and whose to is type, and content equal to value shifted by its k), else it ignores the key. write: a printed line on an item and the event its writer stores, against the items of the pack of the same version (refRange limits shifted on their printed digits, text as printed; a range printed in another unit is text only; a comparator kept, its printed limit in value; a unit the item offers is stored as printed, with no key; the unit an option offers is the unit it stores, so on a scaled-quantity item such as body-height (FHIR renders length/m in cm × 100) a print in m is stored as printed and a print in cm is rescaled, never stored as 175 on length/m).",
   "shiftDecimal": [
     {
       "value": "4.35",
@@ -107,6 +107,16 @@
       "value": "1e+21",
       "k": -2,
       "result": "10000000000000000000"
+    },
+    {
+      "value": "175",
+      "k": -2,
+      "result": "1.75"
+    },
+    {
+      "value": "172.5",
+      "k": -2,
+      "result": "1.725"
     }
   ],
   "ucumReading": [
@@ -143,6 +153,31 @@
     {
       "a": "ug/dL",
       "b": "mcg/dL",
+      "same": false
+    },
+    {
+      "a": "cm",
+      "b": "10*-2.m",
+      "same": true
+    },
+    {
+      "a": "cm",
+      "b": "mm",
+      "same": false
+    },
+    {
+      "a": "m",
+      "b": "min",
+      "same": false
+    },
+    {
+      "a": "cm",
+      "b": "[in_i]",
+      "same": false
+    },
+    {
+      "a": "mm/h",
+      "b": "10*-3.m/h",
       "same": false
     }
   ],
@@ -305,6 +340,49 @@
       },
       "valid": false,
       "why": "the item has no list: a rescale never crosses analytes"
+    },
+    {
+      "itemKey": "body-height",
+      "type": "length/m",
+      "content": 1.75,
+      "hdsRescaledFrom": {
+        "value": 175,
+        "unit": "cm"
+      },
+      "valid": true,
+      "why": "a scaled-quantity item (4.107.0): cm is its FHIR rendering, not a unit it stores"
+    },
+    {
+      "itemKey": "body-height",
+      "type": "length/m",
+      "content": 1.725,
+      "hdsRescaledFrom": {
+        "value": 172.5,
+        "unit": "cm"
+      },
+      "valid": true
+    },
+    {
+      "itemKey": "body-height",
+      "type": "length/m",
+      "content": 1.75,
+      "hdsRescaledFrom": {
+        "value": 1.75,
+        "unit": "m"
+      },
+      "valid": false,
+      "why": "no entry reads as m: a value stored as printed carries no key"
+    },
+    {
+      "itemKey": "body-height",
+      "type": "length/ft",
+      "content": 5.74,
+      "hdsRescaledFrom": {
+        "value": 175,
+        "unit": "cm"
+      },
+      "valid": false,
+      "why": "the entry's to is not the event type (a stale key after a change of unit)"
     }
   ],
   "write": [
@@ -470,6 +548,52 @@
             "text": "150 - 200"
           }
         }
+      }
+    },
+    {
+      "itemKey": "body-height",
+      "printed": {
+        "value": "175",
+        "unit": "cm"
+      },
+      "event": {
+        "type": "length/m",
+        "content": 1.75,
+        "clientData": {
+          "hdsRescaledFrom": {
+            "value": 175,
+            "unit": "cm"
+          }
+        }
+      }
+    },
+    {
+      "itemKey": "body-height",
+      "printed": {
+        "value": "172.5",
+        "unit": "cm"
+      },
+      "event": {
+        "type": "length/m",
+        "content": 1.725,
+        "clientData": {
+          "hdsRescaledFrom": {
+            "value": 172.5,
+            "unit": "cm"
+          }
+        }
+      }
+    },
+    {
+      "itemKey": "body-height",
+      "printed": {
+        "value": "1.75",
+        "unit": "m"
+      },
+      "event": {
+        "type": "length/m",
+        "content": 1.75,
+        "clientData": {}
       }
     }
   ]
