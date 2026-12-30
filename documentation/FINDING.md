@@ -75,7 +75,7 @@ contraceptive method is a purpose inside the fertility domain, not a clinical do
 
 | fact | written as |
 |---|---|
-| uses or used a method, over a span | `finding-coded`, e.g. Uses intrauterine contraception `312079003`, with time and duration |
+| uses or used a method, over a span | `finding-coded`, e.g. Uses IUD (intrauterine device) contraception `312081001`, with time and duration |
 | an insertion, removal, vasectomy or sterilisation, on a date | `procedure-coded` at `procedure-fertility`, e.g. insertion `65200003`, vasectomy `22523008` |
 
 **"What methods have you used" is answered by the findings.** A reader does not derive method use from procedures, and does
