@@ -5533,8 +5533,8 @@
       "status": "draft"
     },
     "finding-coded/description": {
-      "en": "Something found during surgery or on imaging.",
-      "text": "Etwas, das bei einer Operation oder in der Bildgebung festgestellt wurde.",
+      "en": "Something found about your health at an examination, at surgery or on imaging, or a health status such as the contraception you use.",
+      "text": "Etwas, das bei einer Untersuchung, einer Operation oder in der Bildgebung über Ihre Gesundheit festgestellt wurde, oder ein Gesundheitsstatus wie die Verhütung, die Sie anwenden.",
       "status": "draft"
     },
     "genetics-variant/label": {

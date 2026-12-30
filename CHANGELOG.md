@@ -1,5 +1,31 @@
 # Changelog
 
+## [4.106.0] - 2026-12-30
+
+Contract (minor): the scope of the `finding` root, decided by perki on 2026-12-30 (plan `XX-finding-root-scope-later`,
+site-agents#91). No key, stream, schema property or code changes; what writers may store under `finding` widens, so it is a
+contract change, not a patch. Fable-reviewed (ship after fixes, applied: the exclusion of facts other items record, the
+no-duration reading, the genetics and family-history wording).
+
+### Changed
+- **`finding/coded-v1` and `finding-coded` scope**, bounded by exclusion: what a clinician, an examination, surgery or
+  imaging established, or a health-related status (uses intrauterine contraception), that is not a diagnosis
+  (`condition`), a reported symptom (`symptom`), a measured value or its abnormality (`body`), a genetic result
+  (`genetics`) nor a fact another item already records (lifestyle, fertility, profile, function, allergy: Smoker is
+  `lifestyle-tobacco-smoking`, never a finding). Was: found at surgery or on imaging. Not the whole SNOMED CT clinical
+  finding hierarchy, which holds disorders and symptoms too. The item description changes in en and fr, and in the de,
+  es, it and pt-BR drafts.
+- **`FINDING.md` rewritten**: the precedence table and rule, the seed rule (`/finding` never seeds a concept equal to an
+  item's option), the lab-abnormality, examination, genetics and family-history cases, and which layer answers "what
+  contraception have you used" (the finding; the procedure dates the act). `CONDITION.md`'s row and a `LIFESTYLE.md`
+  line follow.
+
+### Added
+- **`finding-coded.duration`**: optional, `canBeNull: true`, 50 years as a UI hint. No duration key: held at
+  `event.time`, span not stated (a point finding; a recalled status with no end, neither ended nor ongoing). A status
+  over a known span carries one, null while still held. Tense is time and duration, never the code. hds-forms-js writes
+  no key for an untouched optional duration, so a finding entered in a form stays a point finding.
+
 ## [4.105.0] - 2026-12-29
 
 Contract (minor): additive. `number.plausible` envelopes on the thirteen items that carry a `number.rescale` list
