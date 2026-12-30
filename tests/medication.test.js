@@ -112,6 +112,24 @@ describe('[MED] Medication model pass (DM-4, 3.46.0)', () => {
       assert.deepStrictEqual(offered, allowed);
       assert.ok(offered.includes('mass/g'));
     });
+
+    it('[MED-LBL-3] the dose forms of 4.108.0: sachet, patch, ampoule appended to the four enums, number unit types with extras; tablet, puff, suppository relabelled', () => {
+      const added = ['dose/sachet', 'dose/patch', 'dose/ampoule'];
+      const before = ['dose/tablet', 'dose/drop', 'dose/puff', 'dose/application', 'dose/suppository', 'dose/unit', 'volume/ml', 'mass/mg', 'mass/mcg', 'mass/g'];
+      for (const type of [...INTAKE_TYPES, ...RX_TYPES]) {
+        assert.deepStrictEqual(regimenOf(type).properties.doseUnit.enum, [...before, ...added], type);
+      }
+      const { extras } = require('../src/eventTypes').toBePublished()[0].content;
+      for (const unit of added) {
+        assert.strictEqual(eventTypesById(unit).type, 'number', unit);
+        assert.ok(extras[unit].name.en && extras[unit].name.fr && extras[unit].symbol, unit);
+      }
+      const labels = Object.fromEntries(item.composite.intake.composite.doseUnit.options.map((o) => [o.value, o.label]));
+      assert.deepStrictEqual(labels['dose/tablet'], { en: 'Tablet or capsule', fr: 'Comprimé ou gélule' });
+      assert.deepStrictEqual(labels['dose/puff'], { en: 'Puff or spray', fr: 'Bouffée ou pulvérisation' });
+      assert.deepStrictEqual(labels['dose/suppository'], { en: 'Suppository or pessary', fr: 'Suppositoire ou ovule' });
+      assert.strictEqual(item.composite.intake.composite.doseUnit.options[0].value, 'dose/tablet', 'first option unchanged');
+    });
   });
 
   describe('[MED-VOC] vocabularies', () => {

@@ -600,7 +600,7 @@ describe('[FHIR] item fhir blocks (plan 115)', () => {
       assert.strictEqual(intake.category, undefined, 'a bare scope key: no category table');
       assert.deepStrictEqual(intake.code, { from: 'datasource', field: 'drug' });
       assert.strictEqual(intake.dosage.field, 'intake');
-      assert.deepStrictEqual(intake.dosage.doseUnits, { 'dose/tablet': '{tbl}', 'dose/drop': '[drp]', 'dose/puff': '{puff}', 'dose/application': '{application}', 'dose/suppository': '{suppository}', 'dose/unit': '[IU]', 'mass/mg': 'mg', 'mass/mcg': 'ug', 'mass/g': 'g', 'volume/ml': 'mL' });
+      assert.deepStrictEqual(intake.dosage.doseUnits, { 'dose/tablet': '{tbl}', 'dose/drop': '[drp]', 'dose/puff': '{puff}', 'dose/application': '{application}', 'dose/suppository': '{suppository}', 'dose/unit': '[IU]', 'dose/sachet': '{sachet}', 'dose/patch': '{patch}', 'dose/ampoule': '{ampoule}', 'mass/mg': 'mg', 'mass/mcg': 'ug', 'mass/g': 'g', 'volume/ml': 'mL' });
       assert.deepStrictEqual(intake.dosage.routes.oral, sct('26643006', 'Oral route'));
       assert.deepStrictEqual(intake.dosage.routes.inhalation, sct('447694001', 'Respiratory tract route'));
       assert.deepStrictEqual(intake.dosage.routes.parenteral, { text: 'Parenteral' }, 'no active SNOMED CT route concept');

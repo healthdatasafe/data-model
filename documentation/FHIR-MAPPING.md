@@ -1247,7 +1247,8 @@ medication-intake-coded:
     dosage:
       field: intake                                   # the regimen object: intake, or posology on a prescription
       doseUnits: { dose/tablet: "{tbl}", dose/drop: "[drp]", dose/puff: "{puff}", dose/application: "{application}",
-                   dose/suppository: "{suppository}", dose/unit: "[IU]", mass/mg: mg, mass/mcg: ug, mass/g: g, volume/ml: mL }
+                   dose/suppository: "{suppository}", dose/unit: "[IU]", dose/sachet: "{sachet}", dose/patch: "{patch}",
+                   dose/ampoule: "{ampoule}", mass/mg: mg, mass/mcg: ug, mass/g: g, volume/ml: mL }
       routes:
         oral: { system: http://snomed.info/sct, code: "26643006", display: Oral route }
         parenteral: { text: Parenteral }               # no active SNOMED CT route concept
@@ -2151,7 +2152,11 @@ and the Vaccinations row appear. **A new value of a medication vocabulary needs 
 (`when`, the intake and prescription statuses, the skip and stop reasons; MEDICATION.md § Vocabularies): hds-fhir-js
 renders them from a checked copy of `pack.vocabularies` (`check:pack`), so a deployed renderer refuses an event
 carrying a value it does not know until it is released with it. A new dose unit or route, by contrast, rides in the
-block's `dosage` and needs no renderer change.
+block's `dosage`, which hds-fhir-js reads from the pack it is given at runtime. A facade still pinned to a pack
+before 4.108.0 (`PACK_HASH`) answers an OperationOutcome for an event carrying a new unit (`dose/sachet`,
+`dose/patch`, `dose/ampoule`) until its pack re-pin. The hds-fhir-js release (`src/mappings/draft.ts`
+`MEDICATION_DOSE_UNITS`, `src/medication.ts` `DOSE_UNIT_DISPLAY`) is what lets `check:pack` pass for that re-pin and
+gives the unit a display; an older library on the new pack renders `unit: "{sachet}"`.
 
 **The coded lab items of 4.91.0 shipped pack first** as well: thirteen more items on the `concept` code and the
 `lab-result` kind, a pair hds-fhir-js already renders and imports, so no event is hidden from a SMART app; its

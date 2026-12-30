@@ -5763,8 +5763,8 @@
       "status": "draft"
     },
     "medication-intake-basic/composite/intake/composite/doseUnit/options[value=\"dose/tablet\"]/label": {
-      "en": "Tablet",
-      "text": "Comprimido",
+      "en": "Tablet or capsule",
+      "text": "Comprimido ou cápsula",
       "status": "draft"
     },
     "medication-intake-basic/composite/intake/composite/doseUnit/options[value=\"dose/drop\"]/label": {
@@ -5773,8 +5773,8 @@
       "status": "draft"
     },
     "medication-intake-basic/composite/intake/composite/doseUnit/options[value=\"dose/puff\"]/label": {
-      "en": "Puff",
-      "text": "Jato",
+      "en": "Puff or spray",
+      "text": "Jato ou borrifada",
       "status": "draft"
     },
     "medication-intake-basic/composite/intake/composite/doseUnit/options[value=\"dose/application\"]/label": {
@@ -5783,8 +5783,23 @@
       "status": "draft"
     },
     "medication-intake-basic/composite/intake/composite/doseUnit/options[value=\"dose/suppository\"]/label": {
-      "en": "Suppository",
-      "text": "Supositório",
+      "en": "Suppository or pessary",
+      "text": "Supositório ou óvulo",
+      "status": "draft"
+    },
+    "medication-intake-basic/composite/intake/composite/doseUnit/options[value=\"dose/sachet\"]/label": {
+      "en": "Sachet",
+      "text": "Sachê",
+      "status": "draft"
+    },
+    "medication-intake-basic/composite/intake/composite/doseUnit/options[value=\"dose/patch\"]/label": {
+      "en": "Patch",
+      "text": "Adesivo",
+      "status": "draft"
+    },
+    "medication-intake-basic/composite/intake/composite/doseUnit/options[value=\"dose/ampoule\"]/label": {
+      "en": "Ampoule",
+      "text": "Ampola",
       "status": "draft"
     },
     "medication-intake-basic/composite/intake/composite/doseUnit/options[value=\"dose/unit\"]/label": {
@@ -5993,8 +6008,8 @@
       "status": "draft"
     },
     "medication-prescription-basic/composite/posology/composite/doseUnit/options[value=\"dose/tablet\"]/label": {
-      "en": "Tablet",
-      "text": "Comprimido",
+      "en": "Tablet or capsule",
+      "text": "Comprimido ou cápsula",
       "status": "draft"
     },
     "medication-prescription-basic/composite/posology/composite/doseUnit/options[value=\"dose/drop\"]/label": {
@@ -6003,8 +6018,8 @@
       "status": "draft"
     },
     "medication-prescription-basic/composite/posology/composite/doseUnit/options[value=\"dose/puff\"]/label": {
-      "en": "Puff",
-      "text": "Jato",
+      "en": "Puff or spray",
+      "text": "Jato ou borrifada",
       "status": "draft"
     },
     "medication-prescription-basic/composite/posology/composite/doseUnit/options[value=\"dose/application\"]/label": {
@@ -6013,8 +6028,23 @@
       "status": "draft"
     },
     "medication-prescription-basic/composite/posology/composite/doseUnit/options[value=\"dose/suppository\"]/label": {
-      "en": "Suppository",
-      "text": "Supositório",
+      "en": "Suppository or pessary",
+      "text": "Supositório ou óvulo",
+      "status": "draft"
+    },
+    "medication-prescription-basic/composite/posology/composite/doseUnit/options[value=\"dose/sachet\"]/label": {
+      "en": "Sachet",
+      "text": "Sachê",
+      "status": "draft"
+    },
+    "medication-prescription-basic/composite/posology/composite/doseUnit/options[value=\"dose/patch\"]/label": {
+      "en": "Patch",
+      "text": "Adesivo",
+      "status": "draft"
+    },
+    "medication-prescription-basic/composite/posology/composite/doseUnit/options[value=\"dose/ampoule\"]/label": {
+      "en": "Ampoule",
+      "text": "Ampola",
       "status": "draft"
     },
     "medication-prescription-basic/composite/posology/composite/doseUnit/options[value=\"dose/unit\"]/label": {
@@ -10352,6 +10382,21 @@
     "extras/dose~1unit/name": {
       "en": "International Units",
       "text": "Unidades internacionais",
+      "status": "draft"
+    },
+    "extras/dose~1sachet/name": {
+      "en": "Sachets",
+      "text": "Sachês",
+      "status": "draft"
+    },
+    "extras/dose~1patch/name": {
+      "en": "Patches",
+      "text": "Adesivos",
+      "status": "draft"
+    },
+    "extras/dose~1ampoule/name": {
+      "en": "Ampoules",
+      "text": "Ampolas",
       "status": "draft"
     },
     "extras/concentration~1mg-g/name": {
