@@ -1,5 +1,73 @@
 # Changelog
 
+## [4.108.0] - 2026-12-30
+
+Contract (minor): additive. Three dose units, `dose/sachet`, `dose/patch`, `dose/ampoule`, appended to the closed
+`doseUnit` enum of the four medication types, with their unit eventTypes, form options and FHIR units; three option
+labels say what their unit already counts. B-2026-11-19-2 pass 2 (B-19, D-12); decisions perki 2026-12-30 (D1 relabel
+only, D2-D4 add, D5 relabels, D6 not added, D7 UCUM annotations), after a Fable design review whose fixes are folded
+in. Fable-reviewed (ship after fixes, applied).
+
+### Added
+- **`dose/sachet`, `dose/patch`, `dose/ampoule`** (`type: number`; extras Sachets / Sachets `sach`, Patches / Patchs
+  `patch`, Ampoules / Ampoules `amp.`, not `amp`, which reads as the ampere), appended after `mass/g` to `doseUnit.enum` on `medication/basic`,
+  `medication/coded-v1`, `medication/prescription-v1` and `medication/prescription-basic-v1` (the four copies stay
+  identical, `[MED-TIM-1]`; first value `dose/tablet` unchanged). Evidence: Swissmedic OGD packs (ampoule 751, plaster
+  198, sachet 141 + bag 234) and BDPM pack texts (ampoule 614, sachet 454); transdermal contraception and HRT are in
+  scope, and "1 application" of a patch read wrong.
+- **Form options** on the shared regimen (`medication-intake-basic` v5 → v6, `medication-prescription-basic` v2 → v3),
+  after `dose/suppository`: Sachet / Sachet, Patch / Patch, Ampoule / Ampoule. The coded forms take the list from the
+  eventType.
+- **FHIR dose units** (anchor `medication-dose-units`, all four blocks): `{sachet}`, `{patch}`, `{ampoule}`, UCUM
+  annotations in full words like `{puff}` and `{suppository}`, compared as written on import; no alias (`{amp}`,
+  `{cap}`) and no SNOMED CT unit-of-presentation coding (D7, deferred: the block takes one UCUM string per unit).
+- **l10n drafts** (de, es, it, pt-BR) for the three options on both paths and the three extras names: de Sachet /
+  Sachets, Pflaster, Ampulle / Ampullen; es Sobre, Parche, Ampolla; it Bustina, Cerotto, Fiala; pt-BR Sachê,
+  Adesivo, Ampola.
+- Test `[MED-LBL-3]` (the enum order on the four types, the unit types and extras, the relabels); `[FHIR-ITEM-11]`
+  pins the three units.
+
+### Changed
+- **Option labels** (both typed-name items, all locales): `dose/tablet` "Tablet or capsule" / « Comprimé ou gélule »,
+  `dose/puff` "Puff or spray" / « Bouffée ou pulvérisation », `dose/suppository` "Suppository or pessary" /
+  « Suppositoire ou ovule » (de Tablette oder Kapsel, Hub oder Sprühstoss, Zäpfchen oder Vaginalzäpfchen; es, it,
+  pt-BR alike, drafts). No value changes: a capsule was and stays a `dose/tablet` (D1, no `dose/capsule`), whose
+  eventType description already reads "Tablets or capsules count". The extras names are unchanged, so **a locked
+  companion field (prefilled from a datasource pick) shows the extras name, "Puffs" or "Tablets", while a typed one
+  shows the option label, "Puff or spray"**: two wordings of one unit, by design.
+
+### Not added
+- **`dose/capsule`** (D1): the relabel covers it. **Lozenge, chewing gum, film, wafer** stay `dose/tablet`.
+- **Pen, pre-filled syringe, injection, vial:** no count unit. **Rule (MEDICATION.md § The regimen): a pen or
+  pre-filled-syringe dose is written in mL (`volume/ml`, or the mass or IU the source states), or `doseValue` is left
+  empty and the dose stated in `note`.**
+- **Spoonful (mesurette), single-dose container, mmol / mEq:** the dose stays in `note`, never converted.
+
+### Documentation
+- MEDICATION.md § The regimen: the dose-unit list and what each unit counts (a `dose/tablet` may be a capsule, so a
+  reader never contrasts the two), the pen and syringe rule; § Vocabularies and FHIR-MAPPING.md § Forward
+  compatibility: hds-fhir-js reads dose units from the pack it is given; a facade still pinned to an older pack answers
+  an OperationOutcome for a new unit, and the hds-fhir-js release is what lets `check:pack` pass for the re-pin and
+  gives the unit a display; § FHIR the three UCUM units and the deferred SNOMED codings; § The regimen, what events
+  written before 4.108.0 carry (not migrated). FHIR-MAPPING.md § Medications example.
+- L10N.md: the eventType `extras` names a locale file lists are translated (39 drafts per locale); the doc said
+  none were.
+
+### Release order
+- **Release window (Fable S1, accepted):** hds-mcp-js reads the live pack, so it may write the new units as soon as
+  this pack is deployed. A facade still pinned to a pack before 4.108.0 (`PACK_HASH`) answers an OperationOutcome
+  for an event carrying a new unit until its pack re-pin. The hds-fhir-js release (`src/mappings/draft.ts`
+  `MEDICATION_DOSE_UNITS`, `src/medication.ts` `DOSE_UNIT_DISPLAY`) is what lets `check:pack` pass for that re-pin
+  and gives the unit a display; an older library on the new pack renders `unit: "{sachet}"` (HDS1 to be notified of
+  that change). Then the hds-forms-js, hds-webapp (`doseText.ts` `DOSE_WORDS`) re-pins.
+  A writer validating against an older pack refuses the new values until its re-pin.
+- **datasets-service no longer maps oral powder, granules and implant to `dose/unit`** (they were labelled "Unit
+  (IU)" and exported `[IU]`, so "1 sachet of Movicol" saved as "1 IU"): it maps them to null, shipping alongside this
+  release (F1). Mapping a sachet to `dose/sachet` and a patch to `dose/patch` there comes after the re-pins.
+- No stored event changes: capsules stored as `dose/tablet` stay; a patch written before 4.108.0 stays
+  `dose/application`, and a `dose/unit` on an oral powder or granules from before the datasets-service 1.7.1 fix is
+  not IU (MEDICATION.md § The regimen). Not migrated.
+
 ## [4.107.0] - 2026-12-30
 
 Contract (minor): additive. A height printed in cm is rescaled onto `length/m` (DM-3), the first `number.rescale`

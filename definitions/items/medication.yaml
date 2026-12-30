@@ -1,5 +1,5 @@
 medication-intake-basic:
-  version: v5
+  version: v6
   label:
     en: Medication intake (free-text)
     fr: Prise de médicament (texte libre)
@@ -31,16 +31,24 @@ medication-intake-basic:
           type: select
           canBeNull: true
           options:
+            # 4.108.0 (B-2026-11-19-2 B-19): a capsule, lozenge, gum, film or wafer is a dose/tablet; a spray a
+            # dose/puff; a pessary a dose/suppository (MEDICATION.md § The regimen).
             - value: dose/tablet
-              label: { en: Tablet, fr: Comprimé }
+              label: { en: Tablet or capsule, fr: Comprimé ou gélule }
             - value: dose/drop
               label: { en: Drop, fr: Goutte }
             - value: dose/puff
-              label: { en: Puff, fr: Bouffée }
+              label: { en: Puff or spray, fr: Bouffée ou pulvérisation }
             - value: dose/application
               label: { en: Application, fr: Application }
             - value: dose/suppository
-              label: { en: Suppository, fr: Suppositoire }
+              label: { en: Suppository or pessary, fr: Suppositoire ou ovule }
+            - value: dose/sachet
+              label: { en: Sachet, fr: Sachet }
+            - value: dose/patch
+              label: { en: Patch, fr: Patch }
+            - value: dose/ampoule
+              label: { en: Ampoule, fr: Ampoule }
             - value: dose/unit
               label: { en: Unit (IU), fr: Unité (UI) }
             - value: mass/mg
@@ -139,6 +147,9 @@ medication-intake-basic:
         dose/application: "{application}"
         dose/suppository: "{suppository}"
         dose/unit: "[IU]"
+        dose/sachet: "{sachet}"
+        dose/patch: "{patch}"
+        dose/ampoule: "{ampoule}"
         mass/mg: mg
         mass/mcg: ug
         mass/g: g
@@ -228,7 +239,7 @@ medication-prescription-coded:
     (authoredOn); the course is posology.bounds, the state of the order is status.
 
 medication-prescription-basic:
-  version: v2
+  version: v3
   label:
     en: Medication prescription (free-text)
     fr: Prescription de médicament (texte libre)

@@ -63,6 +63,25 @@ periodUnit }`, `asNeeded`, `note`, and since 3.46.0:
   both or neither) or `start` / `end` dates (boundsPeriod), never `duration` with `end`. Start defaults to the event
   time; `end >= start` is not validated.
 
+**Dose units** (`doseUnit`, one closed enum, the same on the four types, test `[MED-TIM-1]`): `dose/tablet`,
+`dose/drop`, `dose/puff`, `dose/application`, `dose/suppository`, `dose/unit` (IU), `volume/ml`, `mass/mg`,
+`mass/mcg`, `mass/g`, and since 4.108.0 `dose/sachet`, `dose/patch`, `dose/ampoule`. A form the list does not name
+is written under the unit that counts it:
+
+- **`dose/tablet` ("Tablet or capsule") counts capsules too**, and lozenges, chewing gums, oral films and wafers. A
+  reader never contrasts a `dose/tablet` with a capsule: it may be either, and the form as printed stays in `name`.
+- **`dose/puff` ("Puff or spray")** counts inhaler puffs and nasal or oral sprays; **`dose/suppository`
+  ("Suppository or pessary")** counts vaginal pessaries (ovules) too.
+- **`dose/sachet`** counts sachets (granules or powder in a sachet, "1 sachet of Movicol"); **`dose/patch`**
+  transdermal patches (a contraceptive or HRT patch is `dose/patch`, not `dose/application`). Events written before
+  4.108.0 (and by datasets-service until its mapping follows) carry a patch as `dose/application`; a `dose/unit` on
+  an oral powder or granules from before the datasets-service 1.7.1 fix is not IU. Not migrated. **`dose/ampoule`**
+  ampoules dosed by the ampoule, oral ("1 ampoule de vitamine D par mois") or injectable.
+- **A pen, a pre-filled syringe, a vial, an injection**: no count unit. The dose is written in `volume/ml` (or the
+  mass or IU the source states), or `doseValue` and `doseUnit` are left empty and the dose as written goes to
+  `note`. A spoonful (mesurette) stays in `note` too, never converted to mL; a single-dose container, mmol and mEq
+  are not dose units either.
+
 **`timeOfDay` or `when`, never both on one regimen** (FHIR invariant tim-10, enforced by the schema). `timeOfDay` is
 what readers schedule from; `when` is the printed wording. Given only `when`, a reader may place reminders at its own
 default hours, but never stores them. When a prescription says "before breakfast" and the person sets 07:30, **the
@@ -170,7 +189,11 @@ release 20260201.
 compatibility). hds-fhir-js renders these enums from a checked copy of the vocabularies (`check:pack`), so a deployed
 renderer refuses an event carrying a value it does not know (an OperationOutcome, never a half-rendered resource)
 until hds-fhir-js is released with the value and the facade re-pinned. A new dose unit or route, by contrast, rides in
-the item's `fhir.dosage` block and needs no renderer change.
+the item's `fhir.dosage` block, which hds-fhir-js reads from the pack it is given at runtime. A facade still pinned
+to a pack before 4.108.0 (`PACK_HASH`) answers an OperationOutcome for an event carrying a new unit until its pack
+re-pin. The hds-fhir-js release (`src/mappings/draft.ts` `MEDICATION_DOSE_UNITS`, `src/medication.ts`
+`DOSE_UNIT_DISPLAY`) is what lets `check:pack` pass for that re-pin and gives the unit a display; an older library on
+the new pack renders `unit: "{sachet}"`.
 
 ## FHIR and HealthKit
 
@@ -185,8 +208,12 @@ units as UCUM and the routes as SNOMED CT route qualifiers; the enum codes below
 `repeat.boundsPeriod` · `asNeeded` → `asNeededBoolean` (R4) / `asNeeded` (R5) · `note` → `text`. **Units:** `h d wk mo`
 as they are, **`y` → UCUM `a`**. **Dose units** (`doseUnits` in the block): `dose/tablet` `{tbl}`, `dose/drop` `[drp]`,
 `dose/puff` `{puff}`, `dose/application` `{application}`, `dose/suppository` `{suppository}`, `dose/unit` `[IU]`,
-`mass/mg` `mg`, `mass/mcg` `ug`, `mass/g` `g`, `volume/ml` `mL`; compared as written on import (the annotation is the
-meaning of a count unit). **Routes** (`routes`): SNOMED CT route qualifiers, verified active on the International
+`dose/sachet` `{sachet}`, `dose/patch` `{patch}`, `dose/ampoule` `{ampoule}` (4.108.0), `mass/mg` `mg`, `mass/mcg`
+`ug`, `mass/g` `g`, `volume/ml` `mL`; compared as written on import (the annotation is the meaning of a count unit;
+no alias such as `{cap}` or `{amp}` is read). SNOMED CT "unit of presentation" codings (Sachet 733013000, Patch
+733005001, Ampule 732978007, Tablet 732936001, Capsule 732937005, all verified active with `snomed-db verify` on
+2026-12-30, International 20261001 + CH 20261207) are deferred: the block takes one UCUM string per unit, so a coding needs a block and renderer
+change. **Routes** (`routes`): SNOMED CT route qualifiers, verified active on the International
 20260201 release (oral 26643006, sublingual 37839007, intravenous 47625008, intramuscular 78421000, subcutaneous
 34206005, inhalation 447694001 "Respiratory tract route", nasal 46713006, topical 6064005, transdermal 45890007,
 ophthalmic 54485002, otic 10547007, rectal 37161004, vaginal 16857009); `parenteral` has no active route concept
