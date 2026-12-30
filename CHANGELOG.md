@@ -1,6 +1,6 @@
 # Changelog
 
-## [4.107.0] - 2026-12-30
+## [4.106.0] - 2026-12-30
 
 Contract (minor): the scope of the `finding` root, decided by perki on 2026-12-30 (plan `XX-finding-root-scope-later`,
 site-agents#91). No key, stream, schema property or code changes; what writers may store under `finding` widens, so it is a

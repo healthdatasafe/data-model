@@ -37,7 +37,7 @@ describe('[COND] condition-coded status and abatement', () => {
     assert.strictEqual(itemsById['procedure-coded'].duration, undefined, 'procedure-coded: a procedure has no abatement');
   });
 
-  it('[COND-2b] finding-coded: optional duration, null while a status is held (4.107.0, FINDING.md)', () => {
+  it('[COND-2b] finding-coded: optional duration, null while a status is held (4.106.0, FINDING.md)', () => {
     assert.deepStrictEqual(itemsById['finding-coded'].duration, { mandatory: false, canBeNull: true, maxSeconds: 50 * 365 * 86400 });
   });
 

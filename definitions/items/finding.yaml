@@ -16,7 +16,7 @@ finding-coded:
   datasource: finding
   repeatable: unlimited
   devNotes: >-
-    Scope since 4.107.0 (documentation/FINDING.md): what a clinician, an examination, surgery or imaging established, or
+    Scope since 4.106.0 (documentation/FINDING.md): what a clinician, an examination, surgery or imaging established, or
     a health-related status, and none of condition (diagnosis), symptom (reported), body (a measured value or its
     abnormality), genetics (a genetic result) or a fact another item already records (lifestyle, fertility, profile,
     function, allergy). No duration key: the finding or status held at event.time, its span not stated (a point

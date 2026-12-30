@@ -1,7 +1,7 @@
 # Finding — coded clinical findings and health statuses
 
-The scope of the `finding` root was decided by perki on 2026-12-30 (4.107.0), after plan `XX-finding-root-scope-later`
-in the workspace (finding F9, plan 100; the Fable review of 2026-09-17). Before 4.107.0 the root was documented as
+The scope of the `finding` root was decided by perki on 2026-12-30 (4.106.0), after plan `XX-finding-root-scope-later`
+in the workspace (finding F9, plan 100; the Fable review of 2026-09-17). Before 4.106.0 the root was documented as
 "what was found at surgery or on imaging" and this file recorded the question as open.
 
 ## What exists
@@ -56,7 +56,7 @@ The cases the open question named:
 
 ## Time: a point, or a span
 
-`finding-coded` carries an optional `duration` (4.107.0): `mandatory: false`, `canBeNull: true`.
+`finding-coded` carries an optional `duration` (4.106.0): `mandatory: false`, `canBeNull: true`.
 
 - **No duration key:** the finding or status held at `event.time`, its span not stated. A point finding (seen at surgery, on a
   scan, at an examination): when it was found. A recalled status with no known end ("used the pill"): held then, read as

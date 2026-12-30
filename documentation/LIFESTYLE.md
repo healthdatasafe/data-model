@@ -11,7 +11,7 @@ history. It is distinct from:
 - **`function-work-incapacity`** — a period a doctor certified the person unable to work. Health data, a certificate; the work statements here are neither (§ Work).
 - **`activity-*`** — physical activity and exercise sessions.
 - **`condition-*`** — established diagnoses. Alcohol-use disorder is a condition; drinking frequency is not.
-- **`finding-coded`** — never holds a status recorded here, though "Smoker" (`77176002`) is a SNOMED finding (FINDING.md, 4.107.0).
+- **`finding-coded`** — never holds a status recorded here, though "Smoker" (`77176002`) is a SNOMED finding (FINDING.md, 4.106.0).
 - **`profile-*`** — durable demographic identity.
 
 `lifestyle` is a new top-level stream rather than a child of an existing parent. `AGENTS.md` §4 prefers a

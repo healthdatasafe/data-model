@@ -26,7 +26,7 @@ It partitions against its siblings this way:
 | | records | example |
 |---|---|---|
 | **`condition-coded`** | what the patient **has** | endometriosis |
-| `finding-coded` | what was **found** (examination, surgery, imaging) or a **health status**, none of the others ([FINDING.md](FINDING.md), 4.107.0) | ovarian endometrioma |
+| `finding-coded` | what was **found** (examination, surgery, imaging) or a **health status**, none of the others ([FINDING.md](FINDING.md), 4.106.0) | ovarian endometrioma |
 | `procedure-coded` | what was **done**, point-in-time | laparoscopy |
 | `treatment-coded` | what is being **done over time**, duration-bearing | IVF cycle |
 
