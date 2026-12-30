@@ -4,10 +4,23 @@ finding-coded:
     en: Finding (coded)
     fr: Constatation clinique (codée)
   description:
-    en: Something found during surgery or on imaging.
-    fr: Ce qui a été constaté lors d'une opération ou à l'imagerie.
+    en: Something found about your health at an examination, at surgery or on imaging, or a health status such as the contraception you use.
+    fr: Ce qui a été constaté sur votre santé lors d'un examen, d'une opération ou à l'imagerie, ou un statut de santé comme la contraception que vous utilisez.
   streamId: finding
   eventType: finding/coded-v1
+  duration:
+    mandatory: false
+    canBeNull: true
+    maxSeconds: 1576800000 # 50 years: a status held over a reproductive life. UI hint only, not validated. A status still held is duration null.
   type: datasource-search
   datasource: finding
   repeatable: unlimited
+  devNotes: >-
+    Scope since 4.107.0 (documentation/FINDING.md): what a clinician, an examination, surgery or imaging established, or
+    a health-related status, and none of condition (diagnosis), symptom (reported), body (a measured value or its
+    abnormality), genetics (a genetic result) or a fact another item already records (lifestyle, fertility, profile,
+    function, allergy). No duration key: the finding or status held at event.time, its span not stated (a point
+    finding: when it was found; a recalled status with no end: neither ended nor ongoing). A status over a known span
+    (uses intrauterine contraception) carries event.duration, time + duration being when it ended; a status still held
+    is duration null. Recalled dates follow PARTIAL-DATES.md. Tense is time and duration, never the code: no "History
+    of" concept is seeded. Never 0 for a span.

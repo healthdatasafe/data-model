@@ -451,7 +451,7 @@ data-model/
 │   ├── CONDITION.md                       # Coded diagnoses; the 4-way coded split
 │   ├── ALLERGY.md                         # Allergies and intolerances: allergy root, coded / basic twins, AllergyIntolerance
 │   ├── IMMUNIZATION.md                    # Vaccinations: immunization root, one administered dose, codes as received, Immunization
-│   ├── FINDING.md                         # Coded findings — ROOT SCOPE UNDECIDED
+│   ├── FINDING.md                         # Coded findings and health statuses: scope by exclusion, point or span, contraception layers
 │   ├── NUTRITION.md                       # Nutritional state, prescribed nutrition (nutrition/regimen-v1), boundary with lifestyle-diet / treatment / medication
 │   ├── FAMILY.md                          # Household / family-structure facts
 │   ├── SYNC-STATUS.md                     # Connector status: sync-status root, `type: system` item

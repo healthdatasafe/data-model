@@ -34,9 +34,11 @@ describe('[COND] condition-coded status and abatement', () => {
 
   it('[COND-2] the duration block: optional, never null (no duration is abatement unknown, not ongoing)', () => {
     assert.deepStrictEqual(itemsById['condition-coded'].duration, { mandatory: false, canBeNull: false, maxSeconds: 100 * 365 * 86400 });
-    for (const key of ['finding-coded', 'procedure-coded']) {
-      assert.strictEqual(itemsById[key].duration, undefined, `${key}: a finding or a procedure has no abatement`);
-    }
+    assert.strictEqual(itemsById['procedure-coded'].duration, undefined, 'procedure-coded: a procedure has no abatement');
+  });
+
+  it('[COND-2b] finding-coded: optional duration, null while a status is held (4.107.0, FINDING.md)', () => {
+    assert.deepStrictEqual(itemsById['finding-coded'].duration, { mandatory: false, canBeNull: true, maxSeconds: 50 * 365 * 86400 });
   });
 
   it('[COND-3] the fhir block, the scope entry and the lock are the 4.0.x ones', () => {
