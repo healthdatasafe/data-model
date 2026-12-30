@@ -1,5 +1,65 @@
 # Changelog
 
+## [4.107.0] - 2026-12-30
+
+Contract (minor): additive. A height printed in cm is rescaled onto `length/m` (DM-3), the first `number.rescale`
+entry on a `scaled-quantity` item, with the loader rule relaxed to allow it, and the UCUM reading extended to the
+metre. No new eventType, option, stream, schema or FHIR rule; no change to an existing entry, factor or code.
+B-2026-11-19-2 (DM-3, C-25); decisions perki 2026-12-30 (D1 ship, D2 no inches, D3 km deferred, D4 miles deferred, D5
+doc fix), after a Fable design review whose fixes are folded in. Fable-reviewed (ship after fixes, applied).
+
+### Added
+- **`body-height` `number.rescale: [{ from: cm, to: length/m, factor: 0.01 }]`:** a print of `175 cm` is stored as
+  `1.75` on `length/m` with `clientData.hdsRescaledFrom: { value: 175, unit: cm }` (decimal shift, never a float
+  product). A FHIR `175 cm` already landed as `1.75` through the block's factor and still does, with no key: two
+  valid paths to one stored value (PROVENANCE.md § `hdsRescaledFrom`). Manual entry stays in m (forms do not rescale).
+- **`body-height` `number.plausible`**, authored on m, 0.22 – 2.72034 (Shitara 2021, birth length 22 cm of a 293 g
+  survivor; Wadlow, 8 ft 11.1 in measured 27 June 1940, Guinness World Records, converted exactly), ft 0.7217 – 8.925
+  derived. Both misreads of the cm entry are caught (`[PLAUS-ITEMS-10]`).
+- **`body-height` `unitConversions.factors`:** `length/m` → `length/ft` × 3.280839895013123 (1 ft = 0.3048 m, exact,
+  the `conversions/length.yaml` figure), so the ft envelope derives.
+- **Test vectors** (`test-vectors/rescale.json`): shifts `175` and `172.5` by −2; readings `cm` = `10*-2.m`, `cm` ≠
+  `mm`, `m` ≠ `min`, `cm` ≠ `[in_i]`; reader checks and printed lines on `body-height` (a print in `m` stored as
+  printed with no key, a print in `cm` rescaled).
+
+### Changed
+- **UCUM reading (`ucumUnitKey`) reads the metre `m`** with a prefix (`cm` is `10^-2 m/`, `km` `10^3 m/`); `min` and
+  `[in_i]` stay as written. Only body-height and the walking distance carry length units; no `distinctUnits` collision.
+- **`checkRescale` accepts a `scaled-quantity` item** and checks every entry against the unit each option **stores**:
+  a `quantity` unit as read; a `scaled-quantity` `{ unit, factor }` as the rendered unit's reading shifted by k when
+  factor is 10^k (`cm` × 100 stores `10^0 m`). An option whose factor is not a power of ten (`length/ft`, `[in_i]` ×
+  12) has no stored reading, so a rescale into it is refused; a `from` that reads as a stored unit (`m` on
+  body-height) is refused. `[RESCALE-SCHEMA-3]` pins 26 items, 28 entries; `[RESCALE-SCHEMA-4]` allows a length on
+  body-height; `[RESCALE-REJ-7]`, `[RESCALE-REJ-SQ-*]` cover the scaled-quantity rule.
+
+### Considered and rejected
+- **D1-E, a reader that treats a scaled-quantity item's rendered unit as its stored scale** (store `175` on
+  `length/m` because the block renders `cm`): rejected. The rendered unit is a FHIR rendering, not a stored unit, and
+  a print matched against it is a hundredfold error. A writer matches a print against the unit each option stores.
+- **A `length/cm` option** (D1-B): two eventTypes on one UCUM unit would need a shared-unit FHIR rule and would split
+  height over three eventTypes. Not added.
+
+### Not added
+- **Inches** (D2): no print seen (US prints are `5' 7"`, a compound), and `[in_i]` → ft is × 1/12, never a power of
+  ten. A FHIR `[in_i]` still lands on `length/ft`.
+- **Walking distance in km or miles** (D3, D4): deferred until a writer and a print or a source exist.
+
+### Documentation
+- BLOOD-CHEMISTRY.md § Units (the rule on a scaled-quantity item, the body-height entry) and § Plausible range (the
+  body-height row, the anchor and bound choices, the misread row); PROVENANCE.md § `hdsRescaledFrom` (the two paths
+  on a scaled-quantity item); FHIR-MAPPING.md § Import, Values (the metre in the UCUM reading); AGENTS.md § 2.
+- **PHYSICAL-ACTIVITY.md (D5, C-25):** "one length unit, per the equivalent-twin rule" was a misapplied reason (km
+  is 1000 × m, not a twin): one stored unit, `length/m`, so daily totals add up; `km` stays refused until a writer and
+  evidence exist.
+
+### Release order
+- **hds-lib 2.148.0 (the metre in `ucumUnitKey`) and 2.148.1 (`[RSC-V4]` matches the unit an option stores) are on
+  main before this pack is deployed** (both released): its CI runs the live vectors, and the new `cm` = `10*-2.m`
+  reading and body-height cases fail against a reading without the metre. Then hds-fhir-js (`ucumPowerKey` / `sameUcum` read `m`), and reader-core last (drops the D28 refusal for
+  listed entries).
+- hds-forms-js keeps its own entry-warning ranges (`schema/plausibility.ts`: 0.25 – 2.6 m, adult 1.2 – 2.6 m; ft
+  0.8 – 8.5): narrower than the envelope, and they win at entry in the forms, which do not read `number.plausible`.
+
 ## [4.106.0] - 2026-12-30
 
 Contract (minor): the scope of the `finding` root, decided by perki on 2026-12-30 (plan `XX-finding-root-scope-later`,

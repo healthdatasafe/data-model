@@ -110,7 +110,11 @@ Phones and watches export daily totals, not sessions. Three items carry them, on
 - **Active time is the source's own definition** (each vendor counts "active" or "exercise" minutes
   differently): compare a person with themself, not across devices.
 - **Not sessions:** a yoga class stays `activity-yoga-intensity`; a session's duration is the event's
-  own `duration`. One length unit (`length/m`), per the equivalent-twin rule.
+  own `duration`.
+- **One stored unit, `length/m`** (corrected 4.107.0), so the daily totals of one series add up and average with no
+  conversion. Not the equivalent-twin rule (that is two names for the **same** number; `km` is 1000 × `m`, a
+  different scale). A km total would be a `number.rescale` entry into `length/m`, and miles an option of their own;
+  neither is added until a writer and a print or a source showing them exist (C-25, deferred).
 - No SNOMED reference: SNOMED has no observable for these daily counts.
 - **LOINC for walking and running:** 41953-1 is walking only. LOINC 2.83 has `112427-0` "Distance walking or
   running", but it is a point in time (Pt), not a day; `93849-8` "Exercise distance in 24 hour" is a day, and is
@@ -119,7 +123,8 @@ Phones and watches export daily totals, not sessions. Three items carry them, on
   start at `time`, end at `time + duration`, in the event's zone. A total that is not one day (a span outside 23 to
   25 h, a date-only period, a point) is refused on render and on import, so a 7 day mean under a "24 hour" code never
   lands as one day. Units: `/d` for steps, `m`, `s`; `km`, `min`, `{steps}` and `{#}/(24.h)` are refused (no declared
-  conversion).
+  conversion). `km` stays refused until a writer and evidence exist (above); since 4.107.0 the UCUM reading reads the
+  metre (`km` is `10*3.m`), so a later entry would be checked by the loader like any other.
 
 ## Design Decisions
 

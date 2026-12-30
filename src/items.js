@@ -449,14 +449,37 @@ function parsedUcum (unit) {
 }
 
 /**
+ * The unit each eventType of an item stores, read as `10^n <dimension>`, from its FHIR value block: a `quantity` unit
+ * as read; a `scaled-quantity` `{ unit, factor }` (stored × factor = rendered) as its rendered unit's reading shifted
+ * by k when factor is 10^k (k an integer, 0 included: `cm` × 100 stores `10^0 m/`), else null (`[in_i]` × 12 has no
+ * power-of-ten reading). `display` is how a message names it. Null for any other kind.
+ */
+function storedReadings (fhirValue) {
+  const kind = fhirValue?.kind;
+  if (kind === 'quantity') {
+    return Object.fromEntries(Object.entries(fhirValue.units || {}).map(([t, u]) => [t, { reading: parsedUcum(u), display: `"${u}"` }]));
+  }
+  if (kind !== 'scaled-quantity') return null;
+  return Object.fromEntries(Object.entries(fhirValue.units || {}).map(([t, { unit, factor }]) => {
+    const k = Math.round(Math.log10(factor));
+    const p = parsedUcum(unit);
+    const reading = p != null && factor === Number('1e' + k) ? { n: p.n + k, dimension: p.dimension } : null;
+    return [t, { reading, display: `"${unit}" × ${factor}` }];
+  }));
+}
+
+/**
  * `number.rescale` (4.100.0, D28; documentation/BLOOD-CHEMISTRY.md § Units, "Store as printed"): the allow-list of exact
  * power-of-ten rescales of a printed unit into one of the item's units. Only on a `number` item exported as a
- * `quantity`, whose `fhir.value.units` the factor is checked against. `from` is a UCUM code (printable ASCII, no
- * space), named once by its reading (4.101.0: `ng/mL` and `ug/L`, or `g/L` and `g/l`, are one printed unit, as a writer
- * matches a print by reading it); `to` is one of the item's eventTypes; `factor` is one of RESCALE_FACTORS (10^k, k a
- * non-zero integer, |k| ≤ 9), so ×60 (time) or a drinks-to-grams figure can never qualify. And it is the right one:
- * `from` and the unit `to` exports both read as `10^n <dimension>` (fhir.ucumUnitKey), of one dimension, and factor is
- * 10^(n_from − n_to). A `from` that reads as a unit the item exports is refused: its value goes on its own option. A
+ * `quantity` or (4.107.0) a `scaled-quantity`, whose `fhir.value.units` give the unit each eventType stores
+ * (`storedReadings`), which the factor is checked against. `from` is a UCUM code (printable ASCII, no space), named
+ * once by its reading (4.101.0: `ng/mL` and `ug/L`, or `g/L` and `g/l`, are one printed unit, as a writer matches a
+ * print by reading it); `to` is one of the item's eventTypes; `factor` is one of RESCALE_FACTORS (10^k, k a non-zero
+ * integer, |k| ≤ 9), so ×60 (time) or a drinks-to-grams figure can never qualify. And it is the right one: `from` and
+ * the unit `to` stores both read as `10^n <dimension>` (fhir.ucumUnitKey), of one dimension, and factor is
+ * 10^(n_from − n_to). A `from` that reads as a unit the item stores is refused: its value goes on its own option. On a
+ * `scaled-quantity` item the rendered unit is not a stored one (body-height renders `cm`, stores `m`), so `cm` is a
+ * rescale and `m` is refused; a `to` whose stored unit has no power-of-ten reading (`[in_i]` × 12) is refused. A
  * value rescaled so keeps its printed value and unit in `clientData.hdsRescaledFrom` (4.101.0, PROVENANCE.md).
  */
 function checkRescale (key, item, itemEventTypes) {
@@ -464,9 +487,9 @@ function checkRescale (key, item, itemEventTypes) {
   if (rescale === undefined) return;
   if (item.type !== 'number') throw new Error(`item "${key}" declares "number.rescale"; only a "number" item carries it`);
   if (!Array.isArray(rescale) || rescale.length === 0) throw new Error(`item "${key}" number.rescale must list at least one rescale`);
-  const units = item.fhir?.value?.kind === 'quantity' ? item.fhir.value.units || {} : null;
-  if (units == null) throw new Error(`item "${key}" number.rescale needs an item exported as a quantity (fhir.value.kind: quantity): the factor is checked against its units`);
-  const exported = Object.values(units).map(parsedUcum).filter((p) => p != null);
+  const units = storedReadings(item.fhir?.value);
+  if (units == null) throw new Error(`item "${key}" number.rescale needs an item exported as a quantity or a scaled-quantity (fhir.value.kind): the factor is checked against the unit each eventType stores`);
+  const exported = Object.values(units).map((u) => u.reading).filter((p) => p != null);
   const seen = new Set();
   for (const { from, to, factor } of rescale) {
     const where = `item "${key}" number.rescale from "${from}"`;
@@ -476,19 +499,20 @@ function checkRescale (key, item, itemEventTypes) {
       throw new Error(`${where}: factor must be an exact power of ten 10^k with k a non-zero integer, |k| ≤ 9, got ${factor}`);
     }
     const p = parsedUcum(from);
-    const target = parsedUcum(units[to]);
-    if (p == null) throw new Error(`${where}: the unit does not read as a power of ten of g, L, mol, eq, U or [IU], so no factor can be checked`);
+    const target = units[to]?.reading ?? null;
+    const shown = units[to]?.display ?? 'no unit';
+    if (p == null) throw new Error(`${where}: the unit does not read as a power of ten of g, L, mol, eq, U, [IU] or m, so no factor can be checked`);
     // listed once by its reading (only a unit that parses has one: an unparsed code reads "as written")
     const reading = fhir.ucumUnitKey(from);
     if (seen.has(reading)) throw new Error(`${where}: the printed unit is listed twice (as written or as read: ${reading})`);
     seen.add(reading);
-    if (target == null) throw new Error(`${where}: "${to}" exports "${units[to]}", which does not read as a power of ten of g, L, mol, eq, U or [IU]`);
+    if (target == null) throw new Error(`${where}: "${to}" exports ${shown}, so the unit it stores does not read as a power of ten of g, L, mol, eq, U, [IU] or m`);
     if (exported.some((e) => e.n === p.n && e.dimension === p.dimension)) {
-      throw new Error(`${where}: the unit reads as one the item exports; a value printed in it is stored on its own option, never rescaled`);
+      throw new Error(`${where}: the unit reads as one the item stores; a value printed in it is stored on its own option, never rescaled`);
     }
-    if (p.dimension !== target.dimension) throw new Error(`${where}: not the dimension of "${units[to]}" (${p.dimension} vs ${target.dimension})`);
+    if (p.dimension !== target.dimension) throw new Error(`${where}: not the dimension of the unit "${to}" stores (${p.dimension} vs ${target.dimension})`);
     const expected = Number('1e' + (p.n - target.n));
-    if (factor !== expected) throw new Error(`${where}: wrong factor to "${to}" (${units[to]}): expected ${expected}, got ${factor}`);
+    if (factor !== expected) throw new Error(`${where}: wrong factor to "${to}" (exports ${shown}): expected ${expected}, got ${factor}`);
   }
 }
 

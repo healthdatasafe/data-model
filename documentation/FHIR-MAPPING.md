@@ -2340,8 +2340,9 @@ caller names the item, or the `meta.tag` of an HDS export does. Any other Proced
   block's units, annotations aside (`{beats}/min` is `/min`), or the same unit written with other powers of ten
   (`10*3/uL` and `10*9/L` are `10*6/mL`, `m[IU]/L` is `u[IU]/mL`: the number is the same, nothing is converted; the
   block's own code first; hds-fhir-js `sameUcum` from the release after 0.13.1). Read so: products and quotients of
-  powers of ten and of `g`, `L`, `mol`, `eq`, `U` and `[IU]`, with or without one of the prefixes `k d c m u n p f`; any
-  other code is compared as written, and units are never cancelled. That unit picks the eventType (`[lb_av]` → `mass/lb`), and the value is
+  powers of ten and of `g`, `L`, `mol`, `eq`, `U`, `[IU]` and (data-model 4.107.0; hds-fhir-js from the release after
+  0.46.0) the metre `m`, with or without one of the prefixes `k d c m u n p f` (`cm` is `10*-2.m`; `min` and `[in_i]`
+  stay as written); any other code is compared as written, and units are never cancelled. That unit picks the eventType (`[lb_av]` → `mass/lb`), and the value is
   stored as printed. Units are
   **converted only through the item's declared `unitConversions`**. Those relate the item's own eventTypes, and every
   one of them already has its UCUM unit in the block, so in practice a value in one of the block's units is taken as

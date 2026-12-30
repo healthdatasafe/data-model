@@ -317,6 +317,33 @@ body-height:
             fr: ft
           loinc: "8302-2"
   repeatable: unlimited
+  # 4.107.0 (DM-3, B-2026-11-19-2): the m ↔ ft factor, exact by definition (the same figure as conversions/length.yaml),
+  # so the ft envelope derives from the m one.
+  unitConversions:
+    factors:
+      - from: length/m
+        to: length/ft
+        factor: 3.280839895013123
+        source: "1 ft = 0.3048 m, exact (international yard and pound agreement, 1959)"
+  # 4.107.0: a height printed in cm (French and European reports, the DM-3 seed) is stored on length/m, the decimal
+  # point shifted two places (175 cm → 1.75), with hdsRescaledFrom; FHIR already renders length/m in cm (× 100), so an
+  # imported 175 cm lands as 1.75 with no key. Inches are not added (no print seen; US prints are 5' 7", a compound);
+  # an imported [in_i] lands on length/ft (÷ 12). The envelope is authored on length/m, ft derived. Minimum: the
+  # shortest birth length found in a cited source, 22 cm (a 293 g survivor at 23 4/7 weeks); no shorter measured
+  # liveborn was found (the 21 4/7-week survivor measured 26 cm: Ahmad KA et al. Pediatrics. 2017;140(6):e20170103,
+  # doi:10.1542/peds.2017-0103). Maximum: Wadlow, measured 8 ft 11.1 in (27 June 1940; no peer-reviewed report found),
+  # authored as 107.1 in × 0.0254 m, exact (2.72034 m), so both prints of his height, 2.72 m and 8 ft 11.1 in, stay
+  # inside (the derived ft maximum is 8.925). Both misreads of the cm rescale are caught: 175 cm stored unshifted
+  # (175 m) is above the maximum, and 1.75 m read as cm and shifted (0.0175 m) below the minimum.
+  number:
+    rescale:
+      - { from: cm, to: length/m, factor: 0.01 }
+    plausible:
+      length/m:
+        min: 0.22
+        max: 2.72034
+        minSource: "Shitara Y et al. Front Pediatr. 2021;9:758683. doi:10.3389/fped.2021.758683, PMC8685408 (Table 1, case 2: birth length 22 cm, 293 g at 23 4/7 weeks, living)"
+        maxSource: "Guinness World Records, Tallest man ever: Robert Pershing Wadlow, 2.72 m (8 ft 11.1 in), last measured 27 June 1940. https://www.guinnessworldrecords.com/world-records/tallest-man-ever; authored as 107.1 in × 0.0254 m, exact"
   references:
     snomed: ["1153637007"]
     loinc: ["8302-2"]
