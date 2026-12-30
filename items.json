@@ -23045,18 +23045,24 @@
       "pt-BR": "Achado (codificado)"
     },
     "description": {
-      "en": "Something found during surgery or on imaging.",
-      "fr": "Ce qui a été constaté lors d'une opération ou à l'imagerie.",
-      "de": "Etwas, das bei einer Operation oder in der Bildgebung festgestellt wurde.",
-      "es": "Algo que se encontró en una cirugía o en una prueba de imagen.",
-      "it": "Ciò che è stato riscontrato durante un intervento chirurgico o con la diagnostica per immagini.",
-      "pt-BR": "Algo encontrado em uma cirurgia ou em um exame de imagem."
+      "en": "Something found about your health at an examination, at surgery or on imaging, or a health status such as the contraception you use.",
+      "fr": "Ce qui a été constaté sur votre santé lors d'un examen, d'une opération ou à l'imagerie, ou un statut de santé comme la contraception que vous utilisez.",
+      "de": "Etwas, das bei einer Untersuchung, einer Operation oder in der Bildgebung über Ihre Gesundheit festgestellt wurde, oder ein Gesundheitsstatus wie die Verhütung, die Sie anwenden.",
+      "es": "Algo que se encontró sobre su salud en una exploración, una cirugía o una prueba de imagen, o un estado de salud como el método anticonceptivo que usa.",
+      "it": "Ciò che è stato riscontrato sulla sua salute durante una visita, un intervento chirurgico o con la diagnostica per immagini, o uno stato di salute come la contraccezione che utilizza.",
+      "pt-BR": "Algo encontrado sobre sua saúde em uma consulta, uma cirurgia ou um exame de imagem, ou um estado de saúde como o método contraceptivo que você usa."
     },
     "streamId": "finding",
     "eventType": "finding/coded-v1",
+    "duration": {
+      "mandatory": false,
+      "canBeNull": true,
+      "maxSeconds": 1576800000
+    },
     "type": "datasource-search",
     "datasource": "finding",
-    "repeatable": "unlimited"
+    "repeatable": "unlimited",
+    "devNotes": "Scope since 4.106.0 (documentation/FINDING.md): what a clinician, an examination, surgery or imaging established, or a health-related status, and none of condition (diagnosis), symptom (reported), body (a measured value or its abnormality), genetics (a genetic result) or a fact another item already records (lifestyle, fertility, profile, function, allergy). No duration key: the finding or status held at event.time, its span not stated (a point finding: when it was found; a recalled status with no end: neither ended nor ongoing). A status over a known span (uses intrauterine contraception) carries event.duration, time + duration being when it ended; a status still held is duration null. Recalled dates follow PARTIAL-DATES.md. Tense is time and duration, never the code: no \"History of\" concept is seeded. Never 0 for a span."
   },
   "function-mobility": {
     "version": "v1",

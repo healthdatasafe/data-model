@@ -6511,7 +6511,7 @@
       }
     },
     "finding/coded-v1": {
-      "description": "Coded clinical finding. 'finding' is the coded identity from datasets-service. Records what was FOUND at surgery or on imaging (e.g. hydrosalpinx, ovarian endometrioma) — neither a procedure, a symptom, nor quite a diagnosis.",
+      "description": "Coded clinical finding. 'finding' is the coded identity from datasets-service. Records something a clinician, an examination, surgery or imaging established about the person, or a health-related status (e.g. hydrosalpinx, uses intrauterine contraception), that is not a diagnosis (condition), a symptom the person reports (symptom), a measured value or its abnormality (body), a genetic result (genetics), nor a fact another item already records (lifestyle, fertility, profile, function, allergy).",
       "type": "object",
       "required": [
         "finding"
