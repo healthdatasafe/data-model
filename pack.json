@@ -1,6 +1,6 @@
 {
-  "version": "4.107.0",
-  "publicationDate": "2026-12-30T11:04:01.994Z",
+  "version": "4.108.0",
+  "publicationDate": "2026-12-30T17:33:27.885Z",
   "streams": [
     {
       "id": "activity",
@@ -27937,7 +27937,7 @@
       "devNotes": "How much the person usually works at the date of the statement, as a share of full time, as a source states it (\"travaille à 70 % comme …\", \"indépendant à 25 %\", \"exerce son activité professionnelle à 50 %\") or as she says it, stored as a proportion: 0.7 for 70 %, 1 for full time. The Swiss \"taux d'activité\" (Beschäftigungsgrad, Pensum). Written as printed: a writer does not ask whether the figure is a contract or a lasting reduction. A running certificate never changes it (a person certified 50 % unable to work in an 80 % job still stores 0.8: her usual working time, not the days worked this month). Never computed from `function-work-incapacity`, never an insurer's \"capacité de travail exigible\", and never the share of a certificate: \"en arrêt à 50 %\" and \"incapacité de travail de 50 %\" are `function-work-incapacity`, or nothing. One event per statement. Several jobs are one figure: the total the source states, else the main job's. A writer never adds figures and never writes one event per job; a per-job share has no home in this version and stays in the occupation as written (\"<title> à 60 %, <title> à 20 %\"). A total above 100 % is not written (the type ends at 1): it stays in its document. Never 0: a person who does not work has a status, not a working time. The status, the occupation and the working time of one source line carry the same `time`, so a reader can pair them. A reader shows the working time with its date, and not as current once a later employment status is neither `employed` nor `self-employed`. A statement at a date, like the status: no duration, a new event when it changes. A stored value above 1 is invalid (a writer stored the percentage): readers refuse it, never divide it. No `references`: nothing in SNOMED CT or LOINC is a share of full time. The neighbours are SNOMED CT 439812008 \"Number of hours worked per week\" and LOINC 74161-1 \"Work hours per week\" (hours, another number), and SNOMED CT 160903007 \"Full-time employment\" and 160904001 \"Part-time employment\" (findings with no figure). No `fhir` block."
     },
     "medication-intake-basic": {
-      "version": "v5",
+      "version": "v6",
       "label": {
         "en": "Medication intake (free-text)",
         "fr": "Prise de médicament (texte libre)",
@@ -28013,12 +28013,12 @@
                 {
                   "value": "dose/tablet",
                   "label": {
-                    "en": "Tablet",
-                    "fr": "Comprimé",
-                    "de": "Tablette",
-                    "es": "Comprimido",
-                    "it": "Compressa",
-                    "pt-BR": "Comprimido"
+                    "en": "Tablet or capsule",
+                    "fr": "Comprimé ou gélule",
+                    "de": "Tablette oder Kapsel",
+                    "es": "Comprimido o cápsula",
+                    "it": "Compressa o capsula",
+                    "pt-BR": "Comprimido ou cápsula"
                   }
                 },
                 {
@@ -28035,12 +28035,12 @@
                 {
                   "value": "dose/puff",
                   "label": {
-                    "en": "Puff",
-                    "fr": "Bouffée",
-                    "de": "Hub",
-                    "es": "Inhalación",
-                    "it": "Spruzzo",
-                    "pt-BR": "Jato"
+                    "en": "Puff or spray",
+                    "fr": "Bouffée ou pulvérisation",
+                    "de": "Hub oder Sprühstoss",
+                    "es": "Inhalación o pulverización",
+                    "it": "Erogazione o spruzzo",
+                    "pt-BR": "Jato ou borrifada"
                   }
                 },
                 {
@@ -28057,12 +28057,45 @@
                 {
                   "value": "dose/suppository",
                   "label": {
-                    "en": "Suppository",
-                    "fr": "Suppositoire",
-                    "de": "Zäpfchen",
-                    "es": "Supositorio",
-                    "it": "Supposta",
-                    "pt-BR": "Supositório"
+                    "en": "Suppository or pessary",
+                    "fr": "Suppositoire ou ovule",
+                    "de": "Zäpfchen oder Vaginalzäpfchen",
+                    "es": "Supositorio u óvulo",
+                    "it": "Supposta o ovulo",
+                    "pt-BR": "Supositório ou óvulo"
+                  }
+                },
+                {
+                  "value": "dose/sachet",
+                  "label": {
+                    "en": "Sachet",
+                    "fr": "Sachet",
+                    "de": "Sachet",
+                    "es": "Sobre",
+                    "it": "Bustina",
+                    "pt-BR": "Sachê"
+                  }
+                },
+                {
+                  "value": "dose/patch",
+                  "label": {
+                    "en": "Patch",
+                    "fr": "Patch",
+                    "de": "Pflaster",
+                    "es": "Parche",
+                    "it": "Cerotto",
+                    "pt-BR": "Adesivo"
+                  }
+                },
+                {
+                  "value": "dose/ampoule",
+                  "label": {
+                    "en": "Ampoule",
+                    "fr": "Ampoule",
+                    "de": "Ampulle",
+                    "es": "Ampolla",
+                    "it": "Fiala",
+                    "pt-BR": "Ampola"
                   }
                 },
                 {
@@ -28440,6 +28473,9 @@
             "dose/application": "{application}",
             "dose/suppository": "{suppository}",
             "dose/unit": "[IU]",
+            "dose/sachet": "{sachet}",
+            "dose/patch": "{patch}",
+            "dose/ampoule": "{ampoule}",
             "mass/mg": "mg",
             "mass/mcg": "ug",
             "mass/g": "g",
@@ -28565,6 +28601,9 @@
             "dose/application": "{application}",
             "dose/suppository": "{suppository}",
             "dose/unit": "[IU]",
+            "dose/sachet": "{sachet}",
+            "dose/patch": "{patch}",
+            "dose/ampoule": "{ampoule}",
             "mass/mg": "mg",
             "mass/mcg": "ug",
             "mass/g": "g",
@@ -28685,6 +28724,9 @@
             "dose/application": "{application}",
             "dose/suppository": "{suppository}",
             "dose/unit": "[IU]",
+            "dose/sachet": "{sachet}",
+            "dose/patch": "{patch}",
+            "dose/ampoule": "{ampoule}",
             "mass/mg": "mg",
             "mass/mcg": "ug",
             "mass/g": "g",
@@ -28769,7 +28811,7 @@
       "devNotes": "Populated from datasets-service. At least one code (`drug.codes` minItems 1, 3.46.0): a prescription no code was found for is medication-prescription-basic. A point event (authoredOn); the course is posology.bounds, the state of the order is status."
     },
     "medication-prescription-basic": {
-      "version": "v2",
+      "version": "v3",
       "label": {
         "en": "Medication prescription (free-text)",
         "fr": "Prescription de médicament (texte libre)",
@@ -28840,12 +28882,12 @@
                 {
                   "value": "dose/tablet",
                   "label": {
-                    "en": "Tablet",
-                    "fr": "Comprimé",
-                    "de": "Tablette",
-                    "es": "Comprimido",
-                    "it": "Compressa",
-                    "pt-BR": "Comprimido"
+                    "en": "Tablet or capsule",
+                    "fr": "Comprimé ou gélule",
+                    "de": "Tablette oder Kapsel",
+                    "es": "Comprimido o cápsula",
+                    "it": "Compressa o capsula",
+                    "pt-BR": "Comprimido ou cápsula"
                   }
                 },
                 {
@@ -28862,12 +28904,12 @@
                 {
                   "value": "dose/puff",
                   "label": {
-                    "en": "Puff",
-                    "fr": "Bouffée",
-                    "de": "Hub",
-                    "es": "Inhalación",
-                    "it": "Spruzzo",
-                    "pt-BR": "Jato"
+                    "en": "Puff or spray",
+                    "fr": "Bouffée ou pulvérisation",
+                    "de": "Hub oder Sprühstoss",
+                    "es": "Inhalación o pulverización",
+                    "it": "Erogazione o spruzzo",
+                    "pt-BR": "Jato ou borrifada"
                   }
                 },
                 {
@@ -28884,12 +28926,45 @@
                 {
                   "value": "dose/suppository",
                   "label": {
-                    "en": "Suppository",
-                    "fr": "Suppositoire",
-                    "de": "Zäpfchen",
-                    "es": "Supositorio",
-                    "it": "Supposta",
-                    "pt-BR": "Supositório"
+                    "en": "Suppository or pessary",
+                    "fr": "Suppositoire ou ovule",
+                    "de": "Zäpfchen oder Vaginalzäpfchen",
+                    "es": "Supositorio u óvulo",
+                    "it": "Supposta o ovulo",
+                    "pt-BR": "Supositório ou óvulo"
+                  }
+                },
+                {
+                  "value": "dose/sachet",
+                  "label": {
+                    "en": "Sachet",
+                    "fr": "Sachet",
+                    "de": "Sachet",
+                    "es": "Sobre",
+                    "it": "Bustina",
+                    "pt-BR": "Sachê"
+                  }
+                },
+                {
+                  "value": "dose/patch",
+                  "label": {
+                    "en": "Patch",
+                    "fr": "Patch",
+                    "de": "Pflaster",
+                    "es": "Parche",
+                    "it": "Cerotto",
+                    "pt-BR": "Adesivo"
+                  }
+                },
+                {
+                  "value": "dose/ampoule",
+                  "label": {
+                    "en": "Ampoule",
+                    "fr": "Ampoule",
+                    "de": "Ampulle",
+                    "es": "Ampolla",
+                    "it": "Fiala",
+                    "pt-BR": "Ampola"
                   }
                 },
                 {
@@ -29267,6 +29342,9 @@
             "dose/application": "{application}",
             "dose/suppository": "{suppository}",
             "dose/unit": "[IU]",
+            "dose/sachet": "{sachet}",
+            "dose/patch": "{patch}",
+            "dose/ampoule": "{ampoule}",
             "mass/mg": "mg",
             "mass/mcg": "ug",
             "mass/g": "g",
@@ -51200,7 +51278,10 @@
                   "volume/ml",
                   "mass/mg",
                   "mass/mcg",
-                  "mass/g"
+                  "mass/g",
+                  "dose/sachet",
+                  "dose/patch",
+                  "dose/ampoule"
                 ]
               },
               "route": {
@@ -51612,7 +51693,10 @@
                   "volume/ml",
                   "mass/mg",
                   "mass/mcg",
-                  "mass/g"
+                  "mass/g",
+                  "dose/sachet",
+                  "dose/patch",
+                  "dose/ampoule"
                 ]
               },
               "route": {
@@ -52021,7 +52105,10 @@
                   "volume/ml",
                   "mass/mg",
                   "mass/mcg",
-                  "mass/g"
+                  "mass/g",
+                  "dose/sachet",
+                  "dose/patch",
+                  "dose/ampoule"
                 ]
               },
               "route": {
@@ -52255,7 +52342,10 @@
                   "volume/ml",
                   "mass/mg",
                   "mass/mcg",
-                  "mass/g"
+                  "mass/g",
+                  "dose/sachet",
+                  "dose/patch",
+                  "dose/ampoule"
                 ]
               },
               "route": {
@@ -53565,6 +53655,18 @@
       },
       "dose/unit": {
         "description": "International Units (IU)",
+        "type": "number"
+      },
+      "dose/sachet": {
+        "description": "Sachets",
+        "type": "number"
+      },
+      "dose/patch": {
+        "description": "Patches",
+        "type": "number"
+      },
+      "dose/ampoule": {
+        "description": "Ampoules",
         "type": "number"
       },
       "concentration/mg-g": {
@@ -60181,6 +60283,39 @@
           "pt-BR": "Unidades internacionais"
         },
         "symbol": "IU"
+      },
+      "dose/sachet": {
+        "name": {
+          "en": "Sachets",
+          "fr": "Sachets",
+          "de": "Sachets",
+          "es": "Sobres",
+          "it": "Bustine",
+          "pt-BR": "Sachês"
+        },
+        "symbol": "sach"
+      },
+      "dose/patch": {
+        "name": {
+          "en": "Patches",
+          "fr": "Patchs",
+          "de": "Pflaster",
+          "es": "Parches",
+          "it": "Cerotti",
+          "pt-BR": "Adesivos"
+        },
+        "symbol": "patch"
+      },
+      "dose/ampoule": {
+        "name": {
+          "en": "Ampoules",
+          "fr": "Ampoules",
+          "de": "Ampullen",
+          "es": "Ampollas",
+          "it": "Fiale",
+          "pt-BR": "Ampolas"
+        },
+        "symbol": "amp."
       },
       "concentration/mg-g": {
         "name": {

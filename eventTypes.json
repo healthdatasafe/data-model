@@ -4242,7 +4242,10 @@
                 "volume/ml",
                 "mass/mg",
                 "mass/mcg",
-                "mass/g"
+                "mass/g",
+                "dose/sachet",
+                "dose/patch",
+                "dose/ampoule"
               ]
             },
             "route": {
@@ -4654,7 +4657,10 @@
                 "volume/ml",
                 "mass/mg",
                 "mass/mcg",
-                "mass/g"
+                "mass/g",
+                "dose/sachet",
+                "dose/patch",
+                "dose/ampoule"
               ]
             },
             "route": {
@@ -5063,7 +5069,10 @@
                 "volume/ml",
                 "mass/mg",
                 "mass/mcg",
-                "mass/g"
+                "mass/g",
+                "dose/sachet",
+                "dose/patch",
+                "dose/ampoule"
               ]
             },
             "route": {
@@ -5297,7 +5306,10 @@
                 "volume/ml",
                 "mass/mg",
                 "mass/mcg",
-                "mass/g"
+                "mass/g",
+                "dose/sachet",
+                "dose/patch",
+                "dose/ampoule"
               ]
             },
             "route": {
@@ -6607,6 +6619,18 @@
     },
     "dose/unit": {
       "description": "International Units (IU)",
+      "type": "number"
+    },
+    "dose/sachet": {
+      "description": "Sachets",
+      "type": "number"
+    },
+    "dose/patch": {
+      "description": "Patches",
+      "type": "number"
+    },
+    "dose/ampoule": {
+      "description": "Ampoules",
       "type": "number"
     },
     "concentration/mg-g": {
@@ -13223,6 +13247,39 @@
         "pt-BR": "Unidades internacionais"
       },
       "symbol": "IU"
+    },
+    "dose/sachet": {
+      "name": {
+        "en": "Sachets",
+        "fr": "Sachets",
+        "de": "Sachets",
+        "es": "Sobres",
+        "it": "Bustine",
+        "pt-BR": "Sachês"
+      },
+      "symbol": "sach"
+    },
+    "dose/patch": {
+      "name": {
+        "en": "Patches",
+        "fr": "Patchs",
+        "de": "Pflaster",
+        "es": "Parches",
+        "it": "Cerotti",
+        "pt-BR": "Adesivos"
+      },
+      "symbol": "patch"
+    },
+    "dose/ampoule": {
+      "name": {
+        "en": "Ampoules",
+        "fr": "Ampoules",
+        "de": "Ampullen",
+        "es": "Ampollas",
+        "it": "Fiale",
+        "pt-BR": "Ampolas"
+      },
+      "symbol": "amp."
     },
     "concentration/mg-g": {
       "name": {
